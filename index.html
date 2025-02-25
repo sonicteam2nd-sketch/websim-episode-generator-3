@@ -223,6 +223,12 @@
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
+      const characterDescriptions = {};
+      document.querySelectorAll('.character-row').forEach(row => {
+        const characterName = row.querySelector('label').textContent;
+        const characterDescription = row.nextElementSibling.textContent;
+        characterDescriptions[characterName] = characterDescription;
+      });
 
       if (!prompt) {
         outputDiv.textContent = 'Please enter a prompt.';
@@ -245,7 +251,7 @@
           },
           body: JSON.stringify({
             prompt: `Generate an episode script based on the following prompt. Structure it with scene headings, character names, and dialog. Be creative! Aim for around 500 words. The characters involved are: ${checkedCharacters.join(', ')}.
-
+            Make sure to get the character's personalities right. Here are some character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}
             <typescript-interface>
             interface Response {
               script: string;
