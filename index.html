@@ -1,0 +1,175 @@
+<html>
+
+<head>
+  <title>Episode Generator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    textarea {
+      width: 80%;
+      height: 150px;
+      margin-bottom: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3e8e41;
+    }
+
+    #output {
+      width: 80%;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: white;
+      white-space: pre-wrap;
+    }
+
+    #characters {
+      width: 80%;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: white;
+    }
+
+    .character-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .character-row label {
+      margin-left: 5px;
+    }
+
+    .character-description {
+      font-style: italic;
+      color: #666;
+      margin-left: 30px;
+    }
+
+    #placeholder {
+      text-align: center;
+      font-style: italic;
+      color: #888;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Episode Generator</h1>
+  <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
+  <button id="generate">Generate Episode Script</button>
+  <div id="characters">
+    <h2>Characters</h2>
+    <div id="character-list">
+      <div class="character-row">
+        <input type="checkbox" id="character1" name="character" value="Oren">
+        <label for="character1">Oren</label>
+      </div>
+      <div class="character-description">a laid-back character who regularly uses slang while speaking. He is also dating Pinki.</div>
+      <div class="character-row">
+        <input type="checkbox" id="character2" name="character" value="Character B">
+        <label for="character2">Character B</label>
+      </div>
+      <div class="character-description">Placeholder description for Character B.</div>
+    </div>
+    <p id="placeholder">Placeholder character</p>
+  </div>
+  <div id="output"></div>
+
+  <script>
+    const promptInput = document.getElementById('prompt');
+    const generateButton = document.getElementById('generate');
+    const outputDiv = document.getElementById('output');
+    const characterList = document.getElementById('character-list');
+
+    generateButton.addEventListener('click', async () => {
+      const prompt = promptInput.value;
+      const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
+
+      if (!prompt) {
+        outputDiv.textContent = 'Please enter a prompt.';
+        return;
+      }
+
+      if (checkedCharacters.length < 2) {
+        outputDiv.textContent = 'Please select at least two characters.';
+        return;
+      }
+
+      outputDiv.textContent = 'Generating...';
+
+      try {
+        const response = await fetch('/api/ai_completion', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            prompt: `Generate an episode script based on the following prompt. Structure it with scene headings, character names, and dialog. Be creative! Aim for around 500 words. The characters involved are: ${checkedCharacters.join(', ')}.
+
+            <typescript-interface>
+            interface Response {
+              script: string;
+            }
+            </typescript-interface>
+
+            <example>
+            {
+              "script": "SCENE 1: COFFEE SHOP - DAY\\n\\nCHARACTER A: (Sipping coffee) How's it going?\\n\\nCHARACTER B: (Sighs) It's going.\\n\\nSCENE 2: PARK - AFTERNOON\\n\\nCHARACTER A: Let's go for a walk.\\n\\nCHARACTER B: Okay."
+            }
+            </example>
+            `,
+            data: prompt,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (data && data.script) {
+          outputDiv.textContent = data.script;
+        } else {
+          outputDiv.textContent = 'Error generating script. Please try again.';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        outputDiv.textContent = 'An error occurred. Please try again.';
+      }
+    });
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+</html>
