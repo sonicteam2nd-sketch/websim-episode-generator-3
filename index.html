@@ -240,35 +240,23 @@
       outputDiv.textContent = 'Generating...';
 
       try {
-        const response = await fetch('/api/ai_completion', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: JSON.stringify({
-            prompt: `Generate an episode script based on the following prompt. Structure it with scene headings, character names, and dialog. Be creative! Aim for around 500 words. The characters involved are: ${checkedCharacters.join(', ')}.
-            Make sure to get the character's personalities right. Here are some character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}
-            <typescript-interface>
-            interface Response {
-              script: string;
-            }
-            </typescript-interface>
-
-            <example>
+        const response = await websim.chat.completions.create({
+          messages: [
             {
-              "script": "SCENE 1: COFFEE SHOP - DAY\\n\\nCHARACTER A: (Sipping coffee) How's it going?\\n\\nCHARACTER B: (Sighs) It's going.\\n\\nSCENE 2: PARK - AFTERNOON\\n\\nCHARACTER A: Let's go for a walk.\\n\\nCHARACTER B: Okay."
-            }
-            </example>
-            `,
-            data: prompt,
-          }),
+              role: "system",
+              content: `You are a script writer for an episode of Sprunki. The script should include scene headings, character names, and dialog. Be creative! Aim for around 500 words. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to get the character's personalities right. Here are some character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+            },
+            {
+              role: "user",
+              content: prompt,
+            },
+          ],
         });
 
-        const data = await response.json();
+        const data = response.content;
 
-        if (data && data.script) {
-          outputDiv.textContent = data.script;
+        if (data) {
+          outputDiv.textContent = data;
         } else {
           outputDiv.textContent = 'Error generating script. Please try again.';
         }
