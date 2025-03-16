@@ -86,6 +86,7 @@
 </head>
 
 <body>
+  <p>Make sure to check out another project of mine: <a href="https://websim.ai/@RabieBubFan/this-species-does-not-exist">https://websim.ai/@RabieBubFan/this-species-does-not-exist</a></p>
   <h1>Sprunki Episode Generator</h1>
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
   <button id="generate">Generate Episode Script</button>
@@ -245,7 +246,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around 400-500 words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around 500-600 words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
             },
             {
               role: "user",
