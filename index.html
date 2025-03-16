@@ -252,7 +252,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around 600-700 words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Get straight to the script without including extra stuff like the episodes title and setting description. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around 600-700 words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
             },
             {
               role: "user",
