@@ -6,18 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
-      font-family: sans-serif;
+      font-family: 'Arial', sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 20px;
-      background: linear-gradient(to right, #ff9966, #ff5e62);
-      color: #333;
+      background: linear-gradient(to right, #6dd5ed, #2193b0);
+      color: #fff;
     }
 
     h1 {
-      color: white;
+      color: #fff;
       text-shadow: 2px 2px 4px #000000;
+      margin-bottom: 20px;
     }
 
     textarea {
@@ -25,56 +26,69 @@
       height: 150px;
       margin-bottom: 10px;
       padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
       font-size: 16px;
+      background-color: #f8f8f8;
+      color: #333;
+      transition: border-color 0.3s ease;
+    }
+
+    textarea:focus {
+      border-color: #007bff;
+      outline: none;
     }
 
     button {
-      padding: 10px 20px;
-      font-size: 16px;
-      background-color: #007bff;
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #4CAF50;
       color: white;
       border: none;
-      border-radius: 5px;
+      border-radius: 8px;
       cursor: pointer;
-      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease;
     }
 
     button:hover {
-      background-color: #0056b3;
+      background-color: #367c39;
+      transform: translateY(-2px);
     }
 
     #output {
       width: 80%;
-      margin-top: 20px;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      background-color: white;
+      margin-top: 30px;
+      padding: 25px;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      background-color: #fff;
       white-space: pre-wrap;
-      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
-      font-family: sans-serif;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+      font-family: 'Arial', sans-serif;
+      color: #333;
     }
 
     #characters {
       width: 80%;
-      margin-top: 20px;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      background-color: white;
-      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
+      margin-top: 30px;
+      padding: 25px;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+      color: #333;
     }
 
     .character-row {
       display: flex;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .character-row label {
-      margin-left: 5px;
+      margin-left: 8px;
+      font-weight: bold;
     }
 
     .character-description {
@@ -87,6 +101,39 @@
       color: white;
       font-weight: bold;
       text-shadow: 2px 2px 4px #000000;
+      margin-bottom: 15px;
+    }
+
+    input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #4CAF50;
+      border-radius: 4px;
+      background-color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="checkbox"]:checked {
+      background-color: #4CAF50;
+      border-color: #4CAF50;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+      background-size: 70%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    label[for="fullLength"] {
+      color: white;
+      font-weight: bold;
+      margin-right: 10px;
+      text-shadow: 1px 1px 2px #000000;
+    }
+
+    input[type="checkbox"]#fullLength {
+      width: 25px;
+      height: 25px;
     }
   </style>
 </head>
