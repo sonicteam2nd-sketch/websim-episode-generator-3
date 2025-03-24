@@ -95,6 +95,8 @@
   <p id="linktext">Make sure to check out another project of mine: <a href="https://websim.ai/@RabieBubFan/this-species-does-not-exist">https://websim.ai/@RabieBubFan/this-species-does-not-exist</a></p>
   <h1>Sprunki Episode Generator</h1>
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
+  <label for="fullLength">Full Time Length:</label>
+  <input type="checkbox" id="fullLength" name="fullLength">
   <button id="generate">Generate Episode Script</button>
   <div id="characters">
     <h2>Characters</h2>
@@ -229,6 +231,7 @@
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
       const characterDescriptions = {};
+      const fullLength = document.getElementById('fullLength').checked;
       document.querySelectorAll('.character-row').forEach(row => {
         const characterName = row.querySelector('label').textContent;
         const characterDescription = row.nextElementSibling.textContent;
@@ -252,7 +255,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around 700-800 words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${fullLength ? '1500-1800' : '700-800'} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
             },
             {
               role: "user",
