@@ -33,7 +33,7 @@ const characters = [
   {
     id: "character6",
     name: "Gray",
-    description: "a very unhappy character that rarely smiles. He isn't depressed though.",
+    description: "a very unhappy character that rarely smiles. He isn’t depressed though.",
     section: "main",
   },
   {
@@ -196,6 +196,12 @@ const characters = [
     id: "character33",
     name: "Oeughrkschgrr",
     description: "A character who LOVES disco. He is seen dancing almost all the time. He also likes to invite others to his parties. However, these parties sometimes take obnoxiously long to end.",
+    section: "other",
+  },
+  {
+    id: "character34",
+    name: "Azuri",
+    description: "A bird character who is relaxed and carefree. He likes to hum tunes from time to time and likes to eat worms. He gets along well with Sky.",
     section: "other",
   },
 ];
