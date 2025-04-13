@@ -204,6 +204,12 @@ const characters = [
     description: "A bird character who is relaxed and carefree. He likes to hum tunes from time to time and likes to eat worms. He gets along well with Sky.",
     section: "other",
   },
+  {
+    id: "character35",
+    name: "Noe",
+    description: "A very disagreeable and high tempered character. She is also pessimistic. However, when not disturbed, she is quite peaceful.",
+    section: "other",
+  },
 ];
 
 export default characters;
