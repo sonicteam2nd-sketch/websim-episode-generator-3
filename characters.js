@@ -257,6 +257,12 @@ const characters = [
     description: "A character who eats chalk and drywall on occasions. She is wider than most of the characters. She is also dating Wyurm.",
     section: "other",
   },
+  {
+    id: "character44",
+    name: "Wyurm",
+    description: "A character who is the tallest and skinniest of them all. He is dating Mroona and loves her very very much, although he gets really concerned for her when she eats chalk and drywall.",
+    section: "other",
+  },
 ];
 
 export default characters;
