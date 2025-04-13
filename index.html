@@ -69,17 +69,7 @@
       color: #333;
     }
 
-    #characters {
-      width: 80%;
-      margin-top: 30px;
-      padding: 25px;
-      border: 2px solid #4CAF50;
-      border-radius: 8px;
-      background-color: #fff;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
-      color: #333;
-    }
-
+    #characters,
     #characters-from-other-mods {
       width: 80%;
       margin-top: 30px;
@@ -152,6 +142,16 @@
       height: 25px;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "characters": "/characters.js"
+    }
+  }
+  </script>
 </head>
 
 <body>
@@ -165,194 +165,69 @@
   <div id="characters">
     <h2>Characters</h2>
     <div id="character-list">
-      <div class="character-row">
-        <input type="checkbox" id="character1" name="character" value="Oren">
-        <label for="character1">Oren</label>
-      </div>
-      <div class="character-description">a laid-back character who regularly uses slang while speaking. He is also dating Pinki.</div>
-      <div class="character-row">
-        <input type="checkbox" id="character2" name="character" value="Raddy">
-        <label for="character2">Raddy</label>
-      </div>
-      <div class="character-description">a high tempered character who prefers to watch sports, exercise, and be left alone. He doesn’t have any friends, exept for Mr. Sun.</div>
-      <div class="character-row">
-        <input type="checkbox" id="character3" name="character" value="Clukr">
-        <label for="character3">Clukr</label>
-      </div>
-      <div class="character-description">a very intelligent character who likes building. He had co created Fun Bot and Mr. Fun Computer with Garnold.</div>
-      <div class="character-row">
-        <input type="checkbox" id="character4" name="character" value="Fun Bot">
-        <label for="character4">Fun Bot</label>
-      </div>
-      <div class="character-description">a machine made by Clukr and Garnold. It likes to have fun. It is also immortal.</div>
-      <div class="character-row">
-        <input type="checkbox" id="character5" name="character" value="Vineria">
-        <label for="character5">Vineria</label>
-      </div>
-      <div class="character-description">a calm character that enjoys gardening. She also has multiple plant wigs that she can swap whenever she wants to.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character6" name="character" value="Gray">
-        <label for="character6">Gray</label>
-      </div>
-      <div class="character-description">a very unhappy character that rarely smiles. He isn't depressed though.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character7" name="character" value="Brud">
-        <label for="character7">Brud</label>
-      </div>
-      <div class="character-description">a very… not so smart character that wears a bucket on his head. He also cant speak full sentences.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character8" name="character" value="Garnold">
-        <label for="character8">Garnold</label>
-      </div>
-      <div class="character-description">an intelligent character that likes building, just like Clukr. He wears a golden full body suit almost all of the time.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character9" name="character" value="OWAKCX">
-        <label for="character9">OWAKCX</label>
-      </div>
-      <div class="character-description">a very frazzled and scatterbrained character who is always crazy. He also speaks in full caps.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character10" name="character" value="Sky">
-        <label for="character10">Sky</label>
-      </div>
-      <div class="character-description">The youngest character of all, he is very calm and likes to collect stuffed animals.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character11" name="character" value="Mr. Sun">
-        <label for="character11">Mr. Sun</label>
-      </div>
-      <div class="character-description">The literal sun. Everyone is friends with him and he is very fun to interact with.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character12" name="character" value="Durple">
-        <label for="character12">Durple</label>
-      </div>
-      <div class="character-description">A calm and serene character. He is known for liking the color purple. He also likes to collect trumpets.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character13" name="character" value="Mr. Tree">
-        <label for="character13">Mr. Tree</label>
-      </div>
-      <div class="character-description">A living tree that is over 50 years old. He acts like a wise sage figure to the other characters.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character14" name="character" value="Simon">
-        <label for="character14">Simon</label>
-      </div>
-      <div class="character-description">a kind and confident character. Also one of the fastest runners.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character15" name="character" value="Tunner">
-        <label for="character15">Tunner</label>
-      </div>
-      <div class="character-description">a stereotypical sheriff character. His main hobby is to protect the other characters from danger.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character16" name="character" value="Mr. Fun Computer">
-        <label for="character16">Mr. Fun Computer</label>
-      </div>
-      <div class="character-description">A computer built by Clukr and Garnold. It is known for acting immature despite being over eighteen.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character17" name="character" value="Wenda">
-        <label for="character17">Wenda</label>
-      </div>
-      <div class="character-description">A rude and arrogant character that acts like a jerk to the other characters for no particular reason. She also has staring problems.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character18" name="character" value="Pinki">
-        <label for="character18">Pinki</label>
-      </div>
-      <div class="character-description">a rabbit-like character who is very nice and kind. She also likes to hop around. She is dating Oren.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character19" name="character" value="Jevin">
-        <label for="character19">Jevin</label>
-      </div>
-      <div class="character-description">A mysterious and ominous character. Despite being a cultist, he doesn’t have any bad intentions.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character20" name="character" value="Black">
-        <label for="character20">Black</label>
-      </div>
-      <div class="character-description">An ominous and violent character who enjoys chaos. However, he occasionally breaks character and acts like a kind grandfather.
-      </div>
     </div>
   </div>
   <div id="characters-from-other-mods">
     <h2>Characters from other mods</h2>
     <div id="character-list-other">
-      <div class="character-row">
-        <input type="checkbox" id="character21" name="character" value="ACID">
-        <label for="character21">ACID</label>
-      </div>
-      <div class="character-description">A wild and overly exited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. Hes also knows Sulfur pretty well.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character22" name="character" value="Tox">
-        <label for="character22">Tox</label>
-      </div>
-      <div class="character-description">A Non-Binary toxic cat character who is just a silly little fella all the time. They aren't aware that ACID has a crush on them. Tox also wants to be friends with BROKER, even though he knows that he dislikes them. Sometimes, Tox acts like an actual cat.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character23" name="character" value="Sulfur">
-        <label for="character23">Sulfur</label>
-      </div>
-      <div class="character-description">A chill, although very loud character who hates being interrupted. He has a habit of squinting his eyes at someone when they say something he disagrees with. He also knows ACID pretty well.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character24" name="character" value="BROKER">
-        <label for="character24">BROKER</label>
-      </div>
-      <div class="character-description">a character who wears a clock on his head in order to hide a broken horn. He is known to dislike almost everyone, especially ACID, Tox, and Sulfur, for no apparent reason. Despite this, he is pretty cheerful.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character25" name="character" value="Thysto">
-        <label for="character25">Thysto</label>
-      </div>
-      <div class="character-description">A character who has a positive relationship with everyone (exept for BROKER, who he hates), although he is easily irritable.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character26" name="character" value="Peppie">
-        <label for="character26">Peppie</label>
-      </div>
-      <div class="character-description">An anthropomorphic can of pepsi that resembles a cat. She acts like an actual cat sometimes, but tries to hide it. She doesn't like being pet and strongly hates Coka.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character27" name="character" value="Coka">
-        <label for="character27">Coka</label>
-      </div>
-      <div class="character-description">An anthropomorphic can of Coca-Cola that resembles a rabbit. He is a cheerful fella and really likes being pet. He also gets nervous around Peppie.
-      </div>
-      <div class="character-row">
-        <input type="checkbox" id="character28" name="character" value="Animus">
-        <label for="character28">Animus</label>
-      </div>
-      <div class="character-description">A crazy character who LOVES to play the electric guitar. He is mostly seen with a wide grin on his face and wide eyes. He should not be trusted around animals, as he might try to use his guitar to "pet" them.
-      </div>
     </div>
   </div>
   <div id="output"></div>
 
-  <script>
+  <script type="module">
+    import characters from 'characters';
+
     const promptInput = document.getElementById('prompt');
     const generateButton = document.getElementById('generate');
     const outputDiv = document.getElementById('output');
     const characterList = document.getElementById('character-list');
+    const characterListOther = document.getElementById('character-list-other');
+
+    function createCharacterRow(character) {
+      const characterRow = document.createElement('div');
+      characterRow.classList.add('character-row');
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = character.id;
+      checkbox.name = 'character';
+      checkbox.value = character.name;
+
+      const label = document.createElement('label');
+      label.setAttribute('for', character.id);
+      label.textContent = character.name;
+
+      const description = document.createElement('div');
+      description.classList.add('character-description');
+      description.textContent = character.description;
+
+      characterRow.appendChild(checkbox);
+      characterRow.appendChild(label);
+
+      const container = document.createElement('div');
+      container.appendChild(characterRow);
+      container.appendChild(description);
+
+      return container;
+    }
+
+    characters.forEach(character => {
+      const characterElement = createCharacterRow(character);
+      if (character.section === 'main') {
+        characterList.appendChild(characterElement);
+      } else if (character.section === 'other') {
+        characterListOther.appendChild(characterElement);
+      }
+    });
 
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
       const characterDescriptions = {};
       const fullLength = document.getElementById('fullLength').checked;
-      document.querySelectorAll('.character-row').forEach(row => {
-        const characterName = row.querySelector('label').textContent;
-        const characterDescription = row.nextElementSibling.textContent;
-        characterDescriptions[characterName] = characterDescription;
+
+      characters.forEach(character => {
+        characterDescriptions[character.name] = character.description;
       });
 
       if (!prompt) {
@@ -394,7 +269,6 @@
       }
     });
 
-    // Function to set a random link
     function setRandomLink() {
       const links = [
         "https://websim.ai/@RabieBubFan/this-species-does-not-exist",
@@ -410,7 +284,6 @@
       document.getElementById('randomLink').textContent = randomLink;
     }
 
-    // Call setRandomLink when the page loads
     window.onload = setRandomLink;
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
