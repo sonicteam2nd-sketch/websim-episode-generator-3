@@ -239,6 +239,12 @@ const characters = [
     description: "A character who is friends with pretty much everyone. He loves mustard, and ONLY mustard. He dislikes and is terrified of ketchup.",
     section: "other",
   },
+  {
+    id: "character41",
+    name: "T.R.S.",
+    description: "A genderless rainbow character who is overpowered because of their sheer awesomeness. They are best friends with Sprite2. (Note: their name stands for \"Toasted Rainbow Sandwich\")",
+    section: "other",
+  },
 ];
 
 export default characters;
