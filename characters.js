@@ -186,6 +186,12 @@ const characters = [
     description: "A strange mass of pixels that always changes shapes. It can't speak and is usually unresponsive to its surroundings.",
     section: "other",
   },
+  {
+    id: "character32",
+    name: "Fenna",
+    description: "A strange, mysterious and ominous character that exclusively speaks in Japanese. She has magic powers and can change colors, although she mostly stays a fuchsia color. She also likes scaring the other characters for her own amusement.",
+    section: "other",
+  },
 ];
 
 export default characters;
