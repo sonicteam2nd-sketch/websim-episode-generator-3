@@ -222,6 +222,12 @@ const characters = [
     description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes ALOT of grammar errors, aswell as mispelling other characters names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
     section: "other",
   },
+  {
+    id: "character38",
+    name: "Lihyty",
+    description: "A multipurpose machine that was built by Clukr and Garnold. It acts as some sort of light machine and a solar panel. It doesn't have a personality, and it cannot speak.",
+    section: "other",
+  },
 ];
 
 export default characters;
