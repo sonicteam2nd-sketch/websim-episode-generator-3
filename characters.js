@@ -174,6 +174,12 @@ const characters = [
     description: "A wise character who was diagnosed with \"old\", making him alot older. He enjoys puppets and making documentations.",
     section: "other",
   },
+  {
+    id: "character30",
+    name: "Mini Gray",
+    description: "A miniature and alot younger version of Gray. Unlike him, Mini Gray is very energetic, yet keeps a straight face the whole time.",
+    section: "other",
+  },
 ];
 
 export default characters;
