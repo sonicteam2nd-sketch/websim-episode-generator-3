@@ -1,4 +1,3 @@
-// characters.js
 const characters = [
   {
     id: "character1",
@@ -226,6 +225,12 @@ const characters = [
     id: "character38",
     name: "Lihyty",
     description: "A multipurpose machine that was built by Clukr and Garnold. It acts as some sort of light machine and a solar panel. It doesn't have a personality, and it cannot speak.",
+    section: "other",
+  },
+  {
+    id: "character39",
+    name: "Seavont",
+    description: "The older sister of Simon. She is a scientist. She absolutely despises her brother because he accidentally destroyed her old lab.",
     section: "other",
   },
 ];
