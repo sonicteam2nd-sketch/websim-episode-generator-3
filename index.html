@@ -69,8 +69,7 @@
       color: #333;
     }
 
-    #characters,
-    #characters-from-other-mods {
+    .character-section {
       width: 80%;
       margin-top: 30px;
       padding: 25px;
@@ -79,6 +78,26 @@
       background-color: #fff;
       box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
       color: #333;
+    }
+
+    .character-section h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .character-section h2:after {
+      content: '+';
+      font-size: 20px;
+    }
+
+    .character-section.collapsed h2:after {
+      content: '-';
+    }
+
+    .character-section.collapsed .character-list {
+      display: none;
     }
 
     .character-row {
@@ -162,14 +181,14 @@
   <label for="fullLength">Full Time Length:</label>
   <input type="checkbox" id="fullLength" name="fullLength">
   <button id="generate">Generate Episode Script</button>
-  <div id="characters">
+  <div class="character-section" id="characters">
     <h2>Characters</h2>
-    <div id="character-list">
+    <div class="character-list" id="character-list">
     </div>
   </div>
-  <div id="characters-from-other-mods">
+  <div class="character-section" id="characters-from-other-mods">
     <h2>Miscellaneous Characters</h2>
-    <div id="character-list-other">
+    <div class="character-list" id="character-list-other">
     </div>
   </div>
   <div id="output"></div>
@@ -218,6 +237,12 @@
       } else if (character.section === 'other') {
         characterListOther.appendChild(characterElement);
       }
+    });
+
+    document.querySelectorAll('.character-section h2').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentNode.classList.toggle('collapsed');
+      });
     });
 
     generateButton.addEventListener('click', async () => {
