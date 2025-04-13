@@ -251,6 +251,12 @@ const characters = [
     description: "a red staticy character with an unknown gender. They are terrified of Black, as they know his true intentions. They are also best friends with T.R.S. and smiles when they are present.",
     section: "other",
   },
+  {
+    id: "character43",
+    name: "Mroona",
+    description: "A character who eats chalk and drywall on occasions. She is wider than most of the characters. She is also dating Wyurm.",
+    section: "other",
+  },
 ];
 
 export default characters;
