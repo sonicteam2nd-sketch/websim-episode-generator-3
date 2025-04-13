@@ -248,7 +248,7 @@ const characters = [
   {
     id: "character42",
     name: "Sprite2",
-    description: "a red staticy character with an unknown gender. They are terrified of Black, as they know his true intentions. They are also best friends with T.R.S.",
+    description: "a red staticy character with an unknown gender. They are terrified of Black, as they know his true intentions. They are also best friends with T.R.S. and smiles when they are present.",
     section: "other",
   },
 ];
