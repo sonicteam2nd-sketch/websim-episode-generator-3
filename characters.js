@@ -180,6 +180,12 @@ const characters = [
     description: "A miniature and alot younger version of Gray. Unlike him, Mini Gray is very energetic, yet keeps a straight face the whole time.",
     section: "other",
   },
+  {
+    id: "character31",
+    name: "Voided Creature",
+    description: "A strange mass of pixels that always changes shapes. It can't speak and is usually unresponsive to its surroundings.",
+    section: "other",
+  },
 ];
 
 export default characters;
