@@ -233,6 +233,12 @@ const characters = [
     description: "A scientist character. She is the older sister of Simon, although she hates him with a burning passion as he had accidentally destroyed her old lab.",
     section: "other",
   },
+  {
+    id: "character40",
+    name: "Mard",
+    description: "A character who is friends with pretty much everyone. He loves mustard, and ONLY mustard. He dislikes and is terrified of ketchup.",
+    section: "other",
+  },
 ];
 
 export default characters;
