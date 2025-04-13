@@ -245,6 +245,12 @@ const characters = [
     description: "A genderless rainbow character who is overpowered because of their sheer awesomeness. They are best friends with Sprite2. (Note: their name stands for \"Toasted Rainbow Sandwich\")",
     section: "other",
   },
+  {
+    id: "character42",
+    name: "Sprite2",
+    description: "a red staticy character with an unknown gender. They are terrified of Black, as they know his true intentions. They are also best friends with T.R.S.",
+    section: "other",
+  },
 ];
 
 export default characters;
