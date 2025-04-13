@@ -210,6 +210,12 @@ const characters = [
     description: "A very disagreeable and high tempered character. She is also pessimistic. However, when not disturbed, she is quite peaceful.",
     section: "other",
   },
+  {
+    id: "character36",
+    name: "T.N.G.",
+    description: "A disguised demon who is centuries old. He is anything but normal, viewing himself as a god and constantly manipulating others into hurting eachother. Most characters don't even want to be around him.",
+    section: "other",
+  },
 ];
 
 export default characters;
