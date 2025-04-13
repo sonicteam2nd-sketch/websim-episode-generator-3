@@ -216,6 +216,12 @@ const characters = [
     description: "A disguised demon who is centuries old. He is anything but normal, viewing himself as a god and constantly manipulating others into hurting eachother. Most characters don't even want to be around him.",
     section: "other",
   },
+  {
+    id: "character37",
+    name: "Temu",
+    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes ALOT of grammar errors, aswell as mispelling other characters names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
+    section: "other",
+  },
 ];
 
 export default characters;
