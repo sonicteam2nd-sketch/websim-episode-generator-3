@@ -263,6 +263,12 @@ const characters = [
     description: "A character who is the tallest and skinniest of them all. He is dating Mroona and loves her very very much, although he gets really concerned for her when she eats chalk and drywall.",
     section: "other",
   },
+  {
+    id: "character45",
+    name: "Blank Polos",
+    description: "7 identical gray colored characters. Each of them always has a blank face. They all have neutral personalities and usually don't engage in any energy wasting activities.",
+    section: "other",
+  },
 ];
 
 export default characters;
