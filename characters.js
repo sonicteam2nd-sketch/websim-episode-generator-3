@@ -275,6 +275,12 @@ const characters = [
     description: "A character that is covered in moss. They are known to be very productive. However, they spread moss spores everywhere and smell absolutely fowl (they cannot control this).",
     section: "other",
   },
+  {
+    id: "character47",
+    name: "Locke",
+    description: "Meet Locke! …or rather, don’t. For he is a wanted and deadly criminal. Escaped from a mental asylum, he’s since been on the run, and has maimed many. Yes, without hands. He is a very, very vicious biter. In fact, pray he never breaks from those restraints. Because if he does… he can and WILL violently maul and mutilate the first person he sees.",
+    section: "other",
+  },
 ];
 
 export default characters;
