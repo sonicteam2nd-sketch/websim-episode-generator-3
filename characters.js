@@ -281,6 +281,12 @@ const characters = [
     description: "Meet Locke! …or rather, don’t. For he is a wanted and deadly criminal. Escaped from a mental asylum, he’s since been on the run, and has maimed many. Yes, without hands. He is a very, very vicious biter. In fact, pray he never breaks from those restraints. Because if he does… he can and WILL violently maul and mutilate the first person he sees.",
     section: "other",
   },
+  {
+    id: "character48",
+    name: "El Cool P",
+    description: "A famous rapper loved by many that is known for his most popular track titled \"Wekiddy\". He ALWAYS speaks in raps, even when hes sad.",
+    section: "other",
+  },
 ];
 
 export default characters;
