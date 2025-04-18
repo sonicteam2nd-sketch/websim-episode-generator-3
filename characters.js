@@ -287,6 +287,12 @@ const characters = [
     description: "A famous rapper loved by many that is known for his most popular track titled \"Wekiddy\". He ALWAYS speaks in raps, even when hes sad.",
     section: "other",
   },
+  {
+    id: "character49",
+    name: "Rebel",
+    description: "An abyssal that was previously exiled from an unknown society for murder, which he is still pretty frustrated about to this day. His voice is heavily bitcrushed.",
+    section: "other",
+  },
 ];
 
 export default characters;
