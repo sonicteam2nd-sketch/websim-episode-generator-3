@@ -1,0 +1,15 @@
+--- a/characters.js
++++ b/characters.js
+@@ -256,6 +256,11 @@
+     name: "Lobotomy Man",
+     description: "A distorted red figure with a red aura around it. It doesn't walk, it doesn't talk, it doesn't even interact with anyone, it just... randomly appears and stays there, visible to all. However, on some occasions, it can flash a creppy image (examples: a creepy forest, a gun, a shadowy figure, and a creepy hospital) onto nearby characters vision for a split second.",
+     section: "other",
++  },  {
++    id: "character51",
++    name: "Imperfect Clone",
++    description: "A shadowy figure with visible pupils and teeth that ALWAYS hangs from the ceiling, upside down. It is a very recently made clone of an unknown man. It constantly describes how Imperfect it is.",
++    section: "other",
+   },
+ ];
+ 
+
