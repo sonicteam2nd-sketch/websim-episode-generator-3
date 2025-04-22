@@ -305,6 +305,12 @@ const characters = [
     description: "A shadowy figure with visible pupils and teeth that ALWAYS hangs from the ceiling, upside down. It is a very recently made clone of an unknown man. It constantly describes how Imperfect it is.",
     section: "other",
   },
+  {
+    id: "character52",
+    name: "Fichi",
+    description: "A rather strange character. He says very few words, and always has wide eyes which make him look aggressive, although he most likely isn't. He can also shapeshift, but doesn't do it much as it hurts him terribly.",
+    section: "other",
+  },
 ];
 
 export default characters;
