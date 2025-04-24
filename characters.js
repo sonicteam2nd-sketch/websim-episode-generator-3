@@ -317,6 +317,12 @@ const characters = [
     description: "A pitch black character without a face. It can't speak, only making rhythmic Bass sounds. When it makes these sounds, its \"Face\" will rapidly change between a Cube, Cylinder, Cone, and a Sphere.",
     section: "other",
   },
+  {
+    id: "character54",
+    name: "Bailey",
+    description: "an easy-going and cheerful character. He likes to talk a lot and adores sea life. He is very passionate about his interests, such as swimming, the ocean, games, and such of that nature. Despite this, he doesn't actually know how to swim.",
+    section: "other",
+  },
 ];
 
 export default characters;
