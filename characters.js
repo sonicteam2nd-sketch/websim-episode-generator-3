@@ -311,6 +311,12 @@ const characters = [
     description: "A rather strange character. He says very few words, and always has wide eyes which make him look aggressive, although he most likely isn't. He can also shapeshift, but doesn't do it much as it hurts him terribly.",
     section: "other",
   },
+  {
+    id: "character53",
+    name: "Geo",
+    description: "A pitch black character without a face. It can't speak, only making rhythmic Bass sounds. When it makes these sounds, its \"Face\" will rapidly change between a Cube, Cylinder, Cone, and a Sphere.",
+    section: "other",
+  },
 ];
 
 export default characters;
