@@ -323,6 +323,12 @@ const characters = [
     description: "an easy-going and cheerful character. He likes to talk a lot and adores sea life. He is very passionate about his interests, such as swimming, the ocean, games, and such of that nature. Despite this, he doesn't actually know how to swim.",
     section: "other",
   },
+  {
+    id: "character55",
+    name: "A Flower",
+    description: "At this point, what do i even say? It is literally just a flower. It doesn't do much, although Marimba music somehow radiates from it.",
+    section: "other",
+  },
 ];
 
 export default characters;
