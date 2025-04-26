@@ -335,6 +335,12 @@ const characters = [
     description: "A timid character who had babysitted most of the other characters when they were little. He is very anxious and paranoid due to household trauma that he refuses to bring up. He still keeps an eye on the other characters, even though most of them are all grown up by now.",
     section: "other",
   },
+  {
+    id: "character57",
+    name: "Voice",
+    description: "A Demigod who is the overseer of the other characters, and kinda acts like a father figure towards them. It sees and knows all. Although, it is pretty easy to annoy.",
+    section: "other",
+  },
 ];
 
 export default characters;
