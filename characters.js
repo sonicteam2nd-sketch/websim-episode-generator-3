@@ -329,6 +329,12 @@ const characters = [
     description: "At this point, what do i even say? It is literally just a flower. It doesn't do much, although Marimba music somehow radiates from it.",
     section: "other",
   },
+  {
+    id: "character56",
+    name: "Malik",
+    description: "A timid character who had babysitted most of the other characters when they were little. He is very anxious and paranoid due to household trauma that he refuses to bring up. He still keeps an eye on the other characters, even though most of them are all grown up by now.",
+    section: "other",
+  },
 ];
 
 export default characters;
