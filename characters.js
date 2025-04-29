@@ -341,6 +341,12 @@ const characters = [
     description: "A Demigod who is the overseer of the other characters, and kinda acts like a father figure towards them. It sees and knows all. Although, it is pretty easy to annoy.",
     section: "other",
   },
+  {
+    id: "character58",
+    name: "Draker",
+    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He also really likes diet Dr. Pepper and is a godly composer who can make great music. However, he does get ABSOLUTELY FURIOUS sometimes.",
+    section: "other",
+  },
 ];
 
 export default characters;
