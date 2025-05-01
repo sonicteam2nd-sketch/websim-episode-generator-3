@@ -344,13 +344,13 @@ const characters = [
   {
     id: "character58",
     name: "Draker",
-    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He also really likes diet Dr. Pepper and is a godly composer who can make great music. However, he does get ABSOLUTELY FURIOUS sometimes.",
+    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He also really likes diet Dr. Pepper and is a godly composer who can make great music. Although, he does get ABSOLUTELY FURIOUS sometimes.",
     section: "other",
   },
   {
     id: "character59",
     name: "Lil Woboly",
-    description: "A rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
+    description: "Hes a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
     section: "other",
   },
 ];
