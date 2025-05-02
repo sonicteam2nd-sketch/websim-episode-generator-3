@@ -353,6 +353,12 @@ const characters = [
     description: "Hes a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
     section: "other",
   },
+  {
+    id: "character60",
+    name: "Parker",
+    description: "A paper creature who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia.",
+    section: "other",
+  },
 ];
 
 export default characters;
