@@ -359,6 +359,12 @@ const characters = [
     description: "A paper creature who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia.",
     section: "other",
   },
+  {
+    id: "character61",
+    name: "Aurelia",
+    description: "a shy, solitary character who prefers to be by her lonesome as she doesn’t really get along with others due to her quietness and lack of voice. Being a newcomer, she’s naïve (and a bit dumb) and will believe just about everything she’s told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker.",
+    section: "other",
+  },
 ];
 
 export default characters;
