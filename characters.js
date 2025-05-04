@@ -371,6 +371,12 @@ const characters = [
     description: "He likes to toy with anybody he comes across. Unlike the actual Sonic.exe, he doesn't really have any powers, only his raw strength, so he uses his annoying personality to mentally attack people. To friends and people he likes (very few), he acts chill and understanding, but doesn't take a lot of things seriously. He has no remorse for others. Trust me, he'd hold a corpse, like he hasn't already done that.",
     section: "other",
   },
+  {
+    id: "character63",
+    name: "GGGreg",
+    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just sands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
+    section: "other",
+  },
 ];
 
 export default characters;
