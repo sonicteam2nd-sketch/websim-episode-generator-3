@@ -344,7 +344,7 @@ const characters = [
   {
     id: "character58",
     name: "Draker",
-    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He also really likes diet Dr. Pepper and is a godly composer who can make great music. Although, he does get ABSOLUTELY FURIOUS sometimes.",
+    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He can change the universe from normal to Sprunked, but only does it for emergencies. In the Sprunked universe, there are a lot of same-gender relationships for absolutely no reason. He also really likes diet Dr. Pepper and is a godly composer who can make great music. Although, he does get ABSOLUTELY FURIOUS sometimes.",
     section: "other",
   },
   {
