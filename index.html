@@ -174,8 +174,6 @@
 </head>
 
 <body>
-  <p id="linktext">Make sure to check out another project of mine: <a id="randomLink" href=""></a></p>
-  <p id="linktext">Also check out the British version: <a href="https://websim.ai/@RabieBubFan/sprunki-episode-generator-BRITISH">https://websim.ai/@RabieBubFan/sprunki-episode-generator-BRITISH</a> (Unfortunately outdated and doesn't contain the new characters)</p>
   <h1>Sprunki Episode Generator</h1>
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
   <label for="fullLength">Full Time Length:</label>
@@ -296,11 +294,11 @@
     function setRandomLink() {
       const links = [
         "https://websim.ai/@RabieBubFan/this-species-does-not-exist",
-        "https://websim.ai/@RabieBubFan/this-encyclopedia-doesn-t-exist/",
+        "https://websim.ai/@RabieBubFan/this-encyclopedia-doesn't-exist/",
         "https://websim.ai/@RabieBubFan/fursona-generator/",
         "https://websim.ai/@RabieBubFan/episode-generator-4/",
         "https://websim.ai/@RabieBubFan/abger/",
-        "https://websim.ai/@RabieBubFan/this-food-item-doesn-t-exist/",
+        "https://websim.ai/@RabieBubFan/this-food-item-doesn't-exist/",
         "https://websim.ai/@RabieBubFan/youtube-script-generator/"
       ];
       const randomLink = links[Math.floor(Math.random() * links.length)];
@@ -308,7 +306,7 @@
       document.getElementById('randomLink').textContent = randomLink;
     }
 
-    window.onload = setRandomLink;
+    // window.onload = setRandomLink; 
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
