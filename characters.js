@@ -377,6 +377,12 @@ const characters = [
     description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just sands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
     section: "other",
   },
+  {
+    id: "character64",
+    name: "3D Draker",
+    description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. It speaks without using any punctuation.",
+    section: "other",
+  },
 ];
 
 export default characters;
