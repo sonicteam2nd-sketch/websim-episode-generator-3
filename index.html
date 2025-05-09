@@ -167,7 +167,8 @@
   <script type="importmap">
   {
     "imports": {
-      "characters": "/characters.js"
+      "mainCharacters": "/main-characters.js",
+      "otherCharacters": "/other-characters.js"
     }
   }
   </script>
@@ -192,13 +193,16 @@
   <div id="output"></div>
 
   <script type="module">
-    import characters from 'characters';
+    import mainCharacters from 'mainCharacters';
+    import otherCharacters from 'otherCharacters';
 
     const promptInput = document.getElementById('prompt');
     const generateButton = document.getElementById('generate');
     const outputDiv = document.getElementById('output');
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
+
+    const allCharacters = [...mainCharacters, ...otherCharacters]; 
 
     function createCharacterRow(character) {
       const characterRow = document.createElement('div');
@@ -228,7 +232,7 @@
       return container;
     }
 
-    characters.forEach(character => {
+    allCharacters.forEach(character => {
       const characterElement = createCharacterRow(character);
       if (character.section === 'main') {
         characterList.appendChild(characterElement);
@@ -249,7 +253,7 @@
       const characterDescriptions = {};
       const fullLength = document.getElementById('fullLength').checked;
 
-      characters.forEach(character => {
+      allCharacters.forEach(character => {
         characterDescriptions[character.name] = character.description;
       });
 
@@ -290,23 +294,6 @@
         outputDiv.textContent = 'An error occurred. Please try again.';
       }
     });
-
-    function setRandomLink() {
-      const links = [
-        "https://websim.ai/@RabieBubFan/this-species-does-not-exist",
-        "https://websim.ai/@RabieBubFan/this-encyclopedia-doesn't-exist/",
-        "https://websim.ai/@RabieBubFan/fursona-generator/",
-        "https://websim.ai/@RabieBubFan/episode-generator-4/",
-        "https://websim.ai/@RabieBubFan/abger/",
-        "https://websim.ai/@RabieBubFan/this-food-item-doesn't-exist/",
-        "https://websim.ai/@RabieBubFan/youtube-script-generator/"
-      ];
-      const randomLink = links[Math.floor(Math.random() * links.length)];
-      document.getElementById('randomLink').href = randomLink;
-      document.getElementById('randomLink').textContent = randomLink;
-    }
-
-    // window.onload = setRandomLink; 
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
