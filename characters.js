@@ -380,7 +380,7 @@ const characters = [
   {
     id: "character64",
     name: "3D Draker",
-    description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. It speaks without using any punctuation.",
+    description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation.",
     section: "other",
   },
 ];
