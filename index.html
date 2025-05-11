@@ -294,8 +294,8 @@
       const sliderValue = parseInt(lengthSlider.value, 10);
 
       // Interpolate word count based on slider value (0-100)
-      const minWordCount = 3000; // Minimum desired word count (when slider is at 0)
-      const maxWordCount = 4000; // Maximum desired word count (when slider is at 100)
+      const minWordCount = 800; // Minimum desired word count
+      const maxWordCount = 4000; // Maximum desired word count
       const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
 
       // Define a range around the target word count
