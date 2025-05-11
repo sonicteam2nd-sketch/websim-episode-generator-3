@@ -190,6 +190,11 @@
     <div class="character-list" id="character-list-other">
     </div>
   </div>
+  <div class="character-section" id="characters-what">
+    <h2>what</h2>
+    <div class="character-list" id="character-list-what">
+    </div>
+  </div>
   <div id="output"></div>
 
   <script type="module">
@@ -201,6 +206,7 @@
     const outputDiv = document.getElementById('output');
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
+    const characterListWhat = document.getElementById('character-list-what');
 
     const allCharacters = [...mainCharacters, ...otherCharacters]; 
 
@@ -238,6 +244,8 @@
         characterList.appendChild(characterElement);
       } else if (character.section === 'other') {
         characterListOther.appendChild(characterElement);
+      } else if (character.section === 'what') { 
+        characterListWhat.appendChild(characterElement);
       }
     });
 

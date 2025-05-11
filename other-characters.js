@@ -263,6 +263,12 @@ const characters = [
     description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation.",
     section: "other",
   },
+  {
+    id: "character65",
+    name: "Incredible Polo",
+    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when hes told to be quiet, he'll stop immediately.",
+    section: "what",
+  },
 ];
 
 export default characters;
