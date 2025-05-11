@@ -149,16 +149,42 @@
       background-repeat: no-repeat;
     }
 
-    label[for="fullLength"] {
+    #length-controls {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
       color: white;
       font-weight: bold;
-      margin-right: 10px;
       text-shadow: 1px 1px 2px #000000;
     }
 
-    input[type="checkbox"]#fullLength {
-      width: 25px;
-      height: 25px;
+    #length-slider {
+      width: 150px;
+      margin: 0 10px;
+      appearance: none;
+      height: 8px;
+      background: #ddd;
+      outline: none;
+      opacity: 0.7;
+      transition: opacity .2s;
+      border-radius: 5px;
+    }
+
+    #length-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4CAF50;
+      cursor: pointer;
+    }
+
+    #length-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4CAF50;
+      cursor: pointer;
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
@@ -177,8 +203,13 @@
 <body>
   <h1>Sprunki Episode Generator</h1>
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
-  <label for="fullLength">Full Time Length:</label>
-  <input type="checkbox" id="fullLength" name="fullLength">
+
+  <div id="length-controls">
+    <span>Short</span>
+    <input type="range" id="length-slider" min="0" max="100" value="50">
+    <span>Long</span>
+  </div>
+
   <button id="generate">Generate Episode Script</button>
   <div class="character-section" id="characters">
     <h2>Characters</h2>
@@ -207,6 +238,7 @@
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
+    const lengthSlider = document.getElementById('length-slider');
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
 
@@ -259,7 +291,10 @@
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
       const characterDescriptions = {};
-      const fullLength = document.getElementById('fullLength').checked;
+      const sliderValue = parseInt(lengthSlider.value, 10);
+
+      // Determine word count range based on slider value
+      const wordCountRange = sliderValue >= 50 ? '3000-4000' : '1500-1800';
 
       allCharacters.forEach(character => {
         characterDescriptions[character.name] = character.description;
@@ -282,7 +317,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${fullLength ? '3000-4000' : '1500-1800'} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
             },
             {
               role: "user",
