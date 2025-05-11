@@ -293,8 +293,17 @@
       const characterDescriptions = {};
       const sliderValue = parseInt(lengthSlider.value, 10);
 
-      // Determine word count range based on slider value
-      const wordCountRange = sliderValue >= 50 ? '3000-4000' : '1500-1800';
+      // Interpolate word count based on slider value (0-100)
+      const minWordCount = 1000; // Minimum desired word count
+      const maxWordCount = 5000; // Maximum desired word count
+      const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
+
+      // Define a range around the target word count
+      const rangeDelta = 200; // e.g., allow 200 words above or below target
+      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta); // Ensure lower bound is at least minWordCount
+      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta); // Ensure upper bound is at most maxWordCount
+
+      const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
       allCharacters.forEach(character => {
         characterDescriptions[character.name] = character.description;
