@@ -128,7 +128,7 @@ const characters = [
   {
     id: "character42",
     name: "Crim",
-    description: "A red staticy female character. She is terrified of Black, as she knows his true intentions. She is also best friends with T.R.S. and smiles when they are present.",
+    description: "a red staticy female character. She is terrified of Black, as she knows his true intentions. She is also best friends with T.R.S. and smiles when they are present.",
     section: "other",
   },
   {
@@ -262,6 +262,18 @@ const characters = [
     name: "3D Draker",
     description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation.",
     section: "other",
+  },
+  {
+    id: "character65",
+    name: "Incredible Polo",
+    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when hes told to be quiet, he'll stop immediately.",
+    section: "what",
+  },
+  {
+    id: "character66",
+    name: "Matty \"Stampeedy\"",
+    description: "Poor with money, Matty double-crossed the Mustard Crime Syndicate and insulted their boss. As punishment, he was tied to a chair and forced to watch endless 'stampede videos' for 10 years. Now he suffers paranoid delusions of characters and animals stampeding across his vision.",
+    section: "what",
   },
 ];
 
