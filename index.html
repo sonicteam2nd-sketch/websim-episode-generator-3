@@ -208,7 +208,7 @@
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
 
-    const allCharacters = [...mainCharacters, ...otherCharacters]; 
+    const allCharacters = [...mainCharacters, ...otherCharacters];
 
     function createCharacterRow(character) {
       const characterRow = document.createElement('div');
@@ -244,7 +244,7 @@
         characterList.appendChild(characterElement);
       } else if (character.section === 'other') {
         characterListOther.appendChild(characterElement);
-      } else if (character.section === 'what') { 
+      } else if (character.section === 'what') {
         characterListWhat.appendChild(characterElement);
       }
     });
