@@ -275,6 +275,12 @@ const characters = [
     description: "Poor with money, Matty double-crossed the Mustard Crime Syndicate and insulted their boss. As punishment, he was tied to a chair and forced to watch endless 'stampede videos' for 10 years. Now he suffers paranoid delusions of characters and animals stampeding across his vision.",
     section: "what",
   },
+  {
+    id: "character67",
+    name: "NeesterHere",
+    description: "Real name Nathan, he is a well known youtuber who covers mods of the game Incredibox. He refers to females as \"Baby Girls\" and acts very weird towards them, which ends up making them very uncomfortable. He also says some very out of pocket and non kid friendly things.",
+    section: "what",
+  },
 ];
 
 export default characters;
