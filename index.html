@@ -449,7 +449,8 @@
       let selectedCharacterRelationships = "";
       for (const char1Name of checkedCharacters) {
           for (const char2Name of checkedCharacters) {
-              if (char1Name !== char2Name && allCharacterDescriptions[char1Name].includes(char2Name)) {
+              // Only include relationships if *both* characters are selected
+              if (char1Name !== char2Name && checkedCharacters.includes(char1Name) && checkedCharacters.includes(char2Name) && allCharacterDescriptions[char1Name].includes(char2Name)) {
                   selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
               }
           }
@@ -460,7 +461,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are their descriptions: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved in this episode are ONLY: ${checkedCharacters.join(', ')}. You MUST NOT include any characters in the script that are not in this list, even if they are mentioned in the descriptions provided. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
             },
             {
               role: "user",
