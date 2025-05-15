@@ -345,6 +345,10 @@
     const closeInstructionsButton = document.getElementById('close-instructions');
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
+    const allCharacterDescriptions = {};
+    allCharacters.forEach(character => {
+      allCharacterDescriptions[character.name] = character.description;
+    });
 
     function createCharacterRow(character) {
       const characterRow = document.createElement('div');
@@ -410,7 +414,6 @@
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
-      const characterDescriptions = {};
       const sliderValue = parseInt(lengthSlider.value, 10);
 
       // Interpolate word count based on slider value (0-100)
@@ -425,28 +428,39 @@
 
       const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
-      allCharacters.forEach(character => {
-        characterDescriptions[character.name] = character.description;
-      });
-
       if (!prompt) {
         outputDiv.textContent = 'Please enter a prompt.';
         return;
       }
 
       if (checkedCharacters.length < 2) {
-        outputDiv.textContent = 'Please select at least two characters.';
+        outputDiv.textContent = 'Please select at least two or more characters.';
         return;
       }
 
       outputDiv.textContent = 'Generating...';
+
+      // Compile character descriptions for selected characters
+      const selectedCharacterDescriptions = checkedCharacters.map(name => {
+          return `${name}: ${allCharacterDescriptions[name]}`;
+      }).join(', ');
+
+      // Identify and list relationships between selected characters
+      let selectedCharacterRelationships = "";
+      for (const char1Name of checkedCharacters) {
+          for (const char2Name of checkedCharacters) {
+              if (char1Name !== char2Name && allCharacterDescriptions[char1Name].includes(char2Name)) {
+                  selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
+              }
+          }
+      }
 
       try {
         const response = await websim.chat.completions.create({
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are the character descriptions: ${checkedCharacters.map(character => `${character}: ${characterDescriptions[character]}`).join(', ')}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved are: ${checkedCharacters.join(', ')}. Make sure to capture each character's unique personality. Here are their descriptions: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
             },
             {
               role: "user",
