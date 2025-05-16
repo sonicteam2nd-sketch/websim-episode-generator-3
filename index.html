@@ -346,8 +346,10 @@
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
     const allCharacterDescriptions = {};
+    const allCharacterNames = new Set(); // Use a Set for efficient lookup
     allCharacters.forEach(character => {
       allCharacterDescriptions[character.name] = character.description;
+      allCharacterNames.add(character.name); // Add all names to the set
     });
 
     function createCharacterRow(character) {
@@ -445,12 +447,18 @@
           return `${name}: ${allCharacterDescriptions[name]}`;
       }).join(', ');
 
-      // Identify and list relationships between selected characters
+      // Identify and list relationships between selected characters, *only* if both characters are selected
       let selectedCharacterRelationships = "";
+      // Create a map for quick lookup of selected characters
+      const selectedCharactersSet = new Set(checkedCharacters);
+
       for (const char1Name of checkedCharacters) {
-          for (const char2Name of checkedCharacters) {
-              // Only include relationships if *both* characters are selected
-              if (char1Name !== char2Name && checkedCharacters.includes(char1Name) && checkedCharacters.includes(char2Name) && allCharacterDescriptions[char1Name].includes(char2Name)) {
+          const description = allCharacterDescriptions[char1Name];
+          // Find all character names mentioned in char1Name's description
+          for (const char2Name of allCharacterNames) {
+              // Check if char2Name is mentioned in the description of char1Name
+              // and ensure char1Name is not the same as char2Name, and *both* are selected
+              if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
                   selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
               }
           }
@@ -461,7 +469,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episodes title and setting description. Divide the script into distinct scenes with scene headings. The characters involved in this episode are ONLY: ${checkedCharacters.join(', ')}. You MUST NOT include any characters in the script that are not in this list, even if they are mentioned in the descriptions provided. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The characters involved in this episode are ONLY: ${checkedCharacters.join(', ')}. You MUST NOT include any characters in the script that are not in this list, even if they are mentioned in the descriptions provided. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
             },
             {
               role: "user",

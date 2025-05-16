@@ -8,13 +8,13 @@ const characters = [
   {
     id: "character2",
     name: "Raddy",
-    description: "a high tempered character who prefers to watch sports, exercise, and be left alone. He doesn’t have any friends, exept for Mr. Sun.",
+    description: "a high tempered character who prefers to watch sports, exercise, and be left alone. He doesn’t have any friends, except for Mr. Sun.",
     section: "main",
   },
   {
     id: "character3",
     name: "Clukr",
-    description: "a very intelligent character who likes building. He had co created Fun Bot and Mr. Fun Computer with Garnold.",
+    description: "a very intelligent character who likes building. He had co-created Fun Bot and Mr. Fun Computer with Garnold.",
     section: "main",
   },
   {
@@ -38,7 +38,7 @@ const characters = [
   {
     id: "character7",
     name: "Brud",
-    description: "a very… not so smart character that wears a bucket on his head. He also cant speak full sentences.",
+    description: "a very… not so smart character that wears a bucket on his head. He also can't speak full sentences.",
     section: "main",
   },
   {

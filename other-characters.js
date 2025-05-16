@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character21",
     name: "ACID",
-    description: "A wild and overly exited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. Hes also knows Sulfur pretty well.",
+    description: "A wild and overly excited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. He's also knows Sulfur pretty well.",
     section: "other",
   },
   {
@@ -26,7 +26,7 @@ const characters = [
   {
     id: "character25",
     name: "Thysto",
-    description: "A character who has a positive relationship with everyone (exept for BROKER, who he hates), although he is easily irritable.",
+    description: "A character who has a positive relationship with everyone (except for BROKER, who he hates), although he is easily irritable.",
     section: "other",
   },
   {
@@ -50,13 +50,13 @@ const characters = [
   {
     id: "character29",
     name: "Metronome",
-    description: "A wise character who was diagnosed with \"old\", making him alot older. He enjoys puppets and making documentations.",
+    description: "A wise character who was diagnosed with \"old\", making him a lot older. He enjoys puppets and making documentations.",
     section: "other",
   },
   {
     id: "character30",
     name: "Mini Gray",
-    description: "A miniature and alot younger version of Gray. Unlike him, Mini Gray is very energetic, yet keeps a straight face the whole time.",
+    description: "A miniature and a lot younger version of Gray. Unlike him, Mini Gray is very energetic, yet keeps a straight face the whole time.",
     section: "other",
   },
   {
@@ -92,13 +92,13 @@ const characters = [
   {
     id: "character36",
     name: "T.N.G.",
-    description: "A disguised demon who is centuries old. He is anything but normal, viewing himself as a god and constantly manipulating others into hurting eachother. Most characters don't even want to be around him. His name stands for \"The Normal Guy\".",
+    description: "A disguised demon who is centuries old. He is anything but normal, viewing himself as a god and constantly manipulating others into hurting each other. Most characters don't even want to be around him. His name stands for \"The Normal Guy\".",
     section: "other",
   },
   {
     id: "character37",
     name: "Temu",
-    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes ALOT of grammar errors, aswell as mispelling other characters names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
+    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes A LOT of grammar errors, as well as misspelling other characters names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
     section: "other",
   },
   {
@@ -152,7 +152,7 @@ const characters = [
   {
     id: "character46",
     name: "Moss",
-    description: "A character that is covered in moss. They are known to be very productive. However, they spread moss spores everywhere and smell absolutely fowl (they cannot control this).",
+    description: "A character that is covered in moss. They are known to be very productive. However, they spread moss spores everywhere and smell absolutely foul (they cannot control this).",
     section: "other",
   },
   {
@@ -164,7 +164,7 @@ const characters = [
   {
     id: "character48",
     name: "El Cool P",
-    description: "A famous rapper loved by many that is known for his most popular track titled \"Wekiddy\". He ALWAYS speaks in raps, even when hes sad.",
+    description: "A famous rapper loved by many that is known for his most popular track titled \"Wekiddy\". He ALWAYS speaks in raps, even when he's sad.",
     section: "other",
   },
   {
@@ -212,13 +212,13 @@ const characters = [
   {
     id: "character56",
     name: "Malik",
-    description: "A timid character who had babysitted most of the other characters when they were little. He is very anxious and paranoid due to household trauma that he refuses to bring up. He still keeps an eye on the other characters, even though most of them are all grown up by now.",
+    description: "A timid character who had babysat most of the other characters when they were little. He is very anxious and paranoid due to household trauma that he refuses to bring up. He still keeps an eye on the other characters, even though most of them are all grown up by now.",
     section: "other",
   },
   {
     id: "character57",
     name: "Voice",
-    description: "A Demigod who is the overseer of the other characters, and kinda acts like a father figure towards them. It sees and knows all. Although, it is pretty easy to annoy.",
+    description: "A Demigod who is the overseer of the other characters, and kind of acts like a father figure towards them. It sees and knows all. Although, it is pretty easy to annoy.",
     section: "other",
   },
   {
@@ -230,7 +230,7 @@ const characters = [
   {
     id: "character59",
     name: "Lil Woboly",
-    description: "Hes a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
+    description: "He's a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
     section: "other",
   },
   {
@@ -254,7 +254,7 @@ const characters = [
   {
     id: "character63",
     name: "GGGreg",
-    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just sands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
+    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just stands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
     section: "other",
   },
   {
@@ -266,7 +266,7 @@ const characters = [
   {
     id: "character65",
     name: "Incredible Polo",
-    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when hes told to be quiet, he'll stop immediately.",
+    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
     section: "what",
   },
   {
