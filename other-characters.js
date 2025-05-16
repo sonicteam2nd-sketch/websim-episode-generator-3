@@ -206,5 +206,81 @@ const characters = [
   {
     id: "character55",
     name: "A Flower",
-    description: "At this point, what do i even say? It
+    description: "At this point, what do i even say? It is literally just a flower. It doesn't do much, although Marimba music somehow radiates from it.",
+    section: "other",
+  },
+  {
+    id: "character56",
+    name: "Malik",
+    description: "A timid character who had babysat most of the other characters when they were little. He is very anxious and paranoid due to household trauma that he refuses to bring up. He still keeps an eye on the other characters, even though most of them are all grown up by now.",
+    section: "other",
+  },
+  {
+    id: "character57",
+    name: "Voice",
+    description: "A Demigod who is the overseer of the other characters, and kind of acts like a father figure towards them. It sees and knows all. Although, it is pretty easy to annoy.",
+    section: "other",
+  },
+  {
+    id: "character58",
+    name: "Draker",
+    description: "A character who speaks in all caps. He created an entire other universe named \"Sprunked\", which is just the main universe but crudely drawn. He can change the universe from normal to Sprunked, but only does it for emergencies. In the Sprunked universe, there are a lot of same-gender relationships for absolutely no reason. He also really likes diet Dr. Pepper and is a godly composer who can make great music. Although, he does get ABSOLUTELY FURIOUS sometimes.",
+    section: "other",
+  },
+  {
+    id: "character59",
+    name: "Lil Woboly",
+    description: "He's a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
+    section: "other",
+  },
+  {
+    id: "character60",
+    name: "Parker",
+    description: "A paper creature who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia.",
+    section: "other",
+  },
+  {
+    id: "character61",
+    name: "Aurelia",
+    description: "a shy, solitary character who prefers to be by her lonesome as she doesn’t really get along with others due to her quietness and lack of voice. Being a newcomer, she’s naïve (and a bit dumb) and will believe just about everything she’s told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker.",
+    section: "other",
+  },
+  {
+    id: "character62",
+    name: "Sonic.exe?",
+    description: "He likes to toy with anybody he comes across. Unlike the actual Sonic.exe, he doesn't really have any powers, only his raw strength, so he uses his annoying personality to mentally attack people. To friends and people he likes (very few), he acts chill and understanding, but doesn't take a lot of things seriously. He has no remorse for others. Trust me, he'd hold a corpse, like he hasn't already done that.",
+    section: "other",
+  },
+  {
+    id: "character63",
+    name: "GGGreg",
+    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just stands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
+    section: "other",
+  },
+  {
+    id: "character64",
+    name: "3D Draker",
+    description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation.",
+    section: "other",
+  },
+  {
+    id: "character65",
+    name: "Incredible Polo",
+    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
+    section: "what",
+  },
+  {
+    id: "character66",
+    name: "Matty \"Stampeedy\"",
+    description: "Poor with money, Matty double-crossed the Mustard Crime Syndicate and insulted their boss. As punishment, he was tied to a chair and forced to watch endless 'stampede videos' for 10 years. Now he suffers paranoid delusions of characters and animals stampeding across his vision.",
+    section: "what",
+  },
+  {
+    id: "character67",
+    name: "NeesterHere",
+    description: "Real name Nathan, he is a well known youtuber who covers mods of the game Incredibox. He refers to females as \"Baby Girls\" and acts very weird towards them, which ends up making them very uncomfortable. He also says some very out of pocket and non kid friendly things.",
+    section: "what",
+  },
+];
 
+export default characters;

@@ -13,8 +13,11 @@
       padding: 20px;
       background: linear-gradient(to right, #FFA07A, #FF7F50);
       color: #fff;
-      position: relative; /* Needed for positioning the help button */
-      min-height: 100vh; /* Ensure body takes at least viewport height */
+      position: relative;
+      /* Needed for positioning the help and tophat buttons */
+      min-height: 100vh;
+      /* Ensure body takes at least viewport height */
+      padding-bottom: 60px; /* Add padding to make space for the bottom button */
     }
 
     h1 {
@@ -74,7 +77,8 @@
       align-items: center;
       cursor: pointer;
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      z-index: 10; /* Ensure it's above other content */
+      z-index: 10;
+      /* Ensure it's above other content */
       transition: background-color 0.3s ease;
     }
 
@@ -82,60 +86,87 @@
       background-color: #367c39;
     }
 
+    #tophat-button {
+      position: fixed; /* Use fixed so it stays in view even when scrolling */
+      bottom: 20px;
+      right: 20px;
+      width: 50px; /* Slightly larger than help button for visibility */
+      height: 50px;
+      border-radius: 50%;
+      background-color: #333; /* Dark background for contrast */
+      background-image: url('/asset_black_tophat_icon.png');
+      background-size: 70%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 2px solid #fff; /* White border to make it stand out */
+      cursor: pointer;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+      z-index: 10; /* Ensure it's above other content */
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    #tophat-button:hover {
+      background-color: #555;
+      border-color: #4CAF50; /* Highlight on hover */
+    }
+
+
     #instructions-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.7);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 20; /* Above the help button */
-        display: none; /* Hidden by default */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      /* Above the help button */
+      display: none;
+      /* Hidden by default */
     }
 
     #instructions-box {
-        background-color: #fff;
-        padding: 20px;
-        border-radius: 10px;
-        max-width: 90%;
-        max-height: 90%;
-        overflow-y: auto;
-        color: #333;
-        position: relative;
-        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      max-height: 90%;
+      overflow-y: auto;
+      color: #333;
+      position: relative;
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
     }
 
     #instructions-box h2 {
-        margin-top: 0;
-        color: #4CAF50;
+      margin-top: 0;
+      color: #4CAF50;
     }
 
     #instructions-box p {
-        margin-bottom: 15px;
-        line-height: 1.5;
+      margin-bottom: 15px;
+      line-height: 1.5;
     }
 
     #instructions-box ul {
-        margin-bottom: 15px;
-        padding-left: 20px;
+      margin-bottom: 15px;
+      padding-left: 20px;
     }
 
     #instructions-box li {
-        margin-bottom: 8px;
+      margin-bottom: 8px;
     }
 
     #close-instructions {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: none;
-        border: none;
-        font-size: 24px;
-        cursor: pointer;
-        color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #aaa;
     }
 
     #output {
@@ -285,21 +316,22 @@
 <body>
   <h1>Sprunki Episode Generator</h1>
   <div id="help-button">?</div>
+  <div id="tophat-button"></div>
 
   <div id="instructions-overlay">
     <div id="instructions-box">
-        <button id="close-instructions">&times;</button>
-        <h2>Instructions</h2>
-        <p>Welcome to the Sprunki Episode Generator!</p>
-        <p>Here's how to use it:</p>
-        <ul>
-            <li>Enter a prompt in the text area describing the episode you want to generate.</li>
-            <li>Select at least two or more characters from the lists below who you want to be in the episode.</li>
-            <li>Use the slider to adjust the desired length of the episode script (Short to Long).</li>
-            <li>Click the "Generate Episode Script" button.</li>
-            <li>The generated script will appear in the output box below.</li>
-        </ul>
-        <p>Have fun creating your own Sprunki episodes!</p>
+      <button id="close-instructions">&times;</button>
+      <h2>Instructions</h2>
+      <p>Welcome to the Sprunki Episode Generator!</p>
+      <p>Here's how to use it:</p>
+      <ul>
+        <li>Enter a prompt in the text area describing the episode you want to generate.</li>
+        <li>Select at least two or more characters from the lists below who you want to be in the episode.</li>
+        <li>Use the slider to adjust the desired length of the episode script (Short to Long).</li>
+        <li>Click the "Generate Episode Script" button.</li>
+        <li>The generated script will appear in the output box below.</li>
+      </ul>
+      <p>Have fun creating your own Sprunki episodes!</p>
     </div>
   </div>
 
@@ -343,6 +375,8 @@
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
+    const tophatButton = document.getElementById('tophat-button'); // Get the new button
+
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
     const allCharacterDescriptions = {};
@@ -399,19 +433,25 @@
 
     // Event listeners for instructions overlay
     helpButton.addEventListener('click', () => {
-        instructionsOverlay.style.display = 'flex';
+      instructionsOverlay.style.display = 'flex';
     });
 
     closeInstructionsButton.addEventListener('click', () => {
-        instructionsOverlay.style.display = 'none';
+      instructionsOverlay.style.display = 'none';
     });
 
     // Close overlay if clicked outside the instructions box
     instructionsOverlay.addEventListener('click', (event) => {
-        if (event.target === instructionsOverlay) {
-            instructionsOverlay.style.display = 'none';
-        }
+      if (event.target === instructionsOverlay) {
+        instructionsOverlay.style.display = 'none';
+      }
     });
+
+    // Event listener for the new tophat button
+    tophatButton.addEventListener('click', () => {
+      alert("Coming Soon!"); // Simple popup message
+    });
+
 
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
@@ -444,7 +484,7 @@
 
       // Compile character descriptions for selected characters
       const selectedCharacterDescriptions = checkedCharacters.map(name => {
-          return `${name}: ${allCharacterDescriptions[name]}`;
+        return `${name}: ${allCharacterDescriptions[name]}`;
       }).join(', ');
 
       // Identify and list relationships between selected characters, *only* if both characters are selected
@@ -453,15 +493,15 @@
       const selectedCharactersSet = new Set(checkedCharacters);
 
       for (const char1Name of checkedCharacters) {
-          const description = allCharacterDescriptions[char1Name];
-          // Find all character names mentioned in char1Name's description
-          for (const char2Name of allCharacterNames) {
-              // Check if char2Name is mentioned in the description of char1Name
-              // and ensure char1Name is not the same as char2Name, and *both* are selected
-              if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
-                  selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
-              }
+        const description = allCharacterDescriptions[char1Name];
+        // Find all character names mentioned in char1Name's description
+        for (const char2Name of allCharacterNames) {
+          // Check if char2Name is mentioned in the description of char1Name
+          // and ensure char1Name is not the same as char2Name, and *both* are selected
+          if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
+            selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
           }
+        }
       }
 
       try {
