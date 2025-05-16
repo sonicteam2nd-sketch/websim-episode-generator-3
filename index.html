@@ -17,7 +17,7 @@
       /* Needed for positioning the help and tophat buttons */
       min-height: 100vh;
       /* Ensure body takes at least viewport height */
-      padding-bottom: 60px; /* Add padding to make space for the bottom button */
+      padding-bottom: 20px; /* Add padding to make space below content */
     }
 
     h1 {
@@ -85,31 +85,6 @@
     #help-button:hover {
       background-color: #367c39;
     }
-
-    #tophat-button {
-      position: fixed; /* Use fixed so it stays in view even when scrolling */
-      bottom: 20px;
-      right: 20px;
-      width: 50px; /* Slightly larger than help button for visibility */
-      height: 50px;
-      border-radius: 50%;
-      background-color: #333; /* Dark background for contrast */
-      background-image: url('/asset_black_tophat_icon.png');
-      background-size: 70%;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 2px solid #fff; /* White border to make it stand out */
-      cursor: pointer;
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
-      z-index: 10; /* Ensure it's above other content */
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    #tophat-button:hover {
-      background-color: #555;
-      border-color: #4CAF50; /* Highlight on hover */
-    }
-
 
     #instructions-overlay {
       position: fixed;
@@ -316,7 +291,6 @@
 <body>
   <h1>Sprunki Episode Generator</h1>
   <div id="help-button">?</div>
-  <div id="tophat-button"></div>
 
   <div id="instructions-overlay">
     <div id="instructions-box">
@@ -375,7 +349,6 @@
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
-    const tophatButton = document.getElementById('tophat-button'); // Get the new button
 
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
@@ -445,11 +418,6 @@
       if (event.target === instructionsOverlay) {
         instructionsOverlay.style.display = 'none';
       }
-    });
-
-    // Event listener for the new tophat button
-    tophatButton.addEventListener('click', () => {
-      alert("Coming Soon!"); // Simple popup message
     });
 
 
