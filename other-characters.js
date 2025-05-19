@@ -267,24 +267,24 @@ const characters = [
     id: "character65",
     name: "Incredible Polo",
     description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
-    section: "what",
+    section: "other",
   },
   {
     id: "character66",
     name: "Matty \"Stampeedy\"",
     description: "Poor with money, Matty double-crossed the Mustard Crime Syndicate and insulted their boss. As punishment, he was tied to a chair and forced to watch endless 'stampede videos' for 10 years. Now he suffers paranoid delusions of characters and animals stampeding across his vision.",
-    section: "what",
+    section: "other",
   },
   {
     id: "character67",
     name: "NeesterHere",
     description: "Real name Nathan, he is a well known youtuber who covers mods of the game Incredibox. He refers to females as \"Baby Girls\" and acts very weird towards them, which ends up making them very uncomfortable. He also says some very out of pocket and non kid friendly things.",
-    section: "what",
+    section: "other",
   },
   {
     id: "character68",
     name: "BIG WENDA",
-    description: "A significantly larger version of Wenda, being absolutely huge. It does not share Wenda's personality.",
+    description: "A massive, absolutely huge version of Wenda. The original Wenda knows she is inferior to BIG WENDA.",
     section: "other",
   },
 ];
