@@ -284,7 +284,7 @@ const characters = [
   {
     id: "character67",
     name: "NeesterHere",
-    description: "Real name Nathan, he is a well known youtuber who covers mods of the game Incredibox. He refers to females as \"Baby Girls\" and acts very weird towards them, which ends up making them very uncomfortable. He also says some very out of pocket and non kid friendly things.",
+    description: "Neester, real name Nathan, is a YouTuber who does videos on the game Incredibox. He is known to be a bit problematic and say very out of pocket and kinda inappropriate things, and don't even get me started on his bad music taste. Not to mention he acts really, REALLY weird around Female characters that he finds attractive (for example: calling them \"Baby Girls\") which makes them really uncomfortable, although he says hes joking. Most of the time.",
     section: "what",
   },
 ];
