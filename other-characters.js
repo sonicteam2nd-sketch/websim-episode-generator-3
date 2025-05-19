@@ -264,12 +264,6 @@ const characters = [
     section: "other",
   },
   {
-    id: "character68",
-    name: "BIG WENDA",
-    description: "An absolutely colossal version of Wenda. She retains Wenda's rude and arrogant personality and staring problems, but on a much larger scale.",
-    section: "other",
-  },
-  {
     id: "character65",
     name: "Incredible Polo",
     description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
@@ -286,6 +280,12 @@ const characters = [
     name: "NeesterHere",
     description: "Real name Nathan, he is a well known youtuber who covers mods of the game Incredibox. He refers to females as \"Baby Girls\" and acts very weird towards them, which ends up making them very uncomfortable. He also says some very out of pocket and non kid friendly things.",
     section: "what",
+  },
+  {
+    id: "character68",
+    name: "BIG WENDA",
+    description: "A significantly larger version of Wenda, being absolutely huge. It does not share Wenda's personality.",
+    section: "other",
   },
 ];
 
