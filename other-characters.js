@@ -347,6 +347,12 @@ const characters = [
     description: "A catlike creature who is made up of various Windows XP elements. They can also make sounds from Windows XP at will.",
     section: "KATS",
   },
+  {
+    id: "character79",
+    name: "Qualt",
+    description: "A catlike creature who is a bit glitchy/buggy, but is also very energetic and silly.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
