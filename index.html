@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html>
 
 <head>
@@ -18,8 +17,7 @@
       /* Needed for positioning the help and tophat buttons */
       min-height: 100vh;
       /* Ensure body takes at least viewport height */
-      padding-bottom: 20px;
-      /* Add padding to make space below content */
+      padding-bottom: 20px; /* Add padding to make space below content */
     }
 
     h1 {
@@ -335,13 +333,11 @@
     <div class="character-list" id="character-list-what">
     </div>
   </div>
-  <!-- New KATS section -->
   <div class="character-section" id="characters-kats">
     <h2>KATS</h2>
     <div class="character-list" id="character-list-kats">
     </div>
   </div>
-  <!-- End New KATS section -->
   <div id="output"></div>
 
   <script type="module">
@@ -354,7 +350,7 @@
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
-    const characterListKats = document.getElementById('character-list-kats'); // Get the new section div
+    const characterListKats = document.getElementById('character-list-kats');
     const lengthSlider = document.getElementById('length-slider');
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
@@ -405,7 +401,7 @@
         characterListOther.appendChild(characterElement);
       } else if (character.section === 'what') {
         characterListWhat.appendChild(characterElement);
-      } else if (character.section === 'KATS') { // Handle the new section
+      } else if (character.section === 'kats') {
         characterListKats.appendChild(characterElement);
       }
     });
