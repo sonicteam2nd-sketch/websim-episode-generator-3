@@ -1,0 +1,88 @@
+const characters = [
+  {
+    id: "character69",
+    name: "Stonie",
+    description: "A catlike creature made entirely of stone. She isn't very smart and tends to be clumsy.",
+    section: "KATS",
+  },
+  {
+    id: "character70",
+    name: "Snarie",
+    description: "A catlike creature who is a silly and curious fella.",
+    section: "KATS",
+  },
+  {
+    id: "character71",
+    name: "Jingle",
+    description: "A catlike creature who is very jolly and full of festivity. He might also have Christmas magic.",
+    section: "KATS",
+  },
+  {
+    id: "character72",
+    name: "Bitty",
+    description: "A catlike creature who is low-poly. Hes always angry, but its unknown what hes angry about.",
+    section: "KATS",
+  },
+  {
+    id: "character73",
+    name: "Kat",
+    description: "A catlike creature that doesn't say anything most of the time, as he is usually too busy doing the gangnam style.",
+    section: "KATS",
+  },
+  {
+    id: "character74",
+    name: "Hexa",
+    description: "A catlike creature with a cube head that can randomly glow for a split second. She is very carefree.",
+    section: "KATS",
+  },
+  {
+    id: "character75",
+    name: "Robjus",
+    description: "A robotic catlike creature who is a pretty relaxed and chill guy.",
+    section: "KATS",
+  },
+  {
+    id: "character76",
+    name: "Ketch",
+    description: "A paper catlike creature that talks in paper noises. Its origins are pretty much unknown.",
+    section: "KATS",
+  },
+  {
+    id: "character77",
+    name: "Voidus",
+    description: "A pitch-black catlike creature who appears ominous, but in reality he is actually quite docile. He doesn't seem to talk much.",
+    section: "KATS",
+  },
+  {
+    id: "character78",
+    name: "Windo",
+    description: "A catlike creature who is made up of various Windows XP elements. They can also make sounds from Windows XP at will.",
+    section: "KATS",
+  },
+  {
+    id: "character79",
+    name: "Qualt",
+    description: "A catlike creature who is a bit glitchy/buggy, but is also very energetic and silly.",
+    section: "KATS",
+  },
+  {
+    id: "character80",
+    name: "Dingus",
+    description: "A catlike creature who is full of whimsy. She is also a bit derpy.",
+    section: "KATS",
+  },
+  {
+    id: "character81",
+    name: "Frost",
+    description: "A catlike creature who is constantly cold and unable to be warmed up. He doesn't seem to mind it too much though.",
+    section: "KATS",
+  },
+  {
+    id: "character82",
+    name: "Voco",
+    description: "A catlike robot computer thing who is very energetic and lively.",
+    section: "KATS",
+  },
+];
+
+export default characters;

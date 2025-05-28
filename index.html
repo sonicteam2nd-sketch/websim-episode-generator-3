@@ -17,7 +17,8 @@
       /* Needed for positioning the help and tophat buttons */
       min-height: 100vh;
       /* Ensure body takes at least viewport height */
-      padding-bottom: 20px; /* Add padding to make space below content */
+      padding-bottom: 20px;
+      /* Add padding to make space below content */
     }
 
     h1 {
@@ -282,7 +283,9 @@
   {
     "imports": {
       "mainCharacters": "/main-characters.js",
-      "otherCharacters": "/other-characters.js"
+      "otherCharacters": "/other-characters.js",
+      "whatCharacters": "/what-characters.js",
+      "katsCharacters": "/kats-characters.js"
     }
   }
   </script>
@@ -343,6 +346,8 @@
   <script type="module">
     import mainCharacters from 'mainCharacters';
     import otherCharacters from 'otherCharacters';
+    import whatCharacters from 'whatCharacters';
+    import katsCharacters from 'katsCharacters';
 
     const promptInput = document.getElementById('prompt');
     const generateButton = document.getElementById('generate');
@@ -350,19 +355,18 @@
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
-    const characterListKats = document.getElementById('character-list-kats'); // Added new section
+    const characterListKats = document.getElementById('character-list-kats');
     const lengthSlider = document.getElementById('length-slider');
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
 
-
-    const allCharacters = [...mainCharacters, ...otherCharacters];
+    const allCharacters = [...mainCharacters, ...otherCharacters, ...whatCharacters, ...katsCharacters];
     const allCharacterDescriptions = {};
-    const allCharacterNames = new Set(); // Use a Set for efficient lookup
+    const allCharacterNames = new Set();
     allCharacters.forEach(character => {
       allCharacterDescriptions[character.name] = character.description;
-      allCharacterNames.add(character.name); // Add all names to the set
+      allCharacterNames.add(character.name);
     });
 
     function createCharacterRow(character) {
@@ -401,7 +405,7 @@
         characterListOther.appendChild(characterElement);
       } else if (character.section === 'what') {
         characterListWhat.appendChild(characterElement);
-      } else if (character.section === 'KATS') { // Added new section
+      } else if (character.section === 'KATS') {
         characterListKats.appendChild(characterElement);
       }
     });
@@ -412,7 +416,6 @@
       });
     });
 
-    // Event listeners for instructions overlay
     helpButton.addEventListener('click', () => {
       instructionsOverlay.style.display = 'flex';
     });
@@ -421,28 +424,24 @@
       instructionsOverlay.style.display = 'none';
     });
 
-    // Close overlay if clicked outside the instructions box
     instructionsOverlay.addEventListener('click', (event) => {
       if (event.target === instructionsOverlay) {
         instructionsOverlay.style.display = 'none';
       }
     });
 
-
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
       const sliderValue = parseInt(lengthSlider.value, 10);
 
-      // Interpolate word count based on slider value (0-100)
-      const minWordCount = 800; // Minimum desired word count
-      const maxWordCount = 4000; // Maximum desired word count
+      const minWordCount = 800;
+      const maxWordCount = 4000;
       const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
 
-      // Define a range around the target word count
-      const rangeDelta = 200; // e.g., allow 200 words above or below target
-      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta); // Ensure lower bound is at least minWordCount
-      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta); // Ensure upper bound is at most maxWordCount
+      const rangeDelta = 200;
+      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
+      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
 
       const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
@@ -458,22 +457,16 @@
 
       outputDiv.textContent = 'Generating...';
 
-      // Compile character descriptions for selected characters
       const selectedCharacterDescriptions = checkedCharacters.map(name => {
         return `${name}: ${allCharacterDescriptions[name]}`;
       }).join(', ');
 
-      // Identify and list relationships between selected characters, *only* if both characters are selected
       let selectedCharacterRelationships = "";
-      // Create a map for quick lookup of selected characters
       const selectedCharactersSet = new Set(checkedCharacters);
 
       for (const char1Name of checkedCharacters) {
         const description = allCharacterDescriptions[char1Name];
-        // Find all character names mentioned in char1Name's description
         for (const char2Name of allCharacterNames) {
-          // Check if char2Name is mentioned in the description of char1Name
-          // and ensure char1Name is not the same as char2Name, and *both* are selected
           if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
             selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
           }
