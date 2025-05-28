@@ -311,6 +311,12 @@ const characters = [
     description: "A catlike creature who is low-poly. Hes always angry, but its unknown what hes angry about.",
     section: "KATS",
   },
+  {
+    id: "character73",
+    name: "Kat",
+    description: "A catlike creature that doesn't say anything most of the time, as he is usually too busy doing the gangnam style.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
