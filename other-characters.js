@@ -353,6 +353,12 @@ const characters = [
     description: "A catlike creature who is a bit glitchy/buggy, but is also very energetic and silly.",
     section: "KATS",
   },
+  {
+    id: "character80",
+    name: "Dingus",
+    description: "A catlike creature who is full of whimsy. She is also a bit derpy.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
