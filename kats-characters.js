@@ -95,6 +95,12 @@ const characters = [
     description: "A catlike creature who is goofy. He makes cartoon sound effects for his every action.",
     section: "KATS",
   },
+  {
+    id: "character85",
+    name: "Volt",
+    description: "A catlike creature with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that he's dangerous to touch due to the electricity in his body.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
