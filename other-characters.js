@@ -329,6 +329,12 @@ const characters = [
     description: "A robotic catlike creature who is a pretty relaxed and chill guy.",
     section: "KATS",
   },
+  {
+    id: "character76",
+    name: "Ketch",
+    description: "A paper catlike creature that talks in paper noises. Its origins are pretty much unknown.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
