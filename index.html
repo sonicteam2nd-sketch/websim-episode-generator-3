@@ -350,7 +350,7 @@
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
-    const characterListKats = document.getElementById('character-list-kats');
+    const characterListKats = document.getElementById('character-list-kats'); // Added new section
     const lengthSlider = document.getElementById('length-slider');
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
@@ -401,7 +401,7 @@
         characterListOther.appendChild(characterElement);
       } else if (character.section === 'what') {
         characterListWhat.appendChild(characterElement);
-      } else if (character.section === 'kats') {
+      } else if (character.section === 'KATS') { // Added new section
         characterListKats.appendChild(characterElement);
       }
     });
