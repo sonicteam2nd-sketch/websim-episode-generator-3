@@ -317,6 +317,12 @@ const characters = [
     description: "A catlike creature that doesn't say anything most of the time, as he is usually too busy doing the gangnam style.",
     section: "KATS",
   },
+  {
+    id: "character74",
+    name: "Hexa",
+    description: "A catlike creature with a cube head that can randomly glow for a split second. She is very carefree.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
