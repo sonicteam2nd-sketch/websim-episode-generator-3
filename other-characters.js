@@ -293,6 +293,12 @@ const characters = [
     description: "A catlike creature made entirely of stone. She isn't very smart and tends to be clumsy.",
     section: "KATS",
   },
+  {
+    id: "character70",
+    name: "Snarie",
+    description: "A catlike creature who is a silly and curious fella.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
