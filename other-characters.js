@@ -242,39 +242,5 @@ const characters = [
   {
     id: "character61",
     name: "Aurelia",
-    description: "a shy, solitary character who prefers to be by her lonesome as she doesn’t really get along with others due to her quietness and lack of voice. Being a newcomer, she’s naïve (and a bit dumb) and will believe just about everything she’s told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker.",
-    section: "other",
-  },
-  {
-    id: "character62",
-    name: "Sonic.exe?",
-    description: "He likes to toy with anybody he comes across. Unlike the actual Sonic.exe, he doesn't really have any powers, only his raw strength, so he uses his annoying personality to mentally attack people. To friends and people he likes (very few), he acts chill and understanding, but doesn't take a lot of things seriously. He has no remorse for others. Trust me, he'd hold a corpse, like he hasn't already done that.",
-    section: "other",
-  },
-  {
-    id: "character63",
-    name: "GGGreg",
-    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just stands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
-    section: "other",
-  },
-  {
-    id: "character64",
-    name: "3D Draker",
-    description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation.",
-    section: "other",
-  },
-  {
-    id: "character68",
-    name: "BIG WENDA",
-    description: "An absolutely HUGE version of Wenda. The original Wenda knows that she is inferior to BIG WENDA.",
-    section: "other",
-  },
-  {
-    id: "character69",
-    name: "Stonie",
-    description: "A catlike creature made entirely of stone. She isn't very smart and tends to be clumsy.",
-    section: "KATS",
-  },
-];
+    description: "a shy, solitary character who prefers to be by her lonesome as she doesn’t really get along with others due to her quietness and lack of voice. Being a newcomer,
 
-export default characters;

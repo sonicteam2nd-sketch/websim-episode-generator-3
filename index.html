@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -17,7 +18,8 @@
       /* Needed for positioning the help and tophat buttons */
       min-height: 100vh;
       /* Ensure body takes at least viewport height */
-      padding-bottom: 20px; /* Add padding to make space below content */
+      padding-bottom: 20px;
+      /* Add padding to make space below content */
     }
 
     h1 {
@@ -333,11 +335,13 @@
     <div class="character-list" id="character-list-what">
     </div>
   </div>
+  <!-- New KATS section -->
   <div class="character-section" id="characters-kats">
     <h2>KATS</h2>
     <div class="character-list" id="character-list-kats">
     </div>
   </div>
+  <!-- End New KATS section -->
   <div id="output"></div>
 
   <script type="module">
@@ -350,7 +354,7 @@
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
     const characterListWhat = document.getElementById('character-list-what');
-    const characterListKats = document.getElementById('character-list-kats'); 
+    const characterListKats = document.getElementById('character-list-kats'); // Get the new section div
     const lengthSlider = document.getElementById('length-slider');
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
@@ -359,10 +363,10 @@
 
     const allCharacters = [...mainCharacters, ...otherCharacters];
     const allCharacterDescriptions = {};
-    const allCharacterNames = new Set(); 
+    const allCharacterNames = new Set(); // Use a Set for efficient lookup
     allCharacters.forEach(character => {
       allCharacterDescriptions[character.name] = character.description;
-      allCharacterNames.add(character.name); 
+      allCharacterNames.add(character.name); // Add all names to the set
     });
 
     function createCharacterRow(character) {
@@ -401,7 +405,7 @@
         characterListOther.appendChild(characterElement);
       } else if (character.section === 'what') {
         characterListWhat.appendChild(characterElement);
-      } else if (character.section === 'KATS') { 
+      } else if (character.section === 'KATS') { // Handle the new section
         characterListKats.appendChild(characterElement);
       }
     });
@@ -412,6 +416,7 @@
       });
     });
 
+    // Event listeners for instructions overlay
     helpButton.addEventListener('click', () => {
       instructionsOverlay.style.display = 'flex';
     });
@@ -420,6 +425,7 @@
       instructionsOverlay.style.display = 'none';
     });
 
+    // Close overlay if clicked outside the instructions box
     instructionsOverlay.addEventListener('click', (event) => {
       if (event.target === instructionsOverlay) {
         instructionsOverlay.style.display = 'none';
@@ -432,13 +438,15 @@
       const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
       const sliderValue = parseInt(lengthSlider.value, 10);
 
-      const minWordCount = 800; 
-      const maxWordCount = 4000; 
+      // Interpolate word count based on slider value (0-100)
+      const minWordCount = 800; // Minimum desired word count
+      const maxWordCount = 4000; // Maximum desired word count
       const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
 
-      const rangeDelta = 200; 
-      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta); 
-      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta); 
+      // Define a range around the target word count
+      const rangeDelta = 200; // e.g., allow 200 words above or below target
+      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta); // Ensure lower bound is at least minWordCount
+      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta); // Ensure upper bound is at most maxWordCount
 
       const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
@@ -454,16 +462,22 @@
 
       outputDiv.textContent = 'Generating...';
 
+      // Compile character descriptions for selected characters
       const selectedCharacterDescriptions = checkedCharacters.map(name => {
         return `${name}: ${allCharacterDescriptions[name]}`;
+      }).join(', ');
 
-
-      const selectedCharacterRelationships = "";
+      // Identify and list relationships between selected characters, *only* if both characters are selected
+      let selectedCharacterRelationships = "";
+      // Create a map for quick lookup of selected characters
       const selectedCharactersSet = new Set(checkedCharacters);
 
       for (const char1Name of checkedCharacters) {
         const description = allCharacterDescriptions[char1Name];
+        // Find all character names mentioned in char1Name's description
         for (const char2Name of allCharacterNames) {
+          // Check if char2Name is mentioned in the description of char1Name
+          // and ensure char1Name is not the same as char2Name, and *both* are selected
           if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
             selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
           }
@@ -475,7 +489,7 @@
           messages: [
             {
               role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The characters involved in this episode are ONLY: ${checkedCharacters.join(', ')}. You MUST NOT include any characters in the script that are not in this list, even if they are mentioned in the descriptions provided. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions.join(', ')}. ${selectedCharacterRelationships.trim()}`,
+              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The characters involved in this episode are ONLY: ${checkedCharacters.join(', ')}. You MUST NOT include any characters in the script that are not in this list, even if they are mentioned in the descriptions provided. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
             },
             {
               role: "user",
