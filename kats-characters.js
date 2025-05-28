@@ -83,6 +83,12 @@ const characters = [
     description: "A catlike robot computer thing who is very energetic and lively.",
     section: "KATS",
   },
+  {
+    id: "character83",
+    name: "Bucko",
+    description: "A catlike creature covered in green paint. He is very airheaded.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
