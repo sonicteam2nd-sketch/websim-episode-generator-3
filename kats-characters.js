@@ -101,6 +101,12 @@ const characters = [
     description: "A catlike creature with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that hes dangerous to touch due to the electricity in his body.",
     section: "KATS",
   },
+  {
+    id: "character86",
+    name: "Retrolio",
+    description: "A catlike creature who wears an Epic Face mask in order to hide his insane looking face. He is very crazy and quite the wild card.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
