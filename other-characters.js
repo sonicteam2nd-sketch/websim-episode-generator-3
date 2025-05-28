@@ -335,6 +335,12 @@ const characters = [
     description: "A paper catlike creature that talks in paper noises. Its origins are pretty much unknown.",
     section: "KATS",
   },
+  {
+    id: "character77",
+    name: "Voidus",
+    description: "A pitch-black catlike creature who appears ominous, but in reality he is actually quite docile. He doesn't seem to talk much.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
