@@ -107,6 +107,12 @@ const characters = [
     description: "A catlike creature who wears an Epic Face mask in order to hide his insane looking face. He is very crazy and quite the wild card.",
     section: "KATS",
   },
+  {
+    id: "character87",
+    name: "Tollie",
+    description: "A catlike creature with a bell as a head. She is unenergetic and not very exitable, although very friendly.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
