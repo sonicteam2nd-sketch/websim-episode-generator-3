@@ -365,6 +365,12 @@ const characters = [
     description: "A catlike creature who is constantly cold and unable to be warmed up. He doesn't seem to mind it too much though.",
     section: "KATS",
   },
+  {
+    id: "character82",
+    name: "Voco",
+    description: "A catlike robot computer thing who is very energetic and lively.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
