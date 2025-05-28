@@ -98,7 +98,7 @@ const characters = [
   {
     id: "character85",
     name: "Volt",
-    description: "A catlike creature with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that he's dangerous to touch due to the electricity in his body.",
+    description: "A catlike creature with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that hes dangerous to touch due to the electricity in his body.",
     section: "KATS",
   },
 ];
