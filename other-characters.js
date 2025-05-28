@@ -341,6 +341,12 @@ const characters = [
     description: "A pitch-black catlike creature who appears ominous, but in reality he is actually quite docile. He doesn't seem to talk much.",
     section: "KATS",
   },
+  {
+    id: "character78",
+    name: "Windo",
+    description: "A catlike creature who is made up of various Windows XP elements. They can also make sounds from Windows XP at will.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
