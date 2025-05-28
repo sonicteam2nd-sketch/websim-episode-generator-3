@@ -305,6 +305,12 @@ const characters = [
     description: "A catlike creature who is very jolly and full of festivity. He might also have Christmas magic.",
     section: "KATS",
   },
+  {
+    id: "character72",
+    name: "Bitty",
+    description: "A catlike creature who is low-poly. Hes always angry, but its unknown what hes angry about.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
