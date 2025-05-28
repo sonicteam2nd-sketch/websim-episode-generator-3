@@ -323,6 +323,12 @@ const characters = [
     description: "A catlike creature with a cube head that can randomly glow for a split second. She is very carefree.",
     section: "KATS",
   },
+  {
+    id: "character75",
+    name: "Robjus",
+    description: "A robotic catlike creature who is a pretty relaxed and chill guy.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
