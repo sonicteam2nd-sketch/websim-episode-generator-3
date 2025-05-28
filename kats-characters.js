@@ -89,6 +89,12 @@ const characters = [
     description: "A catlike creature covered in green paint. He is very airheaded.",
     section: "KATS",
   },
+  {
+    id: "character84",
+    name: "Doort",
+    description: "A catlike creature who is goofy. He makes cartoon sound effects for his every action.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
