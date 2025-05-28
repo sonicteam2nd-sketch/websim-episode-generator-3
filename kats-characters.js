@@ -113,6 +113,12 @@ const characters = [
     description: "A catlike creature with a bell as a head. She is unenergetic and not very exitable, although very friendly.",
     section: "KATS",
   },
+  {
+    id: "character88",
+    name: "Deedoh",
+    description: "A catlike creature made entirely out of pink slime. She is quite playful.",
+    section: "KATS",
+  },
 ];
 
 export default characters;
