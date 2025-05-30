@@ -8,7 +8,7 @@ const characters = [
   {
     id: "character2",
     name: "Raddy",
-    description: "a high-tempered character who prefers to watch sports, exercise, and be left alone. He doesn’t have any friends, except for Mr. Sun. (he/him)",
+    description: "a high-tempered character who prefers to watch sports, exercise, and be left alone. (he/him)",
     section: "main",
   },
   {
