@@ -284,13 +284,11 @@
     "imports": {
       "mainCharacters": "/main-characters.js",
       "otherCharacters": "/other-characters.js",
-      "whatCharacters": "/what-characters.js",
       "katsCharacters": "/kats-characters.js"
     }
   }
   </script>
 </head>
-
 <body>
   <h1>Sprunki Episode Generator</h1>
   <div id="help-button">?</div>
@@ -331,11 +329,6 @@
     <div class="character-list" id="character-list-other">
     </div>
   </div>
-  <div class="character-section" id="characters-what">
-    <h2>what</h2>
-    <div class="character-list" id="character-list-what">
-    </div>
-  </div>
   <div class="character-section" id="characters-kats">
     <h2>KATS</h2>
     <div class="character-list" id="character-list-kats">
@@ -346,7 +339,6 @@
   <script type="module">
     import mainCharacters from 'mainCharacters';
     import otherCharacters from 'otherCharacters';
-    import whatCharacters from 'whatCharacters';
     import katsCharacters from 'katsCharacters';
 
     const promptInput = document.getElementById('prompt');
@@ -354,14 +346,13 @@
     const outputDiv = document.getElementById('output');
     const characterList = document.getElementById('character-list');
     const characterListOther = document.getElementById('character-list-other');
-    const characterListWhat = document.getElementById('character-list-what');
     const characterListKats = document.getElementById('character-list-kats');
     const lengthSlider = document.getElementById('length-slider');
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
 
-    const allCharacters = [...mainCharacters, ...otherCharacters, ...whatCharacters, ...katsCharacters];
+    const allCharacters = [...mainCharacters, ...otherCharacters, ...katsCharacters];
     const allCharacterDescriptions = {};
     const allCharacterNames = new Set();
     allCharacters.forEach(character => {
@@ -403,8 +394,6 @@
         characterList.appendChild(characterElement);
       } else if (character.section === 'other') {
         characterListOther.appendChild(characterElement);
-      } else if (character.section === 'what') {
-        characterListWhat.appendChild(characterElement);
       } else if (character.section === 'KATS') {
         characterListKats.appendChild(characterElement);
       }
