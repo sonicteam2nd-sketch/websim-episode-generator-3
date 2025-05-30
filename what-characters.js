@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character65",
     name: "Incredible Polo",
-    description: "A dude who does beatboxing as a hobby. He barely even says words, he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
+    description: "A dude who does beatboxing as a hobby. He barely even says words; he mostly just beatboxes. However, when he's told to be quiet, he'll stop immediately.",
     section: "what",
   },
   {
@@ -14,7 +14,7 @@ const characters = [
   {
     id: "character67",
     name: "NeesterHere",
-    description: "Neester, real name Nathan, is a YouTuber who does videos on the game Incredibox. He is known to be a bit problematic and say very out of pocket and kinda inappropriate things, and don't even get me started on his bad music taste. Not to mention he acts really, REALLY weird around Female characters that he finds attractive (for example: calling them \"Baby Girls\") which makes them really uncomfortable, although he says hes joking. Most of the time.",
+    description: "Neester, real name Nathan, is a YouTuber who does videos on the game Incredibox. He is known to be a bit problematic and say very out-of-pocket and kinda inappropriate things, and don't even get me started on his bad music taste. Not to mention he acts really, REALLY weird around female characters that he finds attractive (for example: calling them \"Baby Girls\"), which makes them really uncomfortable, although he says he's joking. Most of the time.",
     section: "what",
   },
 ];

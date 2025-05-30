@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character21",
     name: "ACID",
-    description: "A wild and overly excited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. He's also knows Sulfur pretty well.",
+    description: "A wild and overly excited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. He also knows Sulfur pretty well.",
     section: "other",
   },
   {
@@ -32,7 +32,7 @@ const characters = [
   {
     id: "character26",
     name: "Peppie",
-    description: "An anthropomorphic can of pepsi that resembles a cat. She acts like an actual cat sometimes, but tries to hide it. She doesn't like being pet and strongly hates Coka.",
+    description: "An anthropomorphic can of Pepsi that resembles a cat. She acts like an actual cat sometimes, but tries to hide it. She doesn't like being pet and strongly hates Coka.",
     section: "other",
   },
   {
@@ -86,7 +86,7 @@ const characters = [
   {
     id: "character35",
     name: "Noe",
-    description: "A very disagreeable and high tempered character. She is also pessimistic. However, when not disturbed, she is quite peaceful.",
+    description: "A very disagreeable and high-tempered character. She is also pessimistic. However, when not disturbed, she is quite peaceful.",
     section: "other",
   },
   {
@@ -98,7 +98,7 @@ const characters = [
   {
     id: "character37",
     name: "Temu",
-    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes A LOT of grammar errors, as well as misspelling other characters names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
+    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes A LOT of grammar errors, as well as misspelling other characters' names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear.",
     section: "other",
   },
   {
@@ -134,19 +134,19 @@ const characters = [
   {
     id: "character43",
     name: "Mroona",
-    description: "A character who eats chalk and drywall on occasions. She is wider than most of the characters. She is also dating Wyurm.",
+    description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm.",
     section: "other",
   },
   {
     id: "character44",
     name: "Wyurm",
-    description: "A character who is the tallest and skinniest of them all. He is dating Mroona and loves her very very much, although he gets really concerned for her when she eats chalk and drywall.",
+    description: "A character who is the tallest and skinniest of them all. He is dating Mroona and loves her very, very much, although he gets really concerned for her when she eats chalk and drywall.",
     section: "other",
   },
   {
     id: "character45",
     name: "Blank Polos",
-    description: "7 identical gray colored characters. Each of them always has a blank face. They all have neutral personalities and usually don't engage in any energy wasting activities.",
+    description: "7 identical gray colored characters. Each of them always has a blank face. They all have neutral personalities and usually don't engage in any energy-wasting activities.",
     section: "other",
   },
   {
@@ -176,13 +176,13 @@ const characters = [
   {
     id: "character50",
     name: "Lobotomy Man",
-    description: "A distorted red figure with a red aura around it. It doesn't walk, it doesn't talk, it doesn't even interact with anyone, it just... randomly appears and stays there, visible to all. However, on some occasions, it can flash a creepy image (examples: a creepy forest, a gun, a shadowy figure, and a creepy hospital) onto nearby characters vision for a split second.",
+    description: "A distorted red figure with a red aura around it. It doesn't walk, it doesn't talk, it doesn't even interact with anyone, it just... randomly appears and stays there, visible to all. However, on some occasions, it can flash a creepy image (examples: a creepy forest, a gun, a shadowy figure, and a creepy hospital) onto nearby characters' vision for a split second.",
     section: "other",
   },
   {
     id: "character51",
     name: "Imperfect Clone",
-    description: "A shadowy figure with visible pupils and teeth that ALWAYS hangs from the ceiling, upside down. It is a very recently made clone of an unknown man. It constantly describes how Imperfect it is.",
+    description: "A shadowy figure with visible pupils and teeth that ALWAYS hangs from the ceiling, upside down. It is a very recently made clone of an unknown man. It constantly describes how imperfect it is.",
     section: "other",
   },
   {
@@ -194,7 +194,7 @@ const characters = [
   {
     id: "character53",
     name: "Geo",
-    description: "A pitch black character without a face. It can't speak, only making rhythmic Bass sounds. When it makes these sounds, its \"Face\" will rapidly change between a Cube, Cylinder, Cone, and a Sphere.",
+    description: "A pitch-black character without a face. It can't speak, only making rhythmic bass sounds. When it makes these sounds, its \"Face\" will rapidly change between a Cube, Cylinder, Cone, and a Sphere.",
     section: "other",
   },
   {
@@ -206,7 +206,7 @@ const characters = [
   {
     id: "character55",
     name: "A Flower",
-    description: "At this point, what do i even say? It is literally just a flower. It doesn't do much, although Marimba music somehow radiates from it.",
+    description: "At this point, what do I even say? It is literally just a flower. It doesn't do much, although marimba music somehow radiates from it.",
     section: "other",
   },
   {
@@ -230,13 +230,13 @@ const characters = [
   {
     id: "character59",
     name: "Lil Woboly",
-    description: "He's a rapper, and a rabbit creature who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
+    description: "He's a rapper, and a rabbit character who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears.",
     section: "other",
   },
   {
     id: "character60",
     name: "Parker",
-    description: "A paper creature who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia.",
+    description: "A paper character who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia.",
     section: "other",
   },
   {
@@ -254,7 +254,7 @@ const characters = [
   {
     id: "character63",
     name: "GGGreg",
-    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just stands there and stares. also Screaming noises radiate from it. Every (and i mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
+    description: "An uncomfortably realistic character that uh... exists. It doesn't say anything at all, it just stands there and stares. Also, screaming noises radiate from it. Every (and I mean EVERY) character starts to feel very, VERY uncomfortable when around it.",
     section: "other",
   },
   {

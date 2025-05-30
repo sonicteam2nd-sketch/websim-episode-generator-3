@@ -20,13 +20,13 @@ const characters = [
   {
     id: "character72",
     name: "Bitty",
-    description: "A catlike character who is low-poly. Hes always angry, but its unknown what hes angry about.",
+    description: "A catlike character who is low-poly. He's always angry, but it's unknown what he's angry about.",
     section: "KATS",
   },
   {
     id: "character73",
     name: "Kat",
-    description: "A catlike character that doesn't say anything most of the time, as he is usually too busy doing the gangnam style.",
+    description: "A catlike character that doesn't say anything most of the time, as he is usually too busy doing the Gangnam style.",
     section: "KATS",
   },
   {
@@ -98,19 +98,19 @@ const characters = [
   {
     id: "character85",
     name: "Volt",
-    description: "A catlike character with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that hes dangerous to touch due to the electricity in his body.",
+    description: "A catlike character with lightbulbs as ears and a plug as a tail. He usually keeps distance from everyone as he knows that he's dangerous to touch due to the electricity in his body.",
     section: "KATS",
   },
   {
     id: "character86",
     name: "Retrolio",
-    description: "A catlike character who wears an Epic Face mask in order to hide his insane looking face. He is very crazy and quite the wild card.",
+    description: "A catlike character who wears an Epic Face mask in order to hide his insane-looking face. He is very crazy and quite the wild card.",
     section: "KATS",
   },
   {
     id: "character87",
     name: "Tollie",
-    description: "A catlike character with a bell as a head. She is unenergetic and not very exitable, although very friendly.",
+    description: "A catlike character with a bell as a head. She is unenergetic and not very excitable, although very friendly.",
     section: "KATS",
   },
   {
