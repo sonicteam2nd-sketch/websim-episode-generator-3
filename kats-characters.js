@@ -80,7 +80,7 @@ const characters = [
   {
     id: "character82",
     name: "Voco",
-    description: "A catlike robot computer thing who is very energetic and lively. (he/him)",
+    description: "A catlike robot computer thing who is very energetic and lively. (they/them)",
     section: "KATS",
   },
   {
