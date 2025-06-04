@@ -278,13 +278,19 @@ const characters = [
   {
     id: "character90",
     name: "Misty",
-    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree. (he/him)",
+    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree.",
     section: "other",
   },
   {
     id: "character91",
     name: "Matheson",
     description: "Your typical farmer character. He owns a farm, but mostly just sells the animals in it in order to keep his business going.",
+    section: "other",
+  },
+  {
+    id: "character92",
+    name: "Grassbrick",
+    description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks.",
     section: "other",
   },
 ];
