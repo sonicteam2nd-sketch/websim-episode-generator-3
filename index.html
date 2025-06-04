@@ -179,14 +179,26 @@
     .character-section h2:after {
       content: '+';
       font-size: 20px;
+      margin-left: 10px; /* Add space between text and icon */
     }
 
     .character-section.collapsed h2:after {
       content: '-';
     }
 
-    .character-section.collapsed .character-list {
+    .character-section.collapsed .character-list,
+    .character-section.collapsed .search-bar { /* Hide search bar as well */
       display: none;
+    }
+
+    .character-section .search-bar { /* Style the search bar */
+        width: calc(100% - 20px); /* Adjust width considering padding */
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box; /* Include padding and border in element's total width and height */
     }
 
     .character-row {
@@ -301,7 +313,7 @@
       <p>Here's how to use it:</p>
       <ul>
         <li>Enter a prompt in the text area describing the episode you want to generate.</li>
-        <li>Select at least two or more characters from the lists below who you want to be in the episode.</li>
+        <li>Select at least two or more characters from the lists below who you want to be in the episode. Use the search bars to find characters easily.</li>
         <li>Use the slider to adjust the desired length of the episode script (Short to Long).</li>
         <li>Click the "Generate Episode Script" button.</li>
         <li>The generated script will appear in the output box below.</li>
@@ -321,16 +333,19 @@
   <button id="generate">Generate Episode Script</button>
   <div class="character-section" id="characters">
     <h2>Characters</h2>
+    <input type="text" class="search-bar" placeholder="Search characters...">
     <div class="character-list" id="character-list">
     </div>
   </div>
   <div class="character-section" id="characters-from-other-mods">
     <h2>Miscellaneous Characters</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
     <div class="character-list" id="character-list-other">
     </div>
   </div>
   <div class="character-section" id="characters-kats">
     <h2>KATS</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
     <div class="character-list" id="character-list-kats">
     </div>
   </div>
@@ -351,6 +366,7 @@
     const helpButton = document.getElementById('help-button');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
+    const searchBars = document.querySelectorAll('.search-bar');
 
     const allCharacters = [...mainCharacters, ...otherCharacters, ...katsCharacters];
     const allCharacterDescriptions = {};
@@ -361,6 +377,9 @@
     });
 
     function createCharacterRow(character) {
+      const container = document.createElement('div'); // Create a container for the row and description
+      container.classList.add('character-item-container'); // Add a class for easier selection
+
       const characterRow = document.createElement('div');
       characterRow.classList.add('character-row');
 
@@ -381,7 +400,6 @@
       characterRow.appendChild(checkbox);
       characterRow.appendChild(label);
 
-      const container = document.createElement('div');
       container.appendChild(characterRow);
       container.appendChild(description);
 
@@ -417,6 +435,25 @@
       if (event.target === instructionsOverlay) {
         instructionsOverlay.style.display = 'none';
       }
+    });
+
+    // Add search functionality
+    searchBars.forEach(searchBar => {
+        searchBar.addEventListener('input', () => {
+            const searchTerm = searchBar.value.toLowerCase();
+            const characterListDiv = searchBar.nextElementSibling; // The character-list is the element right after the search bar
+            const characterItems = characterListDiv.querySelectorAll('.character-item-container'); // Select the containers
+
+            characterItems.forEach(item => {
+                const characterName = item.querySelector('label').textContent.toLowerCase();
+                const characterDescription = item.querySelector('.character-description').textContent.toLowerCase();
+                if (characterName.includes(searchTerm) || characterDescription.includes(searchTerm)) {
+                    item.style.display = ''; // Show the item
+                } else {
+                    item.style.display = 'none'; // Hide the item
+                }
+            });
+        });
     });
 
     generateButton.addEventListener('click', async () => {
@@ -456,6 +493,7 @@
       for (const char1Name of checkedCharacters) {
         const description = allCharacterDescriptions[char1Name];
         for (const char2Name of allCharacterNames) {
+          // Check if char2Name is in char1Name's description AND char2Name is one of the selected characters
           if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
             selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
           }
