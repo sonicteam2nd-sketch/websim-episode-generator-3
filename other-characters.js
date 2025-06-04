@@ -278,7 +278,7 @@ const characters = [
   {
     id: "character90",
     name: "Misty",
-    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree.",
+    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree. (he/him)",
     section: "other",
   },
   {
