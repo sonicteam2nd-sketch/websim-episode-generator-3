@@ -269,6 +269,12 @@ const characters = [
     description: "An absolutely HUGE version of Wenda. The original Wenda knows that she is inferior to BIG WENDA. (she/her)",
     section: "other",
   },
+  {
+    id: "character69",
+    name: "Subject 101",
+    description: "Formerly known as Shmößy, this unfortunate soul was part of one of Seavont's experiments that involved injecting it with alot of parasites, which ended up turning it into nothing but a walking, constantly suffering husk. (it/its)",
+    section: "other",
+  },
 ];
 
 export default characters;
