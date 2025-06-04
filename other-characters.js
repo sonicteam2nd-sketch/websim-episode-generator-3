@@ -270,9 +270,15 @@ const characters = [
     section: "other",
   },
   {
-    id: "character69",
+    id: "character89",
     name: "Subject 101",
     description: "Formerly known as Shmößy, this unfortunate soul was part of one of Seavont's experiments that involved injecting it with alot of parasites, which ended up turning it into nothing but a walking, constantly suffering husk. (it/its)",
+    section: "other",
+  },
+  {
+    id: "character90",
+    name: "Misty",
+    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree. (he/him)",
     section: "other",
   },
 ];
