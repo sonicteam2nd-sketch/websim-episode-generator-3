@@ -281,6 +281,12 @@ const characters = [
     description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree. (he/him)",
     section: "other",
   },
+  {
+    id: "character91",
+    name: "Matheson",
+    description: "Your typical farmer character. He owns a farm, but mostly just sells the animals in it in order to keep his business going.",
+    section: "other",
+  },
 ];
 
 export default characters;
