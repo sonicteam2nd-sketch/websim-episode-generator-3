@@ -293,6 +293,12 @@ const characters = [
     description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks.",
     section: "other",
   },
+  {
+    id: "character93",
+    name: "Sistyn",
+    description: "A character who is a huge anime fan and speaks in Japanese. She is also related to Wenda in some way.",
+    section: "other",
+  },
 ];
 
 export default characters;
