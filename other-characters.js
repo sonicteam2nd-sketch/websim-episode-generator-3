@@ -259,6 +259,7 @@ const characters = [
   },
   {
     id: "character64",
+    name: "3D Draker",
     description: "A strange, bootleg version of Draker. It constantly claims to be 'very evil' and beats people with baseball bats, insisting this proves its evilness. Its attacks are always successful. It speaks without using any punctuation. (it/its)",
     section: "other",
   },
@@ -289,7 +290,7 @@ const characters = [
   {
     id: "character92",
     name: "Grassbrick",
-    description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks. (he/him)",
+    description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks. (it/its)",
     section: "other",
   },
   {
