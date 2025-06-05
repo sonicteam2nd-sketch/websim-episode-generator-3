@@ -133,7 +133,7 @@ const characters = [
   },
   {
     id: "character43",
-    name: "Mroona",
+ character: "Mroona",
     description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
     section: "other",
   },
@@ -205,7 +205,6 @@ const characters = [
   },
   {
     id: "character55",
-    name: "A Flower",
     description: "At this point, what do I even say? It is literally just a flower. It doesn't do much, although marimba music somehow radiates from it. (it/its)",
     section: "other",
   },
@@ -297,6 +296,12 @@ const characters = [
     id: "character93",
     name: "Sistyn",
     description: "A character who is a huge anime fan and speaks in Japanese. She is also related to Wenda in some way.",
+    section: "other",
+  },
+  {
+    id: "character94",
+    name: "Smol",
+    description: "A character who acts childish and very expressive. They're easily excited over small things, and sees the good in everyone. They always see the bright side and think positively in bad times. They also get very emotional at times. Despite their childish nature, they are an adult. (Note: this character is Genderfluid)",
     section: "other",
   },
 ];
