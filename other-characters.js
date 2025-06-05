@@ -133,7 +133,7 @@ const characters = [
   },
   {
     id: "character43",
-    name: "Mroona",
+ character: "Mroona",
     description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
     section: "other",
   },
@@ -303,6 +303,12 @@ const characters = [
     id: "character94",
     name: "Smol",
     description: "A character who acts childish and very expressive. They're easily excited over small things, and sees the good in everyone. They always see the bright side and think positively in bad times. They also get very emotional at times. Despite their childish nature, they are an adult. (Note: this character is Genderfluid)",
+    section: "other",
+  },
+  {
+    id: "character95",
+    name: "Slekay",
+    description: "A character who is kind, friendly, and often calm. Shes bacially the cool aunt figure who will do anything to cheer up anyone in times of need.",
     section: "other",
   },
 ];
