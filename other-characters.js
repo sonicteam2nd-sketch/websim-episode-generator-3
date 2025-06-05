@@ -323,6 +323,12 @@ const characters = [
     description: "A character who wears oversized shades. He is also kind and friendly.",
     section: "other",
   },
+  {
+    id: "character98",
+    name: "Coner",
+    description: "A character who is careless and doesn't worry about much. He is also slightly irritable.",
+    section: "other",
+  },
 ];
 
 export default characters;
