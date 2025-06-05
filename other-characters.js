@@ -311,6 +311,12 @@ const characters = [
     description: "A character who is kind, friendly, and often calm. Shes bacially the cool aunt figure who will do anything to cheer up anyone in times of need.",
     section: "other",
   },
+  {
+    id: "character96",
+    name: "Moch",
+    description: "A mouse-like character who is pretty quiet and withdrawn, only talking to some people. However, she is very friendly.",
+    section: "other",
+  },
 ];
 
 export default characters;
