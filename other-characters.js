@@ -133,7 +133,7 @@ const characters = [
   },
   {
     id: "character43",
-    name: "Mroona",
+ character: "Mroona",
     description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
     section: "other",
   },
@@ -327,6 +327,12 @@ const characters = [
     id: "character98",
     name: "Coner",
     description: "A character who is careless and doesn't worry about much. He is also slightly irritable.",
+    section: "other",
+  },
+  {
+    id: "character99",
+    name: "Psalmac",
+    description: "A sea-monster like character. Despite being huge, hes actually extremely shy and timid, aswell as friendly and gentle. (he/him)",
     section: "other",
   },
 ];
