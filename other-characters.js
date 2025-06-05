@@ -133,7 +133,7 @@ const characters = [
   },
   {
     id: "character43",
-    name: "Mroona",
+ character: "Mroona",
     description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
     section: "other",
   },
@@ -315,6 +315,12 @@ const characters = [
     id: "character96",
     name: "Moch",
     description: "A mouse-like character who is pretty quiet and withdrawn, only talking to some people. However, she is very friendly.",
+    section: "other",
+  },
+  {
+    id: "character97",
+    name: "MezZ",
+    description: "A character who wears oversized shades. He is also kind and friendly.",
     section: "other",
   },
 ];
