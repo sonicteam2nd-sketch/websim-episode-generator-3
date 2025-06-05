@@ -133,7 +133,7 @@ const characters = [
   },
   {
     id: "character43",
- character: "Mroona",
+    name: "Mroona",
     description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
     section: "other",
   },
@@ -205,6 +205,7 @@ const characters = [
   },
   {
     id: "character55",
+    name: "A Flower",
     description: "At this point, what do I even say? It is literally just a flower. It doesn't do much, although marimba music somehow radiates from it. (it/its)",
     section: "other",
   },
