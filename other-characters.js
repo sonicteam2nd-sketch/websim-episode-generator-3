@@ -290,7 +290,7 @@ const characters = [
   {
     id: "character92",
     name: "Grassbrick",
-    description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks. (it/its)",
+    description: "a character who is rude and irritable most of the time. He can't really move, as his body is LITERALLY made out of bricks. (he/him)",
     section: "other",
   },
   {
