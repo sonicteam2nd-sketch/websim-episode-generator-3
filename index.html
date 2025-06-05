@@ -446,8 +446,9 @@
 
             characterItems.forEach(item => {
                 const characterName = item.querySelector('label').textContent.toLowerCase();
-                const characterDescription = item.querySelector('.character-description').textContent.toLowerCase();
-                if (characterName.includes(searchTerm) || characterDescription.includes(searchTerm)) {
+                // Remove the character description from the search check
+                // const characterDescription = item.querySelector('.character-description').textContent.toLowerCase();
+                if (characterName.includes(searchTerm)) { // Check only the character name
                     item.style.display = ''; // Show the item
                 } else {
                     item.style.display = 'none'; // Hide the item
