@@ -431,14 +431,18 @@
     "imports": {
       "mainCharacters": "/main-characters.js",
       "otherCharacters": "/other-characters.js",
-      "katsCharacters": "/kats-characters.js"
+      "katsCharacters": "/kats-characters.js",
+      "./characterHandler.js": "/characterHandler.js",
+      "./darkMode.js": "/darkMode.js",
+      "./instructions.js": "/instructions.js",
+      "./script.js": "/script.js"
     }
   }
   </script>
 </head>
 <body>
   <h1>Sprunki Episode Generator</h1>
-  <div id="dark-mode-toggle">🌙</div> <!-- Dark mode toggle button -->
+  <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
 
   <div id="instructions-overlay">
@@ -487,202 +491,7 @@
   </div>
   <div id="output"></div>
 
-  <script type="module">
-    import mainCharacters from 'mainCharacters';
-    import otherCharacters from 'otherCharacters';
-    import katsCharacters from 'katsCharacters';
-
-    const promptInput = document.getElementById('prompt');
-    const generateButton = document.getElementById('generate');
-    const outputDiv = document.getElementById('output');
-    const characterList = document.getElementById('character-list');
-    const characterListOther = document.getElementById('character-list-other');
-    const characterListKats = document.getElementById('character-list-kats');
-    const lengthSlider = document.getElementById('length-slider');
-    const helpButton = document.getElementById('help-button');
-    const instructionsOverlay = document.getElementById('instructions-overlay');
-    const closeInstructionsButton = document.getElementById('close-instructions');
-    const searchBars = document.querySelectorAll('.search-bar');
-    const darkModeToggle = document.getElementById('dark-mode-toggle'); // Get dark mode toggle
-
-    const allCharacters = [...mainCharacters, ...otherCharacters, ...katsCharacters];
-    const allCharacterDescriptions = {};
-    const allCharacterNames = new Set();
-    allCharacters.forEach(character => {
-      allCharacterDescriptions[character.name] = character.description;
-      allCharacterNames.add(character.name);
-    });
-
-    function createCharacterRow(character) {
-      const container = document.createElement('div'); // Create a container for the row and description
-      container.classList.add('character-item-container'); // Add a class for easier selection
-
-      const characterRow = document.createElement('div');
-      characterRow.classList.add('character-row');
-
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.id = character.id;
-      checkbox.name = 'character';
-      checkbox.value = character.name;
-
-      const label = document.createElement('label');
-      label.setAttribute('for', character.id);
-      label.textContent = character.name;
-
-      const description = document.createElement('div');
-      description.classList.add('character-description');
-      description.textContent = character.description;
-
-      characterRow.appendChild(checkbox);
-      characterRow.appendChild(label);
-
-      container.appendChild(characterRow);
-      container.appendChild(description);
-
-      return container;
-    }
-
-    allCharacters.forEach(character => {
-      const characterElement = createCharacterRow(character);
-      if (character.section === 'main') {
-        characterList.appendChild(characterElement);
-      } else if (character.section === 'other') {
-        characterListOther.appendChild(characterElement);
-      } else if (character.section === 'KATS') {
-        characterListKats.appendChild(characterElement);
-      }
-    });
-
-    document.querySelectorAll('.character-section h2').forEach(header => {
-      header.addEventListener('click', () => {
-        header.parentNode.classList.toggle('collapsed');
-      });
-    });
-
-    helpButton.addEventListener('click', () => {
-      instructionsOverlay.style.display = 'flex';
-    });
-
-    closeInstructionsButton.addEventListener('click', () => {
-      instructionsOverlay.style.display = 'none';
-    });
-
-    instructionsOverlay.addEventListener('click', (event) => {
-      if (event.target === instructionsOverlay) {
-        instructionsOverlay.style.display = 'none';
-      }
-    });
-
-    // Add search functionality
-    searchBars.forEach(searchBar => {
-        searchBar.addEventListener('input', () => {
-            const searchTerm = searchBar.value.toLowerCase();
-            const characterListDiv = searchBar.nextElementSibling; // The character-list is the element right after the search bar
-            const characterItems = characterListDiv.querySelectorAll('.character-item-container'); // Select the containers
-
-            characterItems.forEach(item => {
-                const characterName = item.querySelector('label').textContent.toLowerCase();
-                // Remove the character description from the search check
-                // const characterDescription = item.querySelector('.character-description').textContent.toLowerCase();
-                if (characterName.includes(searchTerm)) { // Check only the character name
-                    item.style.display = ''; // Show the item
-                } else {
-                    item.style.display = 'none'; // Hide the item
-                }
-            });
-        });
-    });
-
-    // Dark mode toggle functionality
-    darkModeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        // Save preference to localStorage
-        const isDarkMode = document.body.classList.contains('dark-mode');
-        localStorage.setItem('darkMode', isDarkMode);
-        // Update icon based on mode (optional, could just use the '🌙' or a sun)
-        darkModeToggle.textContent = isDarkMode ? '☀️' : '🌙';
-    });
-
-    // Check localStorage for preferred mode on page load
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode === 'true') {
-        document.body.classList.add('dark-mode');
-        darkModeToggle.textContent = '☀️'; // Set the icon to sun if dark mode is active
-    } else {
-        darkModeToggle.textContent = '🌙'; // Set the icon to moon if light mode is active
-    }
-
-    generateButton.addEventListener('click', async () => {
-      const prompt = promptInput.value;
-      const checkedCharacters = Array.from(document.querySelectorAll('input[name="character"]:checked')).map(checkbox => checkbox.value);
-      const sliderValue = parseInt(lengthSlider.value, 10);
-
-      const minWordCount = 800;
-      const maxWordCount = 4000;
-      const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
-
-      const rangeDelta = 200;
-      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
-      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
-
-      const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
-
-      if (!prompt) {
-        outputDiv.textContent = 'Please enter a prompt.';
-        return;
-      }
-
-      if (checkedCharacters.length < 2) {
-        outputDiv.textContent = 'Please select at least two or more characters.';
-        return;
-      }
-
-      outputDiv.textContent = 'Generating...';
-
-      const selectedCharacterDescriptions = checkedCharacters.map(name => {
-        return `${name}: ${allCharacterDescriptions[name]}`;
-      }).join(', ');
-
-      let selectedCharacterRelationships = "";
-      const selectedCharactersSet = new Set(checkedCharacters);
-
-      for (const char1Name of checkedCharacters) {
-        const description = allCharacterDescriptions[char1Name];
-        for (const char2Name of allCharacterNames) {
-          // Check if char2Name is in char1Name's description AND char2Name is one of the selected characters
-          if (char1Name !== char2Name && description.includes(char2Name) && selectedCharactersSet.has(char2Name)) {
-            selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
-          }
-        }
-      }
-
-      try {
-        const response = await websim.chat.completions.create({
-          messages: [
-            {
-              role: "system",
-              content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions are coherent and make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Make sure to capture each character's unique personality based on the following descriptions. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
-            },
-            {
-              role: "user",
-              content: prompt,
-            },
-          ],
-        })
-        const data = response.content;
-
-        if (data) {
-          outputDiv.textContent = data;
-        } else {
-          outputDiv.textContent = 'Error generating script. Please try again.';
-        }
-      } catch (error) {
-        console.error('Error:', error);
-        outputDiv.textContent = 'An error occurred. Please try again.';
-      }
-    });
-  </script>
+  <script type="module" src="./script.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 
