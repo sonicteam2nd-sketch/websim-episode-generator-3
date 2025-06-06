@@ -19,12 +19,25 @@
       /* Ensure body takes at least viewport height */
       padding-bottom: 20px;
       /* Add padding to make space below content */
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: radial-gradient(circle at center, #333, #1a1a1a);
+      color: #eee;
     }
 
     h1 {
       color: #fff;
       text-shadow: 2px 2px 4px #000000;
       margin-bottom: 20px;
+    }
+
+    body.dark-mode h1,
+    body.dark-mode #linktext {
+      color: #eee;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     textarea {
@@ -37,12 +50,22 @@
       font-size: 16px;
       background-color: #f8f8f8;
       color: #333;
-      transition: border-color 0.3s ease;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode textarea {
+      background-color: #444;
+      color: #eee;
+      border-color: #666;
     }
 
     textarea:focus {
       border-color: #007bff;
       outline: none;
+    }
+
+    body.dark-mode textarea:focus {
+       border-color: #0099ff;
     }
 
     button {
@@ -57,15 +80,24 @@
       transition: background-color 0.3s ease, transform 0.3s ease;
     }
 
+    body.dark-mode button {
+      background-color: #007bff;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+    }
+
     button:hover {
       background-color: #367c39;
       transform: translateY(-2px);
     }
 
-    #help-button {
+    body.dark-mode button:hover {
+      background-color: #0056b3;
+    }
+
+    #help-button,
+    #dark-mode-toggle {
       position: absolute;
       top: 20px;
-      right: 20px;
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -79,12 +111,32 @@
       cursor: pointer;
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
       z-index: 10;
-      /* Ensure it's above other content */
       transition: background-color 0.3s ease;
     }
 
-    #help-button:hover {
+    #help-button {
+        right: 20px;
+    }
+
+    #dark-mode-toggle {
+        right: 70px; /* Position next to help button */
+        font-size: 20px; /* Adjust font size for icon */
+    }
+
+    body.dark-mode #help-button,
+    body.dark-mode #dark-mode-toggle {
+      background-color: #007bff;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    #help-button:hover,
+    #dark-mode-toggle:hover {
       background-color: #367c39;
+    }
+
+    body.dark-mode #help-button:hover,
+    body.dark-mode #dark-mode-toggle:hover {
+      background-color: #0056b3;
     }
 
     #instructions-overlay {
@@ -113,11 +165,22 @@
       color: #333;
       position: relative;
       box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode #instructions-box {
+      background-color: #222;
+      color: #eee;
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
     }
 
     #instructions-box h2 {
       margin-top: 0;
       color: #4CAF50;
+    }
+
+    body.dark-mode #instructions-box h2 {
+      color: #007bff;
     }
 
     #instructions-box p {
@@ -145,6 +208,10 @@
       color: #aaa;
     }
 
+     body.dark-mode #close-instructions {
+       color: #bbb;
+    }
+
     #output {
       width: 80%;
       margin-top: 30px;
@@ -156,6 +223,14 @@
       box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
       font-family: 'Arial', sans-serif;
       color: #333;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode #output {
+      background-color: #444;
+      color: #eee;
+      border-color: #666;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
     }
 
     .character-section {
@@ -167,6 +242,14 @@
       background-color: #fff;
       box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
       color: #333;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode .character-section {
+      background-color: #222;
+      color: #eee;
+      border-color: #666;
+      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
     }
 
     .character-section h2 {
@@ -199,6 +282,15 @@
         border-radius: 4px;
         font-size: 14px;
         box-sizing: border-box; /* Include padding and border in element's total width and height */
+        background-color: #f8f8f8;
+        color: #333;
+         transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode .character-section .search-bar {
+        background-color: #444;
+        color: #eee;
+        border-color: #555;
     }
 
     .character-row {
@@ -216,6 +308,11 @@
       font-style: italic;
       color: #666;
       margin-left: 30px;
+      transition: color 0.3s ease;
+    }
+
+    body.dark-mode .character-description {
+      color: #bbb;
     }
 
     #linktext {
@@ -228,6 +325,13 @@
       border-radius: 8px;
       background-color: rgba(255, 255, 255, 0.1);
       box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode #linktext {
+        border-color: #666;
+        background-color: rgba(0, 0, 0, 0.2);
+         box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.4);
     }
 
     input[type="checkbox"] {
@@ -238,7 +342,12 @@
       border-radius: 4px;
       background-color: #fff;
       cursor: pointer;
-      transition: background-color 0.3s ease;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body.dark-mode input[type="checkbox"] {
+      border-color: #007bff;
+      background-color: #333;
     }
 
     input[type="checkbox"]:checked {
@@ -250,6 +359,12 @@
       background-repeat: no-repeat;
     }
 
+    body.dark-mode input[type="checkbox"]:checked {
+      background-color: #007bff;
+      border-color: #007bff;
+       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E"); /* Same white checkmark */
+    }
+
     #length-controls {
       display: flex;
       align-items: center;
@@ -257,6 +372,12 @@
       color: white;
       font-weight: bold;
       text-shadow: 1px 1px 2px #000000;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    body.dark-mode #length-controls {
+      color: #eee;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
     }
 
     #length-slider {
@@ -267,8 +388,12 @@
       background: #ddd;
       outline: none;
       opacity: 0.7;
-      transition: opacity .2s;
+      transition: opacity .2s, background 0.3s ease;
       border-radius: 5px;
+    }
+
+    body.dark-mode #length-slider {
+      background: #555;
     }
 
     #length-slider::-webkit-slider-thumb {
@@ -278,6 +403,11 @@
       border-radius: 50%;
       background: #4CAF50;
       cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode #length-slider::-webkit-slider-thumb {
+      background: #007bff;
     }
 
     #length-slider::-moz-range-thumb {
@@ -286,6 +416,11 @@
       border-radius: 50%;
       background: #4CAF50;
       cursor: pointer;
+       transition: background 0.3s ease;
+    }
+
+    body.dark-mode #length-slider::-moz-range-thumb {
+       background: #007bff;
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
@@ -303,6 +438,7 @@
 </head>
 <body>
   <h1>Sprunki Episode Generator</h1>
+  <div id="dark-mode-toggle">🌙</div> <!-- Dark mode toggle button -->
   <div id="help-button">?</div>
 
   <div id="instructions-overlay">
@@ -367,6 +503,7 @@
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsButton = document.getElementById('close-instructions');
     const searchBars = document.querySelectorAll('.search-bar');
+    const darkModeToggle = document.getElementById('dark-mode-toggle'); // Get dark mode toggle
 
     const allCharacters = [...mainCharacters, ...otherCharacters, ...katsCharacters];
     const allCharacterDescriptions = {};
@@ -456,6 +593,25 @@
             });
         });
     });
+
+    // Dark mode toggle functionality
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        // Save preference to localStorage
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDarkMode);
+        // Update icon based on mode (optional, could just use the '🌙' or a sun)
+        darkModeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+    });
+
+    // Check localStorage for preferred mode on page load
+    const savedDarkMode = localStorage.getItem('darkMode');
+    if (savedDarkMode === 'true') {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.textContent = '☀️'; // Set the icon to sun if dark mode is active
+    } else {
+        darkModeToggle.textContent = '🌙'; // Set the icon to moon if light mode is active
+    }
 
     generateButton.addEventListener('click', async () => {
       const prompt = promptInput.value;
