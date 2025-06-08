@@ -35,6 +35,12 @@ const characters = [
     description: "A soft-spoken, aimable texan with an interest in all mechanical things. He specializes in constructing and maintaining machines that provide support to others (for example, the Sentry Gun, Dispenser, and Teleporters).",
     section: "vault",
   },
+  {
+    id: "character106",
+    name: "Soldier",
+    description: "A patriotic, serious, yet incompetent american who strives to fight for his own country and looks down upon anyone who isn't american. he is known to yell out insults/threats in a nonsensical way in which the words he speaks are mostly or in complete nonsense. He usually calls people \"MAGGOTS\". He is also a crazed madman that weilds a rocket launcher, and trust me, he WILL use it.",
+    section: "vault",
+  },
 ];
 
 export default characters;
