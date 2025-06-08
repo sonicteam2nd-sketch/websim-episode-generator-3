@@ -41,6 +41,12 @@ const characters = [
     description: "A patriotic, serious, yet incompetent american who strives to fight for his own country and looks down upon anyone who isn't american. he is known to yell out insults/threats in a nonsensical way in which the words he speaks are mostly or in complete nonsense. He usually calls people \"MAGGOTS\". He is also a crazed madman that weilds a rocket launcher, and trust me, he WILL use it.",
     section: "vault",
   },
+  {
+    id: "character107",
+    name: "Scout",
+    description: "a snarky, arrogant, mischievous, egotistical, and foul-mouthed bostonian who is incredibly narcissistic and vain in himself as the fastest person in town, which leads to him having a very big ego. He loves to taunt and mock his enemies and even insult them in the most offensive and vile ways, making him look more like a bully.",
+    section: "vault",
+  },
 ];
 
 export default characters;
