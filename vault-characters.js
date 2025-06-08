@@ -23,6 +23,12 @@ const characters = [
     description: "A character with many, many jobs (for example, doctor, policeman, electrician, firefighter, and much more). His catchphrase is “Hey there, did somebody call a (insert job here)?”, used when he is called for a certain job. He has many personality traits that can vary, those being Sarcastic, Comedic, Childish, Random, Helpful, Witty, Grouchy, Selfish, Ditzy, Smart, Happy-go-lucky (sometimes), Hardworking, Forgetful, Gullible, Pessimistic, Competitive, Laid-back, Immature (sometimes), Funny, Friendly, Kind, Greedy, Cruel, Rude, Easily annoyed, Petty, Burglarious (sometimes), Lustful, and Cheap (only when paying for dinner).",
     section: "vault",
   },
+  {
+    id: "character104",
+    name: "Quie",
+    description: "A magician who likes to show off his magic tricks to people. He is related to Noe in some way. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
