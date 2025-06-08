@@ -1,14 +1,25 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
+import vaultCharacters from './vault-characters.js'; // Import the new vault characters
 
-const allCharacters = [...mainCharacters, ...otherCharacters, ...katsCharacters]; // Vault characters will be added here dynamically later
+// Combine all characters, marking vault characters
+const allCharactersData = [
+  ...mainCharacters,
+  ...otherCharacters,
+  ...katsCharacters,
+  ...vaultCharacters.map(char => ({...char, isVault: true})) // Mark vault characters
+];
+
 const allCharacterDescriptions = {};
 const allCharacterNames = new Set();
-allCharacters.forEach(character => {
+allCharactersData.forEach(character => {
   allCharacterDescriptions[character.name] = character.description;
   allCharacterNames.add(character.name);
 });
+
+// Manage unlocked vault characters using localStorage
+let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlockedVaultCharacters') || '[]'));
 
 function createCharacterRow(character) {
   const container = document.createElement('div');
@@ -40,31 +51,55 @@ function createCharacterRow(character) {
   return container;
 }
 
-export function renderCharacters(characters) {
+export function renderCharacters() {
   const characterList = document.getElementById('character-list');
   const characterListOther = document.getElementById('character-list-other');
   const characterListKats = document.getElementById('character-list-kats');
-  // const characterListVault = document.getElementById('character-list-vault'); // Not needed yet, placeholder text is in HTML
+  const characterListVault = document.getElementById('character-list-vault'); // Get the vault list element
 
   const searchBars = document.querySelectorAll('.search-bar');
 
-  // Clear existing lists (useful if characters are added dynamically later)
+  // Clear existing lists
   characterList.innerHTML = '';
   characterListOther.innerHTML = '';
   characterListKats.innerHTML = '';
-  // characterListVault.innerHTML = ''; // Keep the placeholder text initially
+  characterListVault.innerHTML = ''; // Clear vault list to re-render unlocked ones
 
-  characters.forEach(character => {
-    const characterElement = createCharacterRow(character);
-    if (character.section === 'main') {
-      characterList.appendChild(characterElement);
-    } else if (character.section === 'other') {
-      characterListOther.appendChild(characterElement);
-    } else if (character.section === 'KATS') {
-      characterListKats.appendChild(characterElement);
+  let vaultCharactersRendered = false;
+
+  allCharactersData.forEach(character => {
+    // Only render characters that are not vault characters, or are unlocked vault characters
+    if (!character.isVault || unlockedVaultCharacterIds.has(character.id)) {
+      const characterElement = createCharacterRow(character);
+      if (character.section === 'main') {
+        characterList.appendChild(characterElement);
+      } else if (character.section === 'other') {
+        characterListOther.appendChild(characterElement);
+      } else if (character.section === 'KATS') {
+        characterListKats.appendChild(characterElement);
+      } else if (character.section === 'vault' && character.isVault && unlockedVaultCharacterIds.has(character.id)) {
+         characterListVault.appendChild(characterElement);
+         vaultCharactersRendered = true; // Mark that at least one vault character was rendered
+      }
     }
-    // No characters for 'vault' section to render initially
   });
+
+   // Manage the placeholder text in the vault section
+   const vaultPlaceholder = characterListVault.querySelector('.placeholder-text');
+   if (vaultCharactersRendered) {
+       if (vaultPlaceholder) vaultPlaceholder.style.display = 'none';
+   } else {
+       // If no vault characters are unlocked and rendered, add the placeholder if it's not there
+       if (!vaultPlaceholder) {
+           const placeholderElement = document.createElement('p');
+           placeholderElement.classList.add('placeholder-text');
+           placeholderElement.textContent = 'Coming Soon!';
+           characterListVault.appendChild(placeholderElement);
+       } else {
+            vaultPlaceholder.style.display = ''; // Ensure placeholder is visible if no vault characters rendered
+       }
+   }
+
 
   // Re-attach or ensure listeners are attached to headers for collapsing
   document.querySelectorAll('.character-section h2').forEach(header => {
@@ -92,36 +127,53 @@ export function renderCharacters(characters) {
             const searchTerm = searchBar.value.toLowerCase();
             const characterListDiv = searchBar.nextElementSibling; // This gets the .character-list div
             const characterItems = characterListDiv.querySelectorAll('.character-item-container');
+            const vaultPlaceholderText = characterListDiv.querySelector('.placeholder-text'); // Get placeholder specifically for vault
 
+            let anyMatch = false;
             characterItems.forEach(item => {
                 const characterName = item.querySelector('label').textContent.toLowerCase();
                 if (characterName.includes(searchTerm)) {
                     item.style.display = '';
+                    anyMatch = true; // Found at least one match
                 } else {
                     item.style.display = 'none';
                 }
             });
 
-            // Hide the placeholder text if anything is typed in the vault search bar
-            if (searchBar.closest('#characters-vault')) {
-                const placeholder = characterListDiv.querySelector('.placeholder-text');
-                 if (placeholder) {
+             // Hide/show placeholder text for the vault section based on search *and* whether characters were rendered
+             if (searchBar.closest('#characters-vault')) {
+                 if (vaultPlaceholderText) {
+                     // If searching (searchTerm is not empty) AND no characters matched, hide the placeholder
+                     // If not searching (searchTerm is empty) AND no actual vault characters were initially rendered, show the placeholder
                      if (searchTerm.length > 0) {
-                        placeholder.style.display = 'none';
+                         vaultPlaceholderText.style.display = 'none'; // Hide placeholder while searching
                      } else {
-                         // Only show placeholder if the search term is empty AND there are no *actual* characters rendered (currently always the case)
-                         const actualCharacters = characterListDiv.querySelectorAll('.character-item-container');
-                         if (actualCharacters.length === 0) {
-                             placeholder.style.display = '';
+                         // If search term is empty, show placeholder only if no characters were rendered in the first place
+                         if (!vaultCharactersRendered) {
+                            vaultPlaceholderText.style.display = '';
+                         } else {
+                             vaultPlaceholderText.style.display = 'none'; // Hide if characters *were* rendered
                          }
                      }
                  }
-            }
+             }
        };
        searchBar.addEventListener('input', newListener);
        searchBar._searchListener = newListener; // Store the new listener
     });
 }
+
+// New function to unlock a vault character
+export function unlockVaultCharacter(characterId) {
+    if (!unlockedVaultCharacterIds.has(characterId)) {
+        unlockedVaultCharacterIds.add(characterId);
+        localStorage.setItem('unlockedVaultCharacters', JSON.stringify(Array.from(unlockedVaultCharacterIds)));
+        renderCharacters(); // Re-render to show the new character
+        return true; // Indicate success
+    }
+    return false; // Indicate character was already unlocked
+}
+
 
 export function getSelectedCharactersWithDescriptions() {
   const checkedCheckboxes = document.querySelectorAll('input[name="character"]:checked');
@@ -134,5 +186,5 @@ export function getSelectedCharactersWithDescriptions() {
   return selectedCharacters;
 }
 
-// Export all characters for use in script.js (especially for relationships)
-export { allCharacters };
+// Export all characters data (includes vault characters with isVault flag)
+export { allCharactersData as allCharacters };

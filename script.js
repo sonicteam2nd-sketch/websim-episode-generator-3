@@ -1,7 +1,7 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
-import { renderCharacters, getSelectedCharactersWithDescriptions, allCharacters } from './characterHandler.js';
+import { renderCharacters, getSelectedCharactersWithDescriptions, allCharacters, unlockVaultCharacter } from './characterHandler.js'; // Import unlockVaultCharacter
 import { setupDarkMode } from './darkMode.js';
 import { setupInstructions } from './instructions.js';
 
@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const vaultSubmitButton = document.getElementById('vault-submit');
   const vaultMessageDiv = document.getElementById('vault-message');
 
-  // Initial render of *all* current characters (main, other, KATS)
-  renderCharacters([...mainCharacters, ...otherCharacters, ...katsCharacters]);
+  // Initial render of characters (renderCharacters now handles vault unlock state)
+  renderCharacters();
   setupDarkMode();
   setupInstructions();
 
@@ -33,12 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
   closeVaultButton.addEventListener('click', () => {
       vaultOverlay.style.display = 'none';
       vaultCodeInput.value = ''; // Clear input on close
+      vaultMessageDiv.textContent = ''; // Clear message on close
   });
 
   vaultOverlay.addEventListener('click', (event) => {
       if (event.target === vaultOverlay) {
           vaultOverlay.style.display = 'none';
           vaultCodeInput.value = ''; // Clear input on close
+          vaultMessageDiv.textContent = ''; // Clear message on close
       }
   });
 
@@ -60,16 +62,22 @@ document.addEventListener('DOMContentLoaded', () => {
               body.classList.remove('red-mode');
               vaultMessageDiv.textContent = 'Changed background back!';
               break;
+          case 'landwoman': // New vault code case
+              const unlocked = unlockVaultCharacter('character100'); // Unlock Landwoman (ID: character100)
+              if (unlocked) {
+                 vaultMessageDiv.textContent = 'Vault character "Landwoman" unlocked!';
+              } else {
+                 vaultMessageDiv.textContent = 'Vault character "Landwoman" was already unlocked.';
+              }
+              break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
-      // Optionally close the vault after successful entry
-      if (code === 'redtime' || code === 'changeitback') {
-          setTimeout(() => {
-              vaultOverlay.style.display = 'none';
-              vaultCodeInput.value = ''; // Clear input after successful code
-          }, 1000); // Close after 1 second
+      // Optionally clear input after successful entry (or specific entries)
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman') {
+         // Don't clear input immediately if the user might want to enter another code
+         // vaultCodeInput.value = '';
       }
   });
 
