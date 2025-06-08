@@ -88,6 +88,7 @@ export function renderCharacters() {
    const vaultPlaceholder = characterListVault.querySelector('.placeholder-text');
    if (vaultCharactersRendered) {
        if (vaultPlaceholder) vaultPlaceholder.style.display = 'none';
+       // If placeholder doesn't exist but characters are rendered, do nothing.
    } else {
        // If no vault characters are unlocked and rendered, add the placeholder if it's not there
        if (!vaultPlaceholder) {
@@ -152,8 +153,9 @@ export function renderCharacters() {
                          vaultPlaceholderText.style.display = 'none'; // Hide placeholder while searching
                      } else {
                          // If search term is empty, show placeholder only if no characters were rendered in the first place
+                         // Check if vaultCharactersRendered is true
                          if (!vaultCharactersRendered) {
-                            vaultPlaceholderText.style.display = '';
+                            vaultPlaceholderText.style.display = ''; // Show if no vault characters were initially rendered
                          } else {
                              vaultPlaceholderText.style.display = 'none'; // Hide if characters *were* rendered
                          }

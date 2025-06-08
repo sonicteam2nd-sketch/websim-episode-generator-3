@@ -62,12 +62,20 @@ document.addEventListener('DOMContentLoaded', () => {
               body.classList.remove('red-mode');
               vaultMessageDiv.textContent = 'Changed background back!';
               break;
-          case 'landwoman': // New vault code case
-              const unlocked = unlockVaultCharacter('character100'); // Unlock Landwoman (ID: character100)
-              if (unlocked) {
+          case 'landwoman': // Vault code for Landwoman
+              const unlockedLandwoman = unlockVaultCharacter('character100'); // Unlock Landwoman (ID: character100)
+              if (unlockedLandwoman) {
                  vaultMessageDiv.textContent = 'Vault character "Landwoman" unlocked!';
               } else {
                  vaultMessageDiv.textContent = 'Vault character "Landwoman" was already unlocked.';
+              }
+              break;
+          case 'crashout': // New vault code case for Crashout
+              const unlockedCrashout = unlockVaultCharacter('character101'); // Unlock Crashout (ID: character101)
+              if (unlockedCrashout) {
+                  vaultMessageDiv.textContent = 'Vault character "Crashout" unlocked!';
+              } else {
+                  vaultMessageDiv.textContent = 'Vault character "Crashout" was already unlocked.';
               }
               break;
           default:
@@ -75,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }
