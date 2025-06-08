@@ -47,6 +47,12 @@ const characters = [
     description: "a snarky, arrogant, mischievous, egotistical, and foul-mouthed bostonian who is incredibly narcissistic and vain in himself as the fastest person in town, which leads to him having a very big ego. He loves to taunt and mock his enemies and even insult them in the most offensive and vile ways, making him look more like a bully.",
     section: "vault",
   },
+  {
+    id: "character108",
+    name: "The Intrusive Thoughts",
+    description: "An invisible character who is very manipulative and can randomly go into someones mind and turn them EXTREMELY violent by giving them bad thoughts. (it/its)",
+    section: "vault",
+  },
 ];
 
 export default characters;
