@@ -11,9 +11,62 @@ document.addEventListener('DOMContentLoaded', () => {
   const outputDiv = document.getElementById('output');
   const lengthSlider = document.getElementById('length-slider');
 
+  // Vault elements
+  const vaultButton = document.getElementById('vault-button');
+  const vaultOverlay = document.getElementById('vault-overlay');
+  const closeVaultButton = document.getElementById('close-vault');
+  const vaultCodeInput = document.getElementById('vault-code-input');
+  const vaultSubmitButton = document.getElementById('vault-submit');
+  const vaultMessageDiv = document.getElementById('vault-message');
+
   renderCharacters([...mainCharacters, ...otherCharacters, ...katsCharacters]);
   setupDarkMode();
   setupInstructions();
+
+  // Vault functionality
+  vaultButton.addEventListener('click', () => {
+      vaultOverlay.style.display = 'flex';
+      vaultMessageDiv.textContent = ''; // Clear previous messages
+  });
+
+  closeVaultButton.addEventListener('click', () => {
+      vaultOverlay.style.display = 'none';
+      vaultCodeInput.value = ''; // Clear input on close
+  });
+
+  vaultOverlay.addEventListener('click', (event) => {
+      if (event.target === vaultOverlay) {
+          vaultOverlay.style.display = 'none';
+          vaultCodeInput.value = ''; // Clear input on close
+      }
+  });
+
+  vaultSubmitButton.addEventListener('click', () => {
+      const code = vaultCodeInput.value.trim().toLowerCase();
+      const body = document.body;
+      vaultMessageDiv.textContent = ''; // Clear previous message
+
+      switch (code) {
+          case 'redtime':
+              body.classList.add('red-mode');
+              vaultMessageDiv.textContent = 'Applied "Red Time"!';
+              break;
+          case 'changeitback':
+              body.classList.remove('red-mode');
+              vaultMessageDiv.textContent = 'Changed background back!';
+              break;
+          default:
+              vaultMessageDiv.textContent = 'Invalid code.';
+              break;
+      }
+      // Optionally close the vault after successful entry
+      if (code === 'redtime' || code === 'changeitback') {
+          setTimeout(() => {
+              vaultOverlay.style.display = 'none';
+              vaultCodeInput.value = ''; // Clear input after successful code
+          }, 1000); // Close after 1 second
+      }
+  });
 
 
   generateButton.addEventListener('click', async () => {
