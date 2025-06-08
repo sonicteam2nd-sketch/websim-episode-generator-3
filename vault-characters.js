@@ -29,6 +29,12 @@ const characters = [
     description: "A magician who likes to show off his magic tricks to people. He is related to Noe in some way. (he/him)",
     section: "vault",
   },
+  {
+    id: "character105",
+    name: "Engineer",
+    description: "A soft-spoken, aimable texan with an interest in all mechanical things. He specializes in constructing and maintaining machines that provide support to others (for example, the Sentry Gun, Dispenser, and Teleporters).",
+    section: "vault",
+  },
 ];
 
 export default characters;

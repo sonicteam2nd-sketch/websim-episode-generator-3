@@ -102,12 +102,20 @@ document.addEventListener('DOMContentLoaded', () => {
                   vaultMessageDiv.textContent = 'Vault character "Quie" was already unlocked.';
               }
               break;
+          case 'meettheengineer': // New vault code case for Engineer
+              const unlockedEngineer = unlockVaultCharacter('character105'); // Unlock Engineer (ID: character105)
+              if (unlockedEngineer) {
+                  vaultMessageDiv.textContent = 'Vault character "Engineer" unlocked!';
+              } else {
+                  vaultMessageDiv.textContent = 'Vault character "Engineer" was already unlocked.';
+              }
+              break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }
