@@ -1,7 +1,7 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
-import { renderCharacters, getSelectedCharactersWithDescriptions } from './characterHandler.js';
+import { renderCharacters, getSelectedCharactersWithDescriptions, allCharacters } from './characterHandler.js';
 import { setupDarkMode } from './darkMode.js';
 import { setupInstructions } from './instructions.js';
 
@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const vaultSubmitButton = document.getElementById('vault-submit');
   const vaultMessageDiv = document.getElementById('vault-message');
 
+  // Initial render of *all* current characters (main, other, KATS)
   renderCharacters([...mainCharacters, ...otherCharacters, ...katsCharacters]);
   setupDarkMode();
   setupInstructions();
@@ -49,6 +50,10 @@ document.addEventListener('DOMContentLoaded', () => {
       switch (code) {
           case 'redtime':
               body.classList.add('red-mode');
+              // Keep existing dark-mode class if present
+              if (body.classList.contains('dark-mode')) {
+                  body.classList.add('dark-mode');
+              }
               vaultMessageDiv.textContent = 'Applied "Red Time"!';
               break;
           case 'changeitback':
@@ -103,15 +108,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Reconstruct relationships string based *only* on selected characters
     let selectedCharacterRelationships = "";
-    const allCharacterMap = new Map([...mainCharacters, ...otherCharacters, ...katsCharacters].map(char => [char.name, char.description]));
+    // Use the imported allCharacters array for the map
+    const allCharacterMap = new Map(allCharacters.map(char => [char.name, char.description]));
     const selectedCharacterNamesSet = new Set(checkedCharacters);
 
     for (const char1Name of checkedCharacters) {
         const description = allCharacterMap.get(char1Name);
-        // Check against *all* known character names, but only add relationship if the mentioned character is *also* selected
-        for (const char2Name of allCharacterMap.keys()) {
-             if (char1Name !== char2Name && description.includes(char2Name) && selectedCharacterNamesSet.has(char2Name)) {
-                selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
+        if (description) { // Ensure description exists
+             // Check against *all* known character names, but only add relationship if the mentioned character is *also* selected
+            for (const char2Name of allCharacterMap.keys()) {
+                 if (char1Name !== char2Name && description.includes(char2Name) && selectedCharacterNamesSet.has(char2Name)) {
+                    selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
+                }
             }
         }
     }

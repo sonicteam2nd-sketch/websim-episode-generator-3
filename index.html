@@ -317,7 +317,8 @@
     }
 
     .character-section.collapsed .character-list,
-    .character-section.collapsed .search-bar { /* Hide search bar as well */
+    .character-section.collapsed .search-bar,
+    .character-section.collapsed .placeholder-text { /* Hide search bar and placeholder text as well */
       display: none;
     }
 
@@ -361,6 +362,19 @@
     body.dark-mode .character-description {
       color: #bbb;
     }
+
+     .placeholder-text {
+      text-align: center;
+      font-size: 1.1em;
+      color: #888;
+      margin-top: 15px;
+      transition: color 0.3s ease;
+    }
+
+    body.dark-mode .placeholder-text {
+      color: #999;
+    }
+
 
     #linktext {
       color: white;
@@ -549,6 +563,14 @@
      <input type="text" class="search-bar" placeholder="Search characters...">
     <div class="character-list" id="character-list-kats">
     </div>
+  </div>
+  <!-- New Vault Characters Section -->
+   <div class="character-section" id="characters-vault">
+      <h2>Vault Characters</h2>
+      <input type="text" class="search-bar" placeholder="Search characters...">
+      <div class="character-list" id="character-list-vault">
+        <p class="placeholder-text">Coming Soon!</p>
+      </div>
   </div>
   <div id="output"></div>
 
