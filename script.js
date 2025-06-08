@@ -78,12 +78,20 @@ document.addEventListener('DOMContentLoaded', () => {
                   vaultMessageDiv.textContent = 'Vault character "Crashout" was already unlocked.';
               }
               break;
+          case 'riseandshine': // New vault code case for Gordon Freeman
+              const unlockedGordon = unlockVaultCharacter('character102'); // Unlock Gordon Freeman (ID: character102)
+              if (unlockedGordon) {
+                   vaultMessageDiv.textContent = 'Vault character "Gordon Freeman" unlocked!';
+              } else {
+                   vaultMessageDiv.textContent = 'Vault character "Gordon Freeman" was already unlocked.';
+              }
+              break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }

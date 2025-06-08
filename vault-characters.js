@@ -11,6 +11,12 @@ const characters = [
     description: "A VERY CRAZY catlike character who has a cymbal on their head. He likes to make LOUD cymbal crash sounds with his cymbal for no reason at all, which ends up scaring people half to death. (he/him)",
     section: "vault",
   },
+  {
+    id: "character102",
+    name: "Gordon Freeman",
+    description: "A completely mute character who almost always bhops. He likes to annoy the daylights out of people by doing things like hitting them with a crowbar (which isn't lethal btw), blocking their path, standing on their heads (which he can somehow do), or destroying their machines. He also taunts people by teabagging. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
