@@ -93,9 +93,12 @@ export function renderCharacters() {
        if (!vaultPlaceholder) {
            const placeholderElement = document.createElement('p');
            placeholderElement.classList.add('placeholder-text');
-           placeholderElement.textContent = 'Coming Soon!';
+           // Updated placeholder text
+           placeholderElement.textContent = 'When you type in certain Vault Codes, you will get new characters to use in your script!';
            characterListVault.appendChild(placeholderElement);
        } else {
+            // Updated placeholder text if element already exists
+            vaultPlaceholder.textContent = 'When you type in certain Vault Codes, you will get new characters to use in your script!';
             vaultPlaceholder.style.display = ''; // Ensure placeholder is visible if no vault characters rendered
        }
    }
