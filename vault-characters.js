@@ -59,6 +59,12 @@ const characters = [
     description: "An australian who usually spends his time outdoors. He is very wise, quiet, calm, and focused. He also has a high level of patience. (he/him)",
     section: "vault",
   },
+  {
+    id: "character110",
+    name: "Spy",
+    description: "A french man who is enigmatic, stern, cold-hearted, calculating, and really cunning. He is also very decisive, having a disguise kit that can let him pretend to be anyone. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
