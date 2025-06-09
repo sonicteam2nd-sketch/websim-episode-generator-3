@@ -53,6 +53,12 @@ const characters = [
     description: "An invisible character who is very manipulative and can randomly go into someones mind and turn them EXTREMELY violent by giving them bad thoughts. (it/its)",
     section: "vault",
   },
+  {
+    id: "character109",
+    name: "Sniper",
+    description: "An australian who usually spends his time outdoors. He is very wise, quiet, calm, and focused. He also has a high level of patience. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
