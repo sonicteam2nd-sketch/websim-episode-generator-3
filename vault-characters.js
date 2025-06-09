@@ -65,6 +65,12 @@ const characters = [
     description: "A french man who is enigmatic, stern, cold-hearted, calculating, and really cunning. He is also very decisive, having a disguise kit that can let him pretend to be anyone. (he/him)",
     section: "vault",
   },
+  {
+    id: "character111",
+    name: "Pyro",
+    description: "A mysterious pyromaniac that wears a gas mask, which muffles his voice and makes his words impossible to distinguish. He is very schizophrenic, as he always imagines that he is in a happy utopia, when in reality he is burning everything around him to a crisp. This man is feared by many, MANY people. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;

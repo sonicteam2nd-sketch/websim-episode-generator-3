@@ -150,12 +150,20 @@ document.addEventListener('DOMContentLoaded', () => {
                    vaultMessageDiv.textContent = 'Vault character "Spy" was already unlocked.';
                }
                break;
+          case 'meetthepyro': // New vault code case for Pyro
+               const unlockedPyro = unlockVaultCharacter('character111'); // Unlock Pyro (ID: character111)
+               if (unlockedPyro) {
+                   vaultMessageDiv.textContent = 'Vault character "Pyro" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Pyro" was already unlocked.';
+               }
+               break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }
