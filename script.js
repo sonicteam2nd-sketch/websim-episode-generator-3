@@ -174,12 +174,20 @@ document.addEventListener('DOMContentLoaded', () => {
                    vaultMessageDiv.textContent = 'Vault character "Sans" was already unlocked.';
                }
                break;
+          case 'yummy': // New vault code case for Delicious Pie
+               const unlockedPie = unlockVaultCharacter('character114'); // Unlock Delicious Pie (ID: character114)
+               if (unlockedPie) {
+                   vaultMessageDiv.textContent = 'Vault character "Delicious Pie" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Delicious Pie" was already unlocked.';
+               }
+               break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }

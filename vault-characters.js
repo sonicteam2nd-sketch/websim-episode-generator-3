@@ -83,6 +83,12 @@ const characters = [
     description: "A laid-back skeleton who enjoys telling bad puns. He is usually lazy but can become incredibly powerful and serious when necessary. He often speaks in a low, calm voice and wears a blue jacket. (he/him)",
     section: "vault",
   },
+  {
+    id: "character114",
+    name: "Delicious Pie",
+    description: "A blueberry pie with an incredibly enticing aroma that causes anyone nearby to cartoonishly float towards it. (it/its)",
+    section: "vault",
+  },
 ];
 
 export default characters;
