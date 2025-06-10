@@ -71,10 +71,16 @@ const characters = [
     description: "A mysterious pyromaniac that wears a gas mask, which muffles his voice and makes his words impossible to distinguish. He is very schizophrenic, as he always imagines that he is in a happy utopia, when in reality he is burning everything around him to a crisp. This man is feared by many, MANY people. (he/him)",
     section: "vault",
   },
-  { // Add the new character here
+  {
     id: "character112",
     name: "Demoman",
     description: "A scottish man with a drinking problem who is a drunk, sluggish, foul-mouthed brute who enjoys insulting others, although he is rather polite when relatively sober.",
+    section: "vault",
+  },
+  {
+    id: "character113",
+    name: "Sans",
+    description: "A laid-back skeleton who enjoys telling bad puns. He is usually lazy but can become incredibly powerful and serious when necessary. He often speaks in a low, calm voice and wears a blue jacket. (he/him)",
     section: "vault",
   },
 ];
