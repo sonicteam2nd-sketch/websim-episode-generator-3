@@ -84,110 +84,118 @@ document.addEventListener('DOMContentLoaded', () => {
                    vaultMessageDiv.textContent = 'Vault character "Gordon Freeman" unlocked!';
               } else {
                    vaultMessageDiv.textContent = 'Vault character "Gordon Freeman" was already unlocked.';
-              }
-              break;
-          case 'supermarvinlogan': // New vault code case for Brooklyn Guy
-              const unlockedBrooklynGuy = unlockVaultCharacter('character103'); // Unlock Brooklyn Guy (ID: character103)
-              if (unlockedBrooklynGuy) {
-                  vaultMessageDiv.textContent = 'Vault character "Brooklyn Guy" unlocked!';
-              } else {
-                  vaultMessageDiv.textContent = 'Vault character "Brooklyn Guy" was already unlocked.';
-              }
-              break;
-          case 'questionmark': // New vault code case for Quie
-              const unlockedQuie = unlockVaultCharacter('character104'); // Unlock Quie (ID: character104)
-              if (unlockedQuie) {
-                  vaultMessageDiv.textContent = 'Vault character "Quie" unlocked!';
-              } else {
-                  vaultMessageDiv.textContent = 'Vault character "Quie" was already unlocked.';
-              }
-              break;
-          case 'meettheengineer': // New vault code case for Engineer
-              const unlockedEngineer = unlockVaultCharacter('character105'); // Unlock Engineer (ID: character105)
-              if (unlockedEngineer) {
-                  vaultMessageDiv.textContent = 'Vault character "Engineer" unlocked!';
-              } else {
-                  vaultMessageDiv.textContent = 'Vault character "Engineer" was already unlocked.';
-              }
-              break;
-          case 'meetthesoldier': // New vault code case for Soldier
-              const unlockedSoldier = unlockVaultCharacter('character106'); // Unlock Soldier (ID: character106)
-              if (unlockedSoldier) {
-                  vaultMessageDiv.textContent = 'Vault character "Soldier" unlocked!';
-              } else {
-                  vaultMessageDiv.textContent = 'Vault character "Soldier" was already unlocked.';
-              }
-              break;
-          case 'meetthescout': // New vault code case for Scout
-               const unlockedScout = unlockVaultCharacter('character107'); // Unlock Scout (ID: character107)
-               if (unlockedScout) {
-                   vaultMessageDiv.textContent = 'Vault character "Scout" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Scout" was already unlocked.';
                }
                break;
-          case 'thinker': // New vault code case for The Intrusive Thoughts
-                const unlockedIntrusiveThoughts = unlockVaultCharacter('character108'); // Unlock The Intrusive Thoughts (ID: character108)
-                if (unlockedIntrusiveThoughts) {
-                    vaultMessageDiv.textContent = 'Vault character "The Intrusive Thoughts" unlocked!';
+           case 'supermarvinlogan': // New vault code case for Brooklyn Guy
+               const unlockedBrooklynGuy = unlockVaultCharacter('character103'); // Unlock Brooklyn Guy (ID: character103)
+               if (unlockedBrooklynGuy) {
+                   vaultMessageDiv.textContent = 'Vault character "Brooklyn Guy" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Brooklyn Guy" was already unlocked.';
+               }
+               break;
+           case 'questionmark': // New vault code case for Quie
+               const unlockedQuie = unlockVaultCharacter('character104'); // Unlock Quie (ID: character104)
+               if (unlockedQuie) {
+                   vaultMessageDiv.textContent = 'Vault character "Quie" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Quie" was already unlocked.';
+               }
+               break;
+           case 'meettheengineer': // New vault code case for Engineer
+               const unlockedEngineer = unlockVaultCharacter('character105'); // Unlock Engineer (ID: character105)
+               if (unlockedEngineer) {
+                   vaultMessageDiv.textContent = 'Vault character "Engineer" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Engineer" was already unlocked.';
+               }
+               break;
+           case 'meetthesoldier': // New vault code case for Soldier
+               const unlockedSoldier = unlockVaultCharacter('character106'); // Unlock Soldier (ID: character106)
+               if (unlockedSoldier) {
+                   vaultMessageDiv.textContent = 'Vault character "Soldier" unlocked!';
+               } else {
+                   vaultMessageDiv.textContent = 'Vault character "Soldier" was already unlocked.';
+               }
+               break;
+           case 'meetthescout': // New vault code case for Scout
+                const unlockedScout = unlockVaultCharacter('character107'); // Unlock Scout (ID: character107)
+                if (unlockedScout) {
+                    vaultMessageDiv.textContent = 'Vault character "Scout" unlocked!';
                 } else {
-                    vaultMessageDiv.textContent = 'Vault character "The Intrusive Thoughts" was already unlocked.';
+                    vaultMessageDiv.textContent = 'Vault character "Scout" was already unlocked.';
                 }
                 break;
-          case 'meetthesniper': // New vault code case for Sniper
-               const unlockedSniper = unlockVaultCharacter('character109'); // Unlock Sniper (ID: character109)
-               if (unlockedSniper) {
-                   vaultMessageDiv.textContent = 'Vault character "Sniper" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Sniper" was already unlocked.';
-               }
-               break;
-          case 'meetthespy': // New vault code case for Spy
-               const unlockedSpy = unlockVaultCharacter('character110'); // Unlock Spy (ID: character110)
-               if (unlockedSpy) {
-                   vaultMessageDiv.textContent = 'Vault character "Spy" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Spy" was already unlocked.';
-               }
-               break;
-          case 'meetthepyro': // New vault code case for Pyro
-               const unlockedPyro = unlockVaultCharacter('character111'); // Unlock Pyro (ID: character111)
-               if (unlockedPyro) {
-                   vaultMessageDiv.textContent = 'Vault character "Pyro" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Pyro" was already unlocked.';
-               }
-               break;
-          case 'meetthedemoman': // New vault code case for Demoman
-               const unlockedDemoman = unlockVaultCharacter('character112'); // Unlock Demoman (ID: character112)
-               if (unlockedDemoman) {
-                   vaultMessageDiv.textContent = 'Vault character "Demoman" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Demoman" was already unlocked.';
-               }
-               break;
-          case 'ketchup': // New vault code case for Sans
-               const unlockedSans = unlockVaultCharacter('character113'); // Unlock Sans (ID: character113)
-               if (unlockedSans) {
-                   vaultMessageDiv.textContent = 'Vault character "Sans" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Sans" was already unlocked.';
-               }
-               break;
-          case 'yummy': // New vault code case for Delicious Pie
-               const unlockedPie = unlockVaultCharacter('character114'); // Unlock Delicious Pie (ID: character114)
-               if (unlockedPie) {
-                   vaultMessageDiv.textContent = 'Vault character "Delicious Pie" unlocked!';
-               } else {
-                   vaultMessageDiv.textContent = 'Vault character "Delicious Pie" was already unlocked.';
-               }
-               break;
+           case 'thinker': // New vault code case for The Intrusive Thoughts
+                 const unlockedIntrusiveThoughts = unlockVaultCharacter('character108'); // Unlock The Intrusive Thoughts (ID: character108)
+                 if (unlockedIntrusiveThoughts) {
+                     vaultMessageDiv.textContent = 'Vault character "The Intrusive Thoughts" unlocked!';
+                 } else {
+                     vaultMessageDiv.textContent = 'Vault character "The Intrusive Thoughts" was already unlocked.';
+                 }
+                 break;
+           case 'meetthesniper': // New vault code case for Sniper
+                const unlockedSniper = unlockVaultCharacter('character109'); // Unlock Sniper (ID: character109)
+                if (unlockedSniper) {
+                    vaultMessageDiv.textContent = 'Vault character "Sniper" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Sniper" was already unlocked.';
+                }
+                break;
+           case 'meetthespy': // New vault code case for Spy
+                const unlockedSpy = unlockVaultCharacter('character110'); // Unlock Spy (ID: character110)
+                if (unlockedSpy) {
+                    vaultMessageDiv.textContent = 'Vault character "Spy" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Spy" was already unlocked.';
+                }
+                break;
+           case 'meetthepyro': // New vault code case for Pyro
+                const unlockedPyro = unlockVaultCharacter('character111'); // Unlock Pyro (ID: character111)
+                if (unlockedPyro) {
+                    vaultMessageDiv.textContent = 'Vault character "Pyro" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Pyro" was already unlocked.';
+                }
+                break;
+           case 'meetthedemoman': // New vault code case for Demoman
+                const unlockedDemoman = unlockVaultCharacter('character112'); // Unlock Demoman (ID: character112)
+                if (unlockedDemoman) {
+                    vaultMessageDiv.textContent = 'Vault character "Demoman" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Demoman" was already unlocked.';
+                }
+                break;
+           case 'ketchup': // New vault code case for Sans
+                const unlockedSans = unlockVaultCharacter('character113'); // Unlock Sans (ID: character113)
+                if (unlockedSans) {
+                    vaultMessageDiv.textContent = 'Vault character "Sans" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Sans" was already unlocked.';
+                }
+                break;
+           case 'yummy': // New vault code case for Delicious Pie
+                const unlockedPie = unlockVaultCharacter('character114'); // Unlock Delicious Pie (ID: character114)
+                if (unlockedPie) {
+                    vaultMessageDiv.textContent = 'Vault character "Delicious Pie" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Delicious Pie" was already unlocked.';
+                }
+                break;
+           case 'noregrets': // New vault code case for Postal Dude
+                const unlockedPostalDude = unlockVaultCharacter('character115'); // Unlock Postal Dude (ID: character115)
+                if (unlockedPostalDude) {
+                    vaultMessageDiv.textContent = 'Vault character "Postal Dude" unlocked!';
+                } else {
+                    vaultMessageDiv.textContent = 'Vault character "Postal Dude" was already unlocked.';
+                }
+                break;
           default:
               vaultMessageDiv.textContent = 'Invalid code.';
               break;
       }
       // Optionally clear input after successful entry (or specific entries)
-      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy') {
+      if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy' || code === 'noregrets') {
          // Don't clear input immediately if the user might want to enter another code
          // vaultCodeInput.value = '';
       }

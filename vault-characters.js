@@ -89,6 +89,12 @@ const characters = [
     description: "A blueberry pie with an incredibly enticing aroma that causes anyone nearby to cartoonishly float towards it. (it/its)",
     section: "vault",
   },
+  {
+    id: "character115",
+    name: "Postal Dude",
+    description: "A trench coat-wearing, perpetually grumpy, and often violent individual. He doesn't say much, preferring to let his actions do the talking, though he can sometimes mutter cynical or sarcastic remarks. He carries various improbable items in his coat. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
