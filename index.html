@@ -106,7 +106,8 @@
 
     #help-button,
     #dark-mode-toggle,
-    #vault-button { /* Added vault button */
+    #vault-button,
+    #modifiers-button { /* Added modifiers button */
       position: absolute;
       top: 20px;
       width: 40px;
@@ -139,28 +140,37 @@
         font-size: 20px;
     }
 
+    #modifiers-button { /* Position modifiers button */
+        right: 170px;
+        font-size: 20px;
+    }
+
 
     body.dark-mode #help-button,
     body.dark-mode #dark-mode-toggle,
-    body.dark-mode #vault-button { /* Added vault button */
+    body.dark-mode #vault-button,
+    body.dark-mode #modifiers-button { /* Added modifiers button */
       background-color: #007bff;
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     #help-button:hover,
     #dark-mode-toggle:hover,
-    #vault-button:hover { /* Added vault button */
+    #vault-button:hover,
+    #modifiers-button:hover { /* Added modifiers button */
       background-color: #367c39;
     }
 
     body.dark-mode #help-button:hover,
     body.dark-mode #dark-mode-toggle:hover,
-    body.dark-mode #vault-button:hover { /* Added vault button */
+    body.dark-mode #vault-button:hover,
+    body.dark-mode #modifiers-button:hover { /* Added modifiers button */
       background-color: #0056b3;
     }
 
     #instructions-overlay,
-    #vault-overlay { /* Added vault overlay */
+    #vault-overlay,
+    #modifiers-overlay { /* Added modifiers overlay */
       position: fixed;
       top: 0;
       left: 0;
@@ -175,7 +185,8 @@
     }
 
     #instructions-box,
-    #vault-box { /* Added vault box */
+    #vault-box,
+    #modifiers-box { /* Added modifiers box */
       background-color: #fff;
       padding: 20px;
       border-radius: 10px;
@@ -189,20 +200,23 @@
     }
 
     body.dark-mode #instructions-box,
-    body.dark-mode #vault-box { /* Added vault box */
+    body.dark-mode #vault-box,
+    body.dark-mode #modifiers-box { /* Added modifiers box */
       background-color: #222;
       color: #eee;
       box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
     }
 
     #instructions-box h2,
-    #vault-box h2 { /* Added vault box */
+    #vault-box h2,
+    #modifiers-box h2 { /* Added modifiers box */
       margin-top: 0;
       color: #4CAF50;
     }
 
     body.dark-mode #instructions-box h2,
-    body.dark-mode #vault-box h2 { /* Added vault box */
+    body.dark-mode #vault-box h2,
+    body.dark-mode #modifiers-box h2 { /* Added modifiers box */
       color: #007bff;
     }
 
@@ -221,7 +235,8 @@
     }
 
     #close-instructions,
-    #close-vault { /* Added vault close button */
+    #close-vault,
+    #close-modifiers { /* Added modifiers close button */
       position: absolute;
       top: 10px;
       right: 10px;
@@ -233,7 +248,8 @@
     }
 
      body.dark-mode #close-instructions,
-     body.dark-mode #close-vault { /* Added vault close button */
+     body.dark-mode #close-vault,
+     body.dark-mode #close-modifiers { /* Added modifiers close button */
        color: #bbb;
     }
 
@@ -261,6 +277,23 @@
         padding: 10px;
         font-size: 16px;
         margin-bottom: 10px; /* Space below button */
+    }
+
+    #modifiers-list { /* Style for the modifiers list */
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .modifier-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .modifier-item label {
+      margin-left: 8px;
+      font-weight: bold;
     }
 
 
@@ -509,6 +542,7 @@
 </head>
 <body>
   <h1>Sprunki Episode Generator</h1>
+  <div id="modifiers-button">🛠️</div>
   <div id="vault-button">🔑</div> <!-- Vault button -->
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
@@ -540,6 +574,37 @@
           <button id="vault-submit">Submit Code</button>
           <div id="vault-message"></div> <!-- For displaying messages -->
       </div>
+  </div>
+
+  <!-- Modifiers Overlay -->
+  <div id="modifiers-overlay">
+    <div id="modifiers-box">
+      <button id="close-modifiers">&times;</button>
+      <h2>Modifiers</h2>
+      <p>Toggle different effects to change the script:</p>
+      <div id="modifiers-list">
+        <div class="modifier-item">
+          <input type="checkbox" id="modifier-gorefest" name="modifier" value="Gorefest">
+          <label for="modifier-gorefest">Gorefest</label>
+        </div>
+        <div class="modifier-item">
+          <input type="checkbox" id="modifier-twist" name="modifier" value="Twist Ending">
+          <label for="modifier-twist">Twist Ending</label>
+        </div>
+        <div class="modifier-item">
+          <input type="checkbox" id="modifier-mutation" name="modifier" value="Mutation">
+          <label for="modifier-mutation">Mutation</label>
+        </div>
+        <div class="modifier-item">
+          <input type="checkbox" id="modifier-profanity" name="modifier" value="Profanity">
+          <label for="modifier-profanity">Profanity</label>
+        </div>
+        <div class="modifier-item">
+          <input type="checkbox" id="modifier-bizarre" name="modifier" value="Bizarre">
+          <label for="modifier-bizarre">Bizarre</label>
+        </div>
+      </div>
+    </div>
   </div>
 
 
