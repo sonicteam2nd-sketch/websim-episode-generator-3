@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
          if (selectedModifiers.includes("Mutation")) {
              modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
         }
-         if (selectedModifiers.includes("Profanity")) {
-             modifierInstruction += " The 'Profanity' modifier means characters should use profanity or strong language where appropriate.";
+         if (selectedModifiers.includes("Swearing")) {
+             modifierInstruction += " The 'Swearing' modifier means characters should use profanity or strong language where appropriate.";
         }
          if (selectedModifiers.includes("Bizarre")) {
              modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
