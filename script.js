@@ -81,6 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
             "GGGreg", // Realistic figure that just stares
             "Grassbrick", // Made of bricks, can't move
             "Delicious Pie", // Object
+             "Imperfect Clone", // Always hangs, doesn't interact much
+             "Subject 101" // Suffering husk, likely not capable of transformation/infection
         ]);
 
         // Filter out characters immune to Were-trouble from the selected list
@@ -131,7 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
              modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
         }
          if (selectedModifiers.includes("Swearing")) {
-             modifierInstruction += " The 'Swearing' modifier means characters should use profanity or strong language where appropriate.";
+             // Updated instruction for more frequent swearing
+             modifierInstruction += " The 'Swearing' modifier means characters should use profanity or strong language where appropriate, and this should be done more frequently than usual.";
         }
          if (selectedModifiers.includes("Bizarre")) {
              modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
