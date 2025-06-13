@@ -308,7 +308,6 @@ body.dark-mode .modifier-description {
     color: #bbb;
 }
 
-
 #output {
   width: 80%;
   margin-top: 30px;
@@ -413,7 +412,7 @@ body.dark-mode .character-description {
   color: #bbb;
 }
 
- .placeholder-text {
+.placeholder-text {
   text-align: center;
   font-size: 1.1em;
   color: #888;
@@ -424,7 +423,6 @@ body.dark-mode .character-description {
 body.dark-mode .placeholder-text {
   color: #999;
 }
-
 
 #linktext {
   color: white;
