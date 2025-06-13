@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
          if (selectedModifiers.includes("Swearing")) {
              // Updated instruction for more frequent swearing
-             modifierInstruction += " The 'Swearing' modifier means characters should use profanity or strong language where appropriate, and this should be done more frequently than usual.";
+             modifierInstruction += " The 'Swearing' modifier is active. Characters are strongly encouraged to use profanity and strong language throughout the script when this modifier is active. Integrate swearing naturally into their dialogue and reactions.";
         }
          if (selectedModifiers.includes("Bizarre")) {
              modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
