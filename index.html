@@ -4,524 +4,7 @@
   <title>Sprunki Episode Generator</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, #FF7F50, #FFA07A);
-      color: #fff;
-      position: relative;
-      /* Needed for positioning the help, tophat, and vault buttons */
-      min-height: 100vh;
-      /* Ensure body takes at least viewport height */
-      padding-bottom: 20px;
-      /* Add padding to make space below content */
-      transition: background-color 0.3s ease, color 0.3s ease, background 0.3s ease; /* Added background transition */
-    }
-
-    /* Dark Mode Styles */
-    body.dark-mode {
-      background: radial-gradient(circle at center, #333, #1a1a1a);
-      color: #eee;
-    }
-
-    /* Red Mode Styles (Light Mode) */
-    body.red-mode:not(.dark-mode) {
-      background: radial-gradient(circle at center, #F44336, #D32F2F); /* Stronger reddish gradient */
-    }
-
-    /* Red Mode Styles (Dark Mode) */
-    body.dark-mode.red-mode {
-        background: radial-gradient(circle at center, #8B0000, #440000); /* Darker reddish gradient for dark mode */
-    }
-
-    h1 {
-      color: #fff;
-      text-shadow: 2px 2px 4px #000000;
-      margin-bottom: 20px;
-    }
-
-    body.dark-mode h1,
-    body.dark-mode #linktext {
-      color: #eee;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    }
-
-    textarea {
-      width: 80%;
-      height: 150px;
-      margin-bottom: 10px;
-      padding: 10px;
-      border: 2px solid #4CAF50;
-      border-radius: 8px;
-      font-size: 16px;
-      background-color: #f8f8f8;
-      color: #333;
-      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode textarea {
-      background-color: #444;
-      color: #eee;
-      border-color: #666;
-    }
-
-    textarea:focus {
-      border-color: #007bff;
-      outline: none;
-    }
-
-    body.dark-mode textarea:focus {
-       border-color: #0099ff;
-    }
-
-    button {
-      padding: 12px 24px;
-      font-size: 18px;
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
-      transition: background-color 0.3s ease, transform 0.3s ease;
-    }
-
-    body.dark-mode button {
-      background-color: #007bff;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    button:hover {
-      background-color: #367c39;
-      transform: translateY(-2px);
-    }
-
-    body.dark-mode button:hover {
-      background-color: #0056b3;
-    }
-
-    #help-button,
-    #dark-mode-toggle,
-    #vault-button,
-    #modifiers-button { /* Added modifiers button */
-      position: absolute;
-      top: 20px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: #4CAF50;
-      color: white;
-      font-size: 24px;
-      font-weight: bold;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      z-index: 10;
-      transition: background-color 0.3s ease;
-    }
-
-    #help-button {
-        right: 20px;
-    }
-
-    #dark-mode-toggle {
-        right: 70px; /* Position next to help button */
-        font-size: 20px; /* Adjust font size for icon */
-    }
-
-    #vault-button { /* Position vault button */
-        right: 120px;
-        font-size: 20px;
-    }
-
-    #modifiers-button { /* Position modifiers button */
-        right: 170px;
-        font-size: 20px;
-    }
-
-
-    body.dark-mode #help-button,
-    body.dark-mode #dark-mode-toggle,
-    body.dark-mode #vault-button,
-    body.dark-mode #modifiers-button { /* Added modifiers button */
-      background-color: #007bff;
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
-    }
-
-    #help-button:hover,
-    #dark-mode-toggle:hover,
-    #vault-button:hover,
-    #modifiers-button:hover { /* Added modifiers button */
-      background-color: #367c39;
-    }
-
-    body.dark-mode #help-button:hover,
-    body.dark-mode #dark-mode-toggle:hover,
-    body.dark-mode #vault-button:hover,
-    body.dark-mode #modifiers-button:hover { /* Added modifiers button */
-      background-color: #0056b3;
-    }
-
-    #instructions-overlay,
-    #vault-overlay,
-    #modifiers-overlay { /* Added modifiers overlay */
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.7);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 20;
-      display: none;
-    }
-
-    #instructions-box,
-    #vault-box,
-    #modifiers-box { /* Added modifiers box */
-      background-color: #fff;
-      padding: 20px;
-      border-radius: 10px;
-      max-width: 90%;
-      max-height: 90%;
-      overflow-y: auto;
-      color: #333;
-      position: relative;
-      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode #instructions-box,
-    body.dark-mode #vault-box,
-    body.dark-mode #modifiers-box { /* Added modifiers box */
-      background-color: #222;
-      color: #eee;
-      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
-    }
-
-    #instructions-box h2,
-    #vault-box h2,
-    #modifiers-box h2 { /* Added modifiers box */
-      margin-top: 0;
-      color: #4CAF50;
-    }
-
-    body.dark-mode #instructions-box h2,
-    body.dark-mode #vault-box h2,
-    body.dark-mode #modifiers-box h2 { /* Added modifiers box */
-      color: #007bff;
-    }
-
-    #instructions-box p {
-      margin-bottom: 15px;
-      line-height: 1.5;
-    }
-
-    #instructions-box ul {
-      margin-bottom: 15px;
-      padding-left: 20px;
-    }
-
-    #instructions-box li {
-      margin-bottom: 8px;
-    }
-
-    #close-instructions,
-    #close-vault,
-    #close-modifiers { /* Added modifiers close button */
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: none;
-      border: none;
-      font-size: 24px;
-      cursor: pointer;
-      color: #aaa;
-    }
-
-     body.dark-mode #close-instructions,
-     body.dark-mode #close-vault,
-     body.dark-mode #close-modifiers { /* Added modifiers close button */
-       color: #bbb;
-    }
-
-    #vault-code-input { /* Style for vault input */
-        width: calc(100% - 24px); /* Adjust for padding and border */
-        padding: 10px;
-        margin-bottom: 15px;
-        border: 2px solid #ccc;
-        border-radius: 4px;
-        font-size: 16px;
-        box-sizing: border-box;
-         background-color: #f8f8f8;
-        color: #333;
-        transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode #vault-code-input {
-        background-color: #444;
-        color: #eee;
-        border-color: #666;
-    }
-
-     #vault-submit { /* Style for vault button */
-        width: 100%;
-        padding: 10px;
-        font-size: 16px;
-        margin-bottom: 10px; /* Space below button */
-    }
-
-    #modifiers-list { /* Style for the modifiers list */
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .modifier-item {
-      display: flex;
-      align-items: center;
-    }
-
-    .modifier-item label {
-      margin-left: 8px;
-      font-weight: bold;
-    }
-
-
-    #output {
-      width: 80%;
-      margin-top: 30px;
-      padding: 25px;
-      border: 2px solid #4CAF50;
-      border-radius: 8px;
-      background-color: #fff;
-      white-space: pre-wrap;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
-      font-family: 'Arial', sans-serif;
-      color: #333;
-      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode #output {
-      background-color: #444;
-      color: #eee;
-      border-color: #666;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    .character-section {
-      width: 80%;
-      margin-top: 30px;
-      padding: 25px;
-      border: 2px solid #4CAF50;
-      border-radius: 8px;
-      background-color: #fff;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
-      color: #333;
-      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode .character-section {
-      background-color: #222;
-      color: #eee;
-      border-color: #666;
-      box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    .character-section h2 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .character-section h2:after {
-      content: '+';
-      font-size: 20px;
-      margin-left: 10px; /* Add space between text and icon */
-    }
-
-    .character-section.collapsed h2:after {
-      content: '-';
-    }
-
-    .character-section.collapsed .character-list,
-    .character-section.collapsed .search-bar,
-    .character-section.collapsed .placeholder-text { /* Hide search bar and placeholder text as well */
-      display: none;
-    }
-
-    .character-section .search-bar { /* Style the search bar */
-        width: calc(100% - 20px); /* Adjust width considering padding */
-        padding: 10px;
-        margin-bottom: 10px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        font-size: 14px;
-        box-sizing: border-box; /* Include padding and border in element's total width and height */
-        background-color: #f8f8f8;
-        color: #333;
-         transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode .character-section .search-bar {
-        background-color: #444;
-        color: #eee;
-        border-color: #555;
-    }
-
-    .character-row {
-      display: flex;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .character-row label {
-      margin-left: 8px;
-      font-weight: bold;
-    }
-
-    .character-description {
-      font-style: italic;
-      color: #666;
-      margin-left: 30px;
-      transition: color 0.3s ease;
-    }
-
-    body.dark-mode .character-description {
-      color: #bbb;
-    }
-
-     .placeholder-text {
-      text-align: center;
-      font-size: 1.1em;
-      color: #888;
-      margin-top: 15px;
-      transition: color 0.3s ease;
-    }
-
-    body.dark-mode .placeholder-text {
-      color: #999;
-    }
-
-
-    #linktext {
-      color: white;
-      font-weight: bold;
-      text-shadow: 2px 2px 4px #000000;
-      margin-bottom: 15px;
-      padding: 10px;
-      border: 2px solid #4CAF50;
-      border-radius: 8px;
-      background-color: rgba(255, 255, 255, 0.1);
-      box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
-      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body.dark-mode #linktext {
-        border-color: #666;
-        background-color: rgba(0, 0, 0, 0.2);
-         box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    input[type="checkbox"] {
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #4CAF50;
-      border-radius: 4px;
-      background-color: #fff;
-      cursor: pointer;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    body.dark-mode input[type="checkbox"] {
-      border-color: #007bff;
-      background-color: #333;
-    }
-
-    input[type="checkbox"]:checked {
-      background-color: #4CAF50;
-      border-color: #4CAF50;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
-      background-size: 70%;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    body.dark-mode input[type="checkbox"]:checked {
-      background-color: #007bff;
-      border-color: #007bff;
-       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E"); /* Same white checkmark */
-    }
-
-    #length-controls {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-      color: white;
-      font-weight: bold;
-      text-shadow: 1px 1px 2px #000000;
-      transition: color 0.3s ease, text-shadow 0.3s ease;
-    }
-
-    body.dark-mode #length-controls {
-      color: #eee;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    }
-
-    #length-slider {
-      width: 150px;
-      margin: 0 10px;
-      appearance: none;
-      height: 8px;
-      background: #ddd;
-      outline: none;
-      opacity: 0.7;
-      transition: opacity .2s, background 0.3s ease;
-      border-radius: 5px;
-    }
-
-    body.dark-mode #length-slider {
-      background: #555;
-    }
-
-    #length-slider::-webkit-slider-thumb {
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #4CAF50;
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
-
-    body.dark-mode #length-slider::-webkit-slider-thumb {
-      background: #007bff;
-    }
-
-    #length-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #4CAF50;
-      cursor: pointer;
-       transition: background 0.3s ease;
-    }
-
-    body.dark-mode #length-slider::-moz-range-thumb {
-       background: #007bff;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
@@ -535,6 +18,8 @@
       "./characterHandler.js": "/characterHandler.js",
       "./darkMode.js": "/darkMode.js",
       "./instructions.js": "/instructions.js",
+      "./vaultHandler.js": "/vaultHandler.js",
+      "./modifierHandler.js": "/modifierHandler.js",
       "./script.js": "/script.js"
     }
   }
@@ -547,6 +32,44 @@
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
 
+  <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
+
+  <div id="length-controls">
+    <span>Short</span>
+    <input type="range" id="length-slider" min="0" max="100" value="50">
+    <span>Long</span>
+  </div>
+
+  <button id="generate">Generate Episode Script</button>
+  <div class="character-section" id="characters">
+    <h2>Characters</h2>
+    <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list">
+    </div>
+  </div>
+  <div class="character-section" id="characters-from-other-mods">
+    <h2>Miscellaneous Characters</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list-other">
+    </div>
+  </div>
+  <div class="character-section" id="characters-kats">
+    <h2>KATS</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list-kats">
+    </div>
+  </div>
+  <!-- New Vault Characters Section -->
+   <div class="character-section" id="characters-vault">
+      <h2>Vault Characters</h2>
+      <input type="text" class="search-bar" placeholder="Search characters...">
+      <div class="character-list" id="character-list-vault">
+        <!-- Placeholder text is managed by characterHandler.js -->
+      </div>
+  </div>
+  <div id="output"></div>
+
+  <!-- Overlays are moved to the end of the body -->
   <div id="instructions-overlay">
     <div id="instructions-box">
       <button id="close-instructions">&times;</button>
@@ -606,44 +129,6 @@
       </div>
     </div>
   </div>
-
-
-  <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
-
-  <div id="length-controls">
-    <span>Short</span>
-    <input type="range" id="length-slider" min="0" max="100" value="50">
-    <span>Long</span>
-  </div>
-
-  <button id="generate">Generate Episode Script</button>
-  <div class="character-section" id="characters">
-    <h2>Characters</h2>
-    <input type="text" class="search-bar" placeholder="Search characters...">
-    <div class="character-list" id="character-list">
-    </div>
-  </div>
-  <div class="character-section" id="characters-from-other-mods">
-    <h2>Miscellaneous Characters</h2>
-     <input type="text" class="search-bar" placeholder="Search characters...">
-    <div class="character-list" id="character-list-other">
-    </div>
-  </div>
-  <div class="character-section" id="characters-kats">
-    <h2>KATS</h2>
-     <input type="text" class="search-bar" placeholder="Search characters...">
-    <div class="character-list" id="character-list-kats">
-    </div>
-  </div>
-  <!-- New Vault Characters Section -->
-   <div class="character-section" id="characters-vault">
-      <h2>Vault Characters</h2>
-      <input type="text" class="search-bar" placeholder="Search characters...">
-      <div class="character-list" id="character-list-vault">
-        <!-- Placeholder text is managed by characterHandler.js -->
-      </div>
-  </div>
-  <div id="output"></div>
 
   <script type="module" src="./script.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
