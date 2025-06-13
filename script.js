@@ -67,13 +67,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let werewolfCharacterName = null;
 
     if (hasWereTrouble) {
-        // Select a random character from the selected characters to be the werewolf
-        if (checkedCharacters.length > 0) {
-            const randomIndex = Math.floor(Math.random() * checkedCharacters.length);
-            werewolfCharacterName = checkedCharacters[randomIndex];
+        // Filter out characters immune to Were-trouble
+        const nonImmuneCharacters = checkedCharacters.filter(name => name !== "Mr. Sun" && name !== "Mr. Tree");
+
+        // Select a random character from the non-immune list
+        if (nonImmuneCharacters.length > 0) {
+            const randomIndex = Math.floor(Math.random() * nonImmuneCharacters.length);
+            werewolfCharacterName = nonImmuneCharacters[randomIndex];
         } else {
-             // This shouldn't happen if the length check below works, but good practice
-             outputDiv.textContent = 'The "Were-trouble" modifier requires at least one character to be selected.';
+             // If Were-trouble is selected but only immune characters are present
+             outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
              return; // Stop generation if requirement not met
         }
     }
