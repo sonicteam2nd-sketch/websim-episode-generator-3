@@ -71,6 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
          if (selectedModifiers.includes("Bizarre")) {
              modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
         }
+        if (selectedModifiers.includes("Helluva")) {
+            modifierInstruction += " The 'Helluva' modifier means characters may spontaneously break into song or musical numbers during the script.";
+        }
     }
 
     if (!prompt) {
