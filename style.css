@@ -100,7 +100,7 @@ body.dark-mode button:hover {
 #help-button,
 #dark-mode-toggle,
 #vault-button,
-#modifiers-button { 
+#modifiers-button {
   position: absolute;
   top: 20px;
   width: 40px;
@@ -124,16 +124,16 @@ body.dark-mode button:hover {
 }
 
 #dark-mode-toggle {
-    right: 70px; 
-    font-size: 20px; 
+    right: 70px;
+    font-size: 20px;
 }
 
-#vault-button { 
+#vault-button {
     right: 120px;
     font-size: 20px;
 }
 
-#modifiers-button { 
+#modifiers-button {
     right: 170px;
     font-size: 20px;
 }
@@ -142,7 +142,7 @@ body.dark-mode button:hover {
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
-body.dark-mode #modifiers-button { 
+body.dark-mode #modifiers-button {
   background-color: #007bff;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
 }
@@ -150,20 +150,20 @@ body.dark-mode #modifiers-button {
 #help-button:hover,
 #dark-mode-toggle:hover,
 #vault-button:hover,
-#modifiers-button:hover { 
+#modifiers-button:hover {
   background-color: #367c39;
 }
 
 body.dark-mode #help-button:hover,
 body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
-body.dark-mode #modifiers-button:hover { 
+body.dark-mode #modifiers-button:hover {
   background-color: #0056b3;
 }
 
 #instructions-overlay,
 #vault-overlay,
-#modifiers-overlay { 
+#modifiers-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -179,7 +179,7 @@ body.dark-mode #modifiers-button:hover {
 
 #instructions-box,
 #vault-box,
-#modifiers-box { 
+#modifiers-box {
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
@@ -194,7 +194,7 @@ body.dark-mode #modifiers-button:hover {
 
 body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
-body.dark-mode #modifiers-box { 
+body.dark-mode #modifiers-box {
   background-color: #222;
   color: #eee;
   box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
@@ -202,14 +202,14 @@ body.dark-mode #modifiers-box {
 
 #instructions-box h2,
 #vault-box h2,
-#modifiers-box h2 { 
+#modifiers-box h2 {
   margin-top: 0;
   color: #4CAF50;
 }
 
 body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
-body.dark-mode #modifiers-box h2 { 
+body.dark-mode #modifiers-box h2 {
   color: #007bff;
 }
 
@@ -229,7 +229,7 @@ body.dark-mode #modifiers-box h2 {
 
 #close-instructions,
 #close-vault,
-#close-modifiers { 
+#close-modifiers {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -242,12 +242,12 @@ body.dark-mode #modifiers-box h2 {
 
  body.dark-mode #close-instructions,
  body.dark-mode #close-vault,
- body.dark-mode #close-modifiers { 
+ body.dark-mode #close-modifiers {
    color: #bbb;
 }
 
-#vault-code-input { 
-    width: calc(100% - 24px); 
+#vault-code-input {
+    width: calc(100% - 24px);
     padding: 10px;
     margin-bottom: 15px;
     border: 2px solid #ccc;
@@ -265,14 +265,14 @@ body.dark-mode #vault-code-input {
     border-color: #666;
 }
 
- #vault-submit { 
+ #vault-submit {
     width: 100%;
     padding: 10px;
     font-size: 16px;
-    margin-bottom: 10px; 
+    margin-bottom: 10px;
 }
 
-#modifiers-list { 
+#modifiers-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -282,11 +282,26 @@ body.dark-mode #vault-code-input {
 .modifier-item {
   display: flex;
   align-items: center;
+  flex-wrap: wrap; /* Allow description to wrap */
 }
 
 .modifier-item label {
   margin-left: 8px;
   font-weight: bold;
+  margin-right: 8px; /* Add some space between label and description */
+}
+
+.modifier-description {
+    font-size: 0.9em;
+    color: #666;
+    font-style: italic;
+    margin-left: 28px; /* Align with checkbox+label indent */
+    flex-basis: 100%; /* Force description to new line on smaller screens */
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .modifier-description {
+    color: #bbb;
 }
 
 
@@ -340,7 +355,7 @@ body.dark-mode .character-section {
 .character-section h2:after {
   content: '+';
   font-size: 20px;
-  margin-left: 10px; 
+  margin-left: 10px;
 }
 
 .character-section.collapsed h2:after {
@@ -349,18 +364,18 @@ body.dark-mode .character-section {
 
 .character-section.collapsed .character-list,
 .character-section.collapsed .search-bar,
-.character-section.collapsed .placeholder-text { 
+.character-section.collapsed .placeholder-text {
   display: none;
 }
 
-.character-section .search-bar { 
-    width: calc(100% - 20px); 
+.character-section .search-bar {
+    width: calc(100% - 20px);
     padding: 10px;
     margin-bottom: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 14px;
-    box-sizing: border-box; 
+    box-sizing: border-box;
     background-color: #f8f8f8;
     color: #333;
      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
@@ -454,7 +469,7 @@ input[type="checkbox"]:checked {
 body.dark-mode input[type="checkbox"]:checked {
   background-color: #007bff;
   border-color: #007bff;
-   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E"); 
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
 }
 
 #length-controls {
