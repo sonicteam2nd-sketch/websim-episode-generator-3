@@ -83,14 +83,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Delicious Pie", // Object
         ]);
 
-        // Filter out characters immune to Were-trouble
-        const nonImmuneCharacters = checkedCharacters.filter(name => !immuneCharacters.has(name));
+        // Filter out characters immune to Were-trouble from the selected list
+        const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !immuneCharacters.has(name));
 
-        // Select a random character from the non-immune list
-        if (nonImmuneCharacters.length > 0) {
-            const randomIndex = Math.floor(Math.random() * nonImmuneCharacters.length);
-            werewolfCharacterName = nonImmuneCharacters[randomIndex];
-        } else {
+        // 1. Check if a specific non-immune selected character is mentioned in the prompt
+        const promptLower = prompt.toLowerCase();
+        for (const charName of nonImmuneSelectedCharacters) {
+            // Simple check for the character name in the prompt
+            if (promptLower.includes(charName.toLowerCase())) {
+                werewolfCharacterName = charName;
+                break; // Found the character mentioned in the prompt, use this one
+            }
+        }
+
+        // 2. If no specific character was found in the prompt, choose a random one
+        if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
+            const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
+            werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
+        } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
              // If Were-trouble is selected but only immune characters are present
              outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
              return; // Stop generation if requirement not met
@@ -133,9 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hasCrazedGunman && hasTunnerSelected) {
              modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
         }
-         // Add specific instruction for Were-trouble *if active*
+         // Add specific instruction for Were-trouble *if active* and a werewolf character was determined
         if (hasWereTrouble && werewolfCharacterName) {
              modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them. Integrate this transformation and potential infection into the plot.`;
+        } else if (hasWereTrouble && !werewolfCharacterName) {
+             // This case should ideally not be hit due to the check above, but as a fallback:
+             modifierInstruction += ` The 'Were-trouble' modifier is active, but no suitable werewolf character was selected. This modifier will be ignored.`;
         }
     }
 
