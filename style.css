@@ -277,6 +277,10 @@ body.dark-mode #vault-code-input {
   flex-direction: column;
   gap: 10px;
   margin-top: 15px;
+  /* Add scrolling */
+  max-height: 60vh; /* Set a maximum height */
+  overflow-y: auto; /* Add vertical scroll if content exceeds height */
+  padding-right: 15px; /* Add padding for the scrollbar */
 }
 
 .modifier-item {
