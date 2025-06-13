@@ -62,6 +62,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     // -------------------------------------------------------
 
+    // --- Modifier Logic: Were-trouble ---
+    const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+    let werewolfCharacterName = null;
+
+    if (hasWereTrouble) {
+        // Select a random character from the selected characters to be the werewolf
+        if (checkedCharacters.length > 0) {
+            const randomIndex = Math.floor(Math.random() * checkedCharacters.length);
+            werewolfCharacterName = checkedCharacters[randomIndex];
+        } else {
+             // This shouldn't happen if the length check below works, but good practice
+             outputDiv.textContent = 'The "Were-trouble" modifier requires at least one character to be selected.';
+             return; // Stop generation if requirement not met
+        }
+    }
+    // --------------------------------------
+
+
     let modifierInstruction = "";
     if (selectedModifiers.length > 0) {
         // Filter out Crazed Gunman for the main instruction list if Tunner isn't selected
@@ -95,6 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Add specific instruction for Crazed Gunman *only if both modifier and Tunner are selected*
         if (hasCrazedGunman && hasTunnerSelected) {
              modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
+        }
+         // Add specific instruction for Were-trouble *if active*
+        if (hasWereTrouble && werewolfCharacterName) {
+             modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them. Integrate this transformation and potential infection into the plot.`;
         }
     }
 

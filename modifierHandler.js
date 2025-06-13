@@ -25,3 +25,4 @@ export function getSelectedModifiers() {
     .filter(checkbox => checkbox.checked)
     .map(checkbox => checkbox.value);
 }
+
