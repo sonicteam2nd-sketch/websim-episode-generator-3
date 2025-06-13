@@ -52,9 +52,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // Get selected modifiers using the new function
     const selectedModifiers = getSelectedModifiers();
 
+    // --- Modifier Check: Crazed Gunman requires Tunner ---
+    const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
+    const hasTunnerSelected = checkedCharacters.includes("Tunner");
+
+    if (hasCrazedGunman && !hasTunnerSelected) {
+        outputDiv.textContent = 'The "Crazed Gunman" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
+        return; // Stop generation if requirement not met
+    }
+    // -------------------------------------------------------
+
     let modifierInstruction = "";
     if (selectedModifiers.length > 0) {
-        modifierInstruction = ` Incorporate the following modifiers into the script: ${selectedModifiers.join(', ')}.`;
+        // Filter out Crazed Gunman for the main instruction list if Tunner isn't selected
+        const modifiersForInstruction = hasCrazedGunman && !hasTunnerSelected ?
+                                       selectedModifiers.filter(m => m !== "Crazed Gunman") :
+                                       selectedModifiers;
+
+        if (modifiersForInstruction.length > 0) {
+             modifierInstruction = ` Incorporate the following modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
+        }
+
         // Add specific instructions based on modifiers
         if (selectedModifiers.includes("Gorefest")) {
              modifierInstruction += " The 'Gorefest' modifier means the script should include significant blood, gore, character injury, and potentially death.";
@@ -73,6 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (selectedModifiers.includes("Helluva")) {
             modifierInstruction += " The 'Helluva' modifier means characters may spontaneously break into song or musical numbers during the script.";
+        }
+        // Add specific instruction for Crazed Gunman *only if both modifier and Tunner are selected*
+        if (hasCrazedGunman && hasTunnerSelected) {
+             modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
         }
     }
 
