@@ -67,8 +67,24 @@ document.addEventListener('DOMContentLoaded', () => {
     let werewolfCharacterName = null;
 
     if (hasWereTrouble) {
+        // List of characters immune to Were-trouble (inanimate, machines, objects, etc.)
+        const immuneCharacters = new Set([
+            "Mr. Sun",
+            "Mr. Tree",
+            "Fun Bot", // Machine
+            "Mr. Fun Computer", // Computer/Machine
+            "Voided Creature", // Pixel mass
+            "Lihyty", // Machine
+            "Geo", // Object without face/speech
+            "A Flower", // Plant/Object
+            "Lobotomy Man", // Figure that just appears
+            "GGGreg", // Realistic figure that just stares
+            "Grassbrick", // Made of bricks, can't move
+            "Delicious Pie", // Object
+        ]);
+
         // Filter out characters immune to Were-trouble
-        const nonImmuneCharacters = checkedCharacters.filter(name => name !== "Mr. Sun" && name !== "Mr. Tree");
+        const nonImmuneCharacters = checkedCharacters.filter(name => !immuneCharacters.has(name));
 
         // Select a random character from the non-immune list
         if (nonImmuneCharacters.length > 0) {
