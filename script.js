@@ -153,6 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
              // This case should ideally not be hit due to the check above, but as a fallback:
              modifierInstruction += ` The 'Were-trouble' modifier is active, but no suitable werewolf character was selected. This modifier will be ignored.`;
         }
+        // Add specific instruction for Ruthless AI
+         if (selectedModifiers.includes("Ruthless AI")) {
+             modifierInstruction += " The 'Ruthless AI' modifier is active. Write the script in a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
+         }
     }
 
     if (!prompt) {
