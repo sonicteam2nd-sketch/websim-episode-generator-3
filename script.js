@@ -133,8 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
              modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
         }
          if (selectedModifiers.includes("Swearing")) {
-             // Updated instruction for more frequent swearing
-             modifierInstruction += " The 'Swearing' modifier is active. Characters are strongly encouraged to use profanity and strong language throughout the script when this modifier is active. Integrate swearing naturally into their dialogue and reactions.";
+             // Updated instruction for unfiltered swearing
+             modifierInstruction += " The 'Swearing' modifier is active. Characters are strongly encouraged to use actual profanity and strong language, including common swear words, throughout the script. Do not censor the words or use alternative phrasing. Integrate swearing naturally into their dialogue and reactions frequently.";
         }
          if (selectedModifiers.includes("Bizarre")) {
              modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
