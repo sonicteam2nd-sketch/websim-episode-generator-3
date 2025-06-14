@@ -20,6 +20,24 @@ import {
   getSelectedModifiers
 } from './modifierHandler.js';
 
+// List of characters considered 'inanimate' or non-interactive for certain modifiers
+const inanimateCharacters = new Set([
+    "Mr. Sun",
+    "Mr. Tree",
+    "Fun Bot", // Machine
+    "Mr. Fun Computer", // Computer/Machine
+    "Voided Creature", // Pixel mass
+    "Lihyty", // Machine
+    "Geo", // Object without face/speech
+    "A Flower", // Plant/Object
+    "Lobotomy Man", // Figure that just appears
+    "GGGreg", // Realistic figure that just stares
+    "Grassbrick", // Made of bricks, can't move
+    "Delicious Pie", // Object
+     "Imperfect Clone", // Always hangs, doesn't interact much
+     "Subject 101" // Suffering husk, unlikely to interact
+]);
+
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
   const generateButton = document.getElementById('generate');
@@ -67,26 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let werewolfCharacterName = null;
 
     if (hasWereTrouble) {
-        // List of characters immune to Were-trouble (inanimate, machines, objects, etc.)
-        const immuneCharacters = new Set([
-            "Mr. Sun",
-            "Mr. Tree",
-            "Fun Bot", // Machine
-            "Mr. Fun Computer", // Computer/Machine
-            "Voided Creature", // Pixel mass
-            "Lihyty", // Machine
-            "Geo", // Object without face/speech
-            "A Flower", // Plant/Object
-            "Lobotomy Man", // Figure that just appears
-            "GGGreg", // Realistic figure that just stares
-            "Grassbrick", // Made of bricks, can't move
-            "Delicious Pie", // Object
-             "Imperfect Clone", // Always hangs, doesn't interact much
-             "Subject 101" // Suffering husk, likely not capable of transformation/infection
-        ]);
-
         // Filter out characters immune to Were-trouble from the selected list
-        const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !immuneCharacters.has(name));
+        const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name)); // Use inanimateCharacters set
 
         // 1. Check if a specific non-immune selected character is mentioned in the prompt
         const promptLower = prompt.toLowerCase();
@@ -122,7 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
      const hasSchoolPlay = selectedModifiers.includes("School Play");
      let schoolPlayInstruction = "";
      if (hasSchoolPlay) {
-         schoolPlayInstruction = " The 'School Play' modifier is active: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.";
+         // Identify selected inanimate characters for the school play context
+         const selectedInanimateCharacters = checkedCharacters.filter(name => inanimateCharacters.has(name));
+         let decorationInstruction = "";
+         if (selectedInanimateCharacters.length > 0) {
+             decorationInstruction = ` Note that the following selected characters are inanimate and should be treated as stage decorations or background elements in the school play, not as active characters with dialogue or movement: ${selectedInanimateCharacters.join(', ')}.`;
+         }
+         schoolPlayInstruction = ` The 'School Play' modifier is active: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.${decorationInstruction}`;
      }
      // ----------------------------------
 
