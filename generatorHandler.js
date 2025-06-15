@@ -1,0 +1,198 @@
+import {
+  getSelectedCharactersWithDescriptions,
+  allCharacters, 
+  inanimateCharacters, 
+  allCapsCharacters, 
+  unlockedVaultCharacterIds 
+} from './characterHandler.js';
+import {
+  getSelectedModifiers
+} from './modifierHandler.js';
+
+/**
+ * Sets up the event listener for the script generation button.
+ * @param {HTMLTextAreaElement} promptInput - The prompt textarea element.
+ * @param {HTMLButtonElement} generateButton - The generate script button element.
+ * @param {HTMLDivElement} outputDiv - The output div element.
+ * @param {HTMLInputElement} lengthSlider - The length slider element.
+ */
+export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider) {
+  generateButton.addEventListener('click', async () => {
+    const prompt = promptInput.value;
+    const selectedCharactersData = getSelectedCharactersWithDescriptions();
+    const checkedCharacters = selectedCharactersData.map(char => char.name);
+    const sliderValue = parseInt(lengthSlider.value, 10);
+
+    const minWordCount = 800;
+    const maxWordCount = 4000;
+    const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
+
+    const rangeDelta = 200;
+    const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
+    const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
+    const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
+
+    const selectedModifiers = getSelectedModifiers();
+
+    const hasHelluva = selectedModifiers.includes("Helluva");
+    const hasSchoolPlay = selectedModifiers.includes("School Play");
+
+    if (hasHelluva && hasSchoolPlay) {
+      outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
+      return; 
+    }
+
+    const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
+    const hasTunnerSelected = checkedCharacters.includes("Tunner");
+
+    if (hasCrazedGunman && !hasTunnerSelected) {
+      outputDiv.textContent = 'The "Crazed Gunman" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
+      return; 
+    }
+
+    const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+    let werewolfCharacterName = null;
+
+    if (hasWereTrouble) {
+      const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+
+      const promptLower = prompt.toLowerCase();
+      for (const charName of nonImmuneSelectedCharacters) {
+        if (promptLower.includes(charName.toLowerCase())) {
+          werewolfCharacterName = charName;
+          break; 
+        }
+      }
+
+      if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
+        const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
+        werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
+      } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
+        outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
+        return; 
+      }
+    }
+
+    let modifierInstruction = "";
+
+    if (hasCrazedGunman && hasTunnerSelected) {
+      modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
+    }
+    if (hasWereTrouble && werewolfCharacterName) {
+      modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them. Integrate this transformation and potential infection into the plot.`;
+    } else if (hasWereTrouble && !werewolfCharacterName) {
+      modifierInstruction += ` The 'Were-trouble' modifier is active, but no suitable werewolf character was selected. This modifier will be ignored.`;
+    }
+
+    const modifiersForInstruction = selectedModifiers.filter(m => {
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva";
+    });
+    if (modifiersForInstruction.length > 0) {
+      modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
+    }
+
+    if (selectedModifiers.includes("Gorefest")) {
+      modifierInstruction += " The 'Gorefest' modifier means the script should include significant blood, gore, character injury, and potentially death.";
+    }
+    if (selectedModifiers.includes("Twist Ending")) {
+      modifierInstruction += " The 'Twist Ending' modifier means the script must have a surprising and unexpected conclusion.";
+    }
+    if (selectedModifiers.includes("Mutation")) {
+      modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
+    }
+    if (selectedModifiers.includes("Swearing")) {
+      modifierInstruction += " The 'Swearing' modifier is active. Characters are strongly encouraged to use actual profanity and strong language, including common swear words, throughout the script. Do not censor the words or use alternative phrasing. Integrate swearing naturally into their dialogue and reactions frequently.";
+    }
+    if (selectedModifiers.includes("Bizarre")) {
+      modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
+    }
+    if (selectedModifiers.includes("Musical")) {
+      modifierInstruction += " The 'Musical' modifier means characters may spontaneously break into song or musical numbers during the script.";
+    }
+    if (selectedModifiers.includes("Ruthless AI")) {
+      modifierInstruction += " The 'Ruthless AI' modifier is active. Write the script in a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
+    }
+
+    const hasOpposite = selectedModifiers.includes("Opposite");
+    let oppositeInstruction = "";
+    if (hasOpposite) {
+      oppositeInstruction = " The 'Opposite' modifier is active: Invert the personalities, typical behaviors, and relationships of all selected characters for this episode. For example, if a character is usually shy, make them outgoing; if they hate another character, make them friends, and vice versa. Apply this inversion consistently throughout the script.";
+    }
+
+    let schoolPlayInstruction = "";
+    if (hasSchoolPlay) { 
+      const selectedInanimateCharacters = checkedCharacters.filter(name => inanimateCharacters.has(name));
+      let decorationInstruction = "";
+      if (selectedInanimateCharacters.length > 0) {
+        decorationInstruction = ` Note that the following selected characters are inanimate and should be treated as stage decorations or background elements in the school play, not as active characters with dialogue or movement: ${selectedInanimateCharacters.join(', ')}.`;
+      }
+      schoolPlayInstruction = ` The 'School Play' modifier is active: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.${decorationInstruction}`;
+    }
+
+    let helluvaInstruction = "";
+    if (hasHelluva) { 
+      helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, and frequent, unfiltered swearing (as reinforced by the 'Swearing' modifier instruction if selected). Incorporate over-the-top reactions and dialogue common in these shows.";
+    }
+
+    if (!prompt) {
+      outputDiv.textContent = 'Please enter a prompt.';
+      return;
+    }
+
+    if (checkedCharacters.length < 2) {
+      outputDiv.textContent = 'Please select at least two or more characters.';
+      return;
+    }
+
+    outputDiv.textContent = 'Generating...';
+
+    const selectedCharacterDescriptions = selectedCharactersData.map(character => {
+      return `${character.name}: ${character.description}`;
+    }).join(', ');
+
+    let selectedCharacterRelationships = "";
+    const allCharacterMap = new Map(allCharacters.map(char => [char.name, char.description]));
+    const selectedCharacterNamesSet = new Set(checkedCharacters);
+
+    for (const char1Name of checkedCharacters) {
+      const description = allCharacterMap.get(char1Name);
+      if (description) { 
+        for (const char2Name of allCharacterMap.keys()) {
+          if (char1Name !== char2Name && description.includes(char2Name) && selectedCharacterNamesSet.has(char2Name)) {
+            selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
+          }
+        }
+      }
+    }
+
+    const selectedAllCapsCharacters = checkedCharacters.filter(name => allCapsCharacters.has(name));
+    let allCapsInstruction = "";
+    if (selectedAllCapsCharacters.length > 0) {
+      allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script, unless a modifier (like 'Opposite' or 'School Play') or the user's prompt explicitly requires otherwise: ${selectedAllCapsCharacters.join(', ')}.`;
+    }
+
+    const systemMessage = `You are a script writer for an episode of Sprunki. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story.${allCapsInstruction} Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}`;
+
+    try {
+      const response = await websim.chat.completions.create({
+        messages: [{
+          role: "system",
+          content: systemMessage,
+        }, {
+          role: "user",
+          content: prompt,
+        }, ],
+      })
+      const data = response.content;
+
+      if (data) {
+        outputDiv.textContent = data;
+      } else {
+        outputDiv.textContent = 'Error generating script. Please try again.';
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      outputDiv.textContent = 'An error occurred. Please try again.';
+    }
+  });
+}
