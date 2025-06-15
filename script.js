@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const generateButton = document.getElementById('generate');
   const outputDiv = document.getElementById('output');
   const lengthSlider = document.getElementById('length-slider');
+  const selectAllButton = document.getElementById('select-all-characters'); // Get the new button
 
   // Initial render of characters (renderCharacters now handles vault unlock state)
   renderCharacters();
@@ -50,6 +51,17 @@ document.addEventListener('DOMContentLoaded', () => {
   setupInstructions();
   setupVault();
   setupModifiers();
+
+  // Add event listener for the new button
+  selectAllButton.addEventListener('click', () => {
+      const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
+      allCharacterCheckboxes.forEach(checkbox => {
+          // Check all currently visible/rendered character checkboxes
+          if (checkbox.closest('.character-item-container').style.display !== 'none') {
+            checkbox.checked = true;
+          }
+      });
+  });
 
   generateButton.addEventListener('click', async () => {
     const prompt = promptInput.value;

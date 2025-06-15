@@ -541,3 +541,9 @@ body.dark-mode #length-slider::-webkit-slider-thumb {
 body.dark-mode #length-slider::-moz-range-thumb {
    background: #007bff;
 }
+
+/* Style for the new Select All Characters button */
+#select-all-characters {
+    margin-top: 20px;
+    margin-bottom: 20px; /* Add some space below the button */
+}
