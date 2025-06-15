@@ -101,6 +101,102 @@ const characters = [
     description: "A tall, thin man with a peculiar face and a ruler. He is a seemingly friendly, yet incredibly short-tempered school teacher who gets progressively faster and more aggressive the more questions you get wrong. He loves math. (he/him)",
     section: "vault",
   },
+  {
+    id: "character117",
+    name: "V1",
+    description: "A fast, agile, and brutally efficient killing machine powered by blood. Primarily communicates through action, but can make simple electronic sounds or displays.",
+    section: "vault",
+  },
+  {
+    id: "character118",
+    name: "Gabriel, Archangel",
+    description: "A prideful and theatrical Archangel. Speaks with powerful, dramatic pronouncements, often lamenting the state of humanity or the machines. Can be bombastic but also shows moments of doubt. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character119",
+    name: "King Minos",
+    description: "The Corpse of King Minos. A massive, undead husk consumed by worms, but still capable of speech. Speaks with a deep, guttural, sorrowful voice, lamenting his state and the suffering of his people. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character120",
+    name: "Minos Prime",
+    description: "The purified form of King Minos's soul. Speaks with a booming, just, and powerful voice. Highly focused on delivering 'JUDGEMENT!' to those he deems worthy of punishment. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character121",
+    name: "Sisyphus Prime",
+    description: "The soul of Sisyphus, embodied. Speaks with a defiant, boisterous, and utterly determined voice. Shouts battle cries and expresses sheer will and strength. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character122",
+    name: "Flesh Prison",
+    description: "A grotesque, singing mass of flesh that contains Sisyphus's soul. Communicates through distorted, unsettling singing and monstrous roars/sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character123",
+    name: "Flesh Panopticon",
+    description: "A colossal, floating eyeball mass. Communicates with booming, distorted, almost cosmic sounds and unintelligible roars. Purely monstrous. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character124",
+    name: "V2",
+    description: "Another, slightly more cocky and flamboyant machine like V1. Can communicate through electronic beeps, boops, or displays, sometimes with a slightly more 'show-off' tone than V1. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character125",
+    name: "Swordsmachine",
+    description: "A large machine wielding swords. Primarily communicates through mechanical noises, heavy footsteps, and sword clashes. Single-minded in combat.",
+    section: "vault",
+  },
+  {
+    id: "character126",
+    name: "Streetcleaner",
+    description: "A machine with a flamethrower. Emits sounds of fire and machinery. Doesn't speak words, focused solely on burning.",
+    section: "vault",
+  },
+  {
+    id: "character127",
+    name: "Malicious Face",
+    description: "A floating rock with a face that shoots explosions. Laughs maniacally and emits deep, resonant rumbling sounds.",
+    section: "vault",
+  },
+  {
+    id: "character128",
+    name: "Cerberus",
+    description: "Large stone dog-like statues that roll and shoot explosions. Communicate with deep growls, barks made of stone grinding, and rolling sounds.",
+    section: "vault",
+  },
+  {
+    id: "character129",
+    name: "Mindflayer",
+    description: "A teleporting machine that shoots beams. Emits ethereal, electronic sounds and teleports with a distinct 'zap'. Does not speak words.",
+    section: "vault",
+  },
+  {
+    id: "character130",
+    name: "Ferryman",
+    description: "The stoic ferryman of Blood. Speaks in a calm, deep, and weary voice, focusing on his duty of transporting souls across the river. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character131",
+    name: "Mysterious Druid Knight (& Owl)",
+    description: "A silent knight accompanied by a constantly hooting owl. The Knight does not speak, but the Owl makes frequent 'HOOT!' sounds. (Knight: he/him, Owl: it/its)",
+    section: "vault",
+  },
+  {
+    id: "character132",
+    name: "Something Wicked",
+    description: "A shadowy, amorphous figure that stalks in the dark. Whispers unsettling, fragmented phrases and emits eerie, distorted sounds. (it/its)",
+    section: "vault",
+  },
 ];
 
 export default characters;
