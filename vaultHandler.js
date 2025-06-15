@@ -173,12 +173,20 @@ export function setupVault() {
           vaultMessageDiv.textContent = 'Vault character "Postal Dude" was already unlocked.';
         }
         break;
+      case 'bsoda': // New vault code for Baldi
+        const unlockedBaldi = unlockVaultCharacter('character116'); // Unlock Baldi (ID: character116)
+        if (unlockedBaldi) {
+          vaultMessageDiv.textContent = 'Vault character "Baldi" unlocked!';
+        } else {
+          vaultMessageDiv.textContent = 'Vault character "Baldi" was already unlocked.';
+        }
+        break;
       default:
         vaultMessageDiv.textContent = 'Invalid code.';
         break;
     }
     // Optionally clear input after successful entry (or specific entries)
-    if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy' || code === 'noregrets') {
+    if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy' || code === 'noregrets' || code === 'bsoda') {
       vaultCodeInput.value = '';
     }
   });

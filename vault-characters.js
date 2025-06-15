@@ -95,6 +95,12 @@ const characters = [
     description: "A trench coat-wearing, perpetually grumpy, and often violent individual. He doesn't say much, preferring to let his actions do the talking, though he can sometimes mutter cynical or sarcastic remarks. He carries various improbable items in his coat. (he/him)",
     section: "vault",
   },
+  {
+    id: "character116",
+    name: "Baldi",
+    description: "A tall, thin man with a peculiar face and a ruler. He is a seemingly friendly, yet incredibly short-tempered school teacher who gets progressively faster and more aggressive the more questions you get wrong. He loves math. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
