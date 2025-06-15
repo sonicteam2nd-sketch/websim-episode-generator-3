@@ -12,7 +12,7 @@ const allCharactersData = [
 ];
 
 const allCharacterDescriptions = {};
-const allCharacterNames = new Set();
+const allCharacterNames = new Set(); // Use a Set for efficient name lookup
 allCharactersData.forEach(character => {
   allCharacterDescriptions[character.name] = character.description;
   allCharacterNames.add(character.name);
@@ -223,3 +223,5 @@ export function getSelectedCharactersWithDescriptions() {
 export { allCharactersData as allCharacters };
 // Export unlockedVaultCharacterIds set
 export { unlockedVaultCharacterIds };
+// Export the set of all character names
+export { allCharacterNames };

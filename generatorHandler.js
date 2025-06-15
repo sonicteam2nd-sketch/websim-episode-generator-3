@@ -1,9 +1,10 @@
 import {
   getSelectedCharactersWithDescriptions,
-  allCharacters, 
-  inanimateCharacters, 
-  allCapsCharacters, 
-  unlockedVaultCharacterIds 
+  allCharacters,
+  inanimateCharacters,
+  allCapsCharacters,
+  unlockedVaultCharacterIds,
+  allCharacterNames
 } from './characterHandler.js';
 import {
   getSelectedModifiers
@@ -85,7 +86,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     }
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
-      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva";
+      return m !== "CrazedGunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
@@ -157,8 +158,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     for (const char1Name of checkedCharacters) {
       const description = allCharacterMap.get(char1Name);
       if (description) { 
-        for (const char2Name of allCharacterMap.keys()) {
-          if (char1Name !== char2Name && description.includes(char2Name) && selectedCharacterNamesSet.has(char2Name)) {
+        for (const char2Name of allCharacterNames) {
+          if (char1Name !== char2Name && selectedCharacterNamesSet.has(char2Name) && description.includes(char2Name)) {
             selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
           }
         }
@@ -186,7 +187,20 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       const data = response.content;
 
       if (data) {
-        outputDiv.textContent = data;
+        const lines = data.split('\n');
+        const processedLines = lines.map(line => {
+          for (const name of allCharacterNames) {
+            const pattern = `${name}:`;
+            if (line.startsWith(pattern)) {
+              if (line.length === pattern.length || line[pattern.length] === ' ') {
+                return `<strong>${name}</strong>${line.substring(name.length)}`;
+              }
+            }
+          }
+          return line;
+        });
+
+        outputDiv.innerHTML = processedLines.join('\n');
       } else {
         outputDiv.textContent = 'Error generating script. Please try again.';
       }
