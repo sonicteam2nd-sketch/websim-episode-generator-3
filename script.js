@@ -39,6 +39,13 @@ const inanimateCharacters = new Set([
      "Subject 101" // Suffering husk, unlikely to interact
 ]);
 
+// List of characters whose descriptions indicate they speak in ALL CAPS
+const allCapsCharacters = new Set([
+    "ACID",
+    "OWAKCX",
+    "Draker",
+]);
+
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
   const generateButton = document.getElementById('generate');
@@ -264,12 +271,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Explicit instruction for ALL CAPS characters
+    const selectedAllCapsCharacters = checkedCharacters.filter(name => allCapsCharacters.has(name));
+    let allCapsInstruction = "";
+    if (selectedAllCapsCharacters.length > 0) {
+        allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script, unless a modifier (like 'Opposite' or 'School Play') or the user's prompt explicitly requires otherwise: ${selectedAllCapsCharacters.join(', ')}.`;
+    }
+
     try {
       const response = await websim.chat.completions.create({
         messages: [
           {
             role: "system",
-            content: `You are a script writer for an episode of Sprunki. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}`,
+            content: `You are a script writer for an episode of Sprunki. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story.${allCapsInstruction} Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}`,
           },
           {
             role: "user",
