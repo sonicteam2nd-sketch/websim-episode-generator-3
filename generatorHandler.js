@@ -86,14 +86,16 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     }
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
-      return m !== "CrazedGunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva";
+      // Filter out modifiers handled by specific logic below
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
     }
 
     if (selectedModifiers.includes("Gorefest")) {
-      modifierInstruction += " The 'Gorefest' modifier means the script should include significant blood, gore, character injury, and potentially death.";
+      // Updated Gorefest instruction
+      modifierInstruction += " The 'Gorefest' modifier is active. The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and gruesomely. Characters can be seriously injured or killed in graphic ways.";
     }
     if (selectedModifiers.includes("Twist Ending")) {
       modifierInstruction += " The 'Twist Ending' modifier means the script must have a surprising and unexpected conclusion.";
