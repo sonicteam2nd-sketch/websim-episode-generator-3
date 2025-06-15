@@ -197,6 +197,11 @@ body.dark-mode #modifiers-button:hover {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Counter-rotate the vault box when body is upside down */
+body.upside-down-mode #vault-box {
+    transform: rotate(-180deg);
+}
+
 body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
 body.dark-mode #modifiers-box {
