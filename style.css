@@ -341,7 +341,7 @@ body.dark-mode #output {
 
 .character-section {
   width: 80%;
-  margin-top: 30px;
+  margin-top: 20px; /* Adjusted margin top */
   padding: 25px;
   border: 2px solid #4CAF50;
   border-radius: 8px;
@@ -544,6 +544,6 @@ body.dark-mode #length-slider::-moz-range-thumb {
 
 /* Style for the new Select All Characters button */
 #select-all-characters {
-    margin-top: 20px;
-    margin-bottom: 20px; /* Add some space below the button */
+    margin-top: 15px; /* Adjusted margin top to place it below generate button */
+    margin-bottom: 20px; /* Keep some space below the button */
 }
