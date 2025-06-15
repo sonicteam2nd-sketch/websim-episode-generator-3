@@ -18,6 +18,31 @@ allCharactersData.forEach(character => {
   allCharacterNames.add(character.name);
 });
 
+// List of characters considered 'inanimate' or non-interactive for certain modifiers
+export const inanimateCharacters = new Set([
+    "Mr. Sun",
+    "Mr. Tree",
+    "Fun Bot", // Machine
+    "Mr. Fun Computer", // Computer/Machine
+    "Voided Creature", // Pixel mass
+    "Lihyty", // Machine
+    "Geo", // Object without face/speech
+    "A Flower", // Plant/Object
+    "Lobotomy Man", // Figure that just appears
+    "GGGreg", // Realistic figure that just stares
+    "Grassbrick", // Made of bricks, can't move
+    "Delicious Pie", // Object
+     "Imperfect Clone", // Always hangs, doesn't interact much
+     "Subject 101" // Suffering husk, unlikely to interact
+]);
+
+// List of characters whose descriptions indicate they speak in ALL CAPS
+export const allCapsCharacters = new Set([
+    "ACID",
+    "OWAKCX",
+    "Draker",
+]);
+
 // Manage unlocked vault characters using localStorage
 let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlockedVaultCharacters') || '[]'));
 
