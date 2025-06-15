@@ -94,6 +94,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Get selected modifiers using the new function
     const selectedModifiers = getSelectedModifiers();
 
+    // --- Modifier Conflict Check: Helluva and School Play ---
+    const hasHelluva = selectedModifiers.includes("Helluva");
+    const hasSchoolPlay = selectedModifiers.includes("School Play");
+
+    if (hasHelluva && hasSchoolPlay) {
+        outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
+        return; // Stop generation if conflict exists
+    }
+    // --------------------------------------------------------
+
+
     // --- Modifier Check: Crazed Gunman requires Tunner ---
     const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
     const hasTunnerSelected = checkedCharacters.includes("Tunner");
@@ -143,9 +154,9 @@ document.addEventListener('DOMContentLoaded', () => {
      // --------------------------------
 
      // --- Modifier Logic: School Play ---
-     const hasSchoolPlay = selectedModifiers.includes("School Play");
+     // This logic is now conditional based on the Helluva modifier check above
      let schoolPlayInstruction = "";
-     if (hasSchoolPlay) {
+     if (hasSchoolPlay) { // Only apply if School Play is selected and not in conflict with Helluva
          // Identify selected inanimate characters for the school play context
          const selectedInanimateCharacters = checkedCharacters.filter(name => inanimateCharacters.has(name));
          let decorationInstruction = "";
@@ -155,6 +166,16 @@ document.addEventListener('DOMContentLoaded', () => {
          schoolPlayInstruction = ` The 'School Play' modifier is active: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.${decorationInstruction}`;
      }
      // ----------------------------------
+
+
+    // --- Modifier Logic: Helluva ---
+    // This logic is now conditional based on the conflict check above
+    let helluvaInstruction = "";
+    if (hasHelluva) { // Only apply if Helluva is selected and not in conflict with School Play
+        // Note: The swearing aspect is covered by the main 'Swearing' instruction, which is also included.
+        helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, and frequent, unfiltered swearing (as reinforced by the 'Swearing' modifier instruction). Incorporate over-the-top reactions and dialogue common in these shows.";
+    }
+    // -------------------------------
 
 
     let modifierInstruction = "";
@@ -247,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         messages: [
           {
             role: "system",
-            content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions are coherent and make sense within the context of the characters' personalities and descriptions, and the user's prompt.${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction} Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
+            content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions are coherent and make sense within the context of the characters' personalities and descriptions, and the user's prompt.${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction} Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
           },
           {
             role: "user",
