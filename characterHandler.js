@@ -24,6 +24,9 @@ let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlocke
 function createCharacterRow(character) {
   const container = document.createElement('div');
   container.classList.add('character-item-container');
+  // Add data attribute to indicate if it's a vault character and if unlocked
+  container.dataset.isVault = character.isVault ? 'true' : 'false';
+  container.dataset.isUnlocked = (character.isVault && unlockedVaultCharacterIds.has(character.id)) ? 'true' : (!character.isVault ? 'true' : 'false'); // True for non-vault or unlocked vault
 
   const characterRow = document.createElement('div');
   characterRow.classList.add('character-row');
@@ -193,3 +196,5 @@ export function getSelectedCharactersWithDescriptions() {
 
 // Export all characters data (includes vault characters with isVault flag)
 export { allCharactersData as allCharacters };
+// Export unlockedVaultCharacterIds set
+export { unlockedVaultCharacterIds };
