@@ -169,6 +169,10 @@ export function setupVault() {
              message = `All ${ultrakillCharacterIds.length} Ultrakill characters were already unlocked.`;
         }
         break;
+      case 'getfunky':
+         const unlockedNyankobflol = unlockVaultCharacter('character145'); // Unlock nyankobflol (ID: character145)
+         message = unlockedNyankobflol ? 'Vault character "nyankobflol" unlocked!' : 'Vault character "nyankobflol" was already unlocked.';
+         break;
       default:
          message = 'Invalid code.';
         break;

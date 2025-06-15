@@ -269,6 +269,12 @@ const characters = [
     description: "A massive, heavily armed machine boss. Moves slowly but hits hard with explosive attacks. Emits loud mechanical and weapon sounds. (it/its)",
     section: "vault",
   },
+  {
+    id: "character145",
+    name: "nyankobflol",
+    description: "The creator and originator of everything in this world, despite his young age (15). He is generally chill and enjoys sketching when not busy with school. However, he holds deep disappointment and dislike for many of his own creations and absolutely despises Garnold. His feelings towards Durple are neutral. (he/him)",
+    section: "vault",
+  },
 ];
 
 export default characters;
