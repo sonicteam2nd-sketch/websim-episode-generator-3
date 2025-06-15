@@ -272,7 +272,7 @@ const characters = [
   {
     id: "character145",
     name: "nyankobflol",
-    description: "The creator and originator of everything in this world, despite his young age (15). He is generally chill and enjoys sketching when not busy with school. However, he holds deep disappointment and dislike for many of his own creations and absolutely despises Garnold. His feelings towards Durple are neutral. (he/him)",
+    description: "The creator of the characters in the main section (despite being 15). He is generally chill and enjoys sketching when not busy with school. However, he holds deep disappointment and dislike for many of his own creations and absolutely despises Garnold. His feelings towards Durple are neutral. (he/him)",
     section: "vault",
   },
 ];
