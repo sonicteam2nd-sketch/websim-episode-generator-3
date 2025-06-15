@@ -12,7 +12,7 @@ body {
   /* Ensure body takes at least viewport height */
   padding-bottom: 20px;
   /* Add padding to make space below content */
-  transition: background-color 0.3s ease, color 0.3s ease, background 0.3s ease; /* Added background transition */
+  transition: background-color 0.3s ease, color 0.3s ease, background 0.3s ease, transform 0.5s ease; /* Added background and transform transition */
 }
 
 /* Dark Mode Styles */
@@ -29,6 +29,11 @@ body.red-mode:not(.dark-mode) {
 /* Red Mode Styles (Dark Mode) */
 body.dark-mode.red-mode {
     background: radial-gradient(circle at center, #8B0000, #440000); /* Darker reddish gradient for dark mode */
+}
+
+/* Upside Down Mode */
+body.upside-down-mode {
+    transform: rotate(180deg);
 }
 
 h1 {

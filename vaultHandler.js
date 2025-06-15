@@ -43,7 +43,12 @@ export function setupVault() {
         break;
       case 'changeitback':
         body.classList.remove('red-mode');
+        body.classList.remove('upside-down-mode'); // Also remove upside-down class
         vaultMessageDiv.textContent = 'Changed background back!';
+        break;
+      case 'dinnerbone': // New code for upside down
+        body.classList.add('upside-down-mode');
+        vaultMessageDiv.textContent = 'Flipped the site upside down!';
         break;
       case 'landwoman': // Vault code for Landwoman
         const unlockedLandwoman = unlockVaultCharacter('character100'); // Unlock Landwoman (ID: character100)
@@ -186,7 +191,7 @@ export function setupVault() {
         break;
     }
     // Optionally clear input after successful entry (or specific entries)
-    if (code === 'redtime' || code === 'changeitback' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy' || code === 'noregrets' || code === 'bsoda') {
+    if (code === 'redtime' || code === 'changeitback' || code === 'dinnerbone' || code === 'landwoman' || code === 'crashout' || code === 'riseandshine' || code === 'supermarvinlogan' || code === 'questionmark' || code === 'meettheengineer' || code === 'meetthesoldier' || code === 'meetthescout' || code === 'thinker' || code === 'meetthesniper' || code === 'meetthespy' || code === 'meetthepyro' || code === 'meetthedemoman' || code === 'ketchup' || code === 'yummy' || code === 'noregrets' || code === 'bsoda') {
       vaultCodeInput.value = '';
     }
   });
