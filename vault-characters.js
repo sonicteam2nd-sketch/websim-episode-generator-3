@@ -197,6 +197,78 @@ const characters = [
     description: "A shadowy, amorphous figure that stalks in the dark. Whispers unsettling, fragmented phrases and emits eerie, distorted sounds. (it/its)",
     section: "vault",
   },
+  {
+    id: "character133",
+    name: "Filth",
+    description: "A basic zombie-like husk. Groans and shambles slowly. Not very dangerous individually. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character134",
+    name: "Stray",
+    description: "A tougher husk variant that lobs projectiles. More aggressive than Filth. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character135",
+    name: "Schism",
+    description: "A levitating enemy that shoots beams. Hovers and emits electronic buzzing sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character136",
+    name: "Virtue",
+    description: "A radiant angelic being that empowers other enemies or creates blinding light. Speaks with a serene, echoing voice, often praising Heaven. (it/its or he/him)",
+    section: "vault",
+  },
+  {
+    id: "character137",
+    name: "Hideous Mass",
+    description: "A large, multi-limbed monstrosity. Roars loudly, slams its fists, and launches bombs. A brute. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character138",
+    name: "Guttertank",
+    description: "A slow, heavily armored tank-like machine. Moves ponderously, fires cannons, and takes a lot of hits. Emits heavy machinery sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character139",
+    name: "Gutterman",
+    description: "A smaller, faster version of the Guttertank with a shield and cannon. Moves quickly, blocks attacks, and shoots. Emits whirring and firing sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character140",
+    name: "Maurice",
+    description: "A large, floating stone head that shoots a powerful beam. Stationary and emits a deep, resonating hum before firing. Often referred to as an 'Idol' when boosting enemies. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character141",
+    name: "Leviathan",
+    description: "A colossal sea serpent boss. Roars, thrashes, and attacks with immense force. Primarily communicates through monstrous sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character142",
+    name: "Siren",
+    description: "An angelic-like boss that commands other enemies and uses sonic attacks. Emits high-pitched screams and musical notes. (it/its or she/her)",
+    section: "vault",
+  },
+  {
+    id: "character143",
+    name: "Sentry",
+    description: "A small, static turret that fires projectiles. Rotates and shoots with mechanical sounds. (it/its)",
+    section: "vault",
+  },
+  {
+    id: "character144",
+    name: "Insurrectionist",
+    description: "A massive, heavily armed machine boss. Moves slowly but hits hard with explosive attacks. Emits loud mechanical and weapon sounds. (it/its)",
+    section: "vault",
+  },
 ];
 
 export default characters;

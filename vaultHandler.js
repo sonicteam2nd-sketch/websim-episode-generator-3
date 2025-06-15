@@ -8,7 +8,7 @@ export function setupVault() {
   const vaultSubmitButton = document.getElementById('vault-submit');
   const vaultMessageDiv = document.getElementById('vault-message');
 
-  // List of character IDs for the Ultrakill code
+  // List of character IDs for the Ultrakill code (updated with new characters)
   const ultrakillCharacterIds = [
       "character117", // V1
       "character118", // Gabriel, Archangel
@@ -26,6 +26,18 @@ export function setupVault() {
       "character130", // Ferryman
       "character131", // Mysterious Druid Knight (& Owl)
       "character132", // Something Wicked
+      "character133", // Filth
+      "character134", // Stray
+      "character135", // Schism
+      "character136", // Virtue
+      "character137", // Hideous Mass
+      "character138", // Guttertank
+      "character139", // Gutterman
+      "character140", // Maurice
+      "character141", // Leviathan
+      "character142", // Siren
+      "character143", // Sentry
+      "character144", // Insurrectionist
   ];
 
   vaultButton.addEventListener('click', () => {
@@ -151,9 +163,10 @@ export function setupVault() {
         if (newlyUnlockedCount === ultrakillCharacterIds.length) {
             message = `Unlocked all ${ultrakillCharacterIds.length} Ultrakill characters!`;
         } else if (newlyUnlockedCount > 0) {
-            message = `Unlocked ${newlyUnlockedCount} new Ultrakill characters. Some were already unlocked.`;
+            const totalUltrakillCharacters = ultrakillCharacterIds.length;
+            message = `Unlocked ${newlyUnlockedCount} new Ultrakill characters. ${totalUltrakillCharacters - newlyUnlockedCount} were already unlocked.`;
         } else {
-             message = `All Ultrakill characters were already unlocked.`;
+             message = `All ${ultrakillCharacterIds.length} Ultrakill characters were already unlocked.`;
         }
         break;
       default:
