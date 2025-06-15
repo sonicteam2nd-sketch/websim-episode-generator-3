@@ -180,11 +180,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let modifierInstruction = "";
     if (selectedModifiers.length > 0) {
-        // Filter out Crazed Gunman, Opposite, and School Play for the main instruction list if their conditions aren't met
+        // Filter out Crazed Gunman, Opposite, School Play, and Helluva for the main instruction list as they have specific instructions
         const modifiersForInstruction = selectedModifiers.filter(m => {
              if (m === "Crazed Gunman" && !hasTunnerSelected) return false; // Remove if Tunner not selected
              if (m === "Opposite") return false; // Opposite instruction is handled separately below
              if (m === "School Play") return false; // School Play instruction is handled separately below
+             if (m === "Helluva") return false; // Helluva instruction is handled separately below
              return true;
         });
 
@@ -268,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
         messages: [
           {
             role: "system",
-            content: `You are a script writer for an episode of Sprunki. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions are coherent and make sense within the context of the characters' personalities and descriptions, and the user's prompt.${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction} Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}`,
+            content: `You are a script writer for an episode of Sprunki. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story. Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}`,
           },
           {
             role: "user",
