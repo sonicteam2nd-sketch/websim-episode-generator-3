@@ -89,8 +89,13 @@ export function setupVault() {
         message = 'Flipped the site upside down!';
         break;
       case 'ilovedisco': // New code for rainbow background
-        body.classList.add('rainbow-mode');
-        message = 'Time to get funky!';
+        const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');
+        if (confirmDisco) {
+          body.classList.add('rainbow-mode');
+          message = 'Time to get funky!';
+        } else {
+          message = 'Rainbow mode not activated.';
+        }
         break;
       case 'landwoman': // Vault code for Landwoman
         message = unlockCharactersInBatch(["character100"], "Landwoman");
@@ -166,7 +171,7 @@ export function setupVault() {
     vaultMessageDiv.textContent = message;
 
     // Optionally clear input after successful entry (or specific entries)
-    if (message !== 'Invalid code.') {
+    if (message !== 'Invalid code.' && message !== 'Rainbow mode not activated.') {
         vaultCodeInput.value = '';
     }
   });
