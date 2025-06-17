@@ -1,6 +1,6 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
-import katsCharacters';
+import katsCharacters from 'katsCharacters';
 // removed import { sonicCharacters } from 'vaultCharacters/sonicCharacters';
 import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
 import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
@@ -29,6 +29,7 @@ import {
   setupModifiers,
   getSelectedModifiers
 } from './modifierHandler.js';
+import { setupGenerator } from './generatorHandler.js'; // Added import for setupGenerator
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
@@ -88,6 +89,3 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
-
-
-
