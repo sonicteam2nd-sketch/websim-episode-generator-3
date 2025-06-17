@@ -14,7 +14,10 @@
       "mainCharacters": "/main-characters.js",
       "otherCharacters": "/other-characters.js",
       "katsCharacters": "/kats-characters.js",
-      "vaultCharacters": "/vault-characters.js",
+      "vaultCharacters/sonicCharacters": "/vaultCharacters/sonic-characters.js",
+      "vaultCharacters/ultrakillCharacters": "/vaultCharacters/ultrakill-characters.js",
+      "vaultCharacters/tf2Characters": "/vaultCharacters/tf2-characters.js",
+      "vaultCharacters/otherVaultCharacters": "/vaultCharacters/other-vault-characters.js",
       "./characterHandler.js": "/characterHandler.js",
       "./darkMode.js": "/darkMode.js",
       "./instructions.js": "/instructions.js",
@@ -29,7 +32,7 @@
 <body>
   <h1 id="main-title">Sprunki Episode Generator</h1>
   <div id="modifiers-button">🛠️</div>
-  <div id="vault-button">🔑</div> <!-- Vault button -->
+  <div id="vault-button">🔑</div> 
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
 
@@ -43,7 +46,6 @@
 
   <button id="generate">Generate Episode Script</button>
 
-  <!-- Add the "Select All Characters" button here -->
   <button id="select-all-characters">Select All Characters</button>
 
   <div class="character-section" id="characters">
@@ -64,7 +66,6 @@
     <div class="character-list" id="character-list-kats">
     </div>
   </div>
-  <!-- New Vault Characters Section -->
    <div class="character-section" id="characters-vault">
       <h2>Vault Characters</h2>
       <input type="text" class="search-bar" placeholder="Search characters...">
@@ -74,7 +75,6 @@
   </div>
   <div id="output"></div>
 
-  <!-- Overlays are moved to the end of the body -->
   <div id="instructions-overlay">
     <div id="instructions-box">
       <button id="close-instructions">&times;</button>
@@ -92,7 +92,6 @@
     </div>
   </div>
 
-  <!-- Vault Overlay -->
   <div id="vault-overlay">
       <div id="vault-box">
           <button id="close-vault">&times;</button>
@@ -100,11 +99,10 @@
           <p>Enter a secret code:</p>
           <input type="text" id="vault-code-input" placeholder="Enter code here...">
           <button id="vault-submit">Submit Code</button>
-          <div id="vault-message"></div> <!-- For displaying messages -->
+          <div id="vault-message"></div> 
       </div>
   </div>
 
-  <!-- Modifiers Overlay -->
   <div id="modifiers-overlay">
     <div id="modifiers-box">
       <button id="close-modifiers">&times;</button>
@@ -141,43 +139,36 @@
             <label for="modifier-musical">Musical</label>
             <span class="modifier-description">Characters may break into song or musical numbers.</span>
         </div>
-        <!-- New Modifier -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-crazed-gunman" name="modifier" value="Crazed Gunman">
             <label for="modifier-crazed-gunman">Crazed Gunman</label>
             <span class="modifier-description">ONLY works if Tunner is selected. Tunner becomes completely insane and shoots wildly at anything.</span>
         </div>
-        <!-- New Modifier: Were-trouble -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-weretrouble" name="modifier" value="Were-trouble">
             <label for="modifier-weretrouble">Were-trouble</label>
             <span class="modifier-description">One random selected character becomes a werewolf, transforming at night. They have a bite mark during the day and can infect others by biting them.</span>
         </div>
-        <!-- New Modifier: Ruthless AI -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-ruthless-ai" name="modifier" value="Ruthless AI">
             <label for="modifier-ruthless-ai">Ruthless AI</label>
             <span class="modifier-description">The AI will attempt to make the plot darker, more violent, or unpredictable.</span>
         </div>
-        <!-- New Modifier: Opposite -->
-         <div class="modifier-item">
+        <div class="modifier-item">
              <input type="checkbox" id="modifier-opposite" name="modifier" value="Opposite">
              <label for="modifier-opposite">Opposite</label>
              <span class="modifier-description">Inverts the personalities of all selected characters.</span>
          </div>
-        <!-- New Modifier: School Play -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-school-play" name="modifier" value="School Play">
             <label for="modifier-school-play">School Play</label>
             <span class="modifier-description">Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions).</span>
         </div>
-        <!-- New Modifier: Helluva -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-helluva" name="modifier" value="Helluva">
             <label for="modifier-helluva">Helluva</label>
             <span class="modifier-description">Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Requires "School Play" to be OFF)</span>
         </div>
-        <!-- New Modifier: Goopy -->
         <div class="modifier-item">
             <input type="checkbox" id="modifier-goopy" name="modifier" value="Goopy">
             <label for="modifier-goopy">Goopy</label>
