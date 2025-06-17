@@ -126,7 +126,7 @@ export function setupVault() {
       case 'meetthedemoman': // New vault code case for Demoman
         message = unlockCharactersInBatch(["character112"], "Demoman");
         break;
-      case 'ketchup': // New vault code case for Sans
+      case 'ketchup': // New vault code for Sans
         message = unlockCharactersInBatch(["character113"], "Sans");
         break;
       case 'yummy': // New vault code case for Delicious Pie
