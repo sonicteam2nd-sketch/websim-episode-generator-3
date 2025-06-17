@@ -34,16 +34,17 @@ body.dark-mode.red-mode {
 /* Rainbow Mode Styles */
 body.rainbow-mode {
   animation: rainbowBackground 10s infinite alternate;
+  background-size: 400% 400%; /* Needed for gradient animation */
 }
 
 @keyframes rainbowBackground {
-  0% { background: radial-gradient(circle at center, #FF0000, #FF7F00); }
-  16% { background: radial-gradient(circle at center, #FF7F00, #FFFF00); }
-  33% { background: radial-gradient(circle at center, #FFFF00, #00FF00); }
-  50% { background: radial-gradient(circle at center, #00FF00, #0000FF); }
-  66% { background: radial-gradient(circle at center, #0000FF, #4B0082); }
-  83% { background: radial-gradient(circle at center, #4B0082, #9400D3); }
-  100% { background: radial-gradient(circle at center, #9400D3, #FF0000); }
+  0% { background-position: 0% 50%; background: radial-gradient(circle at center, #FF0000, #FF7F00); }
+  16% { background-position: 25% 50%; background: radial-gradient(circle at center, #FF7F00, #FFFF00); }
+  33% { background-position: 50% 50%; background: radial-gradient(circle at center, #FFFF00, #00FF00); }
+  50% { background-position: 75% 50%; background: radial-gradient(circle at center, #00FF00, #0000FF); }
+  66% { background-position: 100% 50%; background: radial-gradient(circle at center, #0000FF, #4B0082); }
+  83% { background-position: 75% 50%; background: radial-gradient(circle at center, #4B0082, #9400D3); }
+  100% { background-position: 0% 50%; background: radial-gradient(circle at center, #9400D3, #FF0000); }
 }
 
 /* Upside Down Mode */
