@@ -81,11 +81,16 @@ export function setupVault() {
       case 'changeitback':
         body.classList.remove('red-mode');
         body.classList.remove('upside-down-mode'); // Also remove upside-down class
+        body.classList.remove('rainbow-mode'); // Remove rainbow mode
         message = 'Changed background back!';
         break;
       case 'dinnerbone': // New code for upside down
         body.classList.add('upside-down-mode');
         message = 'Flipped the site upside down!';
+        break;
+      case 'ilovedisco': // New code for rainbow background
+        body.classList.add('rainbow-mode');
+        message = 'Time to get funky!';
         break;
       case 'landwoman': // Vault code for Landwoman
         message = unlockCharactersInBatch(["character100"], "Landwoman");
