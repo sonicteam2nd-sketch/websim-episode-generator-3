@@ -1,11 +1,14 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
+import vaultCharacters from 'vaultCharacters'; // Make sure this import is correct
 import {
   renderCharacters,
   getSelectedCharactersWithDescriptions,
   allCharacters,
   unlockedVaultCharacterIds, // Import the set of unlocked vault characters
+  unlockVaultCharacter, // Import unlockVaultCharacter
+  allCharactersData // Import allCharactersData to iterate through all characters for unlock
 } from './characterHandler.js';
 import {
   setupDarkMode
@@ -33,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const outputDiv = document.getElementById('output');
   const lengthSlider = document.getElementById('length-slider');
   const selectAllButton = document.getElementById('select-all-characters');
+  const mainTitle = document.getElementById('main-title'); // Get the main title element
 
   // Initial rendering and setup functions
   renderCharacters(); // Render characters based on unlock status
@@ -66,5 +70,32 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           // If display is 'none', it's hidden by search, so we don't change its state.
       });
+  });
+
+  // Secret button logic for unlocking all vault characters
+  let pPressCount = 0;
+  mainTitle.addEventListener('click', (event) => {
+    // Check if the target is the "S" in "Sprunki"
+    if (event.target.textContent.startsWith('S')) { // A simple way to check if it's the title element
+      pPressCount++;
+      if (pPressCount >= 3) {
+        let unlockedCount = 0;
+        allCharactersData.forEach(char => {
+          if (char.isVault) {
+            if (unlockVaultCharacter(char.id)) { // Call the unlock function
+              unlockedCount++;
+            }
+          }
+        });
+        if (unlockedCount > 0) {
+          alert(`Unlocked ${unlockedCount} new vault characters!`);
+        } else {
+          alert('All vault characters were already unlocked!');
+        }
+        pPressCount = 0; // Reset count after activation
+      }
+    } else {
+      pPressCount = 0; // Reset if clicks are not on the "S"
+    }
   });
 });

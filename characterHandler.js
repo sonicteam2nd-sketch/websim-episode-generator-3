@@ -1,7 +1,7 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
-import vaultCharacters from './vault-characters.js'; // Import the new vault characters
+import vaultCharacters from 'vaultCharacters'; // Import the new vault characters
 
 // Combine all characters, marking vault characters
 const allCharactersData = [
@@ -225,3 +225,5 @@ export { allCharactersData as allCharacters };
 export { unlockedVaultCharacterIds };
 // Export the set of all character names
 export { allCharacterNames };
+// Export allCharactersData for the secret unlock button
+export { allCharactersData };
