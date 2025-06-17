@@ -14,8 +14,8 @@ const allCharactersData = [
   ...katsCharacters,
   ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
   ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
-  ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
-  ...tf2Characters.map(char => ({...char, isVault: true}))),
+  ...ultrakillCharacters.map(char => ({...char, isVault: true})),
+  ...tf2Characters.map(char => ({...char, isVault: true})),
   ...miscVaultCharacters.map(char => ({...char, isVault: true}))
 ];
 
