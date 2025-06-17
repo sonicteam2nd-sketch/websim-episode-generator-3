@@ -37,6 +37,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const hasHelluva = selectedModifiers.includes("Helluva");
     const hasSchoolPlay = selectedModifiers.includes("School Play");
+    const hasSwearing = selectedModifiers.includes("Swearing"); // Check for standalone Swearing modifier
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -86,7 +87,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     }
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
-      // Filter out modifiers handled by specific logic below
+      // Filter out modifiers handled by specific logic below, including Swearing, as it's now persistent
       return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI";
     });
     if (modifiersForInstruction.length > 0) {
@@ -103,8 +104,9 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     if (selectedModifiers.includes("Mutation")) {
       modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
     }
-    if (selectedModifiers.includes("Swearing")) {
-      modifierInstruction += " The 'Swearing' modifier is active. Characters are strongly encouraged to use actual profanity and strong language, including common swear words, throughout the script. Do not censor the words or use alternative phrasing. Integrate swearing naturally into their dialogue and reactions frequently.";
+    // Make swearing persistent for the entire script if selected
+    if (hasSwearing) {
+      modifierInstruction += " The 'Swearing' modifier is active. All characters should use actual profanity and strong language frequently and persistently throughout the ENTIRE script. Do not censor the words or use alternative phrasing. Integrate swearing naturally and consistently into their dialogue and reactions, regardless of their usual personality.";
     }
     if (selectedModifiers.includes("Bizarre")) {
       modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
@@ -134,7 +136,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     let helluvaInstruction = "";
     if (hasHelluva) { 
-      helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters.";
+      // Make Helluva swearing persistent for the entire script
+      helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters throughout the ENTIRE script.";
     }
 
     if (!prompt) {
