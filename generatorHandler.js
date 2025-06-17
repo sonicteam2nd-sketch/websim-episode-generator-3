@@ -127,7 +127,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     }
     // New Goopy modifier instruction
     if (hasGoopy) {
-      modifierInstruction += " The 'Goopy' modifier is active: The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory.";
+      modifierInstruction += " The 'Goopy' modifier is active: The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Characters can get infected and turn into these creatures if they step in the goo, are attacked by the creatures, or through various other methods of exposure to the hazardous environment. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory, including the risk of transformation.";
     }
 
     const hasOpposite = selectedModifiers.includes("Opposite");
