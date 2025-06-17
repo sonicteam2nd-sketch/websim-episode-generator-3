@@ -1,8 +1,9 @@
 import { unlockVaultCharacter } from './characterHandler.js';
-import { sonicCharacters } from './vaultCharacters/sonicCharacters.js';
-import { ultrakillCharacters } from './vaultCharacters/ultrakillCharacters.js';
-import { tf2Characters } from './vaultCharacters/tf2Characters.js';
-import { miscVaultCharacters } from './vaultCharacters/miscVaultCharacters.js';
+import { sonicCharactersPart1 } from './vaultCharacters/sonic-characters-part1.js';
+import { sonicCharactersPart2 } from './vaultCharacters/sonic-characters-part2.js';
+import { ultrakillCharacters } from './vaultCharacters/ultrakill-characters.js';
+import { tf2Characters } from './vaultCharacters/tf2-characters.js';
+import { miscVaultCharacters } from './vaultCharacters/misc-vault-characters.js';
 
 export function setupVault() {
   const vaultButton = document.getElementById('vault-button');
@@ -16,7 +17,7 @@ export function setupVault() {
   const ultrakillCharacterIds = ultrakillCharacters.map(char => char.id);
 
   // List of character IDs for the Sonic code
-  const sonicCharacterIds = sonicCharacters.map(char => char.id);
+  const sonicCharacterIds = [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id);
 
   // List of character IDs for the TF2 code
   const tf2CharacterIds = tf2Characters.map(char => char.id);

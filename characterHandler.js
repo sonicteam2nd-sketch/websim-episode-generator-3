@@ -1,7 +1,8 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters';
 import katsCharacters from 'katsCharacters';
-import { sonicCharacters } from 'vaultCharacters/sonicCharacters';
+import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
+import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
 import { tf2Characters } from 'vaultCharacters/tf2Characters';
 import { miscVaultCharacters } from 'vaultCharacters/miscVaultCharacters';
@@ -11,9 +12,10 @@ const allCharactersData = [
   ...mainCharacters,
   ...otherCharacters,
   ...katsCharacters,
-  ...sonicCharacters.map(char => ({...char, isVault: true})),
-  ...ultrakillCharacters.map(char => ({...char, isVault: true})),
-  ...tf2Characters.map(char => ({...char, isVault: true})),
+  ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
+  ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
+  ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
+  ...tf2Characters.map(char => ({...char, isVault: true}))),
   ...miscVaultCharacters.map(char => ({...char, isVault: true}))
 ];
 
