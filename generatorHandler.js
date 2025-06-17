@@ -18,6 +18,8 @@ import {
  * @param {HTMLInputElement} lengthSlider - The length slider element.
  */
 export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider) {
+  let conversationHistory = []; // Initialize conversation history
+
   generateButton.addEventListener('click', async () => {
     const prompt = promptInput.value;
     const selectedCharactersData = getSelectedCharactersWithDescriptions();
@@ -179,20 +181,27 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const systemMessage = `You are a script writer for an episode of Sprunki. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. Aim for around ${wordCountRange} words. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with scene headings. The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above. Use the provided descriptions as a guide for character personalities, but allow for some narrative flexibility and don't feel obligated to highlight every single trait in every scene. Focus on capturing their general essence while telling an engaging story.${allCapsInstruction} Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}. ${selectedCharacterRelationships.trim()}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}`;
 
+    // Add current user prompt to history
+    conversationHistory.push({ role: "user", content: prompt });
+    // Keep history trimmed (e.g., last 10 messages) to avoid excessively long contexts
+    conversationHistory = conversationHistory.slice(-10); 
+
     try {
       const response = await websim.chat.completions.create({
-        messages: [{
-          role: "system",
-          content: systemMessage,
-        }, {
-          role: "user",
-          content: prompt,
-        }, ],
+        messages: [
+          {
+            role: "system",
+            content: systemMessage,
+          },
+          ...conversationHistory, // Include conversation history here
+        ],
       })
       const data = response.content;
 
       if (data) {
         outputDiv.innerHTML = data;
+        // Add AI response to history
+        conversationHistory.push({ role: "assistant", content: data });
       } else {
         outputDiv.textContent = 'Error generating script. Please try again.';
       }
