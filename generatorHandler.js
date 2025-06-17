@@ -190,20 +190,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       const data = response.content;
 
       if (data) {
-        const lines = data.split('\n');
-        const processedLines = lines.map(line => {
-          for (const name of allCharacterNames) {
-            const pattern = `${name}:`;
-            if (line.startsWith(pattern)) {
-              if (line.length === pattern.length || line[pattern.length] === ' ') {
-                return `<strong>${name}</strong>${line.substring(name.length)}`;
-              }
-            }
-          }
-          return line;
-        });
-
-        outputDiv.innerHTML = processedLines.join('\n');
+        outputDiv.innerHTML = data;
       } else {
         outputDiv.textContent = 'Error generating script. Please try again.';
       }
