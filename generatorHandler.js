@@ -134,8 +134,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     let helluvaInstruction = "";
     if (hasHelluva) { 
-      // Updated Helluva instruction to allow all characters to swear, but with varied frequency
-      helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, and frequent, unfiltered swearing. All characters, even those that normally wouldn't, CAN swear, but the frequency should vary: characters typically prone to swearing should do so very frequently, while others should do so less often but still use strong language when appropriate for the style.";
+      helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters.";
     }
 
     if (!prompt) {
