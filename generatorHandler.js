@@ -81,7 +81,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
     }
     if (hasWereTrouble && werewolfCharacterName) {
-      modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them. Integrate this transformation and potential infection into the plot.`;
+      modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
     } else if (hasWereTrouble && !werewolfCharacterName) {
       modifierInstruction += ` The 'Were-trouble' modifier is active, but no suitable werewolf character was selected. This modifier will be ignored.`;
     }
