@@ -38,10 +38,17 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasHelluva = selectedModifiers.includes("Helluva");
     const hasSchoolPlay = selectedModifiers.includes("School Play");
     const hasSwearing = selectedModifiers.includes("Swearing"); // Check for standalone Swearing modifier
+    const hasGoopy = selectedModifiers.includes("Goopy"); // New Goopy modifier
+    const hasMutation = selectedModifiers.includes("Mutation"); // Existing Mutation modifier
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
       return; 
+    }
+
+    if (hasGoopy && hasMutation) {
+      outputDiv.textContent = 'The "Goopy" and "Mutation" modifiers cannot be used together. Please deselect one of them.';
+      return;
     }
 
     const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
@@ -88,7 +95,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
       // Filter out modifiers handled by specific logic below, including Swearing, as it's now persistent
-      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI";
+      // Add 'Goopy' to the filter list as it's now handled by specific logic
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
@@ -101,7 +109,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     if (selectedModifiers.includes("Twist Ending")) {
       modifierInstruction += " The 'Twist Ending' modifier means the script must have a surprising and unexpected conclusion.";
     }
-    if (selectedModifiers.includes("Mutation")) {
+    if (hasMutation) { // Check for Mutation as it's now exclusive with Goopy
       modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
     }
     // Make swearing persistent for the entire script if selected
@@ -116,6 +124,10 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     }
     if (selectedModifiers.includes("Ruthless AI")) {
       modifierInstruction += " The 'Ruthless AI' modifier is active. Write the script in a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
+    }
+    // New Goopy modifier instruction
+    if (hasGoopy) {
+      modifierInstruction += " The 'Goopy' modifier is active: The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory.";
     }
 
     const hasOpposite = selectedModifiers.includes("Opposite");
