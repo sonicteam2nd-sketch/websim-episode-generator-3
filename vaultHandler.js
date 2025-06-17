@@ -40,6 +40,35 @@ export function setupVault() {
       "character144", // Insurrectionist
   ];
 
+  // List of character IDs for the Sonic code
+  const sonicCharacterIds = [
+    "character146", "character147", "character148", "character149", "character150",
+    "character151", "character152", "character153", "character154", "character155",
+    "character156", "character157", "character158", "character159", "character160",
+    "character161", "character162", "character163", "character164", "character165",
+    "character166", "character167", "character168", "character169", "character170",
+    "character171", "character172", "character173", "character174", "character175",
+    "character176", "character177", "character178", "character179", "character180",
+    "character181", "character182", "character183", "character184", "character185",
+    "character186", "character187", "character188", "character189", "character190",
+    "character191", "character192", "character193", "character194", "character195",
+    "character196", "character197", "character198", "character199", "character200",
+    "character201", "character202", "character203", "character204", "character205",
+    "character206", "character207", "character208", "character209", "character210",
+    "character211", "character212", "character213", "character214", "character215",
+    "character216", "character217", "character218", "character219", "character220",
+    "character221", "character222", "character223", "character224", "character225",
+    "character226", "character227", "character228", "character229", "character230",
+    "character231", "character232", "character233", "character234", "character235",
+    "character236", "character237", "character238", "character239", "character240",
+    "character241", "character242", "character243", "character244", "character245",
+    "character246", "character247", "character248", "character249", "character250",
+    "character251", "character252", "character253", "character254", "character255",
+    "character256", "character257", "character258", "character259", "character260",
+    "character261", "character262", "character263", "character264", "character265",
+    "character266"
+  ];
+
   vaultButton.addEventListener('click', () => {
     vaultOverlay.style.display = 'flex';
     vaultMessageDiv.textContent = ''; // Clear previous messages
@@ -173,6 +202,23 @@ export function setupVault() {
          const unlockedNyankobflol = unlockVaultCharacter('character145'); // Unlock nyankobflol (ID: character145)
          message = unlockedNyankobflol ? 'Vault character "nyankobflol" unlocked!' : 'Vault character "nyankobflol" was already unlocked.';
          break;
+      case 'supersonic': // New vault code for the entire Sonic cast
+        let newSonicUnlockedCount = 0;
+        sonicCharacterIds.forEach(charId => {
+            const unlocked = unlockVaultCharacter(charId);
+            if (unlocked) {
+                newSonicUnlockedCount++;
+            }
+        });
+        if (newSonicUnlockedCount === sonicCharacterIds.length) {
+            message = `Unlocked all ${sonicCharacterIds.length} Sonic characters!`;
+        } else if (newSonicUnlockedCount > 0) {
+            const totalSonicCharacters = sonicCharacterIds.length;
+            message = `Unlocked ${newSonicUnlockedCount} new Sonic characters. ${totalSonicCharacters - newSonicUnlockedCount} were already unlocked.`;
+        } else {
+             message = `All ${sonicCharacterIds.length} Sonic characters were already unlocked.`;
+        }
+        break;
       default:
          message = 'Invalid code.';
         break;
