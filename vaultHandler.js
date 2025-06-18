@@ -163,6 +163,12 @@ export function setupVault() {
       case 'misc': // Corrected: New code for other miscellaneous vault characters (using otherVaultCharacterIds)
         message = unlockCharactersInBatch(otherVaultCharacterIds, "Miscellaneous");
         break;
+      case 'meettheheavy': // New vault code for Heavy
+        message = unlockCharactersInBatch(["character146"], "Heavy");
+        break;
+      case 'meetthemedic': // New vault code for Medic
+        message = unlockCharactersInBatch(["character147"], "Medic");
+        break;
       default:
          message = 'Invalid code.';
         break;

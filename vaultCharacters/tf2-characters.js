@@ -41,4 +41,16 @@ export const tf2Characters = [
     description: "A scottish man with a drinking problem who is a drunk, sluggish, foul-mouthed brute who enjoys insulting others, although he is rather polite when relatively sober.",
     section: "vault",
   },
+  {
+    id: "character146",
+    name: "Heavy",
+    description: "A very large, powerful, and friendly Russian man who loves his minigun, 'Sasha'. He is devoted to his weapon and eating sandwiches. He is not particularly intelligent but is loyal and caring towards his friends. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character147",
+    name: "Medic",
+    description: "A mad German doctor with questionable ethics, a love for experimentation, and a disturbing collection of doves. He is intelligent, arrogant, and somewhat sadistic, but highly effective in healing (and harming). (he/him)",
+    section: "vault",
+  },
 ];
