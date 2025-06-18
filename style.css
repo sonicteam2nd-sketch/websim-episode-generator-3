@@ -33,7 +33,7 @@ body.dark-mode.red-mode {
 
 /* Rainbow Mode Styles */
 body.rainbow-mode {
-  animation: rainbowBackground 10s infinite alternate;
+  animation: rainbowBackground 5s infinite alternate;
   background-size: 400% 400%; /* Needed for gradient animation */
 }
 
