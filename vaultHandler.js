@@ -4,6 +4,7 @@ import { sonicCharactersPart2 } from './vaultCharacters/sonic-characters-part2.j
 import { ultrakillCharacters } from './vaultCharacters/ultrakill-characters.js';
 import { tf2Characters } from './vaultCharacters/tf2-characters.js';
 import { miscVaultCharacters } from './vaultCharacters/misc-vault-characters.js';
+import { otherVaultCharacters } from './vaultCharacters/other-vault-characters.js';
 
 export function setupVault() {
   const vaultButton = document.getElementById('vault-button');
@@ -24,6 +25,8 @@ export function setupVault() {
 
   // List of character IDs for misc vault characters
   const miscVaultCharacterIds = miscVaultCharacters.map(char => char.id);
+  // Corrected: List of character IDs for other vault characters (formerly "misc" in characterHandler.js)
+  const otherVaultCharacterIds = otherVaultCharacters.map(char => char.id);
 
   vaultButton.addEventListener('click', () => {
     vaultOverlay.style.display = 'flex';
@@ -160,8 +163,8 @@ export function setupVault() {
       case 'tf2gang': // New code for TF2 characters
         message = unlockCharactersInBatch(tf2CharacterIds, "TF2");
         break;
-      case 'misc': // New code for miscellaneous vault characters
-        message = unlockCharactersInBatch(miscVaultCharacterIds, "Miscellaneous");
+      case 'misc': // Corrected: New code for other miscellaneous vault characters (using otherVaultCharacterIds)
+        message = unlockCharactersInBatch(otherVaultCharacterIds, "Miscellaneous");
         break;
       default:
          message = 'Invalid code.';

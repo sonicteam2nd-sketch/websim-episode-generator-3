@@ -7,6 +7,7 @@ import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
 import { tf2Characters } from 'vaultCharacters/tf2Characters';
 import { miscVaultCharacters } from 'vaultCharacters/miscVaultCharacters';
+import { otherVaultCharacters } from 'vaultCharacters/otherVaultCharacters';
 
 import {
   renderCharacters,
