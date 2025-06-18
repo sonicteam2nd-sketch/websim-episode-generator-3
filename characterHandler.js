@@ -5,7 +5,6 @@ import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
 import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
 import { tf2Characters } from 'vaultCharacters/tf2Characters';
-import { miscVaultCharacters } from 'vaultCharacters/miscVaultCharacters';
 import { otherVaultCharacters } from 'vaultCharacters/otherVaultCharacters';
 
 // Combine all characters, marking vault characters
@@ -15,10 +14,9 @@ const allCharactersData = [
   ...katsCharacters,
   ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
   ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
-  ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
-  ...tf2Characters.map(char => ({...char, isVault: true}))),
-  ...miscVaultCharacters.map(char => ({...char, isVault: true}))),
-  ...otherVaultCharacters.map(char => ({...char, isVault: true})))
+  ...ultrakillCharacters.map(char => ({...char, isVault: true})),
+  ...tf2Characters.map(char => ({...char, isVault: true})),
+  ...otherVaultCharacters.map(char => ({...char, isVault: true}))
 ];
 
 const allCharacterDescriptions = {};
