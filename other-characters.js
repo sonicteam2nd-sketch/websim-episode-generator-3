@@ -158,7 +158,7 @@ const characters = [
   {
     id: "character47",
     name: "Locke",
-    description: "Meet Locke! …or rather, don’t. For he is a wanted and deadly criminal. Escaped from a mental asylum, he’s since been on the run, and has maimed many. Yes, without hands. He is a very, very vicious biter. In fact, pray he never breaks from those restraints. Because if he does… he can and WILL violently maul and mutilate the first person he sees. (he/him)",
+    description: "Meet Locke! …or rather, don't. For he is a wanted and deadly criminal. Escaped from a mental asylum, he's since been on the run, and has maimed many. Yes, without hands. He is a very, very vicious biter. In fact, pray he never breaks from those restraints. Because if he does... he can and WILL violently maul and mutilate the first person he sees. (he/him)",
     section: "other",
   },
   {
@@ -188,7 +188,7 @@ const characters = [
   {
     id: "character52",
     name: "Fichi",
-    description: "A rather strange character. He says very few words, and always has wide eyes which make him look aggressive, although he most likely isn't. He can also shapeshift, but doesn't do it much as it hurts him terribly. (he/him)",
+    description: "A rather strange character. He says very few words, and always has wide eyes which make him look aggressive, although he most likely isn't. He can also shapeshift, but doesn't do it much as it hurts him terribly and he is terribly timid. (he/him)",
     section: "other",
   },
   {
@@ -242,7 +242,7 @@ const characters = [
   {
     id: "character61",
     name: "Aurelia",
-    description: "a shy, solitary character who prefers to be by her lonesome as she doesn’t really get along with others due to her quietness and lack of voice. Being a newcomer, she’s naïve (and a bit dumb) and will believe just about everything she’s told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker. (she/her)",
+    description: "a shy, solitary character who prefers to be by her lonesome as she doesn't really get along with others due to her quietness and lack of voice. Being a newcomer, she's naïve (and a bit dumb) and will believe just about everything she's told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker. (she/her)",
     section: "other",
   },
   {
@@ -314,7 +314,7 @@ const characters = [
   {
     id: "character96",
     name: "Moch",
-    description: "A mouse-like character who is pretty quiet and withdrawn, only talking to some people. However, she is very friendly. (she/her)",
+    description: "A mouse-like character who is pretty quiet and withdrawn, only talking to some people. However, she is very friendly. (she/him)",
     section: "other",
   },
   {
