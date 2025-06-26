@@ -42,6 +42,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasMutation = selectedModifiers.includes("Mutation"); // Existing Mutation modifier
     const hasGenderbender = selectedModifiers.includes("Genderbender"); // New Genderbender modifier
     const hasSoftWenda = selectedModifiers.includes("Soft Wenda"); // New Soft Wenda modifier
+    const hasLazyTunner = selectedModifiers.includes("Lazy Tunner"); // New Lazy Tunner modifier
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -63,6 +64,12 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     if (hasSoftWenda && !checkedCharacters.includes("Wenda")) {
       outputDiv.textContent = 'The "Soft Wenda" modifier requires "Wenda" to be selected. Please select Wenda or uncheck the modifier.';
+      return;
+    }
+
+    // New check for Lazy Tunner modifier
+    if (hasLazyTunner && !hasTunnerSelected) {
+      outputDiv.textContent = 'The "Lazy Tunner" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
       return;
     }
 
@@ -102,8 +109,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
       // Filter out modifiers handled by specific logic below, including Swearing, as it's now persistent
-      // Add 'Goopy', 'Genderbender', and 'Soft Wenda' to the filter list as they are now handled by specific logic
-      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy" && m !== "Genderbender" && m !== "Soft Wenda";
+      // Add 'Goopy', 'Genderbender', 'Soft Wenda', and 'Lazy Tunner' to the filter list as they are now handled by specific logic
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy" && m !== "Genderbender" && m !== "Soft Wenda" && m !== "Lazy Tunner";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
@@ -169,6 +176,11 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       softWendaInstruction = " The 'Soft Wenda' modifier is active: Wenda's personality is COMPLETELY disregarded from her description. Instead, she is a sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. Do not include her usual 'rude and arrogant' traits.";
     }
 
+    let lazyTunnerInstruction = "";
+    if (hasLazyTunner && checkedCharacters.includes("Tunner")) {
+      lazyTunnerInstruction = " The 'Lazy Tunner' modifier is active: Tunner's personality is COMPLETELY disregarded from his description. Instead, he is a very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He should be depicted as constantly napping or trying to avoid work, acting completely unlike a stereotypical sheriff.";
+    }
+
     if (!prompt) {
       outputDiv.textContent = 'Please enter a prompt.';
       return;
@@ -185,6 +197,10 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       // If Soft Wenda is active, override Wenda's description
       if (hasSoftWenda && character.name === "Wenda") {
         return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
+      }
+      // If Lazy Tunner is active, override Tunner's description
+      if (hasLazyTunner && character.name === "Tunner") {
+        return `Tunner: A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff. (he/him)`;
       }
       return `${character.name}: ${character.description}`;
     }).join('; '); // Use semicolon to separate descriptions for clarity
@@ -222,7 +238,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
     
     Additional Instructions and Modifiers to incorporate:
-    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}
+    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}
     
     Begin the script now:`;
 
