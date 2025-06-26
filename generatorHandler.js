@@ -40,6 +40,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasSwearing = selectedModifiers.includes("Swearing"); // Check for standalone Swearing modifier
     const hasGoopy = selectedModifiers.includes("Goopy"); // New Goopy modifier
     const hasMutation = selectedModifiers.includes("Mutation"); // Existing Mutation modifier
+    const hasGenderbender = selectedModifiers.includes("Genderbender"); // New Genderbender modifier
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -95,8 +96,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
       // Filter out modifiers handled by specific logic below, including Swearing, as it's now persistent
-      // Add 'Goopy' to the filter list as it's now handled by specific logic
-      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy";
+      // Add 'Goopy' and 'Genderbender' to the filter list as they are now handled by specific logic
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy" && m !== "Genderbender";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
@@ -152,6 +153,11 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters throughout the ENTIRE script.";
     }
 
+    let genderbenderInstruction = "";
+    if (hasGenderbender) {
+        genderbenderInstruction = " The 'Genderbender' modifier is active: For all selected characters, swap their apparent gender. If a character is typically male, portray them as female, and vice-versa. For characters with unspecified or ambiguous genders (e.g., 'it/its' or 'they/them' pronouns), keep their gender identity the same but make their mannerisms, speech, or appearance slightly more feminine. Ensure this gender swap affects their interactions and dialogue appropriately without changing their core personality or relationships, unless implied by the gender swap itself (e.g., a typically masculine character acting more feminine, or a feminine character acting more masculine after the swap).";
+    }
+
     if (!prompt) {
       outputDiv.textContent = 'Please enter a prompt.';
       return;
@@ -201,7 +207,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
     
     Additional Instructions and Modifiers to incorporate:
-    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}
+    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}
     
     Begin the script now:`;
 
