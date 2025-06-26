@@ -22,6 +22,7 @@ export function generateSystemMessage(
   const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
   const hasWereTrouble = selectedModifiers.includes("Were-trouble");
   const hasOpposite = selectedModifiers.includes("Opposite");
+  const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
 
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
     modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
@@ -36,7 +37,8 @@ export function generateSystemMessage(
     return ![
       "Crazed Gunman", "Were-trouble", "Opposite", "School Play", "Helluva",
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
-      "Ruthless AI", "Goopy", "Genderbender", "Soft Wenda", "Lazy Tunner"
+      "Ruthless AI", "Goopy", "Genderbender", "Soft Wenda", "Lazy Tunner",
+      "Adam Sandler Movie"
     ].includes(m);
   });
   if (modifiersForInstruction.length > 0) {
@@ -44,7 +46,7 @@ export function generateSystemMessage(
   }
 
   if (selectedModifiers.includes("Gorefest")) {
-    modifierInstruction += " The 'Gorefest' modifier is active. The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and gruesomely. Characters can be seriously injured or killed in graphic ways.";
+    modifierInstruction += " The 'Gorefest' modifier is active. The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and grotesquely. Characters can be seriously injured or killed in graphic ways.";
   }
   if (selectedModifiers.includes("Twist Ending")) {
     modifierInstruction += " The 'Twist Ending' modifier means the script must have a surprising and unexpected conclusion.";
@@ -103,6 +105,11 @@ export function generateSystemMessage(
     lazyTunnerInstruction = " The 'Lazy Tunner' modifier is active: Tunner's personality is COMPLETELY disregarded from his description. Instead, he is a very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He should be depicted as constantly napping or trying to avoid work, acting completely unlike a stereotypical sheriff.";
   }
 
+  let adamSandlerInstruction = "";
+  if (hasAdamSandler) {
+    adamSandlerInstruction = " The 'Adam Sandler Movie' modifier is active: Style the script like an Adam Sandler comedy movie. This means incorporating his typical brand of humor, which can include silly voices, exaggerated situations, juvenile jokes, and a generally lighthearted, sometimes absurd, tone. Characters might behave in comically awkward or over-the-top ways. Embrace the comedic elements and don't be afraid to make things a little ridiculous.";
+  }
+
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     if (hasSoftWenda && character.name === "Wenda") {
       return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
@@ -138,14 +145,14 @@ export function generateSystemMessage(
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
-  Use the provided descriptions as a strong guide for character personalities, typical behaviors, and relationships. For characters with multiple traits, prioritize their most prominent or frequently mentioned traits in dialogue and actions, but feel free to incorporate other, less prominent traits in specific scenarios or for comedic effect, ensuring the character remains consistent overall. Highlight key traits from their descriptions where relevant to the plot.
+  Use the provided descriptions as a strong guide for character personalities, typical behaviors, and relationships. For characters with multiple traits, prioritize their most prominent or frequently mentioned traits in dialogue and actions, but feel free to incorporate other, less prominent traits in specific scenarios or for comedic effect, ensuring the character remains consistent overall.
   
   Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}.
   
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}
+  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}${adamSandlerInstruction}
   
   Begin the script now:`;
 

@@ -41,6 +41,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
     const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
     const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+    const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
