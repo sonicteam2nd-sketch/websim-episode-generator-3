@@ -6,11 +6,13 @@ import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
 import { tf2Characters } from 'vaultCharacters/tf2Characters';
 import { otherVaultCharacters } from 'vaultCharacters/otherVaultCharacters';
+import selfmadeCharacters from 'selfmadeCharacters';
 
 // Combine all characters, marking vault characters
 const allCharactersData = [
   ...mainCharacters,
   ...otherCharacters,
+  ...selfmadeCharacters,
   ...katsCharacters,
   ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
   ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
@@ -91,6 +93,7 @@ export function renderCharacters() {
   const characterList = document.getElementById('character-list');
   const characterListOther = document.getElementById('character-list-other');
   const characterListKats = document.getElementById('character-list-kats');
+  const characterListSelfmade = document.getElementById('character-list-selfmade'); // Get the selfmade list element
   const characterListVault = document.getElementById('character-list-vault'); // Get the vault list element
 
   const searchBars = document.querySelectorAll('.search-bar');
@@ -99,6 +102,7 @@ export function renderCharacters() {
   characterList.innerHTML = '';
   characterListOther.innerHTML = '';
   characterListKats.innerHTML = '';
+  characterListSelfmade.innerHTML = ''; // Clear selfmade list
   characterListVault.innerHTML = ''; // Clear vault list to re-render unlocked ones
 
   let vaultCharactersRendered = false;
@@ -111,6 +115,8 @@ export function renderCharacters() {
         characterList.appendChild(characterElement);
       } else if (character.section === 'other') {
         characterListOther.appendChild(characterElement);
+      } else if (character.section === 'selfmade') { // Render selfmade characters
+        characterListSelfmade.appendChild(characterElement);
       } else if (character.section === 'KATS') {
         characterListKats.appendChild(characterElement);
       } else if (character.section === 'vault' && character.isVault && unlockedVaultCharacterIds.has(character.id)) {
