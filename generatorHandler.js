@@ -41,6 +41,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasGoopy = selectedModifiers.includes("Goopy"); // New Goopy modifier
     const hasMutation = selectedModifiers.includes("Mutation"); // Existing Mutation modifier
     const hasGenderbender = selectedModifiers.includes("Genderbender"); // New Genderbender modifier
+    const hasSoftWenda = selectedModifiers.includes("Soft Wenda"); // New Soft Wenda modifier
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -58,6 +59,11 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     if (hasCrazedGunman && !hasTunnerSelected) {
       outputDiv.textContent = 'The "Crazed Gunman" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
       return; 
+    }
+
+    if (hasSoftWenda && !checkedCharacters.includes("Wenda")) {
+      outputDiv.textContent = 'The "Soft Wenda" modifier requires "Wenda" to be selected. Please select Wenda or uncheck the modifier.';
+      return;
     }
 
     const hasWereTrouble = selectedModifiers.includes("Were-trouble");
@@ -96,8 +102,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const modifiersForInstruction = selectedModifiers.filter(m => {
       // Filter out modifiers handled by specific logic below, including Swearing, as it's now persistent
-      // Add 'Goopy' and 'Genderbender' to the filter list as they are now handled by specific logic
-      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy" && m !== "Genderbender";
+      // Add 'Goopy', 'Genderbender', and 'Soft Wenda' to the filter list as they are now handled by specific logic
+      return m !== "Crazed Gunman" && m !== "Were-trouble" && m !== "Opposite" && m !== "School Play" && m !== "Helluva" && m !== "Gorefest" && m !== "Twist Ending" && m !== "Mutation" && m !== "Swearing" && m !== "Bizarre" && m !== "Musical" && m !== "Ruthless AI" && m !== "Goopy" && m !== "Genderbender" && m !== "Soft Wenda";
     });
     if (modifiersForInstruction.length > 0) {
       modifierInstruction += ` Incorporate the following general modifiers into the script: ${modifiersForInstruction.join(', ')}.`;
@@ -155,7 +161,12 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     let genderbenderInstruction = "";
     if (hasGenderbender) {
-        genderbenderInstruction = " The 'Genderbender' modifier is active: For all selected characters, swap their apparent gender. If a character is typically male, portray them as female, and vice-versa. For characters with unspecified or ambiguous genders (e.g., 'it/its' or 'they/them' pronouns), keep their gender identity the same but make their mannerisms, speech, or appearance slightly more feminine. Ensure this gender swap affects their interactions and dialogue appropriately without changing their core personality or relationships, unless implied by the gender swap itself (e.g., a typically masculine character acting more feminine, or a feminine character acting more masculine after the swap).";
+        genderbenderInstruction = " The 'Genderbender' modifier is active: For all selected characters, swap their apparent gender. If a character is typically male, portray them as female, and vice versa. For characters with unspecified or ambiguous genders (e.g., 'it/its' or 'they/them' pronouns), keep their gender identity the same but make their mannerisms, speech, or appearance slightly more feminine. Ensure this gender swap affects their interactions and dialogue appropriately without changing their core personality or relationships, unless implied by the gender swap itself (e.g., a typically masculine character acting more feminine, or a feminine character acting more masculine after the swap).";
+    }
+
+    let softWendaInstruction = "";
+    if (hasSoftWenda && checkedCharacters.includes("Wenda")) {
+      softWendaInstruction = " The 'Soft Wenda' modifier is active: Wenda's personality is COMPLETELY disregarded from her description. Instead, she is a sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. Do not include her usual 'rude and arrogant' traits.";
     }
 
     if (!prompt) {
@@ -171,6 +182,10 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     outputDiv.textContent = 'Generating...';
 
     const selectedCharacterDescriptions = selectedCharactersData.map(character => {
+      // If Soft Wenda is active, override Wenda's description
+      if (hasSoftWenda && character.name === "Wenda") {
+        return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
+      }
       return `${character.name}: ${character.description}`;
     }).join('; '); // Use semicolon to separate descriptions for clarity
 
@@ -207,7 +222,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
     
     Additional Instructions and Modifiers to incorporate:
-    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}
+    ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}
     
     Begin the script now:`;
 
