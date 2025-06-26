@@ -1,17 +1,5 @@
-import mainCharacters from 'mainCharacters';
-import otherCharacters from 'otherCharacters';
-import katsCharacters from 'katsCharacters';
-// removed import { sonicCharacters } from 'vaultCharacters/sonicCharacters';
-import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
-import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
-import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
-import { tf2Characters } from 'vaultCharacters/tf2Characters';
-import { otherVaultCharacters } from 'vaultCharacters/otherVaultCharacters';
-
 import {
   renderCharacters,
-  getSelectedCharactersWithDescriptions,
-  allCharacters,
   unlockedVaultCharacterIds, 
   unlockVaultCharacter, 
   allCharactersData 
@@ -26,10 +14,9 @@ import {
   setupVault
 } from './vaultHandler.js';
 import {
-  setupModifiers,
-  getSelectedModifiers
+  setupModifiers
 } from './modifierHandler.js';
-import { setupGenerator } from './generatorHandler.js'; // Added import for setupGenerator
+import { setupGenerator } from './generatorHandler.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
