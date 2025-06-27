@@ -169,6 +169,9 @@ export function setupVault() {
       case 'meetthemedic': // New vault code for Medic
         message = unlockCharactersInBatch(["character147"], "Medic");
         break;
+      case 'jackiesbox': // New vault code for The Mimic (FNAF)
+        message = unlockCharactersInBatch(["character267"], "The Mimic (FNAF)");
+        break;
       default:
          message = 'Invalid code.';
         break;

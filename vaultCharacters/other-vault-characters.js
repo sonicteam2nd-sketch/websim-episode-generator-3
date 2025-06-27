@@ -65,4 +65,10 @@ export const otherVaultCharacters = [
     description: "The creator of the characters in the main section (despite being 15). He is generally chill and enjoys sketching when not busy with school. However, he holds deep disappointment and dislike for many of his own creations and absolutely despises Garnold. His feelings towards Durple are neutral. (he/him)",
     section: "vault",
   },
+  {
+    id: "character267",
+    name: "The Mimic (FNAF)",
+    description: "A highly advanced animatronic endoskeleton capable of mimicking voices, movements, and behaviors it observes, often with malevolent intent. It is dangerous, cunning, and thrives on deception. (it/its)",
+    section: "vault",
+  },
 ];
