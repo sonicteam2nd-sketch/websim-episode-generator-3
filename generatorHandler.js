@@ -23,7 +23,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const sliderValue = parseInt(lengthSlider.value, 10);
 
     const minWordCount = 800;
-    const maxWordCount = 20000;
+    const maxWordCount = 40000;
     const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
     const rangeDelta = 200;
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
