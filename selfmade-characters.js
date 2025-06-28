@@ -26,7 +26,7 @@ const characters = [
   {
     id: "character5",
     name: "Rodriguez",
-    description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat. (he/him)",
+    description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat.",
     section: "selfmade",
   },
 ];
