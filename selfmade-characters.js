@@ -23,6 +23,12 @@ const characters = [
     description: "A magical wizard with a peculiar hat who possesses the unique ability to bestow the gift of autism upon others with a flick of his wrist. He sees it as a blessing and a way to share his unique perspective. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character5",
+    name: "Rodriguez",
+    description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
