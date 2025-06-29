@@ -25,12 +25,12 @@ export function generateSystemMessage(
   const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
 
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
-    modifierInstruction += " The 'Crazed Gunman' modifier is active: Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
+    modifierInstruction += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
   }
   if (hasWereTrouble && werewolfCharacterName) {
-    modifierInstruction += ` The 'Were-trouble' modifier is active: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
+    modifierInstruction += ` For the 'Were-trouble' modifier: ${werewolfCharacterName} is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
   } else if (hasWereTrouble && !werewolfCharacterName) {
-    modifierInstruction += ` The 'Were-trouble' modifier is active, but no suitable werewolf character was selected. This modifier will be ignored.`;
+    modifierInstruction += ` The 'Were-trouble' modifier is selected, but no suitable werewolf character was chosen. This modifier will be ignored.`;
   }
 
   const modifiersForInstruction = selectedModifiers.filter(m => {
@@ -46,33 +46,33 @@ export function generateSystemMessage(
   }
 
   if (selectedModifiers.includes("Gorefest")) {
-    modifierInstruction += " The 'Gorefest' modifier is active. The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and grotesquely. Characters can be seriously injured or killed in graphic ways.";
+    modifierInstruction += " For the 'Gorefest' modifier: The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and grotesquely. Characters can be seriously injured or killed in graphic ways.";
   }
   if (selectedModifiers.includes("Twist Ending")) {
-    modifierInstruction += " The 'Twist Ending' modifier means the script must have a surprising and unexpected conclusion.";
+    modifierInstruction += " For the 'Twist Ending' modifier: The script must have a surprising and unexpected conclusion.";
   }
   if (hasMutation) {
-    modifierInstruction += " The 'Mutation' modifier means the setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
+    modifierInstruction += " For the 'Mutation' modifier: The setting should be polluted or dangerous, potentially causing characters to mutate. These mutations can become worse or stay the same.";
   }
   if (hasSwearing) {
-    modifierInstruction += " The 'Swearing' modifier is active. All characters should use actual profanity and strong language frequently and persistently throughout the ENTIRE script. Do not censor the words or use alternative phrasing. Integrate swearing naturally and consistently into their dialogue and reactions, regardless of their usual personality.";
+    modifierInstruction += " For the 'Swearing' modifier: All characters should use actual profanity and strong language frequently and persistently throughout the ENTIRE script. Do not censor the words or use alternative phrasing. Integrate swearing naturally and consistently into their dialogue and reactions, regardless of their usual personality.";
   }
   if (selectedModifiers.includes("Bizarre")) {
-    modifierInstruction += " The 'Bizarre' modifier means the script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
+    modifierInstruction += " For the 'Bizarre' modifier: The script should be styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
   }
   if (selectedModifiers.includes("Musical")) {
-    modifierInstruction += " The 'Musical' modifier means characters may spontaneously break into song or musical numbers during the script.";
+    modifierInstruction += " For the 'Musical' modifier: Characters may spontaneously break into song or musical numbers during the script.";
   }
   if (selectedModifiers.includes("Ruthless AI")) {
-    modifierInstruction += " The 'Ruthless AI' modifier is active. Write the script in a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
+    modifierInstruction += " For the 'Ruthless AI' modifier: Write the script in a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
   }
   if (hasGoopy) {
-    modifierInstruction += " The 'Goopy' modifier is active: The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Characters can get infected and turn into these creatures if they step in the goo, are attacked by the creatures, or through various other methods of exposure to the hazardous environment. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory, including the risk of transformation.";
+    modifierInstruction += " For the 'Goopy' modifier: The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Characters can get infected and turn into these creatures if they step in the goo, are attacked by the creatures, or through various other methods of exposure to the hazardous environment. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory, including the risk of transformation.";
   }
 
   let oppositeInstruction = "";
   if (hasOpposite) {
-    oppositeInstruction = " The 'Opposite' modifier is active: Invert the personalities, typical behaviors, and relationships of all selected characters for this episode. For example, if a character is usually shy, make them outgoing; if they hate another character, make them friends, and vice versa. Apply this inversion consistently throughout the script.";
+    oppositeInstruction = " For the 'Opposite' modifier: Invert the personalities, typical behaviors, and relationships of all selected characters for this episode. For example, if a character is usually shy, make them outgoing; if they hate another character, make them friends, and vice versa. Apply this inversion consistently throughout the script.";
   }
 
   let schoolPlayInstruction = "";
@@ -82,32 +82,32 @@ export function generateSystemMessage(
     if (selectedInanimateCharacters.length > 0) {
       decorationInstruction = ` Note that the following selected characters are inanimate and should be treated as stage decorations or background elements in the school play, not as active characters with dialogue or movement: ${selectedInanimateCharacters.join(', ')}.`;
     }
-    schoolPlayInstruction = ` The 'School Play' modifier is active: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.${decorationInstruction}`;
+    schoolPlayInstruction = ` For the 'School Play' modifier: Style the script like a script for a school play. This includes using simplified language, clear and sometimes overly-explicit stage directions (e.g., [Character Name] ENTERS LEFT, [Character Name] EXITS RIGHT), and basic scene changes. Keep the tone generally straightforward, like something children might perform. Scene descriptions should be simple and functional.${decorationInstruction}`;
   }
 
   let helluvaInstruction = "";
   if (hasHelluva) {
-    helluvaInstruction = " The 'Helluva' modifier is active: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters throughout the ENTIRE script.";
+    helluvaInstruction = " For the 'Helluva' modifier: Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters throughout the ENTIRE script.";
   }
 
   let genderbenderInstruction = "";
   if (hasGenderbender) {
-    genderbenderInstruction = " The 'Genderbender' modifier is active: For all selected characters, swap their apparent gender. If a character is typically male, portray them as female, and vice versa. For characters with unspecified or ambiguous genders (e.g., 'it/its' or 'they/them' pronouns), keep their gender identity the same but make their mannerisms, speech, or appearance slightly more feminine. Ensure this gender swap affects their interactions and dialogue appropriately without changing their core personality or relationships, unless implied by the gender swap itself (e.g., a typically masculine character acting more feminine, or a feminine character acting more masculine after the swap).";
+    genderbenderInstruction = " For the 'Genderbender' modifier: For all selected characters, swap their apparent gender. If a character is typically male, portray them as female, and vice versa. For characters with unspecified or ambiguous genders (e.g., 'it/its' or 'they/them' pronouns), keep their gender identity the same but make their mannerisms, speech, or appearance slightly more feminine. Ensure this gender swap affects their interactions and dialogue appropriately without changing their core personality or relationships, unless implied by the gender swap itself (e.g., a typically masculine character acting more feminine, or a feminine character acting more masculine after the swap).";
   }
 
   let softWendaInstruction = "";
   if (hasSoftWenda && checkedCharacters.includes("Wenda")) {
-    softWendaInstruction = " The 'Soft Wenda' modifier is active: Wenda's personality is COMPLETELY disregarded from her description. Instead, she is a sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. Do not include her usual 'rude and arrogant' traits.";
+    softWendaInstruction = " For the 'Soft Wenda' modifier: Wenda's personality is COMPLETELY disregarded from her description. Instead, she is a sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. Do not include her usual 'rude and arrogant' traits.";
   }
 
   let lazyTunnerInstruction = "";
   if (hasLazyTunner && checkedCharacters.includes("Tunner")) {
-    lazyTunnerInstruction = " The 'Lazy Tunner' modifier is active: Tunner's personality is COMPLETELY disregarded from his description. Instead, he is a very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He should be depicted as constantly napping or trying to avoid work, acting completely unlike a stereotypical sheriff.";
+    lazyTunnerInstruction = " For the 'Lazy Tunner' modifier: Tunner's personality is COMPLETELY disregarded from his description. Instead, he is a very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He should be depicted as constantly napping or trying to avoid work, acting completely unlike a stereotypical sheriff.";
   }
 
   let adamSandlerInstruction = "";
   if (hasAdamSandler) {
-    adamSandlerInstruction = " The 'Adam Sandler Movie' modifier is active: Style the script like an Adam Sandler comedy movie. This means incorporating his typical brand of humor, which can include silly voices, exaggerated situations, juvenile jokes, and a generally lighthearted, sometimes absurd, tone. Characters might behave in comically awkward or over-the-top ways. Embrace the comedic elements and don't be afraid to make things a little ridiculous.";
+    adamSandlerInstruction = " For the 'Adam Sandler Movie' modifier: Style the script like an Adam Sandler comedy movie. This means incorporating his typical brand of humor, which can include silly voices, exaggerated situations, juvenile jokes, and a generally lighthearted, sometimes absurd, tone. Characters might behave in comically awkward or over-the-top ways. Embrace the comedic elements and don't be afraid to make things a little ridiculous.";
   }
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
