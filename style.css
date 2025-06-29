@@ -347,6 +347,7 @@ body.dark-mode .modifier-description {
   color: #333;
   transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
   line-height: 1.2; /* Adjust this value as needed to reduce spacing */
+  text-indent: 0; /* Remove indentation */
 }
 
 body.dark-mode #output {
