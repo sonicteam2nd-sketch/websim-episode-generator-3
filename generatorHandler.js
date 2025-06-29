@@ -24,8 +24,9 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     const minWordCount = 800;
     const maxWordCount = 40000;
+    // Adjust targetWordCount calculation to scale more aggressively towards max
     const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
-    const rangeDelta = 200;
+    const rangeDelta = 500; // Increased range delta for more flexibility
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
     const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
     const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
