@@ -25,8 +25,14 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const minWordCount = 800;
     const maxWordCount = 40000;
     // Adjust targetWordCount calculation to scale more aggressively towards max
-    const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 100);
-    const rangeDelta = 500; // Increased range delta for more flexibility
+    // The previous prompt had the slider maxed at 50, now the max is 40000, so sliderValue needs to be divided by 400 to scale from 0-100 instead of 0-40000.
+    // Ensure that the base multiplier for `sliderValue` is 100 to account for the range of the slider itself (0-100), not the arbitrary max_tokens it aims for.
+    // The slider value itself determines how far along the "length" spectrum it is.
+    // To fix this, we should interpret the sliderValue as a percentage (0-100) of the full range (0-40000).
+    // The min and max values on the slider should really be 0 and 100, mapping to 800 and 40000 words.
+    // Let's assume the slider value is still interpreted as 0-100 in terms of "percentage length".
+    const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 40000); // Changed to divide by slider max (40000)
+    const rangeDelta = 1000; // Increased range delta for more flexibility to meet the target
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
     const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
     const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
