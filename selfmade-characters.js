@@ -35,6 +35,18 @@ const characters = [
     description: "A silent, gaunt wendigo figure that prefers to observe from a distance. It never speaks and typically flees if approached, leaving its true nature—be it shyness or something more unsettling—ambiguous to others. (it/its)",
     section: "selfmade",
   },
+  {
+    id: "character7",
+    name: "Oliver",
+    description: "Oren's cousin. She is socially awkward and prone to stuttering frequently, especially when nervous or excited. She is currently dating Percy. (she/her)",
+    section: "selfmade",
+  },
+  {
+    id: "character8",
+    name: "Percy",
+    description: "A laid-back and chill jackalope-like character, who is Pinki's brother. He has a very relaxed demeanor and is dating Oliver. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
