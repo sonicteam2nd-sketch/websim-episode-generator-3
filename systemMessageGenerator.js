@@ -24,6 +24,7 @@ export function generateSystemMessage(
   const hasWereTrouble = selectedModifiers.includes("Were-trouble");
   const hasOpposite = selectedModifiers.includes("Opposite");
   const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
+  const hasGrayWorld = selectedModifiers.includes("Gray World"); // New modifier check
 
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
     modifierInstruction += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
@@ -109,12 +110,24 @@ export function generateSystemMessage(
     badAIInstruction = " The script should be intentionally poorly made, mimicking early generative AI outputs. This includes: repetitive dialogue, nonsensical plot points, awkward or stilted phrasing, lack of logical progression, abrupt scene changes, and general low quality in writing. Embrace mistakes and illogical elements in the narrative.";
   }
 
+  // Get Gray's personality description if "Gray World" is active
+  const grayCharacter = allCharacters.find(char => char.name === "Gray");
+  let grayWorldInstruction = "";
+  if (hasGrayWorld && grayCharacter) {
+    grayWorldInstruction = ` Due to the 'Gray World' modifier, all selected characters adopt the personality of Gray: they are very unhappy, rarely smile, and are not depressed. Their existing relationships should be maintained but expressed through this subdued, unhappy demeanor.`;
+  }
+
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
+    // Override personality if Soft Wenda or Lazy Tunner is active
     if (hasSoftWenda && character.name === "Wenda") {
       return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
     }
     if (hasLazyTunner && character.name === "Tunner") {
       return `Tunner: A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff. (he/him)`;
+    }
+    // If "Gray World" is active, apply Gray's personality to all characters
+    if (hasGrayWorld && grayCharacter && character.name !== "Gray") { // Don't re-describe Gray's own personality
+        return `${character.name}: They have the personality of Gray: very unhappy, rarely smile, and are not depressed. (${character.description.match(/\((.*?)\)/)?.[0] || 'gender unspecified'})`;
     }
     return `${character.name}: ${character.description}`;
   }).join('; ');
@@ -151,7 +164,7 @@ export function generateSystemMessage(
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}${adamSandlerInstruction}${badAIInstruction}
+  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}${adamSandlerInstruction}${badAIInstruction}${grayWorldInstruction}
   
   Begin the script now:`;
 
