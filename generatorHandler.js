@@ -49,6 +49,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
     const hasBadAI = selectedModifiers.includes("Bad AI");
     const hasGrayWorld = selectedModifiers.includes("Gray World"); // New modifier check
+    const hasIntestineBombs = selectedModifiers.includes("Intestine Bombs"); // New modifier check
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -117,6 +118,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       inanimateCharacters,
       allCapsCharacters,
       hasBadAI,
+      hasIntestineBombs, // Pass the new modifier state
     );
 
     try {
