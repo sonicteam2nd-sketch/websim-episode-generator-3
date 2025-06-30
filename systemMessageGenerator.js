@@ -9,7 +9,8 @@ export function generateSystemMessage(
   inanimateCharacters,
   allCapsCharacters,
   hasBadAI,
-  hasIntestineBombs, // New parameter
+  hasIntestineBombs,
+  hasFreshCut, // New parameter
 ) {
   let modifierInstruction = "";
 
@@ -65,8 +66,11 @@ export function generateSystemMessage(
   if (hasGoopy) {
     modifierInstruction += " The setting for the entire script MUST be the abandoned, dangerous, and biologically hazardous laboratory from the game CHANGED. The environment should be filled with various goo-like substances, latex creatures, and other unsettling scientific elements characteristic of that game. Characters can get infected and turn into these creatures if they step in the goo, are attacked by the creatures, or through various other methods of exposure to the hazardous environment. Describe the setting and atmosphere vividly to reflect this. Characters might encounter the latex creatures, and the plot should reflect the dangers and mystery of this specific laboratory, including the risk of transformation.";
   }
-  if (hasIntestineBombs) { // New modifier instruction
+  if (hasIntestineBombs) {
     modifierInstruction += " Randomly and without apparent cause, a selected character should spontaneously explode into a highly graphic and gory mess. This should be a sudden, unexpected event with no build-up, and its effects on other characters should be depicted. This can happen multiple times.";
+  }
+  if (hasFreshCut) { // New modifier instruction
+    modifierInstruction += " At the very end of the episode, a random selected character (who has hair or fur) will be completely shaved bald. Describe this event briefly in the final scene.";
   }
 
   let oppositeInstruction = "";
