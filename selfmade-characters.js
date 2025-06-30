@@ -29,6 +29,12 @@ const characters = [
     description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat.",
     section: "selfmade",
   },
+  {
+    id: "character6",
+    name: "##%##",
+    description: "A shadowy, deer-like wendigo who prefers to observe from a distance. It rarely attacks and retreats swiftly whenever approached, leaving its true intentions or timid nature a mystery. (it/its)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
