@@ -29,8 +29,6 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     // Ensure that the base multiplier for `sliderValue` is 100 to account for the range of the slider itself (0-100), not the arbitrary max_tokens it aims for.
     // The slider value itself determines how far along the "length" spectrum it is.
     // To fix this, we should interpret the sliderValue as a percentage (0-100) of the full range (0-40000).
-    // The min and max values on the slider should really be 0 and 100, mapping to 800 and 40000 words.
-    // Let's assume the slider value is still interpreted as 0-100 in terms of "percentage length".
     const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 40000); // Changed to divide by slider max (40000)
     const rangeDelta = 1000; // Increased range delta for more flexibility to meet the target
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
@@ -49,6 +47,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
     const hasWereTrouble = selectedModifiers.includes("Were-trouble");
     const hasAdamSandler = selectedModifiers.includes("Adam Sandler Movie");
+    const hasBadAI = selectedModifiers.includes("Bad AI");
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -116,6 +115,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       werewolfCharacterName,
       inanimateCharacters,
       allCapsCharacters,
+      hasBadAI,
     );
 
     try {

@@ -8,6 +8,7 @@ export function generateSystemMessage(
   werewolfCharacterName,
   inanimateCharacters,
   allCapsCharacters,
+  hasBadAI,
 ) {
   let modifierInstruction = "";
 
@@ -103,6 +104,11 @@ export function generateSystemMessage(
     adamSandlerInstruction = " The script will be styled like an Adam Sandler comedy movie. This means incorporating his typical brand of humor, which can include silly voices, exaggerated situations, juvenile jokes, and a generally lighthearted, sometimes absurd, tone. Characters might behave in comically awkward or over-the-top ways. Embrace the comedic elements and don't be afraid to make things a little ridiculous.";
   }
 
+  let badAIInstruction = "";
+  if (hasBadAI) {
+    badAIInstruction = " The script should be intentionally poorly made, mimicking early generative AI outputs. This includes: repetitive dialogue, nonsensical plot points, awkward or stilted phrasing, lack of logical progression, abrupt scene changes, and general low quality in writing. Embrace mistakes and illogical elements in the narrative.";
+  }
+
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     if (hasSoftWenda && character.name === "Wenda") {
       return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
@@ -145,7 +151,7 @@ export function generateSystemMessage(
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}${adamSandlerInstruction}
+  ${allCapsInstruction}${modifierInstruction}${oppositeInstruction}${schoolPlayInstruction}${helluvaInstruction}${genderbenderInstruction}${softWendaInstruction}${lazyTunnerInstruction}${adamSandlerInstruction}${badAIInstruction}
   
   Begin the script now:`;
 
