@@ -50,6 +50,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasBadAI = selectedModifiers.includes("Bad AI");
     const hasGrayWorld = selectedModifiers.includes("Gray World"); // New modifier check
     const hasIntestineBombs = selectedModifiers.includes("Intestine Bombs"); // New modifier check
+    const hasFreshCut = selectedModifiers.includes("Fresh Cut"); // New modifier check
+    const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus"); // New modifier check
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -74,6 +76,11 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     if (hasLazyTunner && !hasTunnerSelected) {
       outputDiv.textContent = 'The "Lazy Tunner" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
       return;
+    }
+
+    if (hasMortuusVivus && !checkedCharacters.includes("Jevin")) {
+        outputDiv.textContent = 'The "Mortuus Vivus" modifier requires "Jevin" to be selected. Please select Jevin or uncheck the modifier.';
+        return;
     }
 
     let werewolfCharacterName = null;
@@ -118,7 +125,9 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       inanimateCharacters,
       allCapsCharacters,
       hasBadAI,
-      hasIntestineBombs, // Pass the new modifier state
+      hasIntestineBombs,
+      hasFreshCut, // Pass the new modifier state
+      hasMortuusVivus, // Pass the new modifier state
     );
 
     try {

@@ -11,6 +11,7 @@ export function generateSystemMessage(
   hasBadAI,
   hasIntestineBombs,
   hasFreshCut, // New parameter
+  hasMortuusVivus, // New parameter
 ) {
   let modifierInstruction = "";
 
@@ -71,6 +72,9 @@ export function generateSystemMessage(
   }
   if (hasFreshCut) { // New modifier instruction
     modifierInstruction += " At the very end of the episode, a random selected character (who has hair or fur) will be completely shaved bald. Describe this event briefly in the final scene.";
+  }
+  if (hasMortuusVivus && checkedCharacters.includes("Jevin")) { // New modifier instruction
+    modifierInstruction += " Jevin possesses the ability to revive deceased characters using a satanic ritual. If a character dies in the script, Jevin can perform this ritual to bring them back to life. A revived character will remember the circumstances of their death, unless their death was instant (e.g., a shot to the head or an immediate explosion), in which case they will have no memory of the event. This ability should be integrated into the plot if a character dies and Jevin is present.";
   }
 
   let oppositeInstruction = "";
