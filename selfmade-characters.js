@@ -32,7 +32,7 @@ const characters = [
   {
     id: "character6",
     name: "##%##",
-    description: "A shadowy, deer-like wendigo who prefers to observe from a distance. It rarely attacks and retreats swiftly whenever approached, leaving its true intentions or timid nature a mystery. (it/its)",
+    description: "A silent, gaunt wendigo figure that prefers to observe from a distance. It never speaks and typically flees if approached, leaving its true nature—be it shyness or something more unsettling—ambiguous to others. (it/its)",
     section: "selfmade",
   },
 ];
