@@ -12,6 +12,7 @@ export function generateSystemMessage(
   hasIntestineBombs,
   hasFreshCut, // New parameter
   hasMortuusVivus, // New parameter
+  hasDeSlangified, // New modifier check
 ) {
   let modifierInstruction = "";
 
@@ -140,6 +141,10 @@ export function generateSystemMessage(
     // If "Gray World" is active, apply Gray's personality to all characters
     if (hasGrayWorld && grayCharacter && character.name !== "Gray") { // Don't re-describe Gray's own personality
         return `${character.name}: They have the personality of Gray: very unhappy, rarely smile, and are not depressed. (${character.description.match(/\((.*?)\)/)?.[0] || 'gender unspecified'})`;
+    }
+    // Override personality for De-Slangified Oren
+    if (hasDeSlangified && character.name === "Oren") {
+      return `Oren: A laid-back character who speaks normally, without using any slang. He is also dating Pinki. (he/him)`;
     }
     return `${character.name}: ${character.description}`;
   }).join('; ');

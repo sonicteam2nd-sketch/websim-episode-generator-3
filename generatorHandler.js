@@ -52,6 +52,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasIntestineBombs = selectedModifiers.includes("Intestine Bombs"); // New modifier check
     const hasFreshCut = selectedModifiers.includes("Fresh Cut"); // New modifier check
     const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus"); // New modifier check
+    const hasDeSlangified = selectedModifiers.includes("De-Slangified"); // New modifier check
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -80,6 +81,11 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     if (hasMortuusVivus && !checkedCharacters.includes("Jevin")) {
         outputDiv.textContent = 'The "Mortuus Vivus" modifier requires "Jevin" to be selected. Please select Jevin or uncheck the modifier.';
+        return;
+    }
+
+    if (hasDeSlangified && !checkedCharacters.includes("Oren")) {
+        outputDiv.textContent = 'The "De-Slangified" modifier requires "Oren" to be selected. Please select Oren or uncheck the modifier.';
         return;
     }
 
