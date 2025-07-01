@@ -13,6 +13,7 @@ export function generateSystemMessage(
   hasFreshCut, // New parameter
   hasMortuusVivus, // New parameter
   hasDeSlangified, // New modifier check
+  hasOops, // New parameter
 ) {
   let modifierInstruction = "";
 
@@ -76,6 +77,16 @@ export function generateSystemMessage(
   }
   if (hasMortuusVivus && checkedCharacters.includes("Jevin")) { // New modifier instruction
     modifierInstruction += " Jevin possesses the ability to revive deceased characters using a satanic ritual. If a character dies in the script, Jevin can perform this ritual to bring them back to life. A revived character will remember the circumstances of their death, unless their death was instant (e.g., a shot to the head or an immediate explosion), in which case they will have no memory of the event. This ability should be integrated into the plot if a character dies and Jevin is present.";
+  }
+  // New modifier instruction for "Oops"
+  if (hasOops && checkedCharacters.includes("Brud")) {
+    const charactersToKill = checkedCharacters.filter(name => name !== "Brud" && !inanimateCharacters.has(name));
+    if (charactersToKill.length > 0) {
+      const targetCharacter = charactersToKill[Math.floor(Math.random() * charactersToKill.length)];
+      modifierInstruction += ` In the middle of the script, Brud will accidentally cause the death of another character, specifically ${targetCharacter}. Describe this accidental death in detail.`;
+    } else {
+      modifierInstruction += ` The 'Oops' modifier is selected, but no other suitable character besides Brud can be killed. This effect will be ignored.`;
+    }
   }
 
   let oppositeInstruction = "";
