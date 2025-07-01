@@ -47,6 +47,12 @@ const characters = [
     description: "A chill, laid-back jackalope-like character and Pinki's brother. He has a calm demeanor and truly cherishes his relationship with Oliver. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character9",
+    name: "Toast",
+    description: "Brud's brother, who shares a similar lack of intelligence and struggles with forming full sentences. He has an unusual fondness for getting himself as dirty as possible. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
