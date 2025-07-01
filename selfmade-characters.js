@@ -53,6 +53,12 @@ const characters = [
     description: "Brud's brother, who shares a similar lack of intelligence and struggles with forming full sentences. He has an unusual fondness for getting himself as dirty as possible. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character10",
+    name: "FB-0",
+    description: "A highly lifelike prototype of Fun Bot that was ultimately discarded. She lacks a proper voice module, resulting in her speech being a jarring mix of pre-recorded, disjointed voice clips ranging in pitch and gender. She is deeply resentful and confused about her replacement, having only ever desired to bring joy, and harbors intense animosity towards Fun Bot, driven by a desire to dismantle it. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
