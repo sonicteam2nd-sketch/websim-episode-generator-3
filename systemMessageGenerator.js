@@ -89,6 +89,11 @@ export function generateSystemMessage(
     }
   }
 
+  // New modifier instruction for "What We Behold"
+  if (hasWhatWeBehold && selectedModifiers.includes("Gorefest")) {
+      modifierInstruction += " All characters, regardless of their usual personality or relationships, become completely insane and want to brutally kill each other. They should act deranged, violent, and utterly consumed by homicidal urges towards their fellow characters. This must be the driving force of their actions and dialogue, leading to extreme violence and graphic deaths, as the 'Gorefest' modifier is also active.";
+  }
+
   let oppositeInstruction = "";
   if (hasOpposite) {
     oppositeInstruction = " Invert the personalities, typical behaviors, and relationships of all selected characters for this episode. For example, if a character is usually shy, make them outgoing; if they hate another character, make them friends, and vice versa. Apply this inversion consistently throughout the script.";
