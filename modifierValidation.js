@@ -1,0 +1,70 @@
+/**
+ * Validates selected modifiers and returns an error message if any conflicts or requirements are not met.
+ * @param {string[]} selectedModifiers - Names of selected modifiers.
+ * @param {string[]} checkedCharacters - Names of selected characters.
+ * @returns {string|null} An error message if validation fails, otherwise null.
+ */
+export function validateModifiers(selectedModifiers, checkedCharacters) {
+  const hasHelluva = selectedModifiers.includes("Helluva");
+  const hasSchoolPlay = selectedModifiers.includes("School Play");
+  const hasGoopy = selectedModifiers.includes("Goopy");
+  const hasMutation = selectedModifiers.includes("Mutation");
+  const hasCrazedGunman = selectedModifiers.includes("Crazed Gunman");
+  const hasTunnerSelected = checkedCharacters.includes("Tunner");
+  const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
+  const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
+  const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus");
+  const hasDeSlangified = selectedModifiers.includes("De-Slangified");
+  const hasOops = selectedModifiers.includes("Oops");
+  const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
+  const hasX2 = selectedModifiers.includes("x2");
+
+  if (hasHelluva && hasSchoolPlay) {
+    return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  if (hasGoopy && hasMutation) {
+    return 'The "Goopy" and "Mutation" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  if (hasCrazedGunman && !hasTunnerSelected) {
+    return 'The "Crazed Gunman" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
+  }
+
+  if (hasSoftWenda && !checkedCharacters.includes("Wenda")) {
+    return 'The "Soft Wenda" modifier requires "Wenda" to be selected. Please select Wenda or uncheck the modifier.';
+  }
+
+  if (hasLazyTunner && !hasTunnerSelected) {
+    return 'The "Lazy Tunner" modifier requires "Tunner" to be selected. Please select Tunner or uncheck the modifier.';
+  }
+
+  if (hasMortuusVivus && !checkedCharacters.includes("Jevin")) {
+    return 'The "Mortuus Vivus" modifier requires "Jevin" to be selected. Please select Jevin or uncheck the modifier.';
+  }
+
+  if (hasDeSlangified && !checkedCharacters.includes("Oren")) {
+    return 'The "De-Slangified" modifier requires "Oren" to be selected. Please select Oren or uncheck the modifier.';
+  }
+
+  if (hasOops && !checkedCharacters.includes("Brud")) {
+    return 'The "Oops" modifier requires "Brud" to be selected. Please select Brud or uncheck the modifier.';
+  }
+    
+  if (hasWhatWeBehold && !selectedModifiers.includes("Gorefest")) {
+    return 'The "What We Behold" modifier requires "Gorefest" to be enabled. Please enable Gorefest or uncheck "What We Behold".';
+  }
+
+  // x2 modifier check
+  if (hasX2) {
+    const otherModifiers = selectedModifiers.filter(mod => mod !== "x2");
+    const characterSpecificModifiers = ["Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", "Oops"];
+    const applicableModifiers = otherModifiers.filter(mod => !characterSpecificModifiers.includes(mod));
+
+    if (applicableModifiers.length === 0) {
+      return 'The "x2" modifier requires at least one other non-character-specific modifier to be enabled. Please select another general modifier or uncheck "x2".';
+    }
+  }
+
+  return null; // No validation errors
+}
