@@ -505,7 +505,7 @@ body.dark-mode input[type="checkbox"]:checked {
 #length-controls {
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 5px; /* Reduced margin to bring the counter closer */
   color: white;
   font-weight: bold;
   text-shadow: 1px 1px 2px #000000;
@@ -516,6 +516,21 @@ body.dark-mode #length-controls {
   color: #eee;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
+
+#word-count-display {
+  margin-top: 5px; /* Added margin to position it below the slider */
+  margin-bottom: 20px; /* Space between counter and next button */
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px #000000;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+body.dark-mode #word-count-display {
+  color: #eee;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
 
 #length-slider {
   width: 150px;
