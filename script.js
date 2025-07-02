@@ -1,8 +1,8 @@
 import {
   renderCharacters,
-  unlockedVaultCharacterIds, 
-  unlockVaultCharacter, 
-  allCharactersData 
+  unlockedVaultCharacterIds,
+  unlockVaultCharacter,
+  allCharactersData
 } from './characterHandler.js';
 import {
   setupDarkMode
