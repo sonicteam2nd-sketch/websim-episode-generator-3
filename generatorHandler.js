@@ -54,6 +54,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const hasDeSlangified = selectedModifiers.includes("De-Slangified"); // New modifier check
     const hasOops = selectedModifiers.includes("Oops"); // New modifier check
     const hasWhatWeBehold = selectedModifiers.includes("What We Behold"); // New modifier check
+    const hasX2 = selectedModifiers.includes("x2"); // New modifier check
 
     if (hasHelluva && hasSchoolPlay) {
       outputDiv.textContent = 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -100,6 +101,18 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     if (hasWhatWeBehold && !selectedModifiers.includes("Gorefest")) {
         outputDiv.textContent = 'The "What We Behold" modifier requires "Gorefest" to be enabled. Please enable Gorefest or uncheck "What We Behold".';
         return;
+    }
+
+    // x2 modifier check
+    if (hasX2) {
+      const otherModifiers = selectedModifiers.filter(mod => mod !== "x2");
+      const characterSpecificModifiers = ["Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", "Oops"];
+      const applicableModifiers = otherModifiers.filter(mod => !characterSpecificModifiers.includes(mod));
+
+      if (applicableModifiers.length === 0) {
+        outputDiv.textContent = 'The "x2" modifier requires at least one other non-character-specific modifier to be enabled. Please select another general modifier or uncheck "x2".';
+        return;
+      }
     }
 
     let werewolfCharacterName = null;
@@ -150,6 +163,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       hasDeSlangified, // Pass the new modifier state
       hasOops, // Pass the new modifier state
       hasWhatWeBehold, // Pass the new modifier state
+      hasX2, // Pass the new modifier state
     );
 
     try {
