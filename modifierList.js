@@ -1,0 +1,132 @@
+export const modifiers = [
+  {
+    id: "modifier-gorefest",
+    name: "Gorefest",
+    description: "Includes significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do not shy away from depicting these scenes vividly.",
+  },
+  {
+    id: "modifier-twist",
+    name: "Twist Ending",
+    description: "Ensures the script has a surprising and unexpected conclusion.",
+  },
+  {
+    id: "modifier-mutation",
+    name: "Mutation",
+    description: "The setting is polluted/dangerous, potentially causing characters to mutate.",
+  },
+  {
+    id: "modifier-swearing",
+    name: "Swearing",
+    description: "Characters may use profanity or strong language.",
+  },
+  {
+    id: "modifier-bizarre",
+    name: "Bizarre",
+    description: "Styled like an episode of JoJo's Bizarre Adventure (dramatic poses, intense reactions, etc.).",
+  },
+  {
+    id: "modifier-musical",
+    name: "Musical",
+    description: "Characters may break into song or musical numbers.",
+  },
+  {
+    id: "modifier-crazed-gunman",
+    name: "Crazed Gunman",
+    description: "ONLY works if Tunner is selected. Tunner becomes completely insane and shoots wildly at anything.",
+  },
+  {
+    id: "modifier-weretrouble",
+    name: "Were-trouble",
+    description: "One random selected character becomes a werewolf, transforming at night. They have a bite mark during the day and can infect others by biting them.",
+  },
+  {
+    id: "modifier-ruthless-ai",
+    name: "Ruthless AI",
+    description: "The AI will attempt to make the plot darker, more violent, or unpredictable.",
+  },
+  {
+    id: "modifier-opposite",
+    name: "Opposite",
+    description: "Inverts the personalities of all selected characters.",
+  },
+  {
+    id: "modifier-school-play",
+    name: "School Play",
+    description: "Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions).",
+  },
+  {
+    id: "modifier-helluva",
+    name: "Helluva",
+    description: "Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Requires 'School Play' to be OFF)",
+  },
+  {
+    id: "modifier-goopy",
+    name: "Goopy",
+    description: "The setting is the laboratory from the game CHANGED. (Cannot be used with 'Mutation')",
+  },
+  {
+    id: "modifier-genderbender",
+    name: "Genderbender",
+    description: "Swaps the genders of all selected characters. For characters with unspecified genders, they remain the same but act a little more feminine.",
+  },
+  {
+    id: "modifier-soft-wenda",
+    name: "Soft Wenda",
+    description: "ONLY works if Wenda is selected. Completely disregards Wenda's usual personality, making her a sweet, cuddly, and affectionate character.",
+  },
+  {
+    id: "modifier-lazy-tunner",
+    name: "Lazy Tunner",
+    description: "ONLY works if Tunner is selected. Tunner becomes a very lazy and irresponsible sheriff who usually sleeps.",
+  },
+  {
+    id: "modifier-adam-sandler",
+    name: "Adam Sandler Movie",
+    description: "The script will be styled like an Adam Sandler comedy movie, including his typical humor, silly voices, and exaggerated situations.",
+  },
+  {
+    id: "modifier-bad-ai",
+    name: "Bad AI",
+    description: "The AI will attempt to generate a very poorly made script, similar to early generative AI models. This may include repetitive dialogue, illogical plot points, and awkward phrasing.",
+  },
+  {
+    id: "modifier-gray-world",
+    name: "Gray World",
+    description: "All selected characters adopt the personality of Gray (very unhappy, rarely smiles, but not depressed). Their relationships remain the same.",
+  },
+  {
+    id: "modifier-intestine-bombs",
+    name: "Intestine Bombs",
+    description: "Randomly, a character can explode into a gory mess for no apparent reason or cause.",
+  },
+  {
+    id: "modifier-fresh-cut",
+    name: "Fresh Cut",
+    description: "At the end of the episode, a random character will be shaved completely bald, if they even have hair/fur.",
+  },
+  {
+    id: "modifier-mortuus-vivus",
+    name: "Mortuus Vivus",
+    description: "ONLY works if Jevin is selected. Allows Jevin to revive deceased characters via satanic ritual. A revived character can remember their death, unless the death was instant (like a shot to the head).",
+  },
+  {
+    id: "modifier-de-slangified",
+    name: "De-Slangified",
+    description: "ONLY works if Oren is selected. Oren will speak normally without using any slang.",
+  },
+  {
+    id: "modifier-oops",
+    name: "Oops",
+    description: "ONLY works if Brud is selected. In the middle of the script, Brud will accidentally get another character killed.",
+  },
+  {
+    id: "modifier-what-we-behold",
+    name: "What We Behold",
+    description: "REQUIRES 'Gorefest' to be ON. All characters, regardless of personality, become completely insane and want to kill each other.",
+  },
+  {
+    id: "modifier-x2",
+    name: "x2",
+    description: "Requires at least one other modifier to be enabled. Intensifies the effects of other active modifiers. Does not work on modifiers that specifically affect a single character.",
+  },
+];

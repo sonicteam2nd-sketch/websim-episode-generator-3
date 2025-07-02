@@ -17,6 +17,8 @@ import {
   setupModifiers
 } from './modifierHandler.js';
 import { setupGenerator } from './generatorHandler.js';
+// Import the modifiers array (though not directly used here, it's good for consistency if needed later)
+import { modifiers } from './modifierList.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
@@ -38,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupDarkMode();
   setupInstructions();
   setupVault();
-  setupModifiers();
+  setupModifiers(); // This will now dynamically load modifiers
 
   setupGenerator(promptInput, generateButton, outputDiv, lengthSlider); 
 

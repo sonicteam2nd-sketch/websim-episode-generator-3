@@ -1,7 +1,36 @@
+import { modifiers } from './modifierList.js';
+
 export function setupModifiers() {
   const modifiersButton = document.getElementById('modifiers-button');
   const modifiersOverlay = document.getElementById('modifiers-overlay');
   const closeModifiersButton = document.getElementById('close-modifiers');
+  const modifiersListDiv = document.getElementById('modifiers-list');
+
+  // Render modifiers dynamically
+  modifiers.forEach(modifier => {
+    const modifierItem = document.createElement('div');
+    modifierItem.classList.add('modifier-item');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.id = modifier.id;
+    checkbox.name = 'modifier';
+    checkbox.value = modifier.name;
+
+    const label = document.createElement('label');
+    label.setAttribute('for', modifier.id);
+    label.textContent = modifier.name;
+
+    const description = document.createElement('span');
+    description.classList.add('modifier-description');
+    description.textContent = modifier.description;
+
+    modifierItem.appendChild(checkbox);
+    modifierItem.appendChild(label);
+    modifierItem.appendChild(description);
+
+    modifiersListDiv.appendChild(modifierItem);
+  });
 
   // Modifiers functionality
   modifiersButton.addEventListener('click', () => {
@@ -25,3 +54,4 @@ export function getSelectedModifiers() {
     .filter(checkbox => checkbox.checked)
     .map(checkbox => checkbox.value);
 }
+

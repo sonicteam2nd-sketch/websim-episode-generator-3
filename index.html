@@ -27,7 +27,8 @@
       "./modifierHandler.js": "/modifierHandler.js",
       "./script.js": "/script.js",
       "./generatorHandler.js": "/generatorHandler.js",
-      "./systemMessageGenerator.js": "/systemMessageGenerator.js"
+      "./systemMessageGenerator.js": "/systemMessageGenerator.js",
+      "./modifierList.js": "/modifierList.js"
     }
   }
   </script>
@@ -119,136 +120,7 @@
       <h2>Modifiers</h2>
       <p>Toggle different effects to change the script:</p>
       <div id="modifiers-list">
-        <div class="modifier-item">
-          <input type="checkbox" id="modifier-gorefest" name="modifier" value="Gorefest">
-          <label for="modifier-gorefest">Gorefest</label>
-          <span class="modifier-description">Includes significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do not shy away from depicting these scenes vividly.</span>
-        </div>
-        <div class="modifier-item">
-          <input type="checkbox" id="modifier-twist" name="modifier" value="Twist Ending">
-          <label for="modifier-twist">Twist Ending</label>
-          <span class="modifier-description">Ensures the script has a surprising and unexpected conclusion.</span>
-        </div>
-        <div class="modifier-item">
-          <input type="checkbox" id="modifier-mutation" name="modifier" value="Mutation">
-          <label for="modifier-mutation">Mutation</label>
-          <span class="modifier-description">The setting is polluted/dangerous, potentially causing characters to mutate.</span>
-        </div>
-        <div class="modifier-item">
-          <input type="checkbox" id="modifier-swearing" name="modifier" value="Swearing">
-          <label for="modifier-swearing">Swearing</label>
-          <span class="modifier-description">Characters may use profanity or strong language.</span>
-        </div>
-        <div class="modifier-item">
-          <input type="checkbox" id="modifier-bizarre" name="modifier" value="Bizarre">
-          <label for="modifier-bizarre">Bizarre</label>
-          <span class="modifier-description">Styled like an episode of JoJo's Bizarre Adventure (dramatic poses, intense reactions, etc.).</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-musical" name="modifier" value="Musical">
-            <label for="modifier-musical">Musical</label>
-            <span class="modifier-description">Characters may break into song or musical numbers.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-crazed-gunman" name="modifier" value="Crazed Gunman">
-            <label for="modifier-crazed-gunman">Crazed Gunman</label>
-            <span class="modifier-description">ONLY works if Tunner is selected. Tunner becomes completely insane and shoots wildly at anything.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-weretrouble" name="modifier" value="Were-trouble">
-            <label for="modifier-weretrouble">Were-trouble</label>
-            <span class="modifier-description">One random selected character becomes a werewolf, transforming at night. They have a bite mark during the day and can infect others by biting them.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-ruthless-ai" name="modifier" value="Ruthless AI">
-            <label for="modifier-ruthless-ai">Ruthless AI</label>
-            <span class="modifier-description">The AI will attempt to make the plot darker, more violent, or unpredictable.</span>
-        </div>
-        <div class="modifier-item">
-             <input type="checkbox" id="modifier-opposite" name="modifier" value="Opposite">
-             <label for="modifier-opposite">Opposite</label>
-             <span class="modifier-description">Inverts the personalities of all selected characters.</span>
-         </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-school-play" name="modifier" value="School Play">
-            <label for="modifier-school-play">School Play</label>
-            <span class="modifier-description">Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions).</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-helluva" name="modifier" value="Helluva">
-            <label for="modifier-helluva">Helluva</label>
-            <span class="modifier-description">Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Requires "School Play" to be OFF)</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-goopy" name="modifier" value="Goopy">
-            <label for="modifier-goopy">Goopy</label>
-            <span class="modifier-description">The setting is the laboratory from the game CHANGED. (Cannot be used with "Mutation")</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-genderbender" name="modifier" value="Genderbender">
-            <label for="modifier-genderbender">Genderbender</label>
-            <span class="modifier-description">Swaps the genders of all selected characters. For characters with unspecified genders, they remain the same but act a little more feminine.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-soft-wenda" name="modifier" value="Soft Wenda">
-            <label for="modifier-soft-wenda">Soft Wenda</label>
-            <span class="modifier-description">ONLY works if Wenda is selected. Completely disregards Wenda's usual personality, making her a sweet, cuddly, and affectionate character.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-lazy-tunner" name="modifier" value="Lazy Tunner">
-            <label for="modifier-lazy-tunner">Lazy Tunner</label>
-            <span class="modifier-description">ONLY works if Tunner is selected. Tunner becomes a very lazy and irresponsible sheriff who usually sleeps.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-adam-sandler" name="modifier" value="Adam Sandler Movie">
-            <label for="modifier-adam-sandler">Adam Sandler Movie</label>
-            <span class="modifier-description">The script will be styled like an Adam Sandler comedy movie, including his typical humor, silly voices, and exaggerated situations.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-bad-ai" name="modifier" value="Bad AI">
-            <label for="modifier-bad-ai">Bad AI</label>
-            <span class="modifier-description">The AI will attempt to generate a very poorly made script, similar to early generative AI models. This may include repetitive dialogue, illogical plot points, and awkward phrasing.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-gray-world" name="modifier" value="Gray World">
-            <label for="modifier-gray-world">Gray World</label>
-            <span class="modifier-description">All selected characters adopt the personality of Gray (very unhappy, rarely smiles, but not depressed). Their relationships remain the same.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-intestine-bombs" name="modifier" value="Intestine Bombs">
-            <label for="modifier-intestine-bombs">Intestine Bombs</label>
-            <span class="modifier-description">Randomly, a character can explode into a gory mess for no apparent reason or cause.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-fresh-cut" name="modifier" value="Fresh Cut">
-            <label for="modifier-fresh-cut">Fresh Cut</label>
-            <span class="modifier-description">At the end of the episode, a random character will be shaved completely bald, if they even have hair/fur.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-mortuus-vivus" name="modifier" value="Mortuus Vivus">
-            <label for="modifier-mortuus-vivus">Mortuus Vivus</label>
-            <span class="modifier-description">ONLY works if Jevin is selected. Allows Jevin to revive deceased characters via satanic ritual. A revived character can remember their death, unless the death was instant (like a shot to the head).</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-de-slangified" name="modifier" value="De-Slangified">
-            <label for="modifier-de-slangified">De-Slangified</label>
-            <span class="modifier-description">ONLY works if Oren is selected. Oren will speak normally without using any slang.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-oops" name="modifier" value="Oops">
-            <label for="modifier-oops">Oops</label>
-            <span class="modifier-description">ONLY works if Brud is selected. In the middle of the script, Brud will accidentally get another character killed.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-what-we-behold" name="modifier" value="What We Behold">
-            <label for="modifier-what-we-behold">What We Behold</label>
-            <span class="modifier-description">REQUIRES "Gorefest" to be ON. All characters, regardless of personality, become completely insane and want to kill each other.</span>
-        </div>
-        <div class="modifier-item">
-            <input type="checkbox" id="modifier-x2" name="modifier" value="x2">
-            <label for="modifier-x2">x2</label>
-            <span class="modifier-description">Requires at least one other modifier to be enabled. Intensifies the effects of other active modifiers. Does not work on modifiers that specifically affect a single character.</span>
-        </div>
+        <!-- Modifiers will be dynamically loaded here by modifierHandler.js -->
       </div>
     </div>
   </div>
