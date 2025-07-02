@@ -151,6 +151,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       hasDeSlangified, // Pass the new modifier state
       hasOops, // Pass the new modifier state
       hasWhatWeBehold, // Pass the new modifier state
+      true, // Pass the new flag indicating word count is a guideline
     );
 
     try {
