@@ -27,7 +27,6 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     // Adjust targetWordCount calculation to scale more aggressively towards max
     // The previous prompt had the slider maxed at 50, now the max is 40000, so sliderValue needs to be divided by 400 to scale from 0-100 instead of 0-40000.
     // Ensure that the base multiplier for `sliderValue` is 100 to account for the range of the slider itself (0-100), not the arbitrary max_tokens it aims for.
-    // The slider value itself determines how far along the "length" spectrum it is.
     // To fix this, we should interpret the sliderValue as a percentage (0-100) of the full range (0-40000).
     const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 40000); // Changed to divide by slider max (40000)
     const rangeDelta = 1000; // Increased range delta for more flexibility to meet the target
@@ -151,7 +150,6 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       hasDeSlangified, // Pass the new modifier state
       hasOops, // Pass the new modifier state
       hasWhatWeBehold, // Pass the new modifier state
-      true, // Pass the new flag indicating word count is a guideline
     );
 
     try {

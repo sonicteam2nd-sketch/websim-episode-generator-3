@@ -15,7 +15,6 @@ export function generateSystemMessage(
   hasDeSlangified, // New modifier check
   hasOops, // New parameter
   hasWhatWeBehold, // New parameter - ADDED THIS
-  wordCountIsGuideline, // New parameter
 ) {
   let modifierInstruction = "";
 
@@ -188,12 +187,7 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script, unless an active modifier (like 'Opposite' or 'School Play') or the user's prompt explicitly requires otherwise: ${selectedAllCapsCharacters.join(', ')}.`;
   }
 
-  // Adjust word count instruction based on the new flag
-  const wordCountInstruction = wordCountIsGuideline 
-    ? `Aim for approximately ${wordCountRange} words as a guideline. The script can be shorter or longer than this range if the narrative absolutely requires it for a coherent and complete story.`
-    : `Aim for approximately ${wordCountRange} words. Prioritize generating a script that meets the requested length by expanding on scenes, dialogue, and plot progression as needed.`;
-
-  const systemMessage = `You are a script writer for an episode. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. While the main focus should remain the user's prompt, you have creative freedom to introduce minor subplots, unexpected elements, or character interactions that might slightly branch away from the core prompt, as long as they ultimately serve the overall narrative and character development. Write a script including scene headings, character names, and dialog. Ensure the plot and character interactions make sense within the context of the characters' personalities and descriptions, and the user's prompt. ${wordCountInstruction} The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with clear, descriptive scene headings.
+  const systemMessage = `You are a script writer for an episode. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. While the main focus should remain the user's prompt, you have creative freedom to introduce minor subplots, unexpected elements, or character interactions that might slightly branch away from the core prompt, as long as they ultimately serve the overall narrative and character development. Write a script including scene headings, character names, and dialog. Aim for approximately ${wordCountRange} words as a guideline, but you may go shorter or longer if the narrative absolutely requires it to be complete and well-paced. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with clear, descriptive scene headings.
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
