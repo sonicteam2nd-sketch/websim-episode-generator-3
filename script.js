@@ -25,6 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const lengthSlider = document.getElementById('length-slider');
   const selectAllButton = document.getElementById('select-all-characters');
   const mainTitle = document.getElementById('main-title'); 
+  const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
+
+  // Initial display of word count based on slider's default value
+  const minWordCount = 800;
+  const maxWordCount = 40000;
+  const initialSliderValue = parseInt(lengthSlider.value, 10);
+  const initialTargetWordCount = Math.round(minWordCount + (maxWordCount - minWordCount) * (initialSliderValue / 40000));
+  wordCountDisplay.textContent = `(${initialTargetWordCount} Words)`;
 
   renderCharacters(); 
   setupDarkMode();
@@ -33,6 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
   setupModifiers();
 
   setupGenerator(promptInput, generateButton, outputDiv, lengthSlider); 
+
+  // Add event listener to update word count display when slider moves
+  lengthSlider.addEventListener('input', () => {
+    const sliderValue = parseInt(lengthSlider.value, 10);
+    const targetWordCount = Math.round(minWordCount + (maxWordCount - minWordCount) * (sliderValue / 40000));
+    wordCountDisplay.textContent = `(${targetWordCount} Words)`;
+  });
 
   selectAllButton.addEventListener('click', () => {
       const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
