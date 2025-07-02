@@ -14,6 +14,7 @@ export function generateSystemMessage(
   hasMortuusVivus, // New parameter
   hasDeSlangified, // New modifier check
   hasOops, // New parameter
+  hasWhatWeBehold, // New parameter - ADDED THIS
 ) {
   let modifierInstruction = "";
 
