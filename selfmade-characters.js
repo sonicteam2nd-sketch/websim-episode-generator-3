@@ -59,6 +59,12 @@ const characters = [
     description: "A highly lifelike prototype of Fun Bot that was ultimately discarded. She lacks a proper voice module, resulting in her speech being a jarring mix of pre-recorded, disjointed voice clips ranging in pitch and gender. She is deeply resentful and confused about her replacement, having only ever desired to bring joy, and harbors intense animosity towards Fun Bot, driven by a desire to dismantle it. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character11",
+    name: "The Disciplinarian",
+    description: "A shadowy, elusive figure that silently observes from the periphery, nearly impossible to spot. Should any character venture into forbidden zones or cross unseen boundaries, it manifests with unnerving speed, delivering a swift, non-lethal strike to render them unconscious. They awaken instantly, back in a safe, permissible area, with no memory of the encounter, only a vague sense of disorientation.",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
