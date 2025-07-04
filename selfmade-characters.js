@@ -65,6 +65,12 @@ const characters = [
     description: "A shadowy, elusive figure that silently observes from the periphery, nearly impossible to spot. Should any character venture into forbidden zones or cross unseen boundaries, it manifests with unnerving speed, delivering a swift, non-lethal strike to render them unconscious. They awaken instantly, back in a safe, permissible area, with no memory of the encounter, only a vague sense of disorientation.",
     section: "selfmade",
   },
+  {
+    id: "character12",
+    name: "Goldshine",
+    description: "Garnold's sister, a perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted, often to the point of being overwhelming or mildly irritating, but it's never intentional—she just can't help her boundless enthusiasm! (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
