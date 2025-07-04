@@ -71,6 +71,12 @@ const characters = [
     description: "Garnold's sister, a perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted, often to the point of being overwhelming or mildly irritating, but it's never intentional—she just can't help her boundless enthusiasm! (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character13",
+    name: "Sagacitas",
+    description: "A devoted member of Jevin's cult, Sagacitas is typically quiet, speaking only in hushed whispers. He is the mastermind behind most of the cult's elaborate rituals and sacred ceremonies, having dedicated his entire life to its practices. Any criticism or negative remarks about his cult will provoke an intense, hostile reaction from him. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
