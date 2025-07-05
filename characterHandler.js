@@ -5,21 +5,21 @@ import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
 import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
 import { tf2Characters } from 'vaultCharacters/tf2Characters';
-import { otherVaultCharacters } from 'vaultCharacters/other-vault-characters.js';
+import { otherVaultCharacters } from 'vaultCharacters/otherVaultCharacters';
 import selfmadeCharacters from 'selfmadeCharacters';
 
-// Get custom characters from localStorage
-let customCharacters = JSON.parse(localStorage.getItem('customCharacters')) || [];
+// Load custom characters from localStorage
+let customCharacters = JSON.parse(localStorage.getItem('customCharacters') || '[]');
 
-// Combine all characters, marking vault characters and custom characters
-let allCharactersData = [
+// Combine all characters, marking vault characters
+const allCharactersData = [
   ...mainCharacters,
   ...otherCharacters,
   ...selfmadeCharacters,
   ...katsCharacters,
   ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
   ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
-  ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
+  ...ultrakillCharacters.map(char => ({...char, isVault: true})),
   ...tf2Characters.map(char => ({...char, isVault: true}))),
   ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
   ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
@@ -65,8 +65,8 @@ function createCharacterRow(character) {
   container.classList.add('character-item-container');
   // Add data attribute to indicate if it's a vault character and if unlocked
   container.dataset.isVault = character.isVault ? 'true' : 'false';
+  container.dataset.isCustom = character.isCustom ? 'true' : 'false'; // Add for custom characters
   container.dataset.isUnlocked = (character.isVault && unlockedVaultCharacterIds.has(character.id)) ? 'true' : (!character.isVault ? 'true' : 'false'); // True for non-vault or unlocked vault
-  container.dataset.isCustom = character.isCustom ? 'true' : 'false';
 
   const characterRow = document.createElement('div');
   characterRow.classList.add('character-row');
@@ -100,6 +100,7 @@ export function renderCharacters() {
   const characterListKats = document.getElementById('character-list-kats');
   const characterListSelfmade = document.getElementById('character-list-selfmade'); // Get the selfmade list element
   const characterListVault = document.getElementById('character-list-vault'); // Get the vault list element
+  const characterListCustom = document.getElementById('character-list-custom'); // Get the custom list element
 
   const searchBars = document.querySelectorAll('.search-bar');
 
@@ -109,29 +110,10 @@ export function renderCharacters() {
   characterListKats.innerHTML = '';
   characterListSelfmade.innerHTML = ''; // Clear selfmade list
   characterListVault.innerHTML = ''; // Clear vault list to re-render unlocked ones
+  characterListCustom.innerHTML = ''; // Clear custom list
 
   let vaultCharactersRendered = false;
-  let selfmadeCharactersRendered = false; // Track if any selfmade characters are rendered
-
-  // Re-generate allCharactersData to include the latest custom characters
-  customCharacters = JSON.parse(localStorage.getItem('customCharacters')) || [];
-  allCharactersData = [
-    ...mainCharacters,
-    ...otherCharacters,
-    ...selfmadeCharacters,
-    ...katsCharacters,
-    ...sonicCharactersPart1.map(char => ({...char, isVault: true}))),
-    ...sonicCharactersPart2.map(char => ({...char, isVault: true}))),
-    ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
-    ...tf2Characters.map(char => ({...char, isVault: true}))),
-    ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
-    ...customCharacters.map(char => ({...char, isCustom: true}))
-  ];
-    // Update descriptions and names map with newly added custom characters
-  allCharactersData.forEach(character => {
-    allCharacterDescriptions[character.name] = character.description;
-    allCharacterNames.add(character.name);
-  });
+  let customCharactersRendered = false;
 
   allCharactersData.forEach(character => {
     // Only render characters that are not vault characters, or are unlocked vault characters
@@ -143,12 +125,14 @@ export function renderCharacters() {
         characterListOther.appendChild(characterElement);
       } else if (character.section === 'selfmade') { // Render selfmade characters
         characterListSelfmade.appendChild(characterElement);
-        selfmadeCharactersRendered = true;
       } else if (character.section === 'KATS') {
         characterListKats.appendChild(characterElement);
       } else if (character.section === 'vault' && character.isVault && unlockedVaultCharacterIds.has(character.id)) {
          characterListVault.appendChild(characterElement);
          vaultCharactersRendered = true; // Mark that at least one vault character was rendered
+      } else if (character.section === 'custom') { // Render custom characters
+        characterListCustom.appendChild(characterElement);
+        customCharactersRendered = true;
       }
     }
   });
@@ -173,21 +157,14 @@ export function renderCharacters() {
        }
    }
 
-  // Manage placeholder for Selfmade characters (including custom ones)
-  const selfmadePlaceholder = characterListSelfmade.querySelector('.placeholder-text');
-  if (selfmadeCharactersRendered || customCharacters.length > 0) {
-      if (selfmadePlaceholder) selfmadePlaceholder.style.display = 'none';
-  } else {
-      if (!selfmadePlaceholder) {
-          const placeholderElement = document.createElement('p');
-          placeholderElement.classList.add('placeholder-text');
-          placeholderElement.textContent = 'Create your own characters using the "➕" button!';
-          characterListSelfmade.appendChild(placeholderElement);
-      } else {
-          selfmadePlaceholder.textContent = 'Create your own characters using the "➕" button!';
-          selfmadePlaceholder.style.display = '';
-      }
-  }
+   // Manage placeholder text for custom characters (if needed, currently no explicit placeholder, but good to keep in mind)
+   if (!customCharactersRendered && characterListCustom.children.length === 0) {
+        // You could add a placeholder here if you wanted, e.g.:
+        // const placeholderElement = document.createElement('p');
+        // placeholderElement.classList.add('placeholder-text');
+        // placeholderElement.textContent = 'No custom characters added yet. Use the input fields above to create one!';
+        // characterListCustom.appendChild(placeholderElement);
+   }
 
 
   // Re-attach or ensure listeners are attached to headers for collapsing
@@ -215,8 +192,11 @@ export function renderCharacters() {
        const newListener = () => {
             const searchTerm = searchBar.value.toLowerCase();
             const characterListDiv = searchBar.nextElementSibling; // This gets the .character-list div
-            const characterItems = characterListDiv.querySelectorAll('.character-item-container');
-            const vaultPlaceholderText = characterListDiv.querySelector('.placeholder-text'); // Get placeholder specifically for vault
+            // For custom characters, the structure is slightly different, it's next-next-sibling (div.custom-character-input then div.character-list)
+            const targetListDiv = searchBar.closest('.character-section').querySelector('.character-list');
+
+            const characterItems = targetListDiv.querySelectorAll('.character-item-container');
+            const vaultPlaceholderText = targetListDiv.querySelector('.placeholder-text'); // Get placeholder specifically for vault
 
             let anyMatch = false;
             characterItems.forEach(item => {
@@ -246,19 +226,6 @@ export function renderCharacters() {
                          }
                      }
                  }
-             } else if (searchBar.closest('#characters-selfmade')) {
-                 const currentSelfmadePlaceholder = characterListSelfmade.querySelector('.placeholder-text');
-                 if (currentSelfmadePlaceholder) {
-                     if (searchTerm.length > 0) {
-                         currentSelfmadePlaceholder.style.display = 'none'; // Hide while searching
-                     } else {
-                         if (!selfmadeCharactersRendered && customCharacters.length === 0) {
-                             currentSelfmadePlaceholder.style.display = ''; // Show if no selfmade/custom characters were rendered
-                         } else {
-                             currentSelfmadePlaceholder.style.display = 'none'; // Hide if characters were rendered
-                         }
-                     }
-                 }
              }
        };
        searchBar.addEventListener('input', newListener);
@@ -277,30 +244,70 @@ export function unlockVaultCharacter(characterId) {
     return false; // Indicate character was already unlocked
 }
 
-export function addCustomCharacter(name, description, pronouns) {
-    const newCharacter = {
-        id: `custom-${Date.now()}`, // Unique ID for custom characters
-        name: name,
-        description: `${description} (${pronouns})`,
-        section: "selfmade", // Custom characters go into the selfmade section
-        isCustom: true // Mark as custom
-    };
+// Custom Character Functions
+export function addCustomCharacter(name, description) {
+  if (!name || !description) {
+    alert('Both name and description are required for a custom character.');
+    return false;
+  }
+  if (allCharacterNames.has(name)) {
+    alert(`A character named "${name}" already exists. Please choose a unique name.`);
+    return false;
+  }
 
-    // Check for duplicate name
-    if (allCharacterNames.has(name)) {
-        return { success: false, message: "A character with this name already exists. Please choose a different name." };
-    }
+  const newId = `customCharacter${Date.now()}`; // Unique ID for custom characters
+  const newCharacter = {
+    id: newId,
+    name: name,
+    description: description,
+    section: "custom",
+    isCustom: true
+  };
 
-    customCharacters.push(newCharacter);
-    localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
-    
-    // Update the in-memory allCharactersData and maps
-    allCharactersData.push(newCharacter);
-    allCharacterDescriptions[newCharacter.name] = newCharacter.description;
-    allCharacterNames.add(newCharacter.name);
+  customCharacters.push(newCharacter);
+  localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
+  // Rebuild allCharactersData and related sets
+  updateAllCharactersData();
+  renderCharacters();
+  return true;
+}
 
-    renderCharacters(); // Re-render the character list to include the new character
-    return { success: true, message: `"${name}" added successfully!` };
+export function removeSelectedCustomCharacters() {
+  const checkboxes = document.querySelectorAll('#character-list-custom input[type="checkbox"]:checked');
+  if (checkboxes.length === 0) {
+    alert('No custom characters selected for removal.');
+    return;
+  }
+
+  const idsToRemove = new Set(Array.from(checkboxes).map(cb => cb.id));
+  customCharacters = customCharacters.filter(char => !idsToRemove.has(char.id));
+  localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
+  // Rebuild allCharactersData and related sets
+  updateAllCharactersData();
+  renderCharacters();
+}
+
+function updateAllCharactersData() {
+    allCharactersData.length = 0; // Clear existing array without reassigning
+    allCharactersData.push(
+        ...mainCharacters,
+        ...otherCharacters,
+        ...selfmadeCharacters,
+        ...katsCharacters,
+        ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
+        ...sonicCharactersPart2.map(char => ({...char, isVault: true}))),
+        ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
+        ...tf2Characters.map(char => ({...char, isVault: true}))),
+        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
+        ...customCharacters.map(char => ({...char, isCustom: true}))
+    );
+
+    allCharacterDescriptions = {}; // Clear and rebuild
+    allCharacterNames.clear(); // Clear and rebuild
+    allCharactersData.forEach(character => {
+      allCharacterDescriptions[character.name] = character.description;
+      allCharacterNames.add(character.name);
+    });
 }
 
 

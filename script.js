@@ -3,7 +3,8 @@ import {
   unlockedVaultCharacterIds,
   unlockVaultCharacter,
   allCharactersData,
-  addCustomCharacter
+  addCustomCharacter, // Import new custom character functions
+  removeSelectedCustomCharacters // Import new custom character functions
 } from './characterHandler.js';
 import {
   setupDarkMode
@@ -30,11 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainTitle = document.getElementById('main-title'); 
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
 
-  const createCharacterButton = document.getElementById('create-character-button');
-  const createCharacterOverlay = document.getElementById('create-character-overlay');
-  const closeCreateCharacterButton = document.getElementById('close-create-character');
-  const newCharacterForm = document.getElementById('new-character-form');
-  const createCharacterMessage = document.getElementById('create-character-message');
+  // Custom character elements
+  const customCharacterNameInput = document.getElementById('custom-character-name');
+  const customCharacterDescriptionInput = document.getElementById('custom-character-description');
+  const addCustomCharacterButton = document.getElementById('add-custom-character');
+  const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
 
   // Initial display of word count based on slider's default value
   const minWordCount = 800;
@@ -65,16 +66,33 @@ document.addEventListener('DOMContentLoaded', () => {
           const characterId = checkbox.id; 
 
           const isVault = characterContainer.dataset.isVault === 'true';
+          const isCustom = characterContainer.dataset.isCustom === 'true'; // Check if custom character
           const isUnlocked = unlockedVaultCharacterIds.has(characterId);
-          const isCustom = characterContainer.dataset.isCustom === 'true'; // Check if it's a custom character
 
-          // Select if visible AND (not vault OR (vault AND unlocked)) OR is custom
-          if (characterContainer.style.display !== 'none' && (!isVault || (isVault && isUnlocked) || isCustom)) {
+          if (characterContainer.style.display !== 'none' && (!isVault || (isVault && isUnlocked))) {
               checkbox.checked = true;
           } else if (isVault && !isUnlocked) {
               checkbox.checked = false;
           }
+          // Custom characters are always "unlocked" and selectable if displayed
+          if (isCustom && characterContainer.style.display !== 'none') {
+              checkbox.checked = true;
+          }
       });
+  });
+
+  // Custom Character Event Listeners
+  addCustomCharacterButton.addEventListener('click', () => {
+    const name = customCharacterNameInput.value.trim();
+    const description = customCharacterDescriptionInput.value.trim();
+    if (addCustomCharacter(name, description)) {
+      customCharacterNameInput.value = '';
+      customCharacterDescriptionInput.value = '';
+    }
+  });
+
+  removeSelectedCustomCharactersButton.addEventListener('click', () => {
+    removeSelectedCustomCharacters();
   });
 
   let pPressCount = 0;
@@ -99,41 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else {
       pPressCount = 0; 
-    }
-  });
-
-  // Create Character functionality
-  createCharacterButton.addEventListener('click', () => {
-    createCharacterOverlay.style.display = 'flex';
-    newCharacterForm.reset(); // Clear form on open
-    createCharacterMessage.textContent = ''; // Clear message
-  });
-
-  closeCreateCharacterButton.addEventListener('click', () => {
-    createCharacterOverlay.style.display = 'none';
-  });
-
-  createCharacterOverlay.addEventListener('click', (event) => {
-    if (event.target === createCharacterOverlay) {
-      createCharacterOverlay.style.display = 'none';
-    }
-  });
-
-  newCharacterForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = document.getElementById('new-character-name').value.trim();
-    const description = document.getElementById('new-character-description').value.trim();
-    const pronouns = document.getElementById('new-character-pronouns').value.trim();
-
-    if (name && description && pronouns) {
-      const result = addCustomCharacter(name, description, pronouns);
-      createCharacterMessage.textContent = result.message;
-      if (result.success) {
-        newCharacterForm.reset(); // Clear the form on success
-      }
-    } else {
-      createCharacterMessage.textContent = 'Please fill in all fields.';
-      createCharacterMessage.style.color = 'red';
     }
   });
 });
