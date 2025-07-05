@@ -26,7 +26,7 @@ const characters = [
   {
     id: "character5",
     name: "Rodriguez",
-    description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat.",
+    description: "A character who owns a food truck business, cooking and selling burgers. He's a very laid-back and friendly guy, and loves to chat. (he/him)",
     section: "selfmade",
   },
   {
@@ -62,7 +62,7 @@ const characters = [
   {
     id: "character11",
     name: "The Disciplinarian",
-    description: "A shadowy, elusive figure that silently observes from the periphery, nearly impossible to spot. Should any character venture into forbidden zones or cross unseen boundaries, it manifests with unnerving speed, delivering a swift, non-lethal strike to render them unconscious. They awaken instantly, back in a safe, permissible area, with no memory of the encounter, only a vague sense of disorientation.",
+    description: "A shadowy, elusive figure that silently observes from the periphery, nearly impossible to spot. Should any character venture into forbidden zones or cross unseen boundaries, it manifests with unnerving speed, delivering a swift, non-lethal strike to render them unconscious. They awaken instantly, back in a safe, permissible area, with no memory of the encounter, only a vague sense of disorientation. (it/its)",
     section: "selfmade",
   },
   {
