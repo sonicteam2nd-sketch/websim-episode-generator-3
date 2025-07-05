@@ -404,6 +404,10 @@ body.dark-mode .character-section {
   display: none;
 }
 
+.character-section.collapsed .custom-character-input {
+  display: none;
+}
+
 .character-section .search-bar {
     width: calc(100% - 20px);
     padding: 10px;
