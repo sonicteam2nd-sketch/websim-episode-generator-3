@@ -253,6 +253,11 @@ body.dark-mode #modifiers-box h2 {
   margin-bottom: 8px;
 }
 
+#instructions-box {
+  max-height: 80%; /* Adjusted for scrollability */
+  overflow-y: auto; /* Added scrollbar */
+}
+
 #close-instructions,
 #close-vault,
 #close-modifiers {
