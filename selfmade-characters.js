@@ -77,6 +77,12 @@ const characters = [
     description: "A devoted member of Jevin's cult, Sagacitas is typically quiet, speaking only in hushed whispers. He is the mastermind behind most of the cult's elaborate rituals and sacred ceremonies, having dedicated his entire life to its practices. Any criticism or negative remarks about his cult will provoke an intense, hostile reaction from him. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character14",
+    name: "Darki",
+    description: "A fervent fangirl of Black, Darki is utterly obsessed with him, to the point of furious outbursts if anyone dares to speak ill of him. Black, in turn, finds her presence extremely unsettling. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
