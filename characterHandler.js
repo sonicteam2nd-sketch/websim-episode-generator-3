@@ -11,26 +11,12 @@ import selfmadeCharacters from 'selfmadeCharacters';
 // Load custom characters from localStorage
 let customCharacters = JSON.parse(localStorage.getItem('customCharacters') || '[]');
 
-// Combine all characters, marking vault characters
-const allCharactersData = [
-  ...mainCharacters,
-  ...otherCharacters,
-  ...selfmadeCharacters,
-  ...katsCharacters,
-  ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
-  ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
-  ...ultrakillCharacters.map(char => ({...char, isVault: true})),
-  ...tf2Characters.map(char => ({...char, isVault: true}))),
-  ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
-  ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
-];
-
-const allCharacterDescriptions = {};
-const allCharacterNames = new Set(); // Use a Set for efficient name lookup
-allCharactersData.forEach(character => {
-  allCharacterDescriptions[character.name] = character.description;
-  allCharacterNames.add(character.name);
-});
+// Use a simple array for all characters data that can be re-populated
+let allCharactersData = [];
+// Use an object for efficient description lookup
+let allCharacterDescriptions = {};
+// Use a Set for efficient name lookup
+let allCharacterNames = new Set();
 
 // List of characters considered 'inanimate' or non-interactive for certain modifiers
 export const inanimateCharacters = new Set([
@@ -59,6 +45,31 @@ export const allCapsCharacters = new Set([
 
 // Manage unlocked vault characters using localStorage
 let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlockedVaultCharacters') || '[]'));
+
+function populateCharacterData() {
+    allCharactersData = [
+        ...mainCharacters,
+        ...otherCharacters,
+        ...selfmadeCharacters,
+        ...katsCharacters,
+        ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
+        ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
+        ...ultrakillCharacters.map(char => ({...char, isVault: true})),
+        ...tf2Characters.map(char => ({...char, isVault: true})),
+        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
+        ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
+    ];
+
+    allCharacterDescriptions = {}; // Clear and rebuild
+    allCharacterNames.clear(); // Clear and rebuild
+    allCharactersData.forEach(character => {
+      allCharacterDescriptions[character.name] = character.description;
+      allCharacterNames.add(character.name);
+    });
+}
+
+// Initial population of character data
+populateCharacterData();
 
 function createCharacterRow(character) {
   const container = document.createElement('div');
@@ -267,7 +278,7 @@ export function addCustomCharacter(name, description) {
   customCharacters.push(newCharacter);
   localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
   // Rebuild allCharactersData and related sets
-  updateAllCharactersData();
+  populateCharacterData(); // Call the function to re-populate
   renderCharacters();
   return true;
 }
@@ -283,33 +294,9 @@ export function removeSelectedCustomCharacters() {
   customCharacters = customCharacters.filter(char => !idsToRemove.has(char.id));
   localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
   // Rebuild allCharactersData and related sets
-  updateAllCharactersData();
+  populateCharacterData(); // Call the function to re-populate
   renderCharacters();
 }
-
-function updateAllCharactersData() {
-    allCharactersData.length = 0; // Clear existing array without reassigning
-    allCharactersData.push(
-        ...mainCharacters,
-        ...otherCharacters,
-        ...selfmadeCharacters,
-        ...katsCharacters,
-        ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
-        ...sonicCharactersPart2.map(char => ({...char, isVault: true}))),
-        ...ultrakillCharacters.map(char => ({...char, isVault: true}))),
-        ...tf2Characters.map(char => ({...char, isVault: true}))),
-        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
-        ...customCharacters.map(char => ({...char, isCustom: true}))
-    );
-
-    allCharacterDescriptions = {}; // Clear and rebuild
-    allCharacterNames.clear(); // Clear and rebuild
-    allCharactersData.forEach(character => {
-      allCharacterDescriptions[character.name] = character.description;
-      allCharacterNames.add(character.name);
-    });
-}
-
 
 export function getSelectedCharactersWithDescriptions() {
   const checkedCheckboxes = document.querySelectorAll('input[name="character"]:checked');
