@@ -42,6 +42,7 @@
   <div id="vault-button">🔑</div> 
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
+  <div id="create-character-button">➕</div>
 
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
 
@@ -103,6 +104,7 @@
         <li>The generated script will appear in the output box below.</li>
         <li>Click the "🛠️" (Modifiers) button to open the Modifiers menu and apply various effects to your script. Modifiers can drastically change the tone, style, and content of the generated script, adding unique twists like gore, musical numbers, or personality inversions. Be sure to check the description of each modifier for its specific effect and any character requirements!</li>
         <li>Click the "🔑" (Vault) button to open the Vault and unlock special characters with secret codes.</li>
+        <li>Click the "➕" (Create Character) button to create your own custom characters.</li>
       </ul>
       <p>Have fun creating your own Sprunki episodes!</p>
     </div>
@@ -127,6 +129,26 @@
       <div id="modifiers-list">
         <!-- Modifiers will be dynamically loaded here by modifierHandler.js -->
       </div>
+    </div>
+  </div>
+
+  <div id="create-character-overlay" class="overlay">
+    <div id="create-character-box" class="box">
+      <button id="close-create-character">&times;</button>
+      <h2>Create New Character</h2>
+      <form id="new-character-form">
+        <label for="new-character-name">Character Name:</label>
+        <input type="text" id="new-character-name" required><br>
+
+        <label for="new-character-description">Description:</label>
+        <textarea id="new-character-description" required></textarea><br>
+
+        <label for="new-character-pronouns">Pronouns (e.g., he/him, she/her, they/them, it/its):</label>
+        <input type="text" id="new-character-pronouns" required><br>
+
+        <button type="submit">Add Character</button>
+      </form>
+      <div id="create-character-message" class="message"></div>
     </div>
   </div>
 

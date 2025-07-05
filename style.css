@@ -121,7 +121,8 @@ body.dark-mode button:hover {
 #help-button,
 #dark-mode-toggle,
 #vault-button,
-#modifiers-button {
+#modifiers-button,
+#create-character-button {
   position: absolute;
   top: 20px;
   width: 40px;
@@ -159,11 +160,16 @@ body.dark-mode button:hover {
     font-size: 20px;
 }
 
+#create-character-button {
+    right: 220px; /* New position for the create character button */
+    font-size: 20px;
+}
 
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
-body.dark-mode #modifiers-button {
+body.dark-mode #modifiers-button,
+body.dark-mode #create-character-button {
   background-color: #007bff;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
 }
@@ -171,20 +177,23 @@ body.dark-mode #modifiers-button {
 #help-button:hover,
 #dark-mode-toggle:hover,
 #vault-button:hover,
-#modifiers-button:hover {
+#modifiers-button:hover,
+#create-character-button:hover {
   background-color: #367c39;
 }
 
 body.dark-mode #help-button:hover,
 body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
-body.dark-mode #modifiers-button:hover {
+body.dark-mode #modifiers-button:hover,
+body.dark-mode #create-character-button:hover {
   background-color: #0056b3;
 }
 
 #instructions-overlay,
 #vault-overlay,
-#modifiers-overlay {
+#modifiers-overlay,
+#create-character-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -200,7 +209,8 @@ body.dark-mode #modifiers-button:hover {
 
 #instructions-box,
 #vault-box,
-#modifiers-box {
+#modifiers-box,
+#create-character-box {
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
@@ -214,13 +224,15 @@ body.dark-mode #modifiers-button:hover {
 }
 
 /* Counter-rotate the vault box when body is upside down */
-body.upside-down-mode #vault-box {
+body.upside-down-mode #vault-box,
+body.upside-down-mode #create-character-box {
     transform: rotate(-180deg);
 }
 
 body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
-body.dark-mode #modifiers-box {
+body.dark-mode #modifiers-box,
+body.dark-mode #create-character-box {
   background-color: #222;
   color: #eee;
   box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
@@ -228,14 +240,16 @@ body.dark-mode #modifiers-box {
 
 #instructions-box h2,
 #vault-box h2,
-#modifiers-box h2 {
+#modifiers-box h2,
+#create-character-box h2 {
   margin-top: 0;
   color: #4CAF50;
 }
 
 body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
-body.dark-mode #modifiers-box h2 {
+body.dark-mode #modifiers-box h2,
+body.dark-mode #create-character-box h2 {
   color: #007bff;
 }
 
@@ -260,7 +274,8 @@ body.dark-mode #modifiers-box h2 {
 
 #close-instructions,
 #close-vault,
-#close-modifiers {
+#close-modifiers,
+#close-create-character {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -273,11 +288,15 @@ body.dark-mode #modifiers-box h2 {
 
  body.dark-mode #close-instructions,
  body.dark-mode #close-vault,
- body.dark-mode #close-modifiers {
+ body.dark-mode #close-modifiers,
+ body.dark-mode #close-create-character {
    color: #bbb;
 }
 
-#vault-code-input {
+#vault-code-input,
+#new-character-name,
+#new-character-description,
+#new-character-pronouns {
     width: calc(100% - 24px);
     padding: 10px;
     margin-bottom: 15px;
@@ -290,53 +309,60 @@ body.dark-mode #modifiers-box h2 {
     transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
-body.dark-mode #vault-code-input {
+body.dark-mode #vault-code-input,
+body.dark-mode #new-character-name,
+body.dark-mode #new-character-description,
+body.dark-mode #new-character-pronouns {
     background-color: #444;
     color: #eee;
     border-color: #666;
 }
 
- #vault-submit {
+ #vault-submit,
+ #new-character-form button[type="submit"] {
     width: 100%;
     padding: 10px;
     font-size: 16px;
     margin-bottom: 10px;
 }
 
-#modifiers-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 15px;
-  /* Add scrolling */
-  max-height: 60vh; /* Set a maximum height */
-  overflow-y: auto; /* Add vertical scroll if content exceeds height */
-  padding-right: 15px; /* Add padding for the scrollbar */
-}
-
-.modifier-item {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap; /* Allow description to wrap */
-}
-
-.modifier-item label {
-  margin-left: 8px;
+/* Styles for the character creation form */
+#new-character-form label {
+  display: block;
+  margin-bottom: 5px;
   font-weight: bold;
-  margin-right: 8px; /* Add some space between label and description */
+  color: #333; /* For light mode */
 }
 
-.modifier-description {
-    font-size: 0.9em;
-    color: #666;
-    font-style: italic;
-    margin-left: 28px; /* Align with checkbox+label indent */
-    flex-basis: 100%; /* Force description to new line on smaller screens */
-    transition: color 0.3s ease;
+body.dark-mode #new-character-form label {
+  color: #eee; /* For dark mode */
 }
 
-body.dark-mode .modifier-description {
-    color: #bbb;
+#new-character-form input[type="text"],
+#new-character-form textarea {
+  width: calc(100% - 20px);
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#new-character-description {
+  min-height: 80px; /* Make textarea taller */
+  resize: vertical; /* Allow vertical resizing */
+}
+
+#create-character-message {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: #4CAF50; /* Success color */
+}
+
+body.dark-mode #create-character-message {
+  color: #007bff;
 }
 
 #output {
@@ -535,7 +561,6 @@ body.dark-mode #word-count-display {
   color: #eee;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
-
 
 #length-slider {
   width: 150px;

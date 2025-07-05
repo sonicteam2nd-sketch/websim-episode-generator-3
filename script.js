@@ -2,7 +2,8 @@ import {
   renderCharacters,
   unlockedVaultCharacterIds,
   unlockVaultCharacter,
-  allCharactersData
+  allCharactersData,
+  addCustomCharacter
 } from './characterHandler.js';
 import {
   setupDarkMode
@@ -28,6 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectAllButton = document.getElementById('select-all-characters');
   const mainTitle = document.getElementById('main-title'); 
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
+
+  const createCharacterButton = document.getElementById('create-character-button');
+  const createCharacterOverlay = document.getElementById('create-character-overlay');
+  const closeCreateCharacterButton = document.getElementById('close-create-character');
+  const newCharacterForm = document.getElementById('new-character-form');
+  const createCharacterMessage = document.getElementById('create-character-message');
 
   // Initial display of word count based on slider's default value
   const minWordCount = 800;
@@ -59,8 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const isVault = characterContainer.dataset.isVault === 'true';
           const isUnlocked = unlockedVaultCharacterIds.has(characterId);
+          const isCustom = characterContainer.dataset.isCustom === 'true'; // Check if it's a custom character
 
-          if (characterContainer.style.display !== 'none' && (!isVault || (isVault && isUnlocked))) {
+          // Select if visible AND (not vault OR (vault AND unlocked)) OR is custom
+          if (characterContainer.style.display !== 'none' && (!isVault || (isVault && isUnlocked) || isCustom)) {
               checkbox.checked = true;
           } else if (isVault && !isUnlocked) {
               checkbox.checked = false;
@@ -90,6 +99,41 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else {
       pPressCount = 0; 
+    }
+  });
+
+  // Create Character functionality
+  createCharacterButton.addEventListener('click', () => {
+    createCharacterOverlay.style.display = 'flex';
+    newCharacterForm.reset(); // Clear form on open
+    createCharacterMessage.textContent = ''; // Clear message
+  });
+
+  closeCreateCharacterButton.addEventListener('click', () => {
+    createCharacterOverlay.style.display = 'none';
+  });
+
+  createCharacterOverlay.addEventListener('click', (event) => {
+    if (event.target === createCharacterOverlay) {
+      createCharacterOverlay.style.display = 'none';
+    }
+  });
+
+  newCharacterForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('new-character-name').value.trim();
+    const description = document.getElementById('new-character-description').value.trim();
+    const pronouns = document.getElementById('new-character-pronouns').value.trim();
+
+    if (name && description && pronouns) {
+      const result = addCustomCharacter(name, description, pronouns);
+      createCharacterMessage.textContent = result.message;
+      if (result.success) {
+        newCharacterForm.reset(); // Clear the form on success
+      }
+    } else {
+      createCharacterMessage.textContent = 'Please fill in all fields.';
+      createCharacterMessage.style.color = 'red';
     }
   });
 });
