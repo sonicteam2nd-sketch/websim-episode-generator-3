@@ -303,6 +303,70 @@ body.dark-mode #vault-code-input {
     margin-bottom: 10px;
 }
 
+#vault-codes-section {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+    transition: max-height 0.3s ease-out, border-color 0.3s ease;
+    overflow: hidden; /* Hide overflowing content when collapsed */
+}
+
+body.dark-mode #vault-codes-section {
+    border-color: #666;
+}
+
+#vault-codes-section.collapsed {
+    max-height: 30px; /* Small height when collapsed, enough for the title */
+}
+
+#vault-codes-section:not(.collapsed) {
+    max-height: 500px; /* Adjust as needed for expanded height */
+}
+
+#toggle-vault-codes {
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #4CAF50;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* To push arrow to the right */
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #toggle-vault-codes {
+    color: #007bff;
+}
+
+#vault-codes-list {
+    margin-top: 10px;
+    max-height: 300px; /* Allow scrolling for codes list */
+    overflow-y: auto;
+    padding-right: 10px; /* Space for scrollbar */
+}
+
+#vault-codes-list p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    line-height: 1.3;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #vault-codes-list p {
+    color: #eee;
+}
+
+#vault-codes-list strong {
+    color: #4CAF50;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #vault-codes-list strong {
+    color: #007bff;
+}
+
+
 #modifiers-list {
   display: flex;
   flex-direction: column;

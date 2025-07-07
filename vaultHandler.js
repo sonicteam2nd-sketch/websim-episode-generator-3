@@ -12,6 +12,9 @@ export function setupVault() {
   const vaultCodeInput = document.getElementById('vault-code-input');
   const vaultSubmitButton = document.getElementById('vault-submit');
   const vaultMessageDiv = document.getElementById('vault-message');
+  const toggleVaultCodesButton = document.getElementById('toggle-vault-codes');
+  const vaultCodesSection = document.getElementById('vault-codes-section');
+  const vaultCodesListDiv = document.getElementById('vault-codes-list');
 
   // List of character IDs for the Ultrakill code
   const ultrakillCharacterIds = ultrakillCharacters.map(char => char.id);
@@ -24,6 +27,62 @@ export function setupVault() {
 
   // Corrected: List of character IDs for other vault characters (formerly "misc" in characterHandler.js)
   const otherVaultCharacterIds = otherVaultCharacters.map(char => char.id);
+
+  // Define known codes and their effects for display
+  const knownCodes = [
+    { code: 'redtime', description: 'Changes the background to red. (Visual)' },
+    { code: 'changeitback', description: 'Resets background and orientation. (Visual)' },
+    { code: 'dinnerbone', description: 'Flips the site upside down. (Visual)' },
+    { code: 'ilovedisco', description: 'Activates rainbow background. (Visual, Warning)' },
+    { code: 'landwoman', description: 'Unlocks Landwoman character.' },
+    { code: 'crashout', description: 'Unlocks Crashout character.' },
+    { code: 'riseandshine', description: 'Unlocks Gordon Freeman character.' },
+    { code: 'supermarvinlogan', description: 'Unlocks Brooklyn Guy character.' },
+    { code: 'questionmark', description: 'Unlocks Quie character.' },
+    { code: 'meettheengineer', description: 'Unlocks Engineer character.' },
+    { code: 'meetthesoldier', description: 'Unlocks Soldier character.' },
+    { code: 'meetthescout', description: 'Unlocks Scout character.' },
+    { code: 'thinker', description: 'Unlocks The Intrusive Thoughts character.' },
+    { code: 'meetthesniper', description: 'Unlocks Sniper character.' },
+    { code: 'meetthespy', description: 'Unlocks Spy character.' },
+    { code: 'meetthepyro', description: 'Unlocks Pyro character.' },
+    { code: 'meetthedemoman', description: 'Unlocks Demoman character.' },
+    { code: 'ketchup', description: 'Unlocks Sans character.' },
+    { code: 'yummy', description: 'Unlocks Delicious Pie character.' },
+    { code: 'noregrets', description: 'Unlocks Postal Dude character.' },
+    { code: 'bsoda', description: 'Unlocks Baldi character.' },
+    { code: 'judgement', description: 'Unlocks all Ultrakill characters.' },
+    { code: 'getfunky', description: 'Unlocks nyankobflol character.' },
+    { code: 'supersonic', description: 'Unlocks all Sonic characters.' },
+    { code: 'tf2gang', description: 'Unlocks all TF2 characters.' },
+    { code: 'misc', description: 'Unlocks all other miscellaneous vault characters.' },
+    { code: 'meettheheavy', description: 'Unlocks Heavy character.' },
+    { code: 'meetthemedic', description: 'Unlocks Medic character.' },
+    { code: 'jackiesbox', description: 'Unlocks The Mimic (FNAF) character.' },
+  ];
+
+  // Render known codes
+  function renderKnownCodes() {
+    vaultCodesListDiv.innerHTML = ''; // Clear existing list
+    knownCodes.forEach(item => {
+      const p = document.createElement('p');
+      p.innerHTML = `<strong>${item.code}</strong>: ${item.description}`;
+      vaultCodesListDiv.appendChild(p);
+    });
+  }
+
+  // Initial render of known codes when setting up vault
+  renderKnownCodes();
+
+  // Toggle known codes section
+  toggleVaultCodesButton.addEventListener('click', () => {
+    vaultCodesSection.classList.toggle('collapsed');
+    if (vaultCodesSection.classList.contains('collapsed')) {
+      toggleVaultCodesButton.textContent = 'Known Codes ▼';
+    } else {
+      toggleVaultCodesButton.textContent = 'Known Codes ▲';
+    }
+  });
 
   vaultButton.addEventListener('click', () => {
     vaultOverlay.style.display = 'flex';
