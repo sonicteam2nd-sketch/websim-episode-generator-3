@@ -30,35 +30,35 @@ export function setupVault() {
 
   // Define known codes and their effects for display
   const knownCodes = [
-    { code: 'redtime', description: 'Changes the background to red. (Visual)' },
-    { code: 'changeitback', description: 'Resets background and orientation. (Visual)' },
-    { code: 'dinnerbone', description: 'Flips the site upside down. (Visual)' },
-    { code: 'ilovedisco', description: 'Activates rainbow background. (Visual, Warning)' },
-    { code: 'landwoman', description: 'Unlocks Landwoman character.' },
-    { code: 'crashout', description: 'Unlocks Crashout character.' },
-    { code: 'riseandshine', description: 'Unlocks Gordon Freeman character.' },
-    { code: 'supermarvinlogan', description: 'Unlocks Brooklyn Guy character.' },
-    { code: 'questionmark', description: 'Unlocks Quie character.' },
-    { code: 'meettheengineer', description: 'Unlocks Engineer character.' },
-    { code: 'meetthesoldier', description: 'Unlocks Soldier character.' },
-    { code: 'meetthescout', description: 'Unlocks Scout character.' },
-    { code: 'thinker', description: 'Unlocks The Intrusive Thoughts character.' },
-    { code: 'meetthesniper', description: 'Unlocks Sniper character.' },
-    { code: 'meetthespy', description: 'Unlocks Spy character.' },
-    { code: 'meetthepyro', description: 'Unlocks Pyro character.' },
-    { code: 'meetthedemoman', description: 'Unlocks Demoman character.' },
-    { code: 'ketchup', description: 'Unlocks Sans character.' },
-    { code: 'yummy', description: 'Unlocks Delicious Pie character.' },
-    { code: 'noregrets', description: 'Unlocks Postal Dude character.' },
-    { code: 'bsoda', description: 'Unlocks Baldi character.' },
-    { code: 'judgement', description: 'Unlocks all Ultrakill characters.' },
-    { code: 'getfunky', description: 'Unlocks nyankobflol character.' },
-    { code: 'supersonic', description: 'Unlocks all Sonic characters.' },
-    { code: 'tf2gang', description: 'Unlocks all TF2 characters.' },
-    { code: 'misc', description: 'Unlocks all other miscellaneous vault characters.' },
-    { code: 'meettheheavy', description: 'Unlocks Heavy character.' },
-    { code: 'meetthemedic', description: 'Unlocks Medic character.' },
-    { code: 'jackiesbox', description: 'Unlocks The Mimic (FNAF) character.' },
+    { code: 'redtime' },
+    { code: 'changeitback' },
+    { code: 'dinnerbone' },
+    { code: 'ilovedisco' },
+    { code: 'landwoman' },
+    { code: 'crashout' },
+    { code: 'riseandshine' },
+    { code: 'supermarvinlogan' },
+    { code: 'questionmark' },
+    { code: 'meettheengineer' },
+    { code: 'meetthesoldier' },
+    { code: 'meetthescout' },
+    { code: 'thinker' },
+    { code: 'meetthesniper' },
+    { code: 'meetthespy' },
+    { code: 'meetthepyro' },
+    { code: 'meetthedemoman' },
+    { code: 'ketchup' },
+    { code: 'yummy' },
+    { code: 'noregrets' },
+    { code: 'bsoda' },
+    { code: 'judgement' },
+    { code: 'getfunky' },
+    { code: 'supersonic' },
+    { code: 'tf2gang' },
+    { code: 'misc' },
+    { code: 'meettheheavy' },
+    { code: 'meetthemedic' },
+    { code: 'jackiesbox' },
   ];
 
   // Render known codes
@@ -66,7 +66,7 @@ export function setupVault() {
     vaultCodesListDiv.innerHTML = ''; // Clear existing list
     knownCodes.forEach(item => {
       const p = document.createElement('p');
-      p.innerHTML = `<strong>${item.code}</strong>: ${item.description}`;
+      p.innerHTML = `<strong>${item.code}</strong>`;
       vaultCodesListDiv.appendChild(p);
     });
   }
