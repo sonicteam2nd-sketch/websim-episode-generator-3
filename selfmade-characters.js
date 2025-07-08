@@ -68,7 +68,7 @@ const characters = [
   {
     id: "character12",
     name: "Goldshine",
-    description: "Garnold's sister, a perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted, often to the point of being overwhelming or mildly irritating, but it's never intentional—she just can't help her boundless enthusiasm! (she/her)",
+    description: "Garnold's sister, a perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted and radiates pure joy and enthusiasm in everything she does. Her positivity is infectious, though sometimes her boundless energy can be a bit much for others. (she/her)",
     section: "selfmade",
   },
   {
