@@ -41,20 +41,24 @@ export function applyModifierEffects(
     const hasDeSlangified = selectedModifiers.includes("De-Slangified");
 
     const grayCharacter = selectedCharactersData.find(char => char.name === "Gray");
+    
+    // Extract pronouns from the original description or use a fallback
+    const originalPronounsMatch = character.description.match(/\((.*?)\)/);
+    const originalPronouns = originalPronounsMatch ? originalPronounsMatch[0] : '(gender unspecified)';
 
     if (hasSoftWenda && character.name === "Wenda") {
-      return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. (she/her)`;
+      return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. ${originalPronouns}`;
     }
     if (hasLazyTunner && character.name === "Tunner") {
-      return `Tunner: A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff. (he/him)`;
+      return `Tunner: A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff. ${originalPronouns}`;
     }
-    // If "Gray World" is active, apply Gray's personality to all characters
-    if (hasGrayWorld && grayCharacter && character.name !== "Gray") { // Don't re-describe Gray's own personality
-      return `${character.name}: They have the personality of Gray: very unhappy, rarely smile, and are not depressed. (${character.description.match(/\((.*?)\)/)?.[0] || 'gender unspecified'})`;
+    // If "Gray World" is active, apply Gray's personality to all characters *except Gray itself*
+    if (hasGrayWorld && grayCharacter && character.name !== "Gray") {
+      return `${character.name}: They have the personality of Gray: very unhappy, rarely smile, and are not depressed. ${originalPronouns}`;
     }
     // Override personality for De-Slangified Oren
     if (hasDeSlangified && character.name === "Oren") {
-      return `Oren: A laid-back character who speaks normally, without using any slang. He is also dating Pinki. (he/him)`;
+      return `Oren: A laid-back character who speaks normally, without using any slang. He is also dating Pinki. ${originalPronouns}`;
     }
     return `${character.name}: ${character.description}`;
   }).join('; ');

@@ -202,7 +202,6 @@ export function renderCharacters() {
 
        const newListener = () => {
             const searchTerm = searchBar.value.toLowerCase();
-            const characterListDiv = searchBar.nextElementSibling; // This gets the .character-list div
             // For custom characters, the structure is slightly different, it's next-next-sibling (div.custom-character-input then div.character-list)
             const targetListDiv = searchBar.closest('.character-section').querySelector('.character-list');
 
@@ -223,15 +222,13 @@ export function renderCharacters() {
              // Hide/show placeholder text for the vault section based on search *and* whether characters were rendered
              if (searchBar.closest('#characters-vault')) {
                  if (vaultPlaceholderText) {
-                     // If searching (searchTerm is not empty) AND no characters matched, hide the placeholder
-                     // If not searching (searchTerm is empty) AND no actual vault characters were initially rendered, show the placeholder
+                     // If searching (searchTerm is not empty), hide the placeholder always.
+                     // If not searching (searchTerm is empty) AND no characters were initially rendered, show placeholder.
                      if (searchTerm.length > 0) {
                          vaultPlaceholderText.style.display = 'none'; // Hide placeholder while searching
                      } else {
-                         // If search term is empty, show placeholder only if no characters were rendered in the first place
-                         // Check if vaultCharactersRendered is true
-                         if (!vaultCharactersRendered) {
-                            vaultPlaceholderText.style.display = ''; // Show if no vault characters were initially rendered
+                         if (!vaultCharactersRendered) { // Only show if no vault characters were rendered at all
+                            vaultPlaceholderText.style.display = '';
                          } else {
                              vaultPlaceholderText.style.display = 'none'; // Hide if characters *were* rendered
                          }

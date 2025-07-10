@@ -55,13 +55,18 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "What We Behold" modifier requires "Gorefest" to be enabled. Please enable Gorefest or uncheck "What We Behold".';
   }
 
-  // x2 modifier check
+  // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
-    const otherModifiers = selectedModifiers.filter(mod => mod !== "x2");
-    const characterSpecificModifiers = ["Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", "Oops"];
-    const applicableModifiers = otherModifiers.filter(mod => !characterSpecificModifiers.includes(mod));
+    const generalModifiers = [
+      "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
+      "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
+      "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
+      "What We Behold"
+    ]; // List all non-character-specific modifiers
+    
+    const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
 
-    if (applicableModifiers.length === 0) {
+    if (!hasAnyGeneralModifier) {
       return 'The "x2" modifier requires at least one other non-character-specific modifier to be enabled. Please select another general modifier or uncheck "x2".';
     }
   }
