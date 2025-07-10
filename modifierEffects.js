@@ -1,3 +1,6 @@
+import { allCharacters } from './characterHandler.js';
+import { modifiers } from './modifierList.js';
+
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
     let instruction = " The script MUST include significant blood, gore, character injury, torture, dismemberment, and explicit, brutal death. Do NOT shy away from depicting these scenes vividly and grotesquely. Characters can be seriously injured or killed in graphic ways.";
@@ -127,6 +130,17 @@ export function applyHelluvaModifier(selectedModifiers, hasX2) {
     let instruction = " Style the script like an episode of Hazbin Hotel or Helluva Boss. This includes a comedic tone, potentially dark humor, irreverent situations, frequent, unfiltered, and strong swearing from ALL characters (regardless of their normal personality), and inappropriate jokes. Do not shy away from profanity; use it liberally and consistently from all characters throughout the ENTIRE script.";
     if (hasX2) {
       instruction += " The script is an over-the-top, non-stop barrage of explicit profanity, extremely crude humor, and deeply offensive jokes. Characters are constantly engaging in outrageous, morally depraved actions, with the tone being relentlessly irreverent and sacrilegious to the point of being shocking.";
+    }
+    return instruction;
+  }
+  return "";
+}
+
+export function applyMusicalModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Musical")) {
+    let instruction = " Characters may spontaneously break into song or musical numbers during the script. These musical numbers should be KINDA LENGTHY, containing multiple verses and a chorus, and should advance the plot or reveal character emotions significantly.";
+    if (hasX2) {
+      instruction += " The musical numbers are elaborate, exceptionally long, and frequent, resembling full-blown Broadway productions. Characters burst into song at every opportunity, sometimes mid-sentence, with complex choreography implied and lyrics that become increasingly convoluted or self-referential.";
     }
     return instruction;
   }

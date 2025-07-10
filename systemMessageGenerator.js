@@ -13,6 +13,7 @@ import {
   applyOppositeModifier,
   applySchoolPlayModifier,
   applyHelluvaModifier,
+  applyMusicalModifier, // Import the new function
   applyGenderbenderModifier,
   applySoftWendaModifier,
   applyLazyTunnerModifier,
@@ -52,6 +53,7 @@ export function generateSystemMessage(
   const hasSwearing = selectedModifiers.includes("Swearing");
   const hasGoopy = selectedModifiers.includes("Goopy");
   const hasMutation = selectedModifiers.includes("Mutation");
+  const hasMusical = selectedModifiers.includes("Musical"); // Check for Musical
   const hasGenderbender = selectedModifiers.includes("Genderbender");
   const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
   const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
@@ -87,8 +89,9 @@ export function generateSystemMessage(
   if (selectedModifiers.includes("Bizarre")) {
     generalModifiers.push("styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot");
   }
-  if (selectedModifiers.includes("Musical")) {
-    generalModifiers.push("characters may spontaneously break into song or musical numbers during the script");
+  // Add Musical to general modifiers and then use its specific function
+  if (hasMusical) {
+    modifierInstructions += applyMusicalModifier(selectedModifiers, hasX2);
   }
   if (selectedModifiers.includes("Ruthless AI")) {
     generalModifiers.push("a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual");
