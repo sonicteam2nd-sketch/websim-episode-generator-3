@@ -6,10 +6,10 @@ import {
 import {
   getSelectedModifiers
 } from './modifierHandler.js';
-import {
-  applyModifierEffects
-} from './modifierEffects.js';
 import { validateModifiers } from './modifierValidation.js';
+
+// New import for system message generation
+import { generateSystemMessage } from './systemMessageGenerator.js';
 
 /**
  * Sets up the event listener for the script generation button.
@@ -75,7 +75,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     outputDiv.textContent = 'Generating...';
 
-    const systemMessage = applyModifierEffects(
+    // Use the new generateSystemMessage function
+    const systemMessage = generateSystemMessage(
       checkedCharacters,
       selectedCharactersData,
       selectedModifiers,
