@@ -129,4 +129,9 @@ export const modifiers = [
     name: "x2",
     description: "Requires at least one other modifier to be enabled. Intensifies the effects of other active modifiers. Does not work on modifiers that specifically affect a single character.",
   },
+  {
+    id: "modifier-straight-to-the-point",
+    name: "Straight to the point",
+    description: "Removes any subplots from the script, focusing solely on the main narrative without diversions.",
+  },
 ];

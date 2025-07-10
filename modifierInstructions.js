@@ -29,6 +29,7 @@ export function getModifierInstruction(
   const hasOops = selectedModifiers.includes("Oops");
   const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
   const hasX2 = selectedModifiers.includes("x2");
+  const hasStraightToThePoint = selectedModifiers.includes("Straight to the point"); // New modifier
 
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
     modifierInstruction += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
@@ -177,6 +178,10 @@ export function getModifierInstruction(
     if (hasX2) { // Intensify for x2
       modifierInstruction += " All characters are plunged into an abyssal, unshakeable state of profound, but not depressed, unhappiness. Their expressions are permanently devoid of joy, their dialogue is monotone and filled with existential weariness, and every interaction, no matter how positive, is tinged with an inescapable sense of profound apathy and bleakness. They move and speak as if burdened by the weight of the universe, with no hope of ever finding a reason to smile.";
     }
+  }
+
+  if (hasStraightToThePoint) { // New modifier instruction
+    modifierInstruction += " Ensure the script contains absolutely no subplots or diversions. The narrative should proceed directly from the beginning to the end, focusing exclusively on the core prompt and its resolution without any additional side stories or character arcs.";
   }
 
   return modifierInstruction;

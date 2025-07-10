@@ -61,8 +61,8 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold"
-    ]; // List all non-character-specific modifiers
+      "What We Behold", "Straight to the point"
+    ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
 
