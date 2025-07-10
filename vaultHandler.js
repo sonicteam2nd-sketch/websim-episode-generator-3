@@ -16,65 +16,71 @@ export function setupVault() {
   const vaultCodesSection = document.getElementById('vault-codes-section');
   const vaultCodesListDiv = document.getElementById('vault-codes-list');
 
-  // List of character IDs for the Ultrakill code
-  const ultrakillCharacterIds = ultrakillCharacters.map(char => char.id);
-
-  // List of character IDs for the Sonic code
-  const sonicCharacterIds = [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id);
-
-  // List of character IDs for the TF2 code
-  const tf2CharacterIds = tf2Characters.map(char => char.id);
-
-  // Corrected: List of character IDs for other vault characters (formerly "misc" in characterHandler.js)
-  const otherVaultCharacterIds = otherVaultCharacters.map(char => char.id);
-
-  // Define known codes and their effects for display
-  const knownCodes = [
-    { code: 'redtime' },
-    { code: 'changeitback' },
-    { code: 'dinnerbone' },
-    { code: 'ilovedisco' },
-    { code: 'landwoman' },
-    { code: 'crashout' },
-    { code: 'riseandshine' },
-    { code: 'supermarvinlogan' },
-    { code: 'questionmark' },
-    { code: 'meettheengineer' },
-    { code: 'meetthesoldier' },
-    { code: 'meetthescout' },
-    { code: 'thinker' },
-    { code: 'meetthesniper' },
-    { code: 'meetthespy' },
-    { code: 'meetthepyro' },
-    { code: 'meetthedemoman' },
-    { code: 'ketchup' },
-    { code: 'yummy' },
-    { code: 'noregrets' },
-    { code: 'bsoda' },
-    { code: 'judgement' },
-    { code: 'getfunky' },
-    { code: 'supersonic' },
-    { code: 'tf2gang' },
-    { code: 'misc' },
-    { code: 'meettheheavy' },
-    { code: 'meetthemedic' },
-    { code: 'jackiesbox' },
-  ];
+  // Map codes to character ID arrays for easier management
+  const vaultCodes = {
+    'redtime': { type: 'effect', action: (body) => {
+        body.classList.add('red-mode');
+        if (body.classList.contains('dark-mode')) {
+          body.classList.add('dark-mode'); // Re-add dark-mode if present to ensure proper layering
+        }
+        return 'Applied "Red Time"!';
+    }},
+    'changeitback': { type: 'effect', action: (body) => {
+        body.classList.remove('red-mode', 'upside-down-mode', 'rainbow-mode');
+        return 'Changed background back!';
+    }},
+    'dinnerbone': { type: 'effect', action: (body) => {
+        body.classList.add('upside-down-mode');
+        return 'Flipped the site upside down!';
+    }},
+    'ilovedisco': { type: 'effect', action: (body) => {
+        const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');
+        if (confirmDisco) {
+          body.classList.add('rainbow-mode');
+          return 'Time to get funky!';
+        } else {
+          return 'Rainbow mode not activated.';
+        }
+    }},
+    'landwoman': { type: 'character', ids: ["character100"], name: "Landwoman" },
+    'crashout': { type: 'character', ids: ["character101"], name: "Crashout" },
+    'riseandshine': { type: 'character', ids: ["character102"], name: "Gordon Freeman" },
+    'supermarvinlogan': { type: 'character', ids: ["character103"], name: "Brooklyn Guy" },
+    'questionmark': { type: 'character', ids: ["character104"], name: "Quie" },
+    'meettheengineer': { type: 'character', ids: ["character105"], name: "Engineer" },
+    'meetthesoldier': { type: 'character', ids: ["character106"], name: "Soldier" },
+    'meetthescout': { type: 'character', ids: ["character107"], name: "Scout" },
+    'thinker': { type: 'character', ids: ["character108"], name: "The Intrusive Thoughts" },
+    'meetthesniper': { type: 'character', ids: ["character109"], name: "Sniper" },
+    'meetthespy': { type: 'character', ids: ["character110"], name: "Spy" },
+    'meetthepyro': { type: 'character', ids: ["character111"], name: "Pyro" },
+    'meetthedemoman': { type: 'character', ids: ["character112"], name: "Demoman" },
+    'ketchup': { type: 'character', ids: ["character113"], name: "Sans" },
+    'yummy': { type: 'character', ids: ["character114"], name: "Delicious Pie" },
+    'noregrets': { type: 'character', ids: ["character115"], name: "Postal Dude" },
+    'bsoda': { type: 'character', ids: ["character116"], name: "Baldi" },
+    'judgement': { type: 'character', ids: ultrakillCharacters.map(char => char.id), name: "Ultrakill" },
+    'getfunky': { type: 'character', ids: ["character145"], name: "nyankobflol" },
+    'supersonic': { type: 'character', ids: [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id), name: "Sonic" },
+    'tf2gang': { type: 'character', ids: tf2Characters.map(char => char.id), name: "TF2" },
+    'misc': { type: 'character', ids: otherVaultCharacters.map(char => char.id), name: "Miscellaneous" },
+    'meettheheavy': { type: 'character', ids: ["character146"], name: "Heavy" },
+    'meetthemedic': { type: 'character', ids: ["character147"], name: "Medic" },
+    'jackiesbox': { type: 'character', ids: ["character267"], name: "The Mimic (FNAF)" },
+  };
 
   // Render known codes
   function renderKnownCodes() {
     vaultCodesListDiv.innerHTML = ''; // Clear existing list
-    knownCodes.forEach(item => {
+    Object.keys(vaultCodes).forEach(code => {
       const p = document.createElement('p');
-      p.innerHTML = `<strong>${item.code}</strong>`;
+      p.innerHTML = `<strong>${code}</strong>`;
       vaultCodesListDiv.appendChild(p);
     });
   }
 
-  // Initial render of known codes when setting up vault
   renderKnownCodes();
 
-  // Toggle known codes section
   toggleVaultCodesButton.addEventListener('click', () => {
     vaultCodesSection.classList.toggle('collapsed');
     if (vaultCodesSection.classList.contains('collapsed')) {
@@ -108,139 +114,37 @@ export function setupVault() {
     const body = document.body;
     vaultMessageDiv.textContent = ''; // Clear previous message
 
-    let message = 'Invalid code.'; // Default message
+    const codeInfo = vaultCodes[code];
 
-    const unlockCharactersInBatch = (characterIds, groupName) => {
+    let message = 'Invalid code.';
+
+    if (codeInfo) {
+      if (codeInfo.type === 'effect') {
+        message = codeInfo.action(body);
+      } else if (codeInfo.type === 'character') {
         let newlyUnlockedCount = 0;
-        characterIds.forEach(charId => {
-            const unlocked = unlockVaultCharacter(charId);
-            if (unlocked) {
-                newlyUnlockedCount++;
-            }
+        codeInfo.ids.forEach(charId => {
+          const unlocked = unlockVaultCharacter(charId);
+          if (unlocked) {
+            newlyUnlockedCount++;
+          }
         });
-        if (newlyUnlockedCount === characterIds.length) {
-            return `Unlocked all ${characterIds.length} ${groupName} characters!`;
+        if (newlyUnlockedCount === codeInfo.ids.length) {
+          message = `Unlocked all ${codeInfo.ids.length} ${codeInfo.name} characters!`;
         } else if (newlyUnlockedCount > 0) {
-            const totalCharacters = characterIds.length;
-            return `Unlocked ${newlyUnlockedCount} new ${groupName} characters. ${totalCharacters - newlyUnlockedCount} were already unlocked.`;
+          const totalCharacters = codeInfo.ids.length;
+          message = `Unlocked ${newlyUnlockedCount} new ${codeInfo.name} characters. ${totalCharacters - newlyUnlockedCount} were already unlocked.`;
         } else {
-             return `All ${characterIds.length} ${groupName} characters were already unlocked.`;
+          message = `All ${codeInfo.ids.length} ${codeInfo.name} characters were already unlocked.`;
         }
-    };
-
-    switch (code) {
-      case 'redtime':
-        body.classList.add('red-mode');
-        // Keep existing dark-mode class if present
-        if (body.classList.contains('dark-mode')) {
-          body.classList.add('dark-mode');
-        }
-        message = 'Applied "Red Time"!';
-        break;
-      case 'changeitback':
-        body.classList.remove('red-mode');
-        body.classList.remove('upside-down-mode'); // Also remove upside-down class
-        body.classList.remove('rainbow-mode'); // Remove rainbow mode
-        message = 'Changed background back!';
-        break;
-      case 'dinnerbone': // New code for upside down
-        body.classList.add('upside-down-mode');
-        message = 'Flipped the site upside down!';
-        break;
-      case 'ilovedisco': // New code for rainbow background
-        const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');
-        if (confirmDisco) {
-          body.classList.add('rainbow-mode');
-          message = 'Time to get funky!';
-        } else {
-          message = 'Rainbow mode not activated.';
-        }
-        break;
-      case 'landwoman': // Vault code for Landwoman
-        message = unlockCharactersInBatch(["character100"], "Landwoman");
-        break;
-      case 'crashout': // New vault code case for Crashout
-        message = unlockCharactersInBatch(["character101"], "Crashout");
-        break;
-      case 'riseandshine': // New vault code case for Gordon Freeman
-        message = unlockCharactersInBatch(["character102"], "Gordon Freeman");
-        break;
-      case 'supermarvinlogan': // New vault code case for Brooklyn Guy
-        message = unlockCharactersInBatch(["character103"], "Brooklyn Guy");
-        break;
-      case 'questionmark': // New vault code case for Quie
-        message = unlockCharactersInBatch(["character104"], "Quie");
-        break;
-      case 'meettheengineer': // New vault code case for Engineer
-        message = unlockCharactersInBatch(["character105"], "Engineer");
-        break;
-      case 'meetthesoldier': // New vault code case for Soldier
-        message = unlockCharactersInBatch(["character106"], "Soldier");
-        break;
-      case 'meetthescout': // New vault code case for Scout
-        message = unlockCharactersInBatch(["character107"], "Scout");
-        break;
-      case 'thinker': // New vault code case for The Intrusive Thoughts
-        message = unlockCharactersInBatch(["character108"], "The Intrusive Thoughts");
-        break;
-      case 'meetthesniper': // New vault code case for Sniper
-        message = unlockCharactersInBatch(["character109"], "Sniper");
-        break;
-      case 'meetthespy': // New vault code case for Spy
-        message = unlockCharactersInBatch(["character110"], "Spy");
-        break;
-      case 'meetthepyro': // New vault code case for Pyro
-        message = unlockCharactersInBatch(["character111"], "Pyro");
-        break;
-      case 'meetthedemoman': // New vault code case for Demoman
-        message = unlockCharactersInBatch(["character112"], "Demoman");
-        break;
-      case 'ketchup': // New vault code for Sans
-        message = unlockCharactersInBatch(["character113"], "Sans");
-        break;
-      case 'yummy': // New vault code case for Delicious Pie
-        message = unlockCharactersInBatch(["character114"], "Delicious Pie");
-        break;
-      case 'noregrets': // New vault code case for Postal Dude
-        message = unlockCharactersInBatch(["character115"], "Postal Dude");
-        break;
-      case 'bsoda': // New vault code for Baldi
-        message = unlockCharactersInBatch(["character116"], "Baldi");
-        break;
-      case 'judgement': // New vault code for Ultrakill cast
-        message = unlockCharactersInBatch(ultrakillCharacterIds, "Ultrakill");
-        break;
-      case 'getfunky':
-         message = unlockCharactersInBatch(["character145"], "nyankobflol");
-         break;
-      case 'supersonic': // New vault code for the entire Sonic cast
-        message = unlockCharactersInBatch(sonicCharacterIds, "Sonic");
-        break;
-      case 'tf2gang': // New code for TF2 characters
-        message = unlockCharactersInBatch(tf2CharacterIds, "TF2");
-        break;
-      case 'misc': // Corrected: New code for other miscellaneous vault characters (using otherVaultCharacterIds)
-        message = unlockCharactersInBatch(otherVaultCharacterIds, "Miscellaneous");
-        break;
-      case 'meettheheavy': // New vault code for Heavy
-        message = unlockCharactersInBatch(["character146"], "Heavy");
-        break;
-      case 'meetthemedic': // New vault code for Medic
-        message = unlockCharactersInBatch(["character147"], "Medic");
-        break;
-      case 'jackiesbox': // New vault code for The Mimic (FNAF)
-        message = unlockCharactersInBatch(["character267"], "The Mimic (FNAF)");
-        break;
-      default:
-         message = 'Invalid code.';
-        break;
+      }
     }
-    // Display the determined message
+    
     vaultMessageDiv.textContent = message;
 
     // Optionally clear input after successful entry (or specific entries)
     if (message !== 'Invalid code.' && message !== 'Rainbow mode not activated.') {
-        vaultCodeInput.value = '';
+      vaultCodeInput.value = '';
     }
   });
 }
