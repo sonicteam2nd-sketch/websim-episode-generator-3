@@ -188,7 +188,7 @@ const characters = [
   {
     id: "character52",
     name: "Fichi",
-    description: "A character with a perpetually wide-eyed, aggressive stare, despite rarely speaking. He is incredibly timid and hesitant to shapeshift, as the process causes him immense pain, limiting his use of this ability. (he/him)",
+    description: "A rather timid and strange character who speaks very few words, often just uttering small phrases or single words. He has unnervingly wide eyes that make him appear aggressive, though he is typically harmless. While he possesses the ability to shapeshift, he rarely uses it because it causes him immense pain. (he/him)",
     section: "other",
   },
   {
@@ -308,7 +308,7 @@ const characters = [
   {
     id: "character95",
     name: "Slekay",
-    description: "A character who is kind, friendly, and often calm. Shes bacially the cool aunt figure who will do anything to cheer up anyone in times of need. (she/him)",
+    description: "A character who is kind, friendly, and often calm. Shes bacially the cool aunt figure who will do anything to cheer up anyone in times of need. (she/her)",
     section: "other",
   },
   {
