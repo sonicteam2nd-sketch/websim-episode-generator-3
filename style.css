@@ -453,13 +453,13 @@ body.dark-mode .character-section {
 }
 
 .character-section h2:after {
-  content: '▼';
+  content: '−'; /* Changed to unicode minus sign */
   font-size: 20px;
   margin-left: 10px;
 }
 
 .character-section.collapsed h2:after {
-  content: '▲';
+  content: '+'; /* Changed to unicode plus sign */
 }
 
 .character-section.collapsed .character-list,

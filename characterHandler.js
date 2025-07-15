@@ -56,7 +56,7 @@ function populateCharacterData() {
         ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
         ...ultrakillCharacters.map(char => ({...char, isVault: true})),
         ...tf2Characters.map(char => ({...char, isVault: true})),
-        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
+        ...otherVaultCharacters.map(char => ({...char, isVault: true})),
         ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
     ];
 
@@ -190,6 +190,11 @@ export function renderCharacters() {
        };
        header.addEventListener('click', newListener);
        header._collapseListener = newListener; // Store the new listener
+
+       // Initialize the section as expanded by default (remove 'collapsed' class if present)
+       // You can change this to `header.parentNode.classList.add('collapsed');`
+       // if you want them to start minimized.
+       header.parentNode.classList.remove('collapsed'); // Ensure it starts expanded
   });
 
 
