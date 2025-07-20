@@ -56,7 +56,7 @@ function populateCharacterData() {
         ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
         ...ultrakillCharacters.map(char => ({...char, isVault: true})),
         ...tf2Characters.map(char => ({...char, isVault: true})),
-        ...otherVaultCharacters.map(char => ({...char, isVault: true})),
+        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
         ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
     ];
 
@@ -290,6 +290,11 @@ export function removeSelectedCustomCharacters() {
   if (checkboxes.length === 0) {
     alert('No custom characters selected for removal.');
     return;
+  }
+
+  const confirmRemoval = confirm(`Are you sure you want to remove ${checkboxes.length} selected custom character(s)?`);
+  if (!confirmRemoval) {
+    return; // User cancelled the removal
   }
 
   const idsToRemove = new Set(Array.from(checkboxes).map(cb => cb.id));
