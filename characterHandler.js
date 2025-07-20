@@ -56,7 +56,7 @@ function populateCharacterData() {
         ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
         ...ultrakillCharacters.map(char => ({...char, isVault: true})),
         ...tf2Characters.map(char => ({...char, isVault: true})),
-        ...otherVaultCharacters.map(char => ({...char, isVault: true}))),
+        ...otherVaultCharacters.map(char => ({...char, isVault: true})), // Add closing parenthesis here
         ...customCharacters.map(char => ({...char, isCustom: true})) // Mark custom characters
     ];
 
