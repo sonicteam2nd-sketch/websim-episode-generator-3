@@ -47,9 +47,9 @@ export function applyGoopyModifier(selectedModifiers, hasX2) {
 
 export function applyIntestineBombsModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Intestine Bombs")) {
-    let instruction = " Randomly and without apparent cause, a selected character should spontaneously explode into a highly graphic and gory mess. This should be a sudden, unexpected event with no build-up, and its effects on other characters should be depicted. This can happen multiple times.";
+    let instruction = " Randomly and without apparent cause, ONE selected character should spontaneously explode into a highly graphic and gory mess. This should be a sudden, unexpected event with no build-up, and its effects on other characters should be depicted. This will only happen once per script.";
     if (hasX2) {
-      instruction += " Characters explode into fountains of blood and viscera with extreme frequency, often affecting multiple characters at once in a chain reaction. The explosions are deafening, leaving behind repulsive, unrecognizable remains and coating the environment in gore.";
+      instruction += " The single explosion is deafening, leaving behind repulsive, unrecognizable remains and coating the environment in gore. The character's death is particularly violent and impactful.";
     }
     return instruction;
   }
