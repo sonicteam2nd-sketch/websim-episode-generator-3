@@ -14,7 +14,7 @@ export function applyOldTimesModifierPart3(hasX2) {
 
 export function applyRustAwayModifierPart2(hasX2) {
   if (hasX2) {
-    return " Fun Bot's rust accelerates violently, causing visible structural collapse, sparks, and painful-sounding malfunctions, leading to a truly devastating and irreversible demise. Its last attempts at communication are garbled and sorrowful.";
+    return " Fun Bot's rust accelerates violently, causing visible structural collapse, sparks, and painful-sounding malfunctions, leading to a truly devastating and irreversible demise. Its last attempts at communication are garbled, sorrowful, and possibly involve a final, desperate plea for existence before it completely shuts down forever.";
   }
   return "";
 }

@@ -215,7 +215,7 @@ export function applyOldTimesModifier(selectedModifiers, hasX2) {
 
 export function applyRustAwayModifier(selectedModifiers, checkedCharacters, hasX2) {
   if (selectedModifiers.includes("Rust Away") && checkedCharacters.includes("Fun Bot")) {
-    let instruction = " Fun Bot will progressively rust throughout the script, leading to its permanent power-down and malfunction by the end. There is no way to save Fun Bot from this fate; its deterioration is irreversible and should be depicted as such.";
+    let instruction = " Fun Bot will progressively rust throughout the script, leading to its permanent death and malfunction by the end. There is no way to save Fun Bot from this fate; its deterioration is irreversible and should be depicted as such.";
     instruction += applyRustAwayModifierPart2(hasX2);
     return instruction;
   }

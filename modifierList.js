@@ -142,7 +142,7 @@ export const modifiers = [
   {
     id: "modifier-rust-away",
     name: "Rust Away",
-    description: "ONLY works if Fun Bot is selected. Fun Bot will gradually rust and power down permanently throughout the script, with no possibility of repair.",
+    description: "ONLY works if Fun Bot is selected. Fun Bot will gradually rust and permanently die throughout the script, with no possibility of repair or revival.",
   },
   {
     id: "modifier-heartbreak",
