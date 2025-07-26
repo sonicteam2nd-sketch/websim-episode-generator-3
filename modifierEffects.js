@@ -19,6 +19,7 @@ import { applyRustAwayModifierPart2 } from './modifierEffectsPart3.js';
 import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
 import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
 import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
+import { applyImmortalsCurseModifierPart2 } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
@@ -233,7 +234,7 @@ export function applyHeartbreakModifier(selectedModifiers, hasX2) {
 
 export function applyAverageFanstoryModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Average Fanstory")) {
-    let instruction = " Style the script like a fanfiction written by a teenager. This means including some edgy or dark moments (e.g., characters having a dark past, sudden angst), weird or nonsensical plot twists, dramatic and perhaps overly emotional dialogue, and occasional fourth-wall breaks or author's notes. The quality of writing might also fluctuate, mimicking amateur work.";
+    let instruction = " Style the script like a fanfiction written by a teenager, including edgy moments, weird plot twists, dramatic and perhaps overly emotional dialogue, and occasional fourth-wall breaks or author's notes. The quality of writing might also fluctuate, mimicking amateur work.";
     instruction += applyAverageFanstoryModifierPart2(hasX2);
     return instruction;
   }
@@ -244,6 +245,15 @@ export function applyRadderModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Radder")) {
     let instruction = " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters. This escalation of anger should be a significant plot point.";
     // No Part2 for Radder currently, but kept consistent for future expansion
+    return instruction;
+  }
+  return "";
+}
+
+export function applyImmortalsCurseModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Immortals Curse")) {
+    let instruction = " If any character suffers an injury that would typically be fatal, they do not die. Instead, they remain alive, enduring the full pain and physical consequences of the injury without succumbing. Describe their sustained suffering and resilience to death.";
+    instruction += applyImmortalsCurseModifierPart2(hasX2);
     return instruction;
   }
   return "";

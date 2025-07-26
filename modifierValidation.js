@@ -20,6 +20,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasX2 = selectedModifiers.includes("x2");
   const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
   const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
+  const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -67,13 +68,18 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Radder" modifier requires "Raddy" to be selected. Please select Raddy or uncheck the modifier.';
   }
 
+  // New modifier validation: Immortals Curse conflict
+  if (hasImmortalsCurse && hasMortuusVivus) {
+    return 'The "Immortals Curse" and "Mortuus Vivus" modifiers cannot be used together. Please deselect one of them.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder" // Added new general modifiers
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse" // Added new general modifiers
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

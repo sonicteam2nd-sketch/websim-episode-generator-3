@@ -159,4 +159,9 @@ export const modifiers = [
     name: "Radder",
     description: "ONLY works if Raddy is selected. Raddy will get progressively angrier, eventually freaking out and potentially causing trouble.",
   },
+  {
+    id: "modifier-immortals-curse",
+    name: "Immortals Curse",
+    description: "Cannot be used with 'Mortuus Vivus'. If any character suffers a usually fatal injury, they do not die but remain alive and feel the pain.",
+  },
 ];

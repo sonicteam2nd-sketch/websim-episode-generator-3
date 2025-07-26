@@ -34,3 +34,10 @@ export function applyAverageFanstoryModifierPart2(hasX2) {
   }
   return "";
 }
+
+export function applyImmortalsCurseModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The injuries become even more horrific and prolonged, with characters visibly suffering in extreme detail but unable to die. Describe their unending agony and disfigurement in visceral terms, highlighting the absolute despair of their inescapable pain.";
+  }
+  return "";
+}
