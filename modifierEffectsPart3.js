@@ -8,3 +8,10 @@ export function applyOldTimesModifierPart3(hasX2) {
     }
     return "";
   }
+
+  export function applyOldTimesModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Old Times")) {
+    return " Style the script like a 1910s silent film. This means: use title cards for dialogue, actions, and scene transitions (e.g., '[TITLE CARD: A GENTLEMAN\'S DILEMMA]'). Character expressions and actions should be exaggerated. Dialogue should be very formal and dramatic. Sound effects or music should be suggested rather than explicitly described (e.g., '[A mournful violin plays]'). The pacing should be slower, allowing for visual storytelling.";
+  }
+  return "";
+}
