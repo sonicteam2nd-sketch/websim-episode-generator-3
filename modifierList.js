@@ -154,4 +154,9 @@ export const modifiers = [
     name: "Average Fanstory",
     description: "Styles the script like a fanfiction written by a teenager, including edgy moments, weird plot points, and dramatic dialogue.",
   },
+  {
+    id: "modifier-radder",
+    name: "Radder",
+    description: "ONLY works if Raddy is selected. Raddy will get progressively angrier, eventually freaking out and potentially causing trouble.",
+  },
 ];

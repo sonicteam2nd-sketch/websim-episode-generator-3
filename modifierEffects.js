@@ -239,3 +239,12 @@ export function applyAverageFanstoryModifier(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyRadderModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Radder")) {
+    let instruction = " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters. This escalation of anger should be a significant plot point.";
+    // No Part2 for Radder currently, but kept consistent for future expansion
+    return instruction;
+  }
+  return "";
+}

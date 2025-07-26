@@ -25,6 +25,7 @@ import {
   applyRustAwayModifier, // New import
   applyHeartbreakModifier, // New import
   applyAverageFanstoryModifier, // New import
+  applyRadderModifier, // New import for Radder
 } from './modifierEffects.js'; 
 
 /**
@@ -79,6 +80,7 @@ export function generateSystemMessage(
   const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
   const hasHeartbreak = selectedModifiers.includes("Heartbreak (literally)"); // New modifier check
   const hasAverageFanstory = selectedModifiers.includes("Average Fanstory"); // New modifier check
+  const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -88,6 +90,9 @@ export function generateSystemMessage(
     modifierInstructions += ` One of the selected characters, specifically ${werewolfCharacterName}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
   } else if (hasWereTrouble && !werewolfCharacterName) {
     modifierInstructions += ` The 'Were-trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
+  }
+  if (hasRadder && checkedCharacters.includes("Raddy")) {
+    modifierInstructions += " Raddy will get progressively angrier and angrier as the script goes on, eventually reaching a point where he freaks out and potentially causes trouble for other characters.";
   }
 
   const generalModifiers = [];
@@ -129,6 +134,7 @@ export function generateSystemMessage(
   modifierInstructions += applyRustAwayModifier(selectedModifiers, checkedCharacters, hasX2); // New modifier
   modifierInstructions += applyHeartbreakModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyAverageFanstoryModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyRadderModifier(selectedModifiers, hasX2); // New modifier
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
