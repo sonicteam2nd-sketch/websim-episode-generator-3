@@ -22,6 +22,7 @@ import {
   applyGrayWorldModifier,
   applyStraightToThePointModifier,
 } from './modifierEffects.js'; // Import new functions
+import { applyOldTimesModifier } from './modifierEffectsPart3.js';
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -71,6 +72,7 @@ export function generateSystemMessage(
   const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
   const hasX2 = selectedModifiers.includes("x2");
   const hasStraightToThePoint = selectedModifiers.includes("Straight to the point");
+  const hasOldTimes = selectedModifiers.includes("Old Times");
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -117,6 +119,7 @@ export function generateSystemMessage(
   modifierInstructions += applyBadAIModifier(selectedModifiers, hasX2);
   modifierInstructions += applyGrayWorldModifier(selectedModifiers, selectedCharactersData, hasX2);
   modifierInstructions += applyStraightToThePointModifier(selectedModifiers);
+  modifierInstructions += applyOldTimesModifier(selectedModifiers);
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active

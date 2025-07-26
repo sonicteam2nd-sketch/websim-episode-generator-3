@@ -134,4 +134,9 @@ export const modifiers = [
     name: "Straight to the point",
     description: "Removes any subplots from the script, focusing solely on the main narrative without diversions.",
   },
+  {
+    id: "modifier-old-times",
+    name: "Old Times",
+    description: "Styles the script like a 1910s silent film (title cards for dialogue/actions, exaggerated expressions, formal language).",
+  },
 ];
