@@ -12,7 +12,7 @@ export const modifiers = [
   {
     id: "modifier-mutation",
     name: "Mutation",
-    description: "The setting is polluted/dangerous, potentially causing characters to mutate.",
+    description: "The setting is polluted/dangerous, potentially causing characters to mutate. (Cannot be used with 'Goopy')",
   },
   {
     id: "modifier-swearing",
@@ -52,12 +52,12 @@ export const modifiers = [
   {
     id: "modifier-school-play",
     name: "School Play",
-    description: "Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions).",
+    description: "Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions). (Cannot be used with 'Helluva')",
   },
   {
     id: "modifier-helluva",
     name: "Helluva",
-    description: "Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Requires 'School Play' to be OFF)",
+    description: "Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Cannot be used with 'School Play')",
   },
   {
     id: "modifier-goopy",
@@ -97,7 +97,7 @@ export const modifiers = [
   {
     id: "modifier-intestine-bombs",
     name: "Intestine Bombs",
-    description: "Randomly, a character can explode into a gory mess for no apparent reason or cause.",
+    description: "Randomly, ONE selected character will spontaneously explode into a highly graphic and gory mess. This happens only once per script.",
   },
   {
     id: "modifier-fresh-cut",
@@ -127,7 +127,7 @@ export const modifiers = [
   {
     id: "modifier-x2",
     name: "x2",
-    description: "Requires at least one other modifier to be enabled. Intensifies the effects of other active modifiers. Does not work on modifiers that specifically affect a single character.",
+    description: "Requires at least one other general modifier (excluding character-specific ones) to be enabled. Intensifies the effects of other active modifiers.",
   },
   {
     id: "modifier-straight-to-the-point",
@@ -142,16 +142,16 @@ export const modifiers = [
   {
     id: "modifier-rust-away",
     name: "Rust Away",
-    description: "ONLY works if Fun Bot is selected. Fun Bot will gradually rust and permanently die throughout the script, with no possibility of repair or revival.",
+    description: "ONLY works if Fun Bot is selected. Fun Bot will progressively rust throughout the script, leading to its permanent death and malfunction by the end. There is no way to save Fun Bot from this fate.",
   },
   {
     id: "modifier-heartbreak",
     name: "Heartbreak (literally)",
-    description: "If any character becomes very upset, they will immediately have a heart attack and die on the spot.",
+    description: "If any character becomes very upset (e.g., sad, angry, frustrated), they will immediately suffer a fatal heart attack and die on the spot.",
   },
   {
     id: "modifier-average-fanstory",
     name: "Average Fanstory",
-    description: "Styles the script like a fanfiction written by a teenager, including edgy moments and weird plot points.",
+    description: "Styles the script like a fanfiction written by a teenager, including edgy moments, weird plot points, and dramatic dialogue.",
   },
 ];
