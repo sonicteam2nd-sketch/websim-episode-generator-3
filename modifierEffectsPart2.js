@@ -102,3 +102,4 @@ export function applyGorefestModifierPart2(hasX2) {
     }
     return "";
   }
+

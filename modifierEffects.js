@@ -15,6 +15,9 @@ import { applyGenderbenderModifierPart2 } from './modifierEffectsPart2.js';
 import { applyAdamSandlerModifierPart2 } from './modifierEffectsPart2.js';
 import { applyBadAIModifierPart2 } from './modifierEffectsPart2.js';
 import { applyGrayWorldModifierPart2 } from './modifierEffectsPart2.js';
+import { applyRustAwayModifierPart2 } from './modifierEffectsPart3.js';
+import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
+import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
 import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
@@ -201,9 +204,38 @@ export function applyStraightToThePointModifier(selectedModifiers) {
   return "";
 }
 
-export function applyOldTimesModifier(selectedModifiers) {
+export function applyOldTimesModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Old Times")) {
-    return " Style the script like a 1910s silent film. This means: use title cards for dialogue, actions, and scene transitions (e.g., '[TITLE CARD: A GENTLEMAN'S DILEMMA]'). Character expressions and actions should be exaggerated. Dialogue should be very formal and dramatic. Sound effects or music should be suggested rather than explicitly described (e.g., '[A mournful violin plays]'). The pacing should be slower, allowing for visual storytelling.";
+    let instruction = " Style the script like a 1910s silent film. This means: use title cards for dialogue, actions, and scene transitions (e.g., '[TITLE CARD: A GENTLEMAN\'S DILEMMA]'). Character expressions and actions should be exaggerated. Dialogue should be very formal and dramatic. Sound effects or music should be suggested rather than explicitly described (e.g., '[A mournful violin plays]'). The pacing should be slower, allowing for visual storytelling.";
+    instruction += applyOldTimesModifierPart3(hasX2);
+    return instruction;
+  }
+  return "";
+}
+
+export function applyRustAwayModifier(selectedModifiers, checkedCharacters, hasX2) {
+  if (selectedModifiers.includes("Rust Away") && checkedCharacters.includes("Fun Bot")) {
+    let instruction = " Fun Bot will progressively rust throughout the script, leading to its permanent power-down and malfunction by the end. There is no way to save Fun Bot from this fate; its deterioration is irreversible and should be depicted as such.";
+    instruction += applyRustAwayModifierPart2(hasX2);
+    return instruction;
+  }
+  return "";
+}
+
+export function applyHeartbreakModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Heartbreak (literally)")) {
+    let instruction = " If any character becomes very upset (e.g., sad, angry, frustrated), they will immediately suffer a fatal heart attack and die on the spot. This death should be sudden and directly caused by their intense emotional state.";
+    instruction += applyHeartbreakModifierPart2(hasX2);
+    return instruction;
+  }
+  return "";
+}
+
+export function applyAverageFanstoryModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Average Fanstory")) {
+    let instruction = " Style the script like a fanfiction written by a teenager. This means including some edgy or dark moments (e.g., characters having a dark past, sudden angst), weird or nonsensical plot twists, dramatic and perhaps overly emotional dialogue, and occasional fourth-wall breaks or author's notes. The quality of writing might also fluctuate, mimicking amateur work.";
+    instruction += applyAverageFanstoryModifierPart2(hasX2);
+    return instruction;
   }
   return "";
 }

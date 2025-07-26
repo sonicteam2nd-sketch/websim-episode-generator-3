@@ -1,10 +1,6 @@
 export function applyOldTimesModifierPart3(hasX2) {
     if (hasX2) {
-      // The "Old Times" modifier doesn't really have an x2 version that makes sense
-      // based on its current description. If an x2 were to be added, it would
-      // likely involve making the silent film aspects even more exaggerated.
-      // For now, we return an empty string as x2 doesn't apply a further layer.
-      return " This modifier does not have an x2 effect. The silent film styling is already at its maximum effect.";
+      return " The silent film styling is incredibly exaggerated and almost unreadable. Title cards are extremely long and overly dramatic, character expressions are distorted, and the pacing is agonizingly slow, with frequent, prolonged musical cues interrupting the flow.";
     }
     return "";
   }
@@ -12,6 +8,27 @@ export function applyOldTimesModifierPart3(hasX2) {
   export function applyOldTimesModifier(selectedModifiers) {
   if (selectedModifiers.includes("Old Times")) {
     return " Style the script like a 1910s silent film. This means: use title cards for dialogue, actions, and scene transitions (e.g., '[TITLE CARD: A GENTLEMAN\'S DILEMMA]'). Character expressions and actions should be exaggerated. Dialogue should be very formal and dramatic. Sound effects or music should be suggested rather than explicitly described (e.g., '[A mournful violin plays]'). The pacing should be slower, allowing for visual storytelling.";
+  }
+  return "";
+}
+
+export function applyRustAwayModifierPart2(hasX2) {
+  if (hasX2) {
+    return " Fun Bot's rust accelerates violently, causing visible structural collapse, sparks, and painful-sounding malfunctions, leading to a truly devastating and irreversible demise. Its last attempts at communication are garbled and sorrowful.";
+  }
+  return "";
+}
+
+export function applyHeartbreakModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The heart attack is immediate, agonizing, and grotesquely detailed, perhaps with visible physical distress before death. The emotional trigger is minimal, causing even slight frustration or sadness to be fatal, leading to a highly unstable and dangerous environment for all characters.";
+  }
+  return "";
+}
+
+export function applyAverageFanstoryModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The fanfiction elements are highly self-indulgent and absurd. Edginess is over-the-top, with characters having increasingly ridiculous and contradictory dark backstories. Plot twists are completely nonsensical and frequent, often serving no purpose. Author's notes appear almost constantly, interjecting with personal opinions, irrelevant anecdotes, or direct appeals to the reader. The writing quality is consistently poor, with grammar and spelling errors throughout.";
   }
   return "";
 }

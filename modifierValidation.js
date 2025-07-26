@@ -18,6 +18,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasOops = selectedModifiers.includes("Oops");
   const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
   const hasX2 = selectedModifiers.includes("x2");
+  const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -55,13 +56,18 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "What We Behold" modifier requires "Gorefest" to be enabled. Please enable Gorefest or uncheck "What We Behold".';
   }
 
+  // New modifier validation: Rust Away
+  if (hasRustAway && !checkedCharacters.includes("Fun Bot")) {
+    return 'The "Rust Away" modifier requires "Fun Bot" to be selected. Please select Fun Bot or uncheck the modifier.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory" // Added new general modifiers
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

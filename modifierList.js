@@ -139,4 +139,19 @@ export const modifiers = [
     name: "Old Times",
     description: "Styles the script like a 1910s silent film (title cards for dialogue/actions, exaggerated expressions, formal language).",
   },
+  {
+    id: "modifier-rust-away",
+    name: "Rust Away",
+    description: "ONLY works if Fun Bot is selected. Fun Bot will gradually rust and power down permanently throughout the script, with no possibility of repair.",
+  },
+  {
+    id: "modifier-heartbreak",
+    name: "Heartbreak (literally)",
+    description: "If any character becomes very upset, they will immediately have a heart attack and die on the spot.",
+  },
+  {
+    id: "modifier-average-fanstory",
+    name: "Average Fanstory",
+    description: "Styles the script like a fanfiction written by a teenager, including edgy moments and weird plot points.",
+  },
 ];

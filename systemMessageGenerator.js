@@ -21,8 +21,11 @@ import {
   applyBadAIModifier,
   applyGrayWorldModifier,
   applyStraightToThePointModifier,
-} from './modifierEffects.js'; // Import new functions
-import { applyOldTimesModifier } from './modifierEffectsPart3.js';
+  applyOldTimesModifier, // Make sure this is imported from modifierEffects.js
+  applyRustAwayModifier, // New import
+  applyHeartbreakModifier, // New import
+  applyAverageFanstoryModifier, // New import
+} from './modifierEffects.js'; 
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -73,6 +76,9 @@ export function generateSystemMessage(
   const hasX2 = selectedModifiers.includes("x2");
   const hasStraightToThePoint = selectedModifiers.includes("Straight to the point");
   const hasOldTimes = selectedModifiers.includes("Old Times");
+  const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
+  const hasHeartbreak = selectedModifiers.includes("Heartbreak (literally)"); // New modifier check
+  const hasAverageFanstory = selectedModifiers.includes("Average Fanstory"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -119,7 +125,10 @@ export function generateSystemMessage(
   modifierInstructions += applyBadAIModifier(selectedModifiers, hasX2);
   modifierInstructions += applyGrayWorldModifier(selectedModifiers, selectedCharactersData, hasX2);
   modifierInstructions += applyStraightToThePointModifier(selectedModifiers);
-  modifierInstructions += applyOldTimesModifier(selectedModifiers);
+  modifierInstructions += applyOldTimesModifier(selectedModifiers, hasX2); // Pass hasX2 to old times
+  modifierInstructions += applyRustAwayModifier(selectedModifiers, checkedCharacters, hasX2); // New modifier
+  modifierInstructions += applyHeartbreakModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyAverageFanstoryModifier(selectedModifiers, hasX2); // New modifier
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
@@ -172,7 +181,7 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  const systemMessage = `You are a script writer for an episode. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. While the main focus should remain the user's prompt, you have creative freedom to introduce minor subplots, unexpected elements, or character interactions that might slightly branch away from the core prompt, as long as they ultimately serve the overall narrative and character development. The script should always strive to be entertaining, regardless of the prompt or modifiers. Write a script including scene headings, character names, and dialog. Aim for approximately ${wordCountRange} words as a guideline, but you may go shorter or longer if the narrative absolutely requires it to be complete and well-paced. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script must be complete and conclude naturally, without abruptly cutting off. Unless explicitly stated by a modifier (e.g., Mortuus Vivus), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.
+  const systemMessage = `You are a script writer for an episode. Your primary goal is to write a coherent and engaging script based on the user's prompt, incorporating the selected characters and modifiers. While the main focus should remain the user's prompt, you have creative freedom to introduce minor subplots, unexpected elements, or character interactions that might slightly branch away from the core prompt, as long as they ultimately serve the overall narrative and character development. The script should always strive to be entertaining, regardless of the prompt or modifiers. Write a script including scene headings, character names, and dialog. Aim for approximately ${wordCountRange} words as a guideline, but you may go shorter or longer if the narrative absolutely requires it to be complete and well-paced. The script should be formatted for easy reading, minimize the use of asterisks or other distracting characters and focus on clean presentation. Avoid using HTML tags like <center> or other formatting tags. Get straight to the script without including extra stuff like the episode's title and setting description. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script must be complete and conclude naturally, without abruptly cutting off. Unless explicitly stated by a modifier (e.g., Mortuus Vivus or "Rust Away"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
