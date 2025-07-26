@@ -83,6 +83,12 @@ const characters = [
     description: "A fervent fangirl of Black, Darki is utterly obsessed with him, to the point of furious outbursts if anyone dares to speak ill of him. Black, in turn, finds her presence extremely unsettling. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character15",
+    name: "Outlaw",
+    description: "A stoic and enigmatic sheriff, often found by Tunner's side as a steadfast 'partner in crime.' They communicate primarily through gestures and intense gazes, preferring action over words. Always armed with a trusty flintlock pistol, they are quick to draw and fearless in its use when justice (or mischief) calls. (any pronouns)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
