@@ -62,7 +62,7 @@ export function setupVault() {
     'judgement': { type: 'character', ids: ultrakillCharacters.map(char => char.id), name: "Ultrakill" },
     'getfunky': { type: 'character', ids: ["character145"], name: "nyankobflol" },
     'supersonic': { type: 'character', ids: [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id), name: "Sonic" },
-    'tf2gang': { type: 'character', ids: tf2Characters.map(char => char.id), name: "TF2" },
+    'meettheteam': { type: 'character', ids: tf2Characters.map(char => char.id), name: "TF2" },
     'misc': { type: 'character', ids: otherVaultCharacters.map(char => char.id), name: "Miscellaneous" },
     'meettheheavy': { type: 'character', ids: ["character146"], name: "Heavy" },
     'meetthemedic': { type: 'character', ids: ["character147"], name: "Medic" },
