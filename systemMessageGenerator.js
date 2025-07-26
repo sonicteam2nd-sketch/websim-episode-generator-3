@@ -89,10 +89,6 @@ export function generateSystemMessage(
   if (selectedModifiers.includes("Bizarre")) {
     generalModifiers.push("styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot");
   }
-  // Add Musical to general modifiers and then use its specific function
-  if (hasMusical) {
-    modifierInstructions += applyMusicalModifier(selectedModifiers, hasX2);
-  }
   if (selectedModifiers.includes("Ruthless AI")) {
     generalModifiers.push("a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual");
   }
@@ -113,6 +109,7 @@ export function generateSystemMessage(
   modifierInstructions += applyOppositeModifier(selectedModifiers, hasX2);
   modifierInstructions += applySchoolPlayModifier(selectedModifiers, checkedCharacters, inanimateCharacters, hasX2);
   modifierInstructions += applyHelluvaModifier(selectedModifiers, hasX2);
+  modifierInstructions += applyMusicalModifier(selectedModifiers, hasX2);
   modifierInstructions += applyGenderbenderModifier(selectedModifiers, hasX2);
   modifierInstructions += applySoftWendaModifier(selectedModifiers, checkedCharacters);
   modifierInstructions += applyLazyTunnerModifier(selectedModifiers, checkedCharacters);
