@@ -87,7 +87,7 @@ export const modifiers = [
   {
     id: "modifier-bad-ai",
     name: "Bad AI",
-    description: "The AI will attempt to make a very poorly made script, similar to early generative AI models. This may include repetitive dialogue, illogical plot points, and awkward phrasing.",
+    description: "The AI will attempt to generate a very poorly made script, similar to early generative AI models. This may include repetitive dialogue, illogical plot points, and awkward phrasing.",
   },
   {
     id: "modifier-gray-world",
@@ -167,6 +167,6 @@ export const modifiers = [
   {
     id: "modifier-coconut-mall",
     name: "You Just Got Coconut Mall'd!",
-    description: "The entire world becomes an absolutely MASSIVE mall that has quite literally EVERYTHING.",
+    description: "The entire world is transformed into an absolutely MASSIVE mall that has quite literally EVERYTHING.",
   },
 ];

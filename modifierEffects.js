@@ -20,7 +20,7 @@ import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
 import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
 import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
 import { applyImmortalsCurseModifierPart2 } from './modifierEffectsPart3.js';
-import { applyCoconutMallModifier } from './modifierEffectsPart3.js';
+import { applyCoconutMalldModifier } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
@@ -245,7 +245,6 @@ export function applyAverageFanstoryModifier(selectedModifiers, hasX2) {
 export function applyRadderModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Radder")) {
     let instruction = " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters.";
-    // No Part2 for Radder currently, but kept consistent for future expansion
     return instruction;
   }
   return "";
@@ -260,10 +259,9 @@ export function applyImmortalsCurseModifier(selectedModifiers, hasX2) {
   return "";
 }
 
-export function applyCoconutMallModifier(selectedModifiers, hasX2) {
+export function applyCoconutMalldModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
-    let instruction = " The entire setting for the script MUST be an absolutely MASSIVE, sprawling mall, akin to 'Coconut Mall'. This mall contains literally EVERYTHING imaginable: from mundane stores to fantastical realms, impossible architecture, and bizarre attractions. Characters can find anything they need or desire within its endless confines. Describe the environment with a sense of overwhelming, whimsical abundance and surreal vastness. The plot should take full advantage of this absurdly comprehensive mall setting.";
-    // No Part2 for Coconut Mall currently, but kept consistent for future expansion
+    let instruction = " The entire setting for the script is an absolutely MASSIVE mall. This mall has quite literally EVERYTHING one could imagine: stores, attractions, food courts, unique and bizarre shops, even entire ecosystems. Integrate this diverse and expansive mall setting into the narrative, making use of its varied environments.";
     return instruction;
   }
   return "";

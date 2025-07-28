@@ -27,7 +27,7 @@ import {
   applyAverageFanstoryModifier, // New import
   applyRadderModifier, // New import for Radder
   applyImmortalsCurseModifier, // New import
-  applyCoconutMallModifier, // New import for Coconut Mall
+  applyCoconutMalldModifier, // New import
 } from './modifierEffects.js'; 
 
 /**
@@ -84,7 +84,7 @@ export function generateSystemMessage(
   const hasAverageFanstory = selectedModifiers.includes("Average Fanstory"); // New modifier check
   const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
   const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
-  const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
+  const hasCoconutMalld = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -96,7 +96,7 @@ export function generateSystemMessage(
     modifierInstructions += ` The 'Were-trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
   }
   if (hasRadder && checkedCharacters.includes("Raddy")) {
-    modifierInstructions += " Raddy will get progressively angrier and angrier as the script goes on, eventually reaching a point where he freaks out and potentially causes trouble for other characters.";
+    modifierInstructions += " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters.";
   }
 
   const generalModifiers = [];
@@ -140,7 +140,7 @@ export function generateSystemMessage(
   modifierInstructions += applyAverageFanstoryModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyRadderModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyImmortalsCurseModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyCoconutMallModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyCoconutMalldModifier(selectedModifiers, hasX2); // New modifier
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
