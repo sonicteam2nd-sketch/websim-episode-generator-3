@@ -271,3 +271,15 @@ export function applyCoconutMalldModifier(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyGlassPanelModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Glass Panel")) {
+    let instruction = " Every character is physically fragile. This means that any injury that would normally be minor should instead be depicted as major, causing significant pain, lasting damage, or even immediately incapacitating the character. Simple falls, bumps, or minor blows should result in severe consequences.";
+    // No Part2 for Glass Panel yet, but adding the structure for future expansion if needed
+    // if (hasX2) {
+    //   instruction += " [Additional X2 effect for Glass Panel]";
+    // }
+    return instruction;
+  }
+  return "";
+}

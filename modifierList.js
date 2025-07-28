@@ -169,4 +169,9 @@ export const modifiers = [
     name: "You Just Got Coconut Mall'd!",
     description: "The entire world is transformed into an absolutely MASSIVE mall that has quite literally EVERYTHING.",
   },
+  {
+    id: "modifier-glass-panel",
+    name: "Glass Panel",
+    description: "Every character becomes physically fragile, meaning that an injury that would normally be minor is now major.",
+  },
 ];
