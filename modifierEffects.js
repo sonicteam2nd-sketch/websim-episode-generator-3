@@ -20,6 +20,7 @@ import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
 import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
 import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
 import { applyImmortalsCurseModifierPart2 } from './modifierEffectsPart3.js';
+import { applyCoconutMallModifier } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
@@ -243,7 +244,7 @@ export function applyAverageFanstoryModifier(selectedModifiers, hasX2) {
 
 export function applyRadderModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Radder")) {
-    let instruction = " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters. This escalation of anger should be a significant plot point.";
+    let instruction = " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters.";
     // No Part2 for Radder currently, but kept consistent for future expansion
     return instruction;
   }
@@ -254,6 +255,15 @@ export function applyImmortalsCurseModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Immortals Curse")) {
     let instruction = " If any character suffers an injury that would typically be fatal, they do not die. Instead, they remain alive, enduring the full pain and physical consequences of the injury without succumbing. Describe their sustained suffering and resilience to death.";
     instruction += applyImmortalsCurseModifierPart2(hasX2);
+    return instruction;
+  }
+  return "";
+}
+
+export function applyCoconutMallModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
+    let instruction = " The entire setting for the script MUST be an absolutely MASSIVE, sprawling mall, akin to 'Coconut Mall'. This mall contains literally EVERYTHING imaginable: from mundane stores to fantastical realms, impossible architecture, and bizarre attractions. Characters can find anything they need or desire within its endless confines. Describe the environment with a sense of overwhelming, whimsical abundance and surreal vastness. The plot should take full advantage of this absurdly comprehensive mall setting.";
+    // No Part2 for Coconut Mall currently, but kept consistent for future expansion
     return instruction;
   }
   return "";

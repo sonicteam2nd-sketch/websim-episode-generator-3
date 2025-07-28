@@ -41,3 +41,14 @@ export function applyImmortalsCurseModifierPart2(hasX2) {
   }
   return "";
 }
+
+export function applyCoconutMallModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
+    let instruction = " The entire setting for the script MUST be an absolutely MASSIVE, sprawling mall, akin to 'Coconut Mall'. This mall contains literally EVERYTHING imaginable: from mundane stores to fantastical realms, impossible architecture, and bizarre attractions. Characters can find anything they need or desire within its endless confines. Describe the environment with a sense of overwhelming, whimsical abundance and surreal vastness. The plot should take full advantage of this absurdly comprehensive mall setting.";
+    if (hasX2) {
+      instruction += " The mall's surreal nature is amplified to an extreme degree. It's a chaotic, mind-bending labyrinth where physics are optional, stores defy logic, and the scale is truly cosmic. Characters might encounter impossible entities, time distortions, or entire civilizations living within its various absurd sectors. The mall is not just massive; it's a reality-bending entity that constantly surprises and disorients.";
+    }
+    return instruction;
+  }
+  return "";
+}

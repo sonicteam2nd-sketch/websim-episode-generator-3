@@ -27,6 +27,7 @@ import {
   applyAverageFanstoryModifier, // New import
   applyRadderModifier, // New import for Radder
   applyImmortalsCurseModifier, // New import
+  applyCoconutMallModifier, // New import for Coconut Mall
 } from './modifierEffects.js'; 
 
 /**
@@ -83,6 +84,7 @@ export function generateSystemMessage(
   const hasAverageFanstory = selectedModifiers.includes("Average Fanstory"); // New modifier check
   const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
   const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
+  const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -138,6 +140,7 @@ export function generateSystemMessage(
   modifierInstructions += applyAverageFanstoryModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyRadderModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyImmortalsCurseModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyCoconutMallModifier(selectedModifiers, hasX2); // New modifier
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active

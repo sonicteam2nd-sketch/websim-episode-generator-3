@@ -21,6 +21,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
   const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
   const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
+  const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -79,7 +80,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse" // Added new general modifiers
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!" // Added new general modifiers
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
