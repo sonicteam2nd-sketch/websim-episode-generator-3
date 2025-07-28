@@ -150,7 +150,7 @@ export function generateSystemMessage(
     const hasDeSlangified = selectedModifiers.includes("De-Slangified");
 
     const grayCharacter = selectedCharactersData.find(char => char.name === "Gray");
-    
+
     // Extract pronouns from the original description or use a fallback
     const originalPronounsMatch = character.description.match(/\((.*?)\)/);
     const originalPronouns = originalPronounsMatch ? originalPronounsMatch[0] : '(gender unspecified)';

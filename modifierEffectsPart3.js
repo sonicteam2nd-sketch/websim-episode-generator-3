@@ -5,14 +5,7 @@ export function applyOldTimesModifierPart3(hasX2) {
     return "";
   }
 
-  export function applyOldTimesModifier(selectedModifiers, hasX2) {
-  if (selectedModifiers.includes("Old Times")) {
-    let instruction = " Style the script like a 1910s silent film. This means: use title cards for dialogue, actions, and scene transitions (e.g., '[TITLE CARD: A GENTLEMAN\'S DILEMMA]'). Character expressions and actions should be exaggerated. Dialogue should be very formal and dramatic. Sound effects or music should be suggested rather than explicitly described (e.g., '[A mournful violin plays]'). The pacing should be slower, allowing for visual storytelling.";
-    instruction += applyOldTimesModifierPart3(hasX2);
-    return instruction;
-  }
-  return "";
-}
+// removed function applyOldTimesModifier() {}
 
 export function applyRustAwayModifierPart2(hasX2) {
   if (hasX2) {
@@ -48,3 +41,4 @@ export function applyCoconutMalldModifierPart2(hasX2) {
   }
   return "";
 }
+

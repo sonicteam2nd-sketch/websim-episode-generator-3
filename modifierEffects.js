@@ -1,26 +1,30 @@
 import { allCharacters } from './characterHandler.js';
 import { modifiers } from './modifierList.js';
-import { applyGorefestModifierPart2 } from './modifierEffectsPart2.js';
-import { applyMutationModifierPart2 } from './modifierEffectsPart2.js';
-import { applySwearingModifierPart2 } from './modifierEffectsPart2.js';
-import { applyGoopyModifierPart2 } from './modifierEffectsPart2.js';
-import { applyIntestineBombsModifierPart2 } from './modifierEffectsPart2.js';
-import { applyFreshCutModifierPart2 } from './modifierEffectsPart2.js';
-import { applyWhatWeBeholdModifierPart2 } from './modifierEffectsPart2.js';
-import { applyOppositeModifierPart2 } from './modifierEffectsPart2.js';
-import { applySchoolPlayModifierPart2 } from './modifierEffectsPart2.js';
-import { applyHelluvaModifierPart2 } from './modifierEffectsPart2.js';
-import { applyMusicalModifierPart2 } from './modifierEffectsPart2.js';
-import { applyGenderbenderModifierPart2 } from './modifierEffectsPart2.js';
-import { applyAdamSandlerModifierPart2 } from './modifierEffectsPart2.js';
-import { applyBadAIModifierPart2 } from './modifierEffectsPart2.js';
-import { applyGrayWorldModifierPart2 } from './modifierEffectsPart2.js';
-import { applyRustAwayModifierPart2 } from './modifierEffectsPart3.js';
-import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
-import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
-import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
-import { applyImmortalsCurseModifierPart2 } from './modifierEffectsPart3.js';
-import { applyCoconutMalldModifierPart2 } from './modifierEffectsPart3.js';
+import {
+  applyGorefestModifierPart2,
+  applyMutationModifierPart2,
+  applySwearingModifierPart2,
+  applyGoopyModifierPart2,
+  applyIntestineBombsModifierPart2,
+  applyFreshCutModifierPart2,
+  applyWhatWeBeholdModifierPart2,
+  applyOppositeModifierPart2,
+  applySchoolPlayModifierPart2,
+  applyHelluvaModifierPart2,
+  applyMusicalModifierPart2,
+  applyGenderbenderModifierPart2,
+  applyAdamSandlerModifierPart2,
+  applyBadAIModifierPart2,
+  applyGrayWorldModifierPart2,
+} from './modifierEffectsPart2.js';
+import {
+  applyRustAwayModifierPart2,
+  applyHeartbreakModifierPart2,
+  applyAverageFanstoryModifierPart2,
+  applyOldTimesModifierPart3,
+  applyImmortalsCurseModifierPart2,
+  applyCoconutMalldModifierPart2,
+} from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
