@@ -42,11 +42,9 @@ export function applyImmortalsCurseModifierPart2(hasX2) {
   return "";
 }
 
-export function applyCoconutMalldModifier(selectedModifiers, hasX2) {
-  if (selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
-    let instruction = " The entire setting for the script is an absolutely MASSIVE mall. This mall has quite literally EVERYTHING one could imagine: stores, attractions, food courts, unique and bizarre shops, even entire ecosystems. Integrate this diverse and expansive mall setting into the narrative, making use of its varied environments.";
-    // No x2 effect for this modifier as per prompt, but included for consistency
-    return instruction;
+export function applyCoconutMalldModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The mall is overwhelmingly vast and complex, bordering on existential horror. Characters will experience extreme disorientation and might encounter bizarre, reality-bending elements within the mall, making escape seem impossible.";
   }
   return "";
 }

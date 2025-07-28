@@ -20,7 +20,7 @@ import { applyHeartbreakModifierPart2 } from './modifierEffectsPart3.js';
 import { applyAverageFanstoryModifierPart2 } from './modifierEffectsPart3.js';
 import { applyOldTimesModifierPart3 } from './modifierEffectsPart3.js';
 import { applyImmortalsCurseModifierPart2 } from './modifierEffectsPart3.js';
-import { applyCoconutMalldModifier } from './modifierEffectsPart3.js';
+import { applyCoconutMalldModifierPart2 } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Gorefest")) {
@@ -262,6 +262,7 @@ export function applyImmortalsCurseModifier(selectedModifiers, hasX2) {
 export function applyCoconutMalldModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
     let instruction = " The entire setting for the script is an absolutely MASSIVE mall. This mall has quite literally EVERYTHING one could imagine: stores, attractions, food courts, unique and bizarre shops, even entire ecosystems. Integrate this diverse and expansive mall setting into the narrative, making use of its varied environments.";
+    instruction += applyCoconutMalldModifierPart2(hasX2);
     return instruction;
   }
   return "";
