@@ -225,3 +225,60 @@ export function applyPinkiwaveModifier(selectedModifiers, checkedCharacters) {
   }
   return "";
 }
+
+export {
+  applyGorefestModifier,
+  applyMutationModifier,
+  applySwearingModifier,
+  applyGoopyModifier,
+  applyIntestineBombsModifier,
+  applyFreshCutModifier,
+  applyMortuusVivusModifier,
+  applyOopsModifier,
+  applyWhatWeBeholdModifier,
+  applyOppositeModifier,
+  applySchoolPlayModifier,
+  applyHelluvaModifier,
+  applyMusicalModifier,
+  applyGenderbenderModifier,
+  applySoftWendaModifier,
+  applyLazyTunnerModifier,
+  applyAdamSandlerModifier,
+  applyBadAIModifier,
+  applyGrayWorldModifier,
+  applyStraightToThePointModifier,
+  applyOldTimesModifier,
+  applyRustAwayModifier,
+  applyHeartbreakModifier,
+  applyAverageFanstoryModifier,
+  applyRadderModifier,
+  applyImmortalsCurseModifier,
+  applyCoconutMalldModifier,
+  applyGlassPanelModifier,
+  applyRumbleModifier,
+  applyPinkiwaveModifier,
+  // X2 modifier imports
+  applyGorefestModifierX2,
+  applyMutationModifierX2,
+  applySwearingModifierX2,
+  applyGoopyModifierX2,
+  applyIntestineBombsModifierX2,
+  applyFreshCutModifierX2,
+  applyWhatWeBeholdModifierX2,
+  applyOppositeModifierX2,
+  applySchoolPlayModifierX2,
+  applyHelluvaModifierX2,
+  applyMusicalModifierX2,
+  applyGenderbenderModifierX2,
+  applyAdamSandlerModifierX2,
+  applyBadAIModifierX2,
+  applyGrayWorldModifierX2,
+  applyOldTimesModifierX2,
+  applyRustAwayModifierX2,
+  applyHeartbreakModifierX2,
+  applyAverageFanstoryX2, // Re-exporting from part2
+  applyImmortalsCurseModifierX2, // Re-exporting from part2
+  applyCoconutMalldModifierX2, // Re-exporting from part2
+  applyGlassPanelModifierX2, // Re-exporting from part2
+  applyRumbleModifierX2, // Re-exporting from part2
+};
