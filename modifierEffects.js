@@ -57,6 +57,7 @@ import {
   applyCoconutMalldModifier,
   applyGlassPanelModifier,
   applyRumbleModifier,
+  applyPinkiwaveModifier,
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
@@ -89,6 +90,7 @@ export {
   applyCoconutMalldModifier,
   applyGlassPanelModifier,
   applyRumbleModifier,
+  applyPinkiwaveModifier,
   // X2 modifier imports
   applyGorefestModifierX2,
   applyMutationModifierX2,

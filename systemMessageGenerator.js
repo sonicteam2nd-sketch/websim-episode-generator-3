@@ -208,6 +208,7 @@ export function generateSystemMessage(
     const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
     const hasGrayWorld = selectedModifiers.includes("Gray World");
     const hasDeSlangified = selectedModifiers.includes("De-Slangified");
+    const hasPinkiwave = selectedModifiers.includes("Pinkiwave"); // Check for Pinkiwave
 
     const grayCharacter = selectedCharactersData.find(char => char.name === "Gray");
 
@@ -228,6 +229,9 @@ export function generateSystemMessage(
     // Override personality for De-Slangified Oren
     if (hasDeSlangified && character.name === "Oren") {
       return `Oren: A laid-back character who speaks normally, without using any slang. He is also dating Pinki. ${originalPronouns}`;
+    }
+    if (hasPinkiwave && character.name === "Pinki") {
+        return `Pinki: There are 20 identical Pinkis. Each Pinki is a rabbit-like character who is very nice and kind. They all like to hop around. She is dating Oren. (she/her) (Note: treat all 20 Pinkis as one collective 'Pinki' for dialogue and action purposes, unless the prompt explicitly asks for individual Pinkis. They should act in unison or as a group.`;
     }
     return `${character.name}: ${character.description}`;
   }).join('; ');
