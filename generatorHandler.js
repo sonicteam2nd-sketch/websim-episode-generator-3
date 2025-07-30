@@ -9,7 +9,7 @@ import {
 import { validateModifiers } from './modifierValidation.js';
 
 // New import for system message generation
-import { generateSystemMessage } from './systemMessageGeneratorPart2.js';
+import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 
 /**
  * Sets up the event listener for the script generation button.
