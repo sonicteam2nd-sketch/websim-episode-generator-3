@@ -61,7 +61,6 @@ import {
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
-  applyGorefestModifier,
   applyMutationModifier,
   applySwearingModifier,
   applyGoopyModifier,
