@@ -55,7 +55,6 @@ import {
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
   applyRumbleModifierX2,
-  applyPinkiwaveModifierX2,
 } from './modifierEffects.js'; 
 
 /**
@@ -201,7 +200,6 @@ export function generateSystemMessage(
     modifierInstructions += applyCoconutMalldModifierX2(selectedModifiers, hasX2);
     modifierInstructions += applyGlassPanelModifierX2(selectedModifiers, hasX2);
     modifierInstructions += applyRumbleModifierX2(selectedModifiers, hasX2);
-    modifierInstructions += applyPinkiwaveModifierX2(selectedModifiers, hasX2);
   }
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
