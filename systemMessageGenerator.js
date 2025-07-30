@@ -29,6 +29,7 @@ import {
   applyImmortalsCurseModifier, // New import
   applyCoconutMalldModifier, // New import
   applyGlassPanelModifier, // New import
+  applyRumbleModifier, // New import
 } from './modifierEffects.js'; 
 
 /**
@@ -87,6 +88,7 @@ export function generateSystemMessage(
   const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
   const hasCoconutMalld = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
   const hasGlassPanel = selectedModifiers.includes("Glass Panel"); // New modifier check
+  const hasRumble = selectedModifiers.includes("Rumble"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -144,6 +146,7 @@ export function generateSystemMessage(
   modifierInstructions += applyImmortalsCurseModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyCoconutMalldModifier(selectedModifiers, hasX2); // New modifier
   modifierInstructions += applyGlassPanelModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyRumbleModifier(selectedModifiers, hasX2); // New modifier
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active

@@ -283,3 +283,15 @@ export function applyGlassPanelModifier(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyRumbleModifier(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Rumble")) {
+    let instruction = " Include a very lengthy, action-filled, and awesome fight scene somewhere in the script. This fight scene can occur at any point in the narrative (beginning, middle, or end). Describe the action vividly and dynamically, making it a highlight of the script.";
+    // Add X2 effect if needed
+    // if (hasX2) {
+    //   instruction += " [Additional X2 effect for Rumble]";
+    // }
+    return instruction;
+  }
+  return "";
+}

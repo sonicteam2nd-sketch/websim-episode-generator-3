@@ -174,4 +174,9 @@ export const modifiers = [
     name: "Glass Panel",
     description: "Every character becomes physically fragile, meaning that an injury that would normally be minor is now major.",
   },
+  {
+    id: "modifier-rumble",
+    name: "Rumble",
+    description: "A very lengthy, action-filled, straight-up awesome fight scene will occur somewhere in the script. The fight scene can happen at literally any point in the script, whether it be in the middle, near the end, or even near the beginning.",
+  },
 ];
