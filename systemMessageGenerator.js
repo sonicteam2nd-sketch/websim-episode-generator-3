@@ -30,30 +30,7 @@ import {
   applyCoconutMalldModifier, // New import
   applyGlassPanelModifier, // New import
   applyRumbleModifier, // New import
-  // X2 modifier imports
-  applyGorefestModifierX2,
-  applyMutationModifierX2,
-  applySwearingModifierX2,
-  applyGoopyModifierX2,
-  applyIntestineBombsModifierX2,
-  applyFreshCutModifierX2,
-  applyWhatWeBeholdModifierX2,
-  applyOppositeModifierX2,
-  applySchoolPlayModifierX2,
-  applyHelluvaModifierX2,
-  applyMusicalModifierX2,
-  applyGenderbenderModifierX2,
-  applyAdamSandlerModifierX2,
-  applyBadAIModifierX2,
-  applyGrayWorldModifierX2,
-  applyOldTimesModifierX2,
-  applyRustAwayModifierX2,
-  applyHeartbreakModifierX2,
-  applyAverageFanstoryModifierX2,
-  applyImmortalsCurseModifierX2,
-  applyCoconutMalldModifierX2,
-  applyGlassPanelModifierX2,
-  applyRumbleModifierX2,
+  applyPinkiwaveModifier, // New import
 } from './modifierEffects.js'; 
 
 /**
@@ -113,6 +90,7 @@ export function generateSystemMessage(
   const hasCoconutMalld = selectedModifiers.includes("You Just Got Coconut Mall'd!"); // New modifier check
   const hasGlassPanel = selectedModifiers.includes("Glass Panel"); // New modifier check
   const hasRumble = selectedModifiers.includes("Rumble"); // New modifier check
+  const hasPinkiwave = selectedModifiers.includes("Pinkiwave"); // New modifier check
 
   // Apply character-specific modifier instructions
   if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -171,6 +149,7 @@ export function generateSystemMessage(
   modifierInstructions += applyCoconutMalldModifier(selectedModifiers); 
   modifierInstructions += applyGlassPanelModifier(selectedModifiers); 
   modifierInstructions += applyRumbleModifier(selectedModifiers); 
+  modifierInstructions += applyPinkiwaveModifier(selectedModifiers, checkedCharacters); // Apply Pinkiwave modifier
 
   // Apply X2 modifier instructions if hasX2 is true
   if (hasX2) {
