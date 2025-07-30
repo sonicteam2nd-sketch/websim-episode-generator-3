@@ -42,3 +42,17 @@ export function applyCoconutMalldModifierPart2(hasX2) {
   return "";
 }
 
+export function applyGlassPanelModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The fragility is absolute, causing characters to shatter or completely collapse into fragments from even the slightest impact. Their injuries are gruesome and permanent, leading to a constant state of severe disfigurement, and their movements become incredibly restricted due to broken 'limbs'.";
+  }
+  return "";
+}
+
+export function applyRumbleModifierPart2(hasX2) {
+  if (hasX2) {
+    return " The fight scene is not just lengthy, but ridiculously prolonged, spanning multiple locations and seemingly endless rounds without a clear victor. The combatants utilize increasingly outlandish and destructive abilities, causing widespread environmental devastation. The intensity escalates to absurd levels, potentially bordering on parody, with characters surviving impossible blows and continuing to fight with exaggerated determination.";
+  }
+  return "";
+}
+

@@ -24,6 +24,8 @@ import {
   applyOldTimesModifierPart3,
   applyImmortalsCurseModifierPart2,
   applyCoconutMalldModifierPart2,
+  applyGlassPanelModifierPart2,
+  applyRumbleModifierPart2,
 } from './modifierEffectsPart3.js';
 
 export function applyGorefestModifier(selectedModifiers, hasX2) {
@@ -275,10 +277,7 @@ export function applyCoconutMalldModifier(selectedModifiers, hasX2) {
 export function applyGlassPanelModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Glass Panel")) {
     let instruction = " Every character is physically fragile. This means that any injury that would normally be minor should instead be depicted as major, causing significant pain, lasting damage, or even immediately incapacitating the character. Simple falls, bumps, or minor blows should result in severe consequences.";
-    // No Part2 for Glass Panel yet, but adding the structure for future expansion if needed
-    // if (hasX2) {
-    //   instruction += " [Additional X2 effect for Glass Panel]";
-    // }
+    instruction += applyGlassPanelModifierPart2(hasX2);
     return instruction;
   }
   return "";
@@ -287,10 +286,7 @@ export function applyGlassPanelModifier(selectedModifiers, hasX2) {
 export function applyRumbleModifier(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Rumble")) {
     let instruction = " Include a very lengthy, action-filled, and awesome fight scene somewhere in the script. This fight scene can occur at any point in the narrative (beginning, middle, or end). Describe the action vividly and dynamically, making it a highlight of the script.";
-    // Add X2 effect if needed
-    // if (hasX2) {
-    //   instruction += " [Additional X2 effect for Rumble]";
-    // }
+    instruction += applyRumbleModifierPart2(hasX2);
     return instruction;
   }
   return "";
