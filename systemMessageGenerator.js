@@ -30,6 +30,30 @@ import {
   applyCoconutMalldModifier, // New import
   applyGlassPanelModifier, // New import
   applyRumbleModifier, // New import
+  // X2 modifier imports
+  applyGorefestModifierX2,
+  applyMutationModifierX2,
+  applySwearingModifierX2,
+  applyGoopyModifierX2,
+  applyIntestineBombsModifierX2,
+  applyFreshCutModifierX2,
+  applyWhatWeBeholdModifierX2,
+  applyOppositeModifierX2,
+  applySchoolPlayModifierX2,
+  applyHelluvaModifierX2,
+  applyMusicalModifierX2,
+  applyGenderbenderModifierX2,
+  applyAdamSandlerModifierX2,
+  applyBadAIModifierX2,
+  applyGrayWorldModifierX2,
+  applyOldTimesModifierX2,
+  applyRustAwayModifierX2,
+  applyHeartbreakModifierX2,
+  applyAverageFanstoryModifierX2,
+  applyImmortalsCurseModifierX2,
+  applyCoconutMalldModifierX2,
+  applyGlassPanelModifierX2,
+  applyRumbleModifierX2,
 } from './modifierEffects.js'; 
 
 /**
@@ -117,36 +141,63 @@ export function generateSystemMessage(
     modifierInstructions += ` The script should also incorporate: ${generalModifiers.join(', ')}.`;
   }
 
-  // Use imported functions for modifier effects
-  modifierInstructions += applyGorefestModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyMutationModifier(selectedModifiers, hasX2);
-  modifierInstructions += applySwearingModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyGoopyModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyIntestineBombsModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyFreshCutModifier(selectedModifiers, hasX2);
+  // Apply regular modifier instructions
+  modifierInstructions += applyGorefestModifier(selectedModifiers);
+  modifierInstructions += applyMutationModifier(selectedModifiers);
+  modifierInstructions += applySwearingModifier(selectedModifiers);
+  modifierInstructions += applyGoopyModifier(selectedModifiers);
+  modifierInstructions += applyIntestineBombsModifier(selectedModifiers);
+  modifierInstructions += applyFreshCutModifier(selectedModifiers);
   modifierInstructions += applyMortuusVivusModifier(selectedModifiers, checkedCharacters);
   modifierInstructions += applyOopsModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
-  modifierInstructions += applyWhatWeBeholdModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyOppositeModifier(selectedModifiers, hasX2);
-  modifierInstructions += applySchoolPlayModifier(selectedModifiers, checkedCharacters, inanimateCharacters, hasX2);
-  modifierInstructions += applyHelluvaModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyMusicalModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyGenderbenderModifier(selectedModifiers, hasX2);
+  modifierInstructions += applyWhatWeBeholdModifier(selectedModifiers);
+  modifierInstructions += applyOppositeModifier(selectedModifiers);
+  modifierInstructions += applySchoolPlayModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
+  modifierInstructions += applyHelluvaModifier(selectedModifiers);
+  modifierInstructions += applyMusicalModifier(selectedModifiers);
+  modifierInstructions += applyGenderbenderModifier(selectedModifiers);
   modifierInstructions += applySoftWendaModifier(selectedModifiers, checkedCharacters);
   modifierInstructions += applyLazyTunnerModifier(selectedModifiers, checkedCharacters);
-  modifierInstructions += applyAdamSandlerModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyBadAIModifier(selectedModifiers, hasX2);
-  modifierInstructions += applyGrayWorldModifier(selectedModifiers, selectedCharactersData, hasX2);
+  modifierInstructions += applyAdamSandlerModifier(selectedModifiers);
+  modifierInstructions += applyBadAIModifier(selectedModifiers);
+  modifierInstructions += applyGrayWorldModifier(selectedModifiers, selectedCharactersData);
   modifierInstructions += applyStraightToThePointModifier(selectedModifiers);
-  modifierInstructions += applyOldTimesModifier(selectedModifiers, hasX2); // Pass hasX2 to old times
-  modifierInstructions += applyRustAwayModifier(selectedModifiers, checkedCharacters, hasX2); // New modifier
-  modifierInstructions += applyHeartbreakModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyAverageFanstoryModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyRadderModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyImmortalsCurseModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyCoconutMalldModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyGlassPanelModifier(selectedModifiers, hasX2); // New modifier
-  modifierInstructions += applyRumbleModifier(selectedModifiers, hasX2); // New modifier
+  modifierInstructions += applyOldTimesModifier(selectedModifiers); 
+  modifierInstructions += applyRustAwayModifier(selectedModifiers, checkedCharacters); 
+  modifierInstructions += applyHeartbreakModifier(selectedModifiers); 
+  modifierInstructions += applyAverageFanstoryModifier(selectedModifiers); 
+  modifierInstructions += applyRadderModifier(selectedModifiers); 
+  modifierInstructions += applyImmortalsCurseModifier(selectedModifiers); 
+  modifierInstructions += applyCoconutMalldModifier(selectedModifiers); 
+  modifierInstructions += applyGlassPanelModifier(selectedModifiers); 
+  modifierInstructions += applyRumbleModifier(selectedModifiers); 
+
+  // Apply X2 modifier instructions if hasX2 is true
+  if (hasX2) {
+    modifierInstructions += applyGorefestModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyMutationModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applySwearingModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyGoopyModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyIntestineBombsModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyFreshCutModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyWhatWeBeholdModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyOppositeModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applySchoolPlayModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyHelluvaModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyMusicalModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyGenderbenderModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyAdamSandlerModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyBadAIModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyGrayWorldModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyOldTimesModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyRustAwayModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyHeartbreakModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyAverageFanstoryModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyImmortalsCurseModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyCoconutMalldModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyGlassPanelModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyRumbleModifierX2(selectedModifiers, hasX2);
+  }
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
