@@ -31,6 +31,31 @@ import {
   applyGlassPanelModifier, // New import
   applyRumbleModifier, // New import
   applyPinkiwaveModifier, // New import
+  // X2 modifier imports
+  applyGorefestModifierX2,
+  applyMutationModifierX2,
+  applySwearingModifierX2,
+  applyGoopyModifierX2,
+  applyIntestineBombsModifierX2,
+  applyFreshCutModifierX2,
+  applyWhatWeBeholdModifierX2,
+  applyOppositeModifierX2,
+  applySchoolPlayModifierX2,
+  applyHelluvaModifierX2,
+  applyMusicalModifierX2,
+  applyGenderbenderModifierX2,
+  applyAdamSandlerModifierX2,
+  applyBadAIModifierX2,
+  applyGrayWorldModifierX2,
+  applyOldTimesModifierX2,
+  applyRustAwayModifierX2,
+  applyHeartbreakModifierX2,
+  applyAverageFanstoryModifierX2,
+  applyImmortalsCurseModifierX2,
+  applyCoconutMalldModifierX2,
+  applyGlassPanelModifierX2,
+  applyRumbleModifierX2,
+  applyPinkiwaveModifierX2,
 } from './modifierEffects.js'; 
 
 /**
@@ -147,8 +172,8 @@ export function generateSystemMessage(
   modifierInstructions += applyRadderModifier(selectedModifiers); 
   modifierInstructions += applyImmortalsCurseModifier(selectedModifiers); 
   modifierInstructions += applyCoconutMalldModifier(selectedModifiers); 
-  modifierInstructions += applyGlassPanelModifier(selectedModifiers); 
-  modifierInstructions += applyRumbleModifier(selectedModifiers); 
+  modifierInstructions += applyGlassPanelModifier(selectedModifiers);
+  modifierInstructions += applyRumbleModifier(selectedModifiers);
   modifierInstructions += applyPinkiwaveModifier(selectedModifiers, checkedCharacters); // Apply Pinkiwave modifier
 
   // Apply X2 modifier instructions if hasX2 is true
@@ -176,6 +201,7 @@ export function generateSystemMessage(
     modifierInstructions += applyCoconutMalldModifierX2(selectedModifiers, hasX2);
     modifierInstructions += applyGlassPanelModifierX2(selectedModifiers, hasX2);
     modifierInstructions += applyRumbleModifierX2(selectedModifiers, hasX2);
+    modifierInstructions += applyPinkiwaveModifierX2(selectedModifiers, hasX2);
   }
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {

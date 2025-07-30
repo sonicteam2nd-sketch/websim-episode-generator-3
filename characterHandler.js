@@ -46,7 +46,7 @@ export const allCapsCharacters = new Set([
 // Manage unlocked vault characters using localStorage
 let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlockedVaultCharacters') || '[]'));
 
-export function populateCharacterData() {
+function populateCharacterData() {
     allCharactersData = [
         ...mainCharacters,
         ...otherCharacters,
