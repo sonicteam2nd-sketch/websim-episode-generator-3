@@ -184,4 +184,9 @@ export const modifiers = [
     name: "Pinkiwave",
     description: "ONLY works if Pinki is selected. There are now 20 Pinkis.",
   },
+  {
+    id: "modifier-behind-the-scenes",
+    name: "Behind The Scenes",
+    description: "At the end of the script, it will be revealed that the entire episode was just some people acting in a recording studio.",
+  },
 ];

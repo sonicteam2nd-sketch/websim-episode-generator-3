@@ -29,6 +29,7 @@ import {
   applyGlassPanelModifier,
   applyRumbleModifier,
   applyPinkiwaveModifier,
+  applyBehindTheScenesModifier,
 } from './modifierEffectsPart1.js';
 
 import {
@@ -94,6 +95,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasGlassPanel = selectedModifiers.includes("Glass Panel");
     const hasRumble = selectedModifiers.includes("Rumble");
     const hasPinkiwave = selectedModifiers.includes("Pinkiwave");
+    const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -153,6 +155,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyGlassPanelModifier(selectedModifiers);
     modifierInstructions += applyRumbleModifier(selectedModifiers);
     modifierInstructions += applyPinkiwaveModifier(selectedModifiers, checkedCharacters);
+    modifierInstructions += applyBehindTheScenesModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

@@ -225,3 +225,10 @@ export function applyPinkiwaveModifier(selectedModifiers, checkedCharacters) {
   }
   return "";
 }
+
+export function applyBehindTheScenesModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Behind The Scenes")) {
+    return " At the very end of the script, it must be revealed that the entire episode was just people acting in a recording studio. This reveal should happen suddenly after the 'episode' concludes, showing the 'actors' breaking character, the studio environment, and possibly a director or crew. The reveal should be concise, appearing only at the conclusion.";
+  }
+  return "";
+}
