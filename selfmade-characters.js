@@ -89,6 +89,12 @@ const characters = [
     description: "A stoic and enigmatic sheriff, often found by Tunner's side as a steadfast 'partner in crime.' They communicate primarily through gestures and intense gazes, preferring action over words. Always armed with a trusty flintlock pistol, they are quick to draw and fearless in its use when justice (or mischief) calls. (any pronouns)",
     section: "selfmade",
   },
+  {
+    id: "character16",
+    name: "Jeffrey",
+    description: "Jeffrey is just a common, ordinary boulder. Nothing special about it, really, except for the crudely drawn smiley face on its surface. Yet, its mere presence evokes an overwhelming, uncontrollable sadness in every living being within its vicinity, causing them to burst into tears. It's not malicious, it just... is. (it/its)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
