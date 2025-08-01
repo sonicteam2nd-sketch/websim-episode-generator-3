@@ -109,9 +109,10 @@ export {
   applyOldTimesModifierX2,
   applyRustAwayModifierX2,
   applyHeartbreakModifierX2,
-  applyAverageFanstoryModifierX2,
+  applyAverageFanstoryX2,
   applyImmortalsCurseModifierX2,
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
   applyRumbleModifierX2, 
 };
+
