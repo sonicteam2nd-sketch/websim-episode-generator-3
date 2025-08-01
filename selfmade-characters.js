@@ -95,6 +95,12 @@ const characters = [
     description: "Jeffrey is just a common, ordinary boulder. Nothing special about it, really, except for the crudely drawn smiley face on its surface. Yet, its mere presence evokes an overwhelming, uncontrollable sadness in every living being within its vicinity, causing them to burst into tears. It's not malicious, it just... is. (it/its)",
     section: "selfmade",
   },
+  {
+    id: "character17",
+    name: "TmluZQ",
+    description: "OWAKCX's cousin. She is remarkably serene and tranquil, a stark contrast to her frazzled relative. She possesses a deep and abiding love for all forms of wildlife, spending her days quietly observing creatures in their natural habitats and meticulously documenting their behaviors as a dedicated zoologist. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
