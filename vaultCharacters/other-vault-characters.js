@@ -71,4 +71,10 @@ export const otherVaultCharacters = [
     description: "A highly advanced animatronic endoskeleton capable of mimicking voices, movements, and behaviors it observes, often with malevolent intent. It is dangerous, cunning, and thrives on deception. (it/its)",
     section: "vault",
   },
+  {
+    id: "character268",
+    name: "Hoppy Hopscotch",
+    description: "An energetic, tomboyish rabbit who loves to hop and is always full of boundless energy. (she/her)",
+    section: "vault",
+  },
 ];

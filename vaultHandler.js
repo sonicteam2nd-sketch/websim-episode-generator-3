@@ -67,6 +67,7 @@ export function setupVault() {
     'meettheheavy': { type: 'character', ids: ["character146"], name: "Heavy" },
     'meetthemedic': { type: 'character', ids: ["character147"], name: "Medic" },
     'jackiesbox': { type: 'character', ids: ["character267"], name: "The Mimic (FNAF)" },
+    'hoptothemoon': { type: 'character', ids: ["character268"], name: "Hoppy Hopscotch" },
   };
 
   // Render known codes
