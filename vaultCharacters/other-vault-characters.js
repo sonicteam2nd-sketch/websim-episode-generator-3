@@ -77,4 +77,10 @@ export const otherVaultCharacters = [
     description: "An energetic, tomboyish rabbit who loves to hop and is always full of boundless energy. (she/her)",
     section: "vault",
   },
+  {
+    id: "character269",
+    name: "Melt",
+    description: "A floating fan that can melt people by spinning very fast. It typically floats silently, observing, before unleashing its melting ability with a high-pitched whir. (it/its)",
+    section: "vault",
+  },
 ];
