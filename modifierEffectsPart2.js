@@ -159,5 +159,3 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     return "";
   }
 
-
-

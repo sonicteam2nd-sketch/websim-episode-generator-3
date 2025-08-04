@@ -30,6 +30,7 @@ import {
   applyRumbleModifier,
   applyPinkiwaveModifier,
   applyBehindTheScenesModifier,
+  applyGrossoutModifier,
 } from './modifierEffectsPart1.js';
 
 import {
@@ -79,7 +80,6 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasGrayWorld = selectedModifiers.includes("Gray World");
     const hasIntestineBombs = selectedModifiers.includes("Intestine Bombs");
     const hasFreshCut = selectedModifiers.includes("Fresh Cut");
-    const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus");
     const hasDeSlangified = selectedModifiers.includes("De-Slangified");
     const hasOops = selectedModifiers.includes("Oops");
     const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
@@ -96,6 +96,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasRumble = selectedModifiers.includes("Rumble");
     const hasPinkiwave = selectedModifiers.includes("Pinkiwave");
     const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
+    const hasGrossout = selectedModifiers.includes("Grossout");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -156,6 +157,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyRumbleModifier(selectedModifiers);
     modifierInstructions += applyPinkiwaveModifier(selectedModifiers, checkedCharacters);
     modifierInstructions += applyBehindTheScenesModifier(selectedModifiers);
+    modifierInstructions += applyGrossoutModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

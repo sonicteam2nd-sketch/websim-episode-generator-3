@@ -232,3 +232,10 @@ export function applyBehindTheScenesModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyGrossoutModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Grossout")) {
+    return " Include very disgusting and uncomfortable moments in the script. This can involve vivid descriptions of bodily fluids, unsanitary conditions, repulsive textures, unpleasant odors, and generally squicky or nauseating details. Ensure these moments evoke a strong sense of revulsion.";
+  }
+  return "";
+}

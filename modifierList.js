@@ -189,4 +189,9 @@ export const modifiers = [
     name: "Behind The Scenes",
     description: "At the end of the script, it will be revealed that the entire episode was just some people acting in a recording studio.",
   },
+  {
+    id: "modifier-grossout",
+    name: "Grossout",
+    description: "Includes very disgusting and uncomfortable moments, focusing on bodily functions, repulsive descriptions, and overall squick factor.",
+  },
 ];
