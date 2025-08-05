@@ -194,4 +194,9 @@ export const modifiers = [
     name: "Grossout",
     description: "Includes very disgusting and uncomfortable moments, focusing on bodily functions, repulsive descriptions, and overall squick factor.",
   },
+  {
+    id: "modifier-kings-chariot",
+    name: "Kings Chariot",
+    description: "At least one character WILL hit a deer with their truck. This can happen at anytime in the script.",
+  },
 ];

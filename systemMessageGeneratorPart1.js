@@ -31,6 +31,7 @@ import {
   applyPinkiwaveModifier,
   applyBehindTheScenesModifier,
   applyGrossoutModifier,
+  applyKingsChariotModifier,
 } from './modifierEffectsPart1.js';
 
 import {
@@ -57,6 +58,7 @@ import {
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
   applyRumbleModifierX2,
+  applyKingsChariotModifierX2,
 } from './modifierEffectsPart2.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -97,6 +99,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasPinkiwave = selectedModifiers.includes("Pinkiwave");
     const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
     const hasGrossout = selectedModifiers.includes("Grossout");
+    const hasKingsChariot = selectedModifiers.includes("Kings Chariot");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -158,6 +161,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyPinkiwaveModifier(selectedModifiers, checkedCharacters);
     modifierInstructions += applyBehindTheScenesModifier(selectedModifiers);
     modifierInstructions += applyGrossoutModifier(selectedModifiers);
+    modifierInstructions += applyKingsChariotModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
@@ -184,6 +188,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         modifierInstructions += applyCoconutMalldModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyGlassPanelModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyRumbleModifierX2(selectedModifiers, hasX2);
+        modifierInstructions += applyKingsChariotModifierX2(selectedModifiers, hasX2);
     }
 
     return modifierInstructions;

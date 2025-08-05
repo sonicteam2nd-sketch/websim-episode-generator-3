@@ -24,6 +24,7 @@ import {
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
   applyRumbleModifierX2, 
+  applyKingsChariotModifierX2,
 } from './modifierEffectsPart2.js'; 
 
 // New file for regular modifier effects
@@ -59,6 +60,7 @@ import {
   applyRumbleModifier,
   applyPinkiwaveModifier,
   applyGrossoutModifier,
+  applyKingsChariotModifier,
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
@@ -92,6 +94,7 @@ export {
   applyRumbleModifier,
   applyPinkiwaveModifier,
   applyGrossoutModifier,
+  applyKingsChariotModifier,
   // X2 modifier imports
   applyGorefestModifierX2,
   applyMutationModifierX2,
@@ -116,5 +119,6 @@ export {
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
   applyRumbleModifierX2, 
+  applyKingsChariotModifierX2,
 };
 

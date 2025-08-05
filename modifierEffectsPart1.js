@@ -239,3 +239,10 @@ export function applyGrossoutModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyKingsChariotModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Kings Chariot")) {
+    return " At some point in the script, at least one character MUST hit a deer with their truck. This event can occur at any time in the narrative.";
+  }
+  return "";
+}

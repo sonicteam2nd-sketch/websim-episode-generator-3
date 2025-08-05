@@ -158,4 +158,11 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     }
     return "";
   }
+  
+  export function applyKingsChariotModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Kings Chariot") && hasX2) {
+      return " The deer collision is exceptionally violent and gory. The deer is utterly obliterated upon impact, showering the scene with blood, fur, and viscera, leaving a gruesome and permanent mark on the vehicle and the character involved. The incident should be shocking and visually repulsive, emphasizing the extreme nature of the crash.";
+    }
+    return "";
+  }
 
