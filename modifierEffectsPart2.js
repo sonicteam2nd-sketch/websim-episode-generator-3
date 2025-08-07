@@ -165,4 +165,17 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     }
     return "";
   }
-
+  
+  export function applyGrossoutModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Grossout") && hasX2) {
+        return " The gross-out moments are pushed to extreme, visceral levels, becoming overwhelmingly disgusting and disturbing. Descriptions of bodily fluids, unsanitary conditions, and repulsive textures are hyper-detailed and pervasive, designed to truly nauseate the reader with their intensity.";
+    }
+    return "";
+  }
+  
+  export function applyBehindTheScenesModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Behind The Scenes") && hasX2) {
+        return " The 'behind the scenes' reveal is exceptionally elaborate and meta, breaking the fourth wall in a jarring and extensive way. The 'actors' openly complain about the script, the director intervenes frequently, and elements of the 'real' production bleed into the 'episode' itself, making the distinction between the two increasingly blurred and chaotic. The reveal is not just concise but a significant disruption to the narrative.";
+    }
+    return "";
+  }

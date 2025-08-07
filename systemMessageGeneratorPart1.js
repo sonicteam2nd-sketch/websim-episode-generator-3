@@ -59,6 +59,8 @@ import {
   applyGlassPanelModifierX2,
   applyRumbleModifierX2,
   applyKingsChariotModifierX2,
+  applyGrossoutModifierX2,
+  applyBehindTheScenesModifierX2,
 } from './modifierEffectsPart2.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -189,6 +191,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         modifierInstructions += applyGlassPanelModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyRumbleModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyKingsChariotModifierX2(selectedModifiers, hasX2);
+        modifierInstructions += applyGrossoutModifierX2(selectedModifiers, hasX2);
+        modifierInstructions += applyBehindTheScenesModifierX2(selectedModifiers, hasX2);
     }
 
     return modifierInstructions;

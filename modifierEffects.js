@@ -25,6 +25,8 @@ import {
   applyGlassPanelModifierX2,
   applyRumbleModifierX2, 
   applyKingsChariotModifierX2,
+  applyGrossoutModifierX2, // New X2 import
+  applyBehindTheScenesModifierX2, // New X2 import
 } from './modifierEffectsPart2.js'; 
 
 // New file for regular modifier effects
@@ -61,6 +63,7 @@ import {
   applyPinkiwaveModifier,
   applyGrossoutModifier,
   applyKingsChariotModifier,
+  applyBehindTheScenesModifier, // New import
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
@@ -95,6 +98,7 @@ export {
   applyPinkiwaveModifier,
   applyGrossoutModifier,
   applyKingsChariotModifier,
+  applyBehindTheScenesModifier, // New export
   // X2 modifier imports
   applyGorefestModifierX2,
   applyMutationModifierX2,
@@ -120,5 +124,7 @@ export {
   applyGlassPanelModifierX2,
   applyRumbleModifierX2, 
   applyKingsChariotModifierX2,
+  applyGrossoutModifierX2, // New X2 export
+  applyBehindTheScenesModifierX2, // New X2 export
 };
 
