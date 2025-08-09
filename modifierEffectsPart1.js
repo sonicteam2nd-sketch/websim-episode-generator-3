@@ -246,3 +246,15 @@ export function applyKingsChariotModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyOneByOneModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("One by one") && checkedCharacters.includes("Wenda")) {
+    const otherCharacters = checkedCharacters.filter(name => name !== "Wenda");
+    if (otherCharacters.length > 0) {
+      return ` Wenda will systematically kill every other selected character one by one. The order of killings is not predetermined. Wenda cannot be defeated or stopped by any means; she is an unstoppable force in this script. Ensure the deaths are impactful and her unstoppable nature is clear.`;
+    } else {
+      return ` The 'One by one' modifier is selected, but Wenda is the only character or there are no other suitable characters to kill. This effect will be ignored.`;
+    }
+  }
+  return "";
+}

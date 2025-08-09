@@ -27,6 +27,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes"); // New modifier check
   const hasGrossout = selectedModifiers.includes("Grossout");
   const hasKingsChariot = selectedModifiers.includes("Kings Chariot"); // New modifier check
+  const hasOneByOne = selectedModifiers.includes("One by one"); // New modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -84,13 +85,21 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Pinkiwave" modifier requires "Pinki" to be selected. Please select Pinki or uncheck the modifier.';
   }
 
+  // New modifier validation: One by one
+  if (hasOneByOne && !checkedCharacters.includes("Wenda")) {
+    return 'The "One by one" modifier requires "Wenda" to be selected. Please select Wenda or uncheck the modifier.';
+  }
+  if (hasOneByOne && hasSoftWenda) {
+    return 'The "One by one" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot" // Added new general modifiers
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "One by one" // Added new general modifiers
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

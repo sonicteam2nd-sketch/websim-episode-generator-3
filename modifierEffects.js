@@ -64,6 +64,7 @@ import {
   applyGrossoutModifier,
   applyKingsChariotModifier,
   applyBehindTheScenesModifier, // New import
+  applyOneByOneModifier,
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
@@ -99,6 +100,7 @@ export {
   applyGrossoutModifier,
   applyKingsChariotModifier,
   applyBehindTheScenesModifier, // New export
+  applyOneByOneModifier,
   // X2 modifier imports
   applyGorefestModifierX2,
   applyMutationModifierX2,

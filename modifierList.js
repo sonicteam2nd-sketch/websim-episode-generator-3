@@ -199,4 +199,9 @@ export const modifiers = [
     name: "Kings Chariot",
     description: "At least one character WILL hit a deer with their truck. This can happen at anytime in the script.",
   },
+  {
+    id: "modifier-one-by-one",
+    name: "One by one",
+    description: "ONLY works if Wenda is selected. Wenda will kill every other selected character, one by one, in no particular order. She cannot be defeated or stopped.",
+  },
 ];

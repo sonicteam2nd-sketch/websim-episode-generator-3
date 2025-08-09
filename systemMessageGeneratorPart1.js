@@ -32,6 +32,7 @@ import {
   applyBehindTheScenesModifier,
   applyGrossoutModifier,
   applyKingsChariotModifier,
+  applyOneByOneModifier,
 } from './modifierEffectsPart1.js';
 
 import {
@@ -102,6 +103,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
     const hasGrossout = selectedModifiers.includes("Grossout");
     const hasKingsChariot = selectedModifiers.includes("Kings Chariot");
+    const hasOneByOne = selectedModifiers.includes("One by one");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -114,6 +116,9 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
     if (hasRadder && checkedCharacters.includes("Raddy")) {
         modifierInstructions += " Raddy will get progressively angrier and angrier as the script goes on, eventually getting so angry that he freaks out and potentially causes trouble for other characters.";
+    }
+    if (hasOneByOne && checkedCharacters.includes("Wenda")) {
+        modifierInstructions += ` Wenda will kill every other selected character, one by one, in no particular order. She cannot be defeated or stopped. This should be a major plot point or the central conflict.`;
     }
 
     const generalModifiers = [];
@@ -164,6 +169,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyBehindTheScenesModifier(selectedModifiers);
     modifierInstructions += applyGrossoutModifier(selectedModifiers);
     modifierInstructions += applyKingsChariotModifier(selectedModifiers);
+    modifierInstructions += applyOneByOneModifier(selectedModifiers, checkedCharacters);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
