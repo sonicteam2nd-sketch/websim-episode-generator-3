@@ -4,6 +4,7 @@ export function setupModifiers() {
   const modifiersButton = document.getElementById('modifiers-button');
   const modifiersOverlay = document.getElementById('modifiers-overlay');
   const closeModifiersButton = document.getElementById('close-modifiers');
+  const modifierSearchBar = document.getElementById('modifier-search-bar');
   const modifiersListDiv = document.getElementById('modifiers-list');
 
   // Render modifiers dynamically
@@ -46,6 +47,21 @@ export function setupModifiers() {
       modifiersOverlay.style.display = 'none';
     }
   });
+
+  // Add search functionality for modifiers
+  modifierSearchBar.addEventListener('input', () => {
+    const searchTerm = modifierSearchBar.value.toLowerCase();
+    const modifierItems = modifiersListDiv.querySelectorAll('.modifier-item');
+
+    modifierItems.forEach(item => {
+      const modifierName = item.querySelector('label').textContent.toLowerCase();
+      if (modifierName.includes(searchTerm)) {
+        item.style.display = 'flex'; // Show item
+      } else {
+        item.style.display = 'none'; // Hide item
+      }
+    });
+  });
 }
 
 export function getSelectedModifiers() {
@@ -54,4 +70,3 @@ export function getSelectedModifiers() {
     .filter(checkbox => checkbox.checked)
     .map(checkbox => checkbox.value);
 }
-
