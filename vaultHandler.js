@@ -81,6 +81,13 @@ export function setupVault() {
     });
   }
 
+  // Set initial state of the toggle button and section visibility
+  if (vaultCodesSection.classList.contains('collapsed')) {
+    toggleVaultCodesButton.textContent = 'Known Codes ▼';
+  } else {
+    toggleVaultCodesButton.textContent = 'Known Codes ▲';
+  }
+
   renderKnownCodes();
 
   toggleVaultCodesButton.addEventListener('click', () => {
