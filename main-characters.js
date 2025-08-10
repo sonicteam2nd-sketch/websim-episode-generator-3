@@ -98,7 +98,7 @@ const characters = [
   {
     id: "character17",
     name: "Wenda",
-    description: "A rude and arrogant character that acts like a jerk to the other characters for no particular reason. She also has staring problems. (she/her)",
+    description: "A rude and arrogant cat-like character that acts like a jerk to the other characters for no particular reason. She also has staring problems. (she/her)",
     section: "main",
   },
   {
