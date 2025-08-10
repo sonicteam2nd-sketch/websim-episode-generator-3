@@ -20,6 +20,9 @@ import {
   applyGrayWorldModifier,
   applyStraightToThePointModifier,
   applyOldTimesModifier,
+} from './modifierEffectsPart1.js';
+
+import {
   applyRustAwayModifier,
   applyHeartbreakModifier,
   applyAverageFanstoryModifier,
@@ -34,7 +37,7 @@ import {
   applyKingsChariotModifier,
   applyOneByOneModifier,
   applyDeathsGreetingModifier,
-} from './modifierEffectsPart1.js';
+} from './modifierEffectsPart2.js';
 
 import {
   applyGorefestModifierX2,
@@ -64,7 +67,7 @@ import {
   applyGrossoutModifierX2,
   applyBehindTheScenesModifierX2,
   applyDeathsGreetingModifierX2,
-} from './modifierEffectsPart2.js';
+} from './modifierEffectsPart3.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
