@@ -5,76 +5,84 @@ export function setupModifiers() {
   const modifiersOverlay = document.getElementById('modifiers-overlay');
   const closeModifiersButton = document.getElementById('close-modifiers');
   const modifiersListDiv = document.getElementById('modifiers-list');
-  const modifiersSearchInput = document.getElementById('modifiers-search'); // Get the new search input
+  const modifierSearchBar = document.getElementById('modifier-search-bar'); // Get the new search bar
 
   // Render modifiers dynamically
-  modifiers.forEach(modifier => {
-    const modifierItem = document.createElement('div');
-    modifierItem.classList.add('modifier-item');
-    modifierItem.dataset.modifierName = modifier.name.toLowerCase(); // Add data attribute for search
+  function renderModifiers(searchTerm = '') {
+    modifiersListDiv.innerHTML = ''; // Clear existing list
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
 
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.id = modifier.id;
-    checkbox.name = 'modifier';
-    checkbox.value = modifier.name;
+    modifiers.forEach(modifier => {
+      // Only render modifiers that match the search term or if search term is empty
+      if (modifier.name.toLowerCase().includes(lowerCaseSearchTerm) || modifier.description.toLowerCase().includes(lowerCaseSearchTerm)) {
+        const modifierItem = document.createElement('div');
+        modifierItem.classList.add('modifier-item');
 
-    const label = document.createElement('label');
-    label.setAttribute('for', modifier.id);
-    label.textContent = modifier.name;
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = modifier.id;
+        checkbox.name = 'modifier';
+        checkbox.value = modifier.name;
 
-    const description = document.createElement('span');
-    description.classList.add('modifier-description');
-    description.textContent = modifier.description;
+        // Persist checkbox state if previously checked
+        const isChecked = localStorage.getItem(modifier.id) === 'true';
+        checkbox.checked = isChecked;
 
-    modifierItem.appendChild(checkbox);
-    modifierItem.appendChild(label);
-    modifierItem.appendChild(description);
+        // Add event listener to save state
+        checkbox.addEventListener('change', () => {
+          localStorage.setItem(modifier.id, checkbox.checked);
+        });
 
-    modifiersListDiv.appendChild(modifierItem);
-  });
+        const label = document.createElement('label');
+        label.setAttribute('for', modifier.id);
+        label.textContent = modifier.name;
+
+        const description = document.createElement('span');
+        description.classList.add('modifier-description');
+        description.textContent = modifier.description;
+
+        modifierItem.appendChild(checkbox);
+        modifierItem.appendChild(label);
+        modifierItem.appendChild(description);
+
+        modifiersListDiv.appendChild(modifierItem);
+      }
+    });
+  }
+
+  // Initial render
+  renderModifiers();
 
   // Modifiers functionality
   modifiersButton.addEventListener('click', () => {
     modifiersOverlay.style.display = 'flex';
+    // Re-render modifiers to reflect any search or state changes when opening
+    renderModifiers(modifierSearchBar.value); 
   });
 
   closeModifiersButton.addEventListener('click', () => {
     modifiersOverlay.style.display = 'none';
-    modifiersSearchInput.value = ''; // Clear search on close
-    filterModifiers(''); // Reset filter on close
   });
 
   modifiersOverlay.addEventListener('click', (event) => {
     if (event.target === modifiersOverlay) {
       modifiersOverlay.style.display = 'none';
-      modifiersSearchInput.value = ''; // Clear search on close
-      filterModifiers(''); // Reset filter on close
     }
   });
 
-  // Search functionality for modifiers
-  modifiersSearchInput.addEventListener('input', (event) => {
-    const searchTerm = event.target.value.toLowerCase();
-    filterModifiers(searchTerm);
+  // Add event listener for the search bar
+  modifierSearchBar.addEventListener('input', () => {
+    renderModifiers(modifierSearchBar.value);
   });
-
-  function filterModifiers(searchTerm) {
-    const allModifierItems = modifiersListDiv.querySelectorAll('.modifier-item');
-    allModifierItems.forEach(item => {
-      const modifierName = item.dataset.modifierName;
-      if (modifierName.includes(searchTerm)) {
-        item.style.display = 'flex'; // Show item
-      } else {
-        item.style.display = 'none'; // Hide item
-      }
-    });
-  }
 }
 
 export function getSelectedModifiers() {
-  const modifierCheckboxes = document.querySelectorAll('#modifiers-list input[type="checkbox"]');
-  return Array.from(modifierCheckboxes)
-    .filter(checkbox => checkbox.checked)
-    .map(checkbox => checkbox.value);
+  // Retrieve selected modifiers from localStorage
+  const selected = [];
+  modifiers.forEach(modifier => {
+    if (localStorage.getItem(modifier.id) === 'true') {
+      selected.push(modifier.name);
+    }
+  });
+  return selected;
 }

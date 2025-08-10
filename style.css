@@ -366,6 +366,24 @@ body.dark-mode #vault-codes-list strong {
     color: #007bff;
 }
 
+#modifier-search-bar {
+  width: calc(100% - 24px);
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background-color: #f8f8f8;
+  color: #333;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode #modifier-search-bar {
+  background-color: #444;
+  color: #eee;
+  border-color: #666;
+}
 
 #modifiers-list {
   display: flex;
