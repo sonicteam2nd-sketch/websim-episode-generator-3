@@ -258,3 +258,10 @@ export function applyOneByOneModifier(selectedModifiers, checkedCharacters) {
   }
   return "";
 }
+
+export function applyDeathsGreetingModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Deaths Greeting")) {
+    return " If any character says a greeting word (e.g., 'hello', 'hi', 'hey', 'good morning', 'greetings', 'howdy', 'what's up', 'yo', 'sup'), a firing squad will immediately and without warning appear and gun them down. This death should be sudden, brutal, and graphic, serving as an immediate consequence of their greeting.";
+  }
+  return "";
+}

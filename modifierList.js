@@ -204,4 +204,9 @@ export const modifiers = [
     name: "One by one",
     description: "ONLY works if Wenda is selected. Wenda will kill every other selected character, one by one, in no particular order. She cannot be defeated or stopped.",
   },
+  {
+    id: "modifier-deaths-greeting",
+    name: "Deaths Greeting",
+    description: "If any character says a greeting word (e.g., 'hello', 'hi'), a firing squad will immediately appear and gun them down.",
+  },
 ];

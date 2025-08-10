@@ -33,6 +33,7 @@ import {
   applyGrossoutModifier,
   applyKingsChariotModifier,
   applyOneByOneModifier,
+  applyDeathsGreetingModifier,
 } from './modifierEffectsPart1.js';
 
 import {
@@ -62,6 +63,7 @@ import {
   applyKingsChariotModifierX2,
   applyGrossoutModifierX2,
   applyBehindTheScenesModifierX2,
+  applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart2.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -104,6 +106,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasGrossout = selectedModifiers.includes("Grossout");
     const hasKingsChariot = selectedModifiers.includes("Kings Chariot");
     const hasOneByOne = selectedModifiers.includes("One by one");
+    const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -170,6 +173,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyGrossoutModifier(selectedModifiers);
     modifierInstructions += applyKingsChariotModifier(selectedModifiers);
     modifierInstructions += applyOneByOneModifier(selectedModifiers, checkedCharacters);
+    modifierInstructions += applyDeathsGreetingModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
@@ -199,6 +203,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         modifierInstructions += applyKingsChariotModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyGrossoutModifierX2(selectedModifiers, hasX2);
         modifierInstructions += applyBehindTheScenesModifierX2(selectedModifiers, hasX2);
+        modifierInstructions += applyDeathsGreetingModifierX2(selectedModifiers, hasX2);
     }
 
     return modifierInstructions;

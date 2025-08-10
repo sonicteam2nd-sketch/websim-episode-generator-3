@@ -27,6 +27,7 @@ import {
   applyKingsChariotModifierX2,
   applyGrossoutModifierX2, // New X2 import
   applyBehindTheScenesModifierX2, // New X2 import
+  applyDeathsGreetingModifierX2, // New X2 import
 } from './modifierEffectsPart2.js'; 
 
 // New file for regular modifier effects
@@ -65,6 +66,7 @@ import {
   applyKingsChariotModifier,
   applyBehindTheScenesModifier, // New import
   applyOneByOneModifier,
+  applyDeathsGreetingModifier, // New import
 } from './modifierEffectsPart1.js'; // New import for Part 1
 
 export {
@@ -101,6 +103,7 @@ export {
   applyKingsChariotModifier,
   applyBehindTheScenesModifier, // New export
   applyOneByOneModifier,
+  applyDeathsGreetingModifier, // New export
   // X2 modifier imports
   applyGorefestModifierX2,
   applyMutationModifierX2,
@@ -120,7 +123,7 @@ export {
   applyOldTimesModifierX2,
   applyRustAwayModifierX2,
   applyHeartbreakModifierX2,
-  applyAverageFanstoryX2,
+  applyAverageFanstoryModifierX2,
   applyImmortalsCurseModifierX2,
   applyCoconutMalldModifierX2,
   applyGlassPanelModifierX2,
@@ -128,5 +131,6 @@ export {
   applyKingsChariotModifierX2,
   applyGrossoutModifierX2, // New X2 export
   applyBehindTheScenesModifierX2, // New X2 export
+  applyDeathsGreetingModifierX2, // New X2 export
 };
 

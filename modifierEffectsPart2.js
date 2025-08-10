@@ -179,3 +179,10 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     }
     return "";
   }
+
+  export function applyDeathsGreetingModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Deaths Greeting") && hasX2) {
+      return " The firing squad appears instantly and executes characters with extreme prejudice for *any* word that could remotely be considered a greeting or a pleasantry, no matter how brief or contextual. The executions are graphically detailed and leave behind a horrifying scene, making the world an incredibly dangerous place where simple communication is lethal.";
+    }
+    return "";
+  }
