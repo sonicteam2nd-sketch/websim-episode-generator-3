@@ -209,4 +209,9 @@ export const modifiers = [
     name: "Deaths Greeting",
     description: "If any character says a greeting word (e.g., 'hello', 'hi'), a firing squad will immediately appear and gun them down.",
   },
+  {
+    id: "modifier-brutal-ai",
+    name: "Brutal AI",
+    description: "The AI will attempt to make the plot exceptionally darker and more violent than usual, focusing on grim, hopeless, and disturbing elements.",
+  },
 ];

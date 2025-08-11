@@ -69,6 +69,8 @@ import {
   applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart3.js';
 
+import { applyBrutalAIModifier } from './modifierEffectsPartX.js'; // New import
+
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
 
@@ -110,6 +112,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasKingsChariot = selectedModifiers.includes("Kings Chariot");
     const hasOneByOne = selectedModifiers.includes("One by one");
     const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
+    const hasBrutalAI = selectedModifiers.includes("Brutal AI"); // New modifier check
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -177,6 +180,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyKingsChariotModifier(selectedModifiers);
     modifierInstructions += applyOneByOneModifier(selectedModifiers, checkedCharacters);
     modifierInstructions += applyDeathsGreetingModifier(selectedModifiers);
+    modifierInstructions += applyBrutalAIModifier(selectedModifiers); // New modifier
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
