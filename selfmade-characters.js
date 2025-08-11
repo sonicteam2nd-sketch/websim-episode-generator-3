@@ -101,6 +101,12 @@ const characters = [
     description: "OWAKCX's cousin. She is remarkably serene and tranquil, a stark contrast to her frazzled relative. She possesses a deep and abiding love for all forms of wildlife, spending her days quietly observing creatures in their natural habitats and meticulously documenting their behaviors as a dedicated zoologist. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character18",
+    name: "Fredrick",
+    description: "A smooth, pristine marble boulder with an unmistakably furious face carved onto its surface. Despite its perpetually angry expression, its mere presence inexplicably causes every living being around it to fall deeply and uncontrollably in love with each other. It carries a silent, intense rivalry with Jeffrey, though neither can move to act on their stony 'beef.' (it/its)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
