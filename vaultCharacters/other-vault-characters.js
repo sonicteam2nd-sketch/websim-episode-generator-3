@@ -83,4 +83,10 @@ export const otherVaultCharacters = [
     description: "A floating fan that can melt people by spinning very fast. It typically floats silently, observing, before unleashing its melting ability with a high-pitched whir. (it/its)",
     section: "vault",
   },
+  {
+    id: "character270",
+    name: "1x1x1x1",
+    description: "A highly dangerous and glitchy entity from an old Roblox myth. It appears as a dark, corrupted figure with glowing red eyes. It is known for its destructive capabilities, ability to corrupt games, and a deep-seated hatred for everything. It is typically silent but can emit unsettling, distorted sounds or short, menacing phrases. (it/its)",
+    section: "vault",
+  },
 ];
