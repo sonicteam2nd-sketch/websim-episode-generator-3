@@ -18,18 +18,19 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasOops = selectedModifiers.includes("Oops");
   const hasWhatWeBehold = selectedModifiers.includes("What We Behold");
   const hasX2 = selectedModifiers.includes("x2");
-  const hasRustAway = selectedModifiers.includes("Rust Away"); // New modifier check
-  const hasRadder = selectedModifiers.includes("Radder"); // New modifier check
-  const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse"); // New modifier check
-  const hasRumble = selectedModifiers.includes("Rumble"); // New modifier check
-  const hasGlassPanel = selectedModifiers.includes("Glass Panel"); // New modifier check
-  const hasPinkiwave = selectedModifiers.includes("Pinkiwave"); // New modifier check
-  const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes"); // New modifier check
+  const hasRustAway = selectedModifiers.includes("Rust Away");
+  const hasRadder = selectedModifiers.includes("Radder");
+  const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse");
+  const hasRumble = selectedModifiers.includes("Rumble");
+  const hasGlassPanel = selectedModifiers.includes("Glass Panel");
+  const hasPinkiwave = selectedModifiers.includes("Pinkiwave");
+  const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
   const hasGrossout = selectedModifiers.includes("Grossout");
-  const hasKingsChariot = selectedModifiers.includes("Kings Chariot"); // New modifier check
-  const hasOneByOne = selectedModifiers.includes("One by one"); // New modifier check
-  const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting"); // New modifier check
-  const hasBrutalAI = selectedModifiers.includes("Brutal AI"); // New modifier check
+  const hasKingsChariot = selectedModifiers.includes("Kings Chariot");
+  const hasOneByOne = selectedModifiers.includes("One by one");
+  const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
+  const hasBrutalAI = selectedModifiers.includes("Brutal AI");
+  const hasBloodmoon = selectedModifiers.includes("Bloodmoon");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -101,7 +102,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI" // Added new general modifiers
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

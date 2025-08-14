@@ -214,4 +214,9 @@ export const modifiers = [
     name: "Brutal AI",
     description: "The AI will attempt to make the plot exceptionally darker and more violent than usual, focusing on grim, hopeless, and disturbing elements.",
   },
+  {
+    id: "modifier-bloodmoon",
+    name: "Bloodmoon",
+    description: "During the night, the moon will turn blood red. Any characters exposed to it will become extremely hostile, noticeable by their completely red eyes. This effect lasts for the entire night and disappears as soon as daytime hits.",
+  },
 ];
