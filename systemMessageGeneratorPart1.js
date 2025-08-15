@@ -69,7 +69,7 @@ import {
   applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart3.js';
 
-import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier, applyFURWAKCXModifier } from './modifierEffectsPartX.js'; // New import
+import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier, applyFURWAKCXModifier, applySillySimonModifier } from './modifierEffectsPartX.js'; // Updated import
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
@@ -115,7 +115,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasBrutalAI = selectedModifiers.includes("Brutal AI");
     const hasBloodmoon = selectedModifiers.includes("Bloodmoon");
     const hasDeadSilence = selectedModifiers.includes("Dead Silence");
-    const hasFURWAKCX = selectedModifiers.includes("FURWAKCX"); // New modifier check
+    const hasFURWAKCX = selectedModifiers.includes("FURWAKCX");
+    const hasSillySimon = selectedModifiers.includes("Silly Simon!"); // New modifier check
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -135,6 +136,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: FURWAKCX
     if (hasFURWAKCX && checkedCharacters.includes("OWAKCX")) {
       modifierInstructions += " OWAKCX will spend the entire script making a fursona. This involves him constantly drawing, sketching, and refining his fursona design, excitedly talking about it or showing progress to other characters who might be confused or react humorously. At the very end of the script, OWAKCX will proudly reveal his finished fursona to everyone. Describe the fursona in detail and the reactions of the characters to it.";
+    }
+    // New modifier instruction: Silly Simon!
+    if (hasSillySimon && checkedCharacters.includes("Simon")) {
+      modifierInstructions += applySillySimonModifier(selectedModifiers, checkedCharacters);
     }
 
     const generalModifiers = [];
