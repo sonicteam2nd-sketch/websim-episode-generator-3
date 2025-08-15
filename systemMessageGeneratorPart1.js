@@ -69,7 +69,7 @@ import {
   applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart3.js';
 
-import { applyBrutalAIModifier, applyBloodmoonModifier } from './modifierEffectsPartX.js'; // New import
+import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier } from './modifierEffectsPartX.js'; // New import
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
@@ -113,7 +113,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasOneByOne = selectedModifiers.includes("One by one");
     const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
     const hasBrutalAI = selectedModifiers.includes("Brutal AI");
-    const hasBloodmoon = selectedModifiers.includes("Bloodmoon"); // New modifier check
+    const hasBloodmoon = selectedModifiers.includes("Bloodmoon");
+    const hasDeadSilence = selectedModifiers.includes("Dead Silence"); // New modifier check
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -182,7 +183,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyOneByOneModifier(selectedModifiers, checkedCharacters);
     modifierInstructions += applyDeathsGreetingModifier(selectedModifiers);
     modifierInstructions += applyBrutalAIModifier(selectedModifiers);
-    modifierInstructions += applyBloodmoonModifier(selectedModifiers); // New modifier
+    modifierInstructions += applyBloodmoonModifier(selectedModifiers);
+    modifierInstructions += applyDeadSilenceModifier(selectedModifiers); // New modifier
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

@@ -219,4 +219,9 @@ export const modifiers = [
     name: "Bloodmoon",
     description: "During the night, the moon will turn blood red. Any characters exposed to it will become extremely hostile, noticeable by their completely red eyes. This effect lasts for the entire night and disappears as soon as daytime hits.",
   },
+  {
+    id: "modifier-dead-silence",
+    name: "Dead Silence",
+    description: "The script will be similar to 'A Quiet Place', where blind creatures with an acute sense of hearing hunt down anything that makes noise. Characters must remain silent.",
+  },
 ];

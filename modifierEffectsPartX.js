@@ -12,3 +12,10 @@ export function applyBloodmoonModifier(selectedModifiers) {
     return "";
 }
 
+export function applyDeadSilenceModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Dead Silence")) {
+    return " The script's setting and plot should be heavily inspired by 'A Quiet Place.' The environment is inhabited by blind, highly sensitive creatures that hunt anything making noise. Characters must remain as silent as possible to survive. Every sound, no matter how small, has dire consequences and should be emphasized. Dialogue should be minimal and communicated through whispers, gestures, or sign language when absolutely necessary, focusing on the suspense and tension of a world where sound means death.";
+  }
+  return "";
+}
+
