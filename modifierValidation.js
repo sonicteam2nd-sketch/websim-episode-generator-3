@@ -31,6 +31,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
   const hasBrutalAI = selectedModifiers.includes("Brutal AI");
   const hasBloodmoon = selectedModifiers.includes("Bloodmoon");
+  const hasFURWAKCX = selectedModifiers.includes("FURWAKCX"); // New modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -96,13 +97,18 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "One by one" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
   }
 
+  // New modifier validation: FURWAKCX
+  if (hasFURWAKCX && !checkedCharacters.includes("OWAKCX")) {
+    return 'The "FURWAKCX" modifier requires "OWAKCX" to be selected. Please select OWAKCX or uncheck the modifier.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

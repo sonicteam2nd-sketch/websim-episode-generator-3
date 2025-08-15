@@ -19,3 +19,10 @@ export function applyDeadSilenceModifier(selectedModifiers) {
   return "";
 }
 
+export function applyFURWAKCXModifier(selectedModifiers) {
+  if (selectedModifiers.includes("FURWAKCX")) {
+    return " OWAKCX will spend the entire script making a fursona. This involves him constantly drawing, sketching, and refining his fursona design, excitedly talking about it or showing progress to other characters who might be confused or react humorously. At the very end of the script, OWAKCX will proudly reveal his finished fursona to everyone. Describe the fursona in detail and the reactions of the characters to it.";
+  }
+  return "";
+}
+

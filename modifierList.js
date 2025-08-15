@@ -224,4 +224,9 @@ export const modifiers = [
     name: "Dead Silence",
     description: "The script will be similar to 'A Quiet Place', where blind creatures with an acute sense of hearing hunt down anything that makes noise. Characters must remain silent.",
   },
+  {
+    id: "modifier-furwakcx",
+    name: "FURWAKCX",
+    description: "ONLY works if OWAKCX is selected. OWAKCX will spend the entire script making a fursona and will show it to everyone at the end of the script.",
+  },
 ];

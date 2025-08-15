@@ -69,7 +69,7 @@ import {
   applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart3.js';
 
-import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier } from './modifierEffectsPartX.js'; // New import
+import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier, applyFURWAKCXModifier } from './modifierEffectsPartX.js'; // New import
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
@@ -114,7 +114,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasDeathsGreeting = selectedModifiers.includes("Deaths Greeting");
     const hasBrutalAI = selectedModifiers.includes("Brutal AI");
     const hasBloodmoon = selectedModifiers.includes("Bloodmoon");
-    const hasDeadSilence = selectedModifiers.includes("Dead Silence"); // New modifier check
+    const hasDeadSilence = selectedModifiers.includes("Dead Silence");
+    const hasFURWAKCX = selectedModifiers.includes("FURWAKCX"); // New modifier check
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -130,6 +131,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
     if (hasOneByOne && checkedCharacters.includes("Wenda")) {
         modifierInstructions += ` Wenda will kill every other selected character, one by one, in no particular order. She cannot be defeated or stopped. This should be a major plot point or the central conflict.`;
+    }
+    // New modifier instruction: FURWAKCX
+    if (hasFURWAKCX && checkedCharacters.includes("OWAKCX")) {
+      modifierInstructions += " OWAKCX will spend the entire script making a fursona. This involves him constantly drawing, sketching, and refining his fursona design, excitedly talking about it or showing progress to other characters who might be confused or react humorously. At the very end of the script, OWAKCX will proudly reveal his finished fursona to everyone. Describe the fursona in detail and the reactions of the characters to it.";
     }
 
     const generalModifiers = [];
@@ -184,7 +189,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyDeathsGreetingModifier(selectedModifiers);
     modifierInstructions += applyBrutalAIModifier(selectedModifiers);
     modifierInstructions += applyBloodmoonModifier(selectedModifiers);
-    modifierInstructions += applyDeadSilenceModifier(selectedModifiers); // New modifier
+    modifierInstructions += applyDeadSilenceModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
