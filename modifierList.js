@@ -234,4 +234,9 @@ export const modifiers = [
     name: "Silly Simon!",
     description: "ONLY works if Simon is selected. Near the end of the script, Simon will commit a very brutal act of cannibalism on another character in front of everyone, but they will all just laugh it off.",
   },
+  {
+    id: "modifier-that-part",
+    name: "That Part",
+    description: "Adds a very boring and long scene to the script that has nothing to do with what the script is about at all.",
+  },
 ];

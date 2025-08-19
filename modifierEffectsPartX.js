@@ -39,3 +39,10 @@ export function applySillySimonModifier(selectedModifiers, checkedCharacters) {
   return "";
 }
 
+export function applyThatPartModifier(selectedModifiers) {
+  if (selectedModifiers.includes("That Part")) {
+    return " The script MUST include a very long and boring filler scene that is completely unrelated to the main plot and serves no purpose other than to be a tedious interlude. This scene should be noticeably lengthy and devoid of any significant action or character development, forcing the reader to endure a mundane and pointless segment.";
+  }
+  return "";
+}
+
