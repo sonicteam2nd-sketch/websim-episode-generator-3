@@ -335,6 +335,12 @@ const characters = [
     description: "A sea-monster like character. Despite being huge, hes actually extremely shy and timid, aswell as friendly and gentle. (he/him)",
     section: "other",
   },
+  {
+    id: "character271",
+    name: "Oren.MSI",
+    description: "A mysterious figure who appears almost exactly like Oren, except they wear a hood that obscures their eyes. They are very mysterious, possibly having malicious intentions, and don't talk much. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
