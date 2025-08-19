@@ -76,8 +76,9 @@ import {
   applyFURWAKCXModifier, 
   applySillySimonModifier, 
   applyThatPartModifier,
-  applySpringExperienceModifier // New import
-} from './modifierEffectsPartX.js'; // Updated import
+  applySpringExperienceModifier,
+  applyLoveIsWrongModifier
+} from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
@@ -126,7 +127,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasFURWAKCX = selectedModifiers.includes("FURWAKCX");
     const hasSillySimon = selectedModifiers.includes("Silly Simon!");
     const hasThatPart = selectedModifiers.includes("That Part");
-    const hasSpringExperience = selectedModifiers.includes("The Spring Experience"); // New modifier check
+    const hasSpringExperience = selectedModifiers.includes("The Spring Experience");
+    const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -154,6 +156,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: The Spring Experience
     if (hasSpringExperience) {
       modifierInstructions += applySpringExperienceModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
+    }
+    // New modifier instruction: Love Is In The Air? Wrong!
+    if (hasLoveIsWrong) {
+      modifierInstructions += applyLoveIsWrongModifier(selectedModifiers);
     }
 
     const generalModifiers = [];

@@ -58,3 +58,10 @@ export function applySpringExperienceModifier(selectedModifiers, checkedCharacte
   return "";
 }
 
+export function applyLoveIsWrongModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Love Is In The Air? Wrong!")) {
+    return " The outside air is replaced with a barely noticeable, safe gas. However, if this gas comes into contact with any fire source, it will explode, causing everyone in the vicinity to spontaneously combust. Integrate this hidden danger and potential explosion into the plot, perhaps as a dramatic climax or a constant underlying threat.";
+  }
+  return "";
+}
+

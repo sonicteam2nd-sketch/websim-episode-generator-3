@@ -244,4 +244,9 @@ export const modifiers = [
     name: "The Spring Experience",
     description: "Pollen is everywhere, and every sentient character is allergic to it. The level of allergy can vary for each character.",
   },
+  {
+    id: "modifier-love-wrong",
+    name: "Love Is In The Air? Wrong!",
+    description: "The outside air is replaced with a barely noticeable, safe gas. If this gas contacts fire, it explodes, and everyone spontaneously combusts.",
+  },
 ];
