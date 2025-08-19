@@ -69,7 +69,15 @@ import {
   applyDeathsGreetingModifierX2,
 } from './modifierEffectsPart3.js';
 
-import { applyBrutalAIModifier, applyBloodmoonModifier, applyDeadSilenceModifier, applyFURWAKCXModifier, applySillySimonModifier, applyThatPartModifier } from './modifierEffectsPartX.js'; // Updated import
+import { 
+  applyBrutalAIModifier, 
+  applyBloodmoonModifier, 
+  applyDeadSilenceModifier, 
+  applyFURWAKCXModifier, 
+  applySillySimonModifier, 
+  applyThatPartModifier,
+  applySpringExperienceModifier // New import
+} from './modifierEffectsPartX.js'; // Updated import
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
     let modifierInstructions = "";
@@ -117,7 +125,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasDeadSilence = selectedModifiers.includes("Dead Silence");
     const hasFURWAKCX = selectedModifiers.includes("FURWAKCX");
     const hasSillySimon = selectedModifiers.includes("Silly Simon!");
-    const hasThatPart = selectedModifiers.includes("That Part"); // New modifier check
+    const hasThatPart = selectedModifiers.includes("That Part");
+    const hasSpringExperience = selectedModifiers.includes("The Spring Experience"); // New modifier check
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -141,6 +150,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: Silly Simon!
     if (hasSillySimon && checkedCharacters.includes("Simon")) {
       modifierInstructions += applySillySimonModifier(selectedModifiers, checkedCharacters);
+    }
+    // New modifier instruction: The Spring Experience
+    if (hasSpringExperience) {
+      modifierInstructions += applySpringExperienceModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
     }
 
     const generalModifiers = [];
@@ -196,7 +209,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyBrutalAIModifier(selectedModifiers);
     modifierInstructions += applyBloodmoonModifier(selectedModifiers);
     modifierInstructions += applyDeadSilenceModifier(selectedModifiers);
-    modifierInstructions += applyThatPartModifier(selectedModifiers); // Add this line
+    modifierInstructions += applyThatPartModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

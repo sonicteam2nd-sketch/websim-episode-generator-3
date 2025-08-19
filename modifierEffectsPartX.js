@@ -46,3 +46,15 @@ export function applyThatPartModifier(selectedModifiers) {
   return "";
 }
 
+export function applySpringExperienceModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+  if (selectedModifiers.includes("The Spring Experience")) {
+    const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientCharacters.length > 0) {
+      return ` Pollen is now everywhere in the environment. Every sentient selected character (${sentientCharacters.join(', ')}) is allergic to this pollen. The severity of their allergy (e.g., mild sniffles, constant sneezing, itchy eyes, severe coughing, hives) should vary for each character and be depicted throughout the script.`;
+    } else {
+      return ` The "The Spring Experience" modifier is selected, but no sentient characters are present. This effect will be ignored.`;
+    }
+  }
+  return "";
+}
+

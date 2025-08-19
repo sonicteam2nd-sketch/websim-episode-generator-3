@@ -239,4 +239,9 @@ export const modifiers = [
     name: "That Part",
     description: "Adds a very boring and long scene to the script that has nothing to do with what the script is about at all.",
   },
+  {
+    id: "modifier-spring-experience",
+    name: "The Spring Experience",
+    description: "Pollen is everywhere, and every sentient character is allergic to it. The level of allergy can vary for each character.",
+  },
 ];
