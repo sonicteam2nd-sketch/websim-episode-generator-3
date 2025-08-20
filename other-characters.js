@@ -344,7 +344,7 @@ const characters = [
   {
     id: "character272",
     name: "Viegre",
-    description: "One of the youngest characters, Viegre is a kind and sweet-natured individual with a perpetual innocence. She has a curious gaze and a gentle demeanor, often finding wonder in the simplest things.",
+    description: "A kind and gentle character who is one of the younger members of the group, not quite as young as Sky, but still full of youthful energy and a sweet disposition. (she/her)",
     section: "other",
   },
 ];
