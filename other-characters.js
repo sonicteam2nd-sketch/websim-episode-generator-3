@@ -344,7 +344,7 @@ const characters = [
   {
     id: "character272",
     name: "Viegre",
-    description: "One of the younger residents of Sprunki, Viegre is known for her boundless kindness and gentle demeanor. She approaches everyone with an open heart and a soft smile, often trying to make friends or offer comfort.",
+    description: "One of the youngest characters, Viegre is a kind and sweet-natured individual with a perpetual innocence. She has a curious gaze and a gentle demeanor, often finding wonder in the simplest things.",
     section: "other",
   },
 ];
