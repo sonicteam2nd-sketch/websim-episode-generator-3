@@ -341,6 +341,12 @@ const characters = [
     description: "A mysterious figure who appears almost exactly like Oren, except they wear a hood that obscures their eyes. They are very mysterious, possibly having malicious intentions, and don't talk much. (he/him)",
     section: "other",
   },
+  {
+    id: "character272",
+    name: "Viegre",
+    description: "One of the younger residents of Sprunki, Viegre is known for her boundless kindness and gentle demeanor. She approaches everyone with an open heart and a soft smile, often trying to make friends or offer comfort.",
+    section: "other",
+  },
 ];
 
 export default characters;
