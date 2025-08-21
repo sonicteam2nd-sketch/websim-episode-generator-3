@@ -149,7 +149,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
     // New modifier instruction: FURWAKCX
     if (hasFURWAKCX && checkedCharacters.includes("OWAKCX")) {
-      modifierInstructions += applyFURWAKCXModifier(selectedModifiers);
+      modifierInstructions += " OWAKCX will spend the entire script making a fursona. This involves him constantly drawing, sketching, and refining his fursona design, excitedly talking about it or showing progress to other characters who might be confused or react humorously. At the very end of the script, OWAKCX will proudly reveal his finished fursona to everyone. Describe the fursona in detail and the reactions of the characters to it.";
     }
     // New modifier instruction: Silly Simon!
     if (hasSillySimon && checkedCharacters.includes("Simon")) {
