@@ -60,8 +60,18 @@ export function applySpringExperienceModifier(selectedModifiers, checkedCharacte
 
 export function applyLoveIsWrongModifier(selectedModifiers) {
   if (selectedModifiers.includes("Love Is In The Air? Wrong!")) {
-    return " The outside air is replaced with a barely noticeable, safe gas. However, if this gas comes into contact with any fire source, it will explode, causing everyone in the vicinity to spontaneously combust. Integrate this hidden danger and potential explosion into the plot, perhaps as a dramatic climax or a constant underlying threat.";
+    return " The outside air is replaced with a barely noticeable, safe gas. If this gas comes into contact with any fire source, it will explode, causing everyone in the vicinity to spontaneously combust. Integrate this hidden danger and potential explosion into the plot, perhaps as a dramatic climax or a constant underlying threat.";
   }
   return "";
 }
 
+export function applyTyrannyModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("Tyranny")) {
+    if (checkedCharacters.length < 2) {
+      return ` The "Tyranny" modifier requires at least two characters to be selected for one to become a dictator. This effect will be ignored.`;
+    }
+    const dictatorCandidate = checkedCharacters[Math.floor(Math.random() * checkedCharacters.length)];
+    return ` The character ${dictatorCandidate} will randomly become an oppressive dictator, establishing a tyrannical rule over the other characters. This character will enforce absurd and cruel laws, punishing disobedience harshly, leading to a dystopian setting for the script. The other characters will be oppressed and forced to comply.`;
+  }
+  return "";
+}

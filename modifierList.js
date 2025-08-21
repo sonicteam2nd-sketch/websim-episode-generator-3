@@ -56,7 +56,6 @@ export const modifiers = [
   },
   {
     id: "modifier-helluva",
-    name: "Helluva",
     description: "Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Cannot be used with 'School Play')",
   },
   {
@@ -248,5 +247,10 @@ export const modifiers = [
     id: "modifier-love-wrong",
     name: "Love Is In The Air? Wrong!",
     description: "The outside air is replaced with a barely noticeable, safe gas. If this gas contacts fire, it explodes, and everyone spontaneously combusts.",
+  },
+  {
+    id: "modifier-tyranny",
+    name: "Tyranny",
+    description: "One character will be randomly chosen to become an oppressive dictator, establishing a tyrannical rule over the others. This character will enforce absurd and cruel laws, punishing disobedience harshly, leading to a dystopian setting for the script.",
   },
 ];

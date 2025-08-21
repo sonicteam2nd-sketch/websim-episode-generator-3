@@ -77,7 +77,8 @@ import {
   applySillySimonModifier, 
   applyThatPartModifier,
   applySpringExperienceModifier,
-  applyLoveIsWrongModifier
+  applyLoveIsWrongModifier,
+  applyTyrannyModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -129,6 +130,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasThatPart = selectedModifiers.includes("That Part");
     const hasSpringExperience = selectedModifiers.includes("The Spring Experience");
     const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
+    const hasTyranny = selectedModifiers.includes("Tyranny");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -160,6 +162,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: Love Is In The Air? Wrong!
     if (hasLoveIsWrong) {
       modifierInstructions += applyLoveIsWrongModifier(selectedModifiers);
+    }
+    // New modifier instruction: Tyranny
+    if (hasTyranny) {
+      modifierInstructions += applyTyrannyModifier(selectedModifiers, checkedCharacters);
     }
 
     const generalModifiers = [];

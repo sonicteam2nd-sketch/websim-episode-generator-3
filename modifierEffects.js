@@ -5,3 +5,4 @@ import { modifiers } from './modifierList.js';
 export * from './modifierEffectsPart1.js';
 export * from './modifierEffectsPart2.js';
 export * from './modifierEffectsPart3.js';
+export * from './modifierEffectsPartX.js'; // Ensure this is imported
