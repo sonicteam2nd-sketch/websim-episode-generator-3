@@ -251,6 +251,6 @@ export const modifiers = [
   {
     id: "modifier-tyranny",
     name: "Tyranny",
-    description: "One character will be randomly chosen to become an oppressive dictator, establishing a tyrannical rule over the others. This character will enforce absurd and cruel laws, punishing disobedience harshly, leading to a dystopian setting for the script.",
+    description: "One selected character will become an oppressive ruler, dominating all others with an iron fist, leading to a grim, authoritarian storyline.",
   },
 ];

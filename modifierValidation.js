@@ -35,7 +35,6 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasSillySimon = selectedModifiers.includes("Silly Simon!");
   const hasSpringExperience = selectedModifiers.includes("The Spring Experience");
   const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
-  const hasTyranny = selectedModifiers.includes("Tyranny"); // New Tyranny modifier check
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -111,18 +110,13 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Silly Simon!" modifier requires "Simon" to be selected. Please select Simon or uncheck the modifier.';
   }
 
-  // New modifier validation: Tyranny
-  if (hasTyranny && checkedCharacters.length < 2) {
-    return 'The "Tyranny" modifier requires at least two characters to be selected.';
-  }
-
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

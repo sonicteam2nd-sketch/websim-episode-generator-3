@@ -60,18 +60,20 @@ export function applySpringExperienceModifier(selectedModifiers, checkedCharacte
 
 export function applyLoveIsWrongModifier(selectedModifiers) {
   if (selectedModifiers.includes("Love Is In The Air? Wrong!")) {
-    return " The outside air is replaced with a barely noticeable, safe gas. If this gas comes into contact with any fire source, it will explode, causing everyone in the vicinity to spontaneously combust. Integrate this hidden danger and potential explosion into the plot, perhaps as a dramatic climax or a constant underlying threat.";
+    return " The outside air is replaced with a barely noticeable, safe gas. However, if this gas comes into contact with any fire source, it will explode, causing everyone in the vicinity to spontaneously combust. Integrate this hidden danger and potential explosion into the plot, perhaps as a dramatic climax or a constant underlying threat.";
   }
   return "";
 }
 
-export function applyTyrannyModifier(selectedModifiers, checkedCharacters) {
+export function applyTyrannyModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
   if (selectedModifiers.includes("Tyranny")) {
-    if (checkedCharacters.length < 2) {
-      return ` The "Tyranny" modifier requires at least two characters to be selected for one to become a dictator. This effect will be ignored.`;
+    const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientCharacters.length > 0) {
+      const tyrannicalCharacter = sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
+      return ` One of the selected characters, specifically ${tyrannicalCharacter}, will become an oppressive ruler. They will dominate all other characters with an iron fist, establishing strict rules and punishing dissent. The story should reflect a grim, authoritarian storyline where freedom is suppressed and the characters live under constant fear or oppression from this tyrannical figure.`;
+    } else {
+      return ` The "Tyranny" modifier is selected, but no sentient characters are present to become a tyrannical ruler. This effect will be ignored.`;
     }
-    const dictatorCandidate = checkedCharacters[Math.floor(Math.random() * checkedCharacters.length)];
-    return ` The character ${dictatorCandidate} will randomly become an oppressive dictator, establishing a tyrannical rule over the other characters. This character will enforce absurd and cruel laws, punishing disobedience harshly, leading to a dystopian setting for the script. The other characters will be oppressed and forced to comply.`;
   }
   return "";
 }

@@ -165,7 +165,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
     // New modifier instruction: Tyranny
     if (hasTyranny) {
-      modifierInstructions += applyTyrannyModifier(selectedModifiers, checkedCharacters);
+      modifierInstructions += applyTyrannyModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
     }
 
     const generalModifiers = [];
