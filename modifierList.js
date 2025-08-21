@@ -56,6 +56,7 @@ export const modifiers = [
   },
   {
     id: "modifier-helluva",
+    name: "Helluva",
     description: "Styles the script like an episode of Hazbin Hotel/Helluva Boss, including very frequent swearing and other elements. (Cannot be used with 'School Play')",
   },
   {
