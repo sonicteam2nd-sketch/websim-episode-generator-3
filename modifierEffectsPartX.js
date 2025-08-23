@@ -77,3 +77,10 @@ export function applyTyrannyModifier(selectedModifiers, checkedCharacters, inani
   }
   return "";
 }
+
+export function applyNoMagicModifier(selectedModifiers) {
+  if (selectedModifiers.includes("No Magic")) {
+    return " The script must NOT mention or include any elements of magic, sorcery, witchcraft, supernatural abilities, or any other form of mystical power. Ensure the narrative remains grounded in non-magical explanations and events.";
+  }
+  return "";
+}

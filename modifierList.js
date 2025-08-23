@@ -254,4 +254,9 @@ export const modifiers = [
     name: "Tyranny",
     description: "One selected character will become an oppressive ruler, dominating all others with an iron fist, leading to a grim, authoritarian storyline.",
   },
+  {
+    id: "modifier-no-magic",
+    name: "No Magic",
+    description: "Prohibits the script from mentioning or including any elements of magic, sorcery, witchcraft, or supernatural abilities.",
+  },
 ];
