@@ -113,6 +113,12 @@ const characters = [
     description: "A mischievous and elusive trickster who delights in stirring up drama and weaving intricate, often unrelated, side narratives into the lives of others. He's the unseen hand behind many of the episode's diversions, cunningly manipulating events from the shadows. Mr. Subplot possesses an uncanny knack for escaping consequence, either by simply vanishing when things get heated or by expertly deflecting blame onto an unsuspecting character with a sly grin. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character20",
+    name: "Ivine",
+    description: "Vineria's sister, a refined and poised botanist with a deep, almost reverent, fascination for all things toxic and venomous. She meticulously cultivates a garden of deadly flora like poison ivy, nightshade, and hemlock, often speaking of their intricate beauty and potent properties in a calm, academic tone. Her formal demeanor rarely wavers, even when discussing the most lethal of plant life. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
