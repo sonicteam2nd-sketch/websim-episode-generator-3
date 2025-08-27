@@ -110,7 +110,7 @@ const characters = [
   {
     id: "character19",
     name: "Mr. Subplot",
-    description: "A mischievous and elusive individual who thrives on chaos. Mr. Subplot delights in stirring up trouble and is the mastermind behind most unexpected side stories and dramatic diversions. He has a knack for slipping away unnoticed or cunningly framing others, always emerging unscathed from the messes he creates. (he/him)",
+    description: "A mischievous and elusive trickster who delights in stirring up drama and weaving intricate, often unrelated, side narratives into the lives of others. He's the unseen hand behind many of the episode's diversions, cunningly manipulating events from the shadows. Mr. Subplot possesses an uncanny knack for escaping consequence, either by simply vanishing when things get heated or by expertly deflecting blame onto an unsuspecting character with a sly grin. (he/him)",
     section: "selfmade",
   },
 ];
