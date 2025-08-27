@@ -107,6 +107,12 @@ const characters = [
     description: "A smooth, pristine marble boulder with an unmistakably furious face carved onto its surface. Despite its perpetually angry expression, its mere presence inexplicably causes every living being around it to fall deeply and uncontrollably in love with each other. It carries a silent, intense rivalry with Jeffrey, though neither can move to act on their stony 'beef.' (it/its)",
     section: "selfmade",
   },
+  {
+    id: "character19",
+    name: "Mr. Subplot",
+    description: "A mischievous and elusive individual who thrives on chaos. Mr. Subplot delights in stirring up trouble and is the mastermind behind most unexpected side stories and dramatic diversions. He has a knack for slipping away unnoticed or cunningly framing others, always emerging unscathed from the messes he creates. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;

@@ -37,12 +37,9 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
   const hasPandemic = selectedModifiers.includes("Pandemic");
   const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
-  const hasOldTimes = selectedModifiers.includes("Old Times");
-  const hasBadAI = selectedModifiers.includes("Bad AI");
-  const hasAverageFanstory = selectedModifiers.includes("Average Fanstory");
-  const hasDeadSilence = selectedModifiers.includes("Dead Silence");
-  const hasRuthlessAI = selectedModifiers.includes("Ruthless AI");
   const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
+  const hasStraightToThePoint = selectedModifiers.includes("Straight to the point");
+  const hasMrSubplotSelected = checkedCharacters.includes("Mr. Subplot");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -153,6 +150,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   }
   if (hasHomeStuck && hasRuthlessAI) {
     return 'The "Me When The Home Is Infact Stuck" and "Ruthless AI" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  // New validation: "Straight to the point" cannot be used with "Mr. Subplot"
+  if (hasStraightToThePoint && hasMrSubplotSelected) {
+    return 'The "Straight to the point" modifier cannot be used when "Mr. Subplot" is selected, as he causes subplots. Please deselect one of them.';
   }
 
   // x2 modifier check: requires at least one *general* modifier to be enabled.
