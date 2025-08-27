@@ -98,3 +98,17 @@ export function applyHomeStuckModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyBygoneGoldenBoyModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("Bygone Golden Boy") && checkedCharacters.includes("Garnold")) {
+    // Generate a random gibberish name for the replacement character
+    const gibberishNames = [
+      "Xylos", "Blarp", "Zorp", "Flibble", "Qwerty", "Glarb", "Snork", "Ploof", "Jibber", "Klerk",
+      "Vlar", "Mung", "Squib", "Frobnitz", "Glorg", "Wibble", "Zizzle", "Bleep", "Crunk", "Smorb"
+    ];
+    const newCharacterName = gibberishNames[Math.floor(Math.random() * gibberishNames.length)];
+
+    return ` In the exact halfway point of the script, Garnold will be gruesomely killed off in a shocking and violent manner. Immediately after his death, a newly invented character named "${newCharacterName}" will appear and replace Garnold in the narrative. This new character should have a completely different personality from Garnold, should not speak clearly (perhaps only in grunts, clicks, or very fragmented, nonsensical phrases), and should contribute to the plot in an unpredictable, bizarre, or disruptive way. Garnold is permanently deceased and will not return.`;
+  }
+  return "";
+}

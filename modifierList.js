@@ -269,4 +269,9 @@ export const modifiers = [
     name: "Me When The Home Is Infact Stuck",
     description: "Styles the script like a Homestuck 'Pesterlog' or 'Chit-chat' log, with color-coded dialogue, parenthetical actions, and Homestuck terminology.",
   },
+  {
+    id: "modifier-bygone-golden-boy",
+    name: "Bygone Golden Boy",
+    description: "ONLY works if Garnold is selected. At the exact halfway point of the script, Garnold is gruesomely killed and replaced by a new character with a gibberish name and different personality.",
+  },
 ];

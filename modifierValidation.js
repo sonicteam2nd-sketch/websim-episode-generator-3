@@ -37,6 +37,12 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
   const hasPandemic = selectedModifiers.includes("Pandemic");
   const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
+  const hasOldTimes = selectedModifiers.includes("Old Times");
+  const hasBadAI = selectedModifiers.includes("Bad AI");
+  const hasAverageFanstory = selectedModifiers.includes("Average Fanstory");
+  const hasDeadSilence = selectedModifiers.includes("Dead Silence");
+  const hasRuthlessAI = selectedModifiers.includes("Ruthless AI");
+  const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -112,6 +118,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Silly Simon!" modifier requires "Simon" to be selected. Please select Simon or uncheck the modifier.';
   }
 
+  // New modifier validation: Bygone Golden Boy
+  if (hasBygoneGoldenBoy && !checkedCharacters.includes("Garnold")) {
+    return 'The "Bygone Golden Boy" modifier requires "Garnold" to be selected. Please select Garnold or uncheck the modifier.';
+  }
+
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -150,7 +161,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

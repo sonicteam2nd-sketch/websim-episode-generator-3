@@ -81,7 +81,8 @@ import {
   applyTyrannyModifier,
   applyNoMagicModifier,
   applyPandemicModifier,
-  applyHomeStuckModifier
+  applyHomeStuckModifier,
+  applyBygoneGoldenBoyModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -137,6 +138,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasNoMagic = selectedModifiers.includes("No Magic");
     const hasPandemic = selectedModifiers.includes("Pandemic");
     const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
+    const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -172,6 +174,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: Tyranny
     if (hasTyranny) {
       modifierInstructions += applyTyrannyModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
+    }
+    // New modifier instruction: Bygone Golden Boy
+    if (hasBygoneGoldenBoy && checkedCharacters.includes("Garnold")) {
+      modifierInstructions += applyBygoneGoldenBoyModifier(selectedModifiers, checkedCharacters);
     }
 
     const generalModifiers = [];
