@@ -259,4 +259,9 @@ export const modifiers = [
     name: "No Magic",
     description: "Prohibits the script from mentioning or including any elements of magic, sorcery, witchcraft, or supernatural abilities.",
   },
+  {
+    id: "modifier-pandemic",
+    name: "Pandemic",
+    description: "Everyone is quarantined. Most, if not all, interactions will take place in video calls.",
+  },
 ];

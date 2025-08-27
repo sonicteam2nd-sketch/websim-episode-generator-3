@@ -79,7 +79,8 @@ import {
   applySpringExperienceModifier,
   applyLoveIsWrongModifier,
   applyTyrannyModifier,
-  applyNoMagicModifier
+  applyNoMagicModifier,
+  applyPandemicModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -133,6 +134,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
     const hasTyranny = selectedModifiers.includes("Tyranny");
     const hasNoMagic = selectedModifiers.includes("No Magic");
+    const hasPandemic = selectedModifiers.includes("Pandemic");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -225,6 +227,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyDeadSilenceModifier(selectedModifiers);
     modifierInstructions += applyThatPartModifier(selectedModifiers);
     modifierInstructions += applyNoMagicModifier(selectedModifiers);
+    modifierInstructions += applyPandemicModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

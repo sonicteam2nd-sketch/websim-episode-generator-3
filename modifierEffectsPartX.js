@@ -84,3 +84,10 @@ export function applyNoMagicModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyPandemicModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Pandemic")) {
+    return " All characters are under a strict quarantine. Most, if not all, character interactions should take place via video conference calls (e.g., Zoom, Google Meet), focusing on the challenges and humor of remote communication. Physical interactions should be extremely limited or non-existent due to the quarantine.";
+  }
+  return "";
+}
