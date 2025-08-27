@@ -264,4 +264,9 @@ export const modifiers = [
     name: "Pandemic",
     description: "Everyone is quarantined. Most, if not all, interactions will take place in video calls.",
   },
+  {
+    id: "modifier-homestuck",
+    name: "Me When The Home Is Infact Stuck",
+    description: "Styles the script like a Homestuck 'Pesterlog' or 'Chit-chat' log, with color-coded dialogue, parenthetical actions, and Homestuck terminology.",
+  },
 ];

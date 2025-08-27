@@ -36,6 +36,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasSpringExperience = selectedModifiers.includes("The Spring Experience");
   const hasLoveIsWrong = selectedModifiers.includes("Love Is In The Air? Wrong!");
   const hasPandemic = selectedModifiers.includes("Pandemic");
+  const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -111,13 +112,45 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Silly Simon!" modifier requires "Simon" to be selected. Please select Simon or uncheck the modifier.';
   }
 
+  // Homestuck modifier conflict checks
+  if (hasHomeStuck && hasSchoolPlay) {
+    return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasHelluva) {
+    return 'The "Me When The Home Is Infact Stuck" and "Helluva" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasOldTimes) {
+    return 'The "Me When The Home Is Infact Stuck" and "Old Times" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasBehindTheScenes) {
+    return 'The "Me When The Home Is Infact Stuck" and "Behind The Scenes" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasBadAI) {
+    return 'The "Me When The Home Is Infact Stuck" and "Bad AI" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasAverageFanstory) {
+    return 'The "Me When The Home Is Infact Stuck" and "Average Fanstory" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasPandemic) {
+    return 'The "Me When The Home Is Infact Stuck" and "Pandemic" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasDeadSilence) {
+    return 'The "Me When The Home Is Infact Stuck" and "Dead Silence" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasBrutalAI) {
+    return 'The "Me When The Home Is Infact Stuck" and "Brutal AI" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasHomeStuck && hasRuthlessAI) {
+    return 'The "Me When The Home Is Infact Stuck" and "Ruthless AI" modifiers cannot be used together. Please deselect one of them.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

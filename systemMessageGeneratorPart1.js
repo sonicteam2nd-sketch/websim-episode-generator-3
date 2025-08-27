@@ -80,7 +80,8 @@ import {
   applyLoveIsWrongModifier,
   applyTyrannyModifier,
   applyNoMagicModifier,
-  applyPandemicModifier
+  applyPandemicModifier,
+  applyHomeStuckModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -135,6 +136,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasTyranny = selectedModifiers.includes("Tyranny");
     const hasNoMagic = selectedModifiers.includes("No Magic");
     const hasPandemic = selectedModifiers.includes("Pandemic");
+    const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -182,6 +184,11 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     if (selectedModifiers.includes("Ruthless AI")) {
         generalModifiers.push("a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual");
     }
+    // New modifier instruction for Homestuck:
+    if (hasHomeStuck) {
+      generalModifiers.push("styled like a Homestuck 'Pesterlog' or 'Chit-chat' log. Dialogue should be formatted as [CHARACTER NAME]: [Text color-coded by character]. Actions and descriptions should be provided in parentheses or asterisks, similar to typical Homestuck narration. Use quirky typing quirks for each character if applicable, and maintain a webcomic-like, somewhat meta tone. Characters should refer to 'the game' or 'the session' implying a game-like setting, and use common Homestuck terms like 'Strife', 'Grists', 'Captchalogue', 'Alchemize' naturally. The story should involve puzzles, gaining abilities, and interacting through chat logs.");
+    }
+
     if (generalModifiers.length > 0) {
         modifierInstructions += ` The script should also incorporate: ${generalModifiers.join(', ')}.`;
     }
@@ -228,6 +235,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyThatPartModifier(selectedModifiers);
     modifierInstructions += applyNoMagicModifier(selectedModifiers);
     modifierInstructions += applyPandemicModifier(selectedModifiers);
+    modifierInstructions += applyHomeStuckModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {

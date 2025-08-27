@@ -91,3 +91,10 @@ export function applyPandemicModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyHomeStuckModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Me When The Home Is Infact Stuck")) {
+    return " The script should be styled like a Homestuck 'Pesterlog' or 'Chit-chat' log. Dialogue should be formatted as [CHARACTER NAME]: [Text color-coded by character]. Actions and descriptions should be provided in parentheses or asterisks, similar to typical Homestuck narration. Use quirky typing quirks for each character if applicable, and maintain a webcomic-like, somewhat meta tone. Characters should refer to 'the game' or 'the session' implying a game-like setting, and use common Homestuck terms like 'Strife', 'Grists', 'Captchalogue', 'Alchemize' naturally. The story should involve puzzles, gaining abilities, and interacting through chat logs.";
+  }
+  return "";
+}
