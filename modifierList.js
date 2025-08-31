@@ -274,4 +274,9 @@ export const modifiers = [
     name: "Bygone Golden Boy",
     description: "ONLY works if Garnold is selected. At the exact halfway point of the script, Garnold is gruesomely killed and replaced by a new character with a gibberish name and different personality.",
   },
+  {
+    id: "modifier-hitlist",
+    name: "Hitlist",
+    description: "An offscreen sniper will systematically pick off every selected character without fail, leaving only one character alive by the end of the script. This character cannot be saved or stopped.",
+  },
 ];

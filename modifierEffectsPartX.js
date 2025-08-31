@@ -1,3 +1,5 @@
+import { allCharacters } from './characterHandler.js'; // Import allCharacters if needed here too
+
 export function applyBrutalAIModifier(selectedModifiers) {
     if (selectedModifiers.includes("Brutal AI")) {
       return " The AI will attempt to make the plot exceptionally darker, more grim, and disturbingly violent than usual. Focus on elements of despair, hopelessness, and extreme brutality. This modifier should override any conflicting instructions that would soften the tone or outcome, ensuring a truly grim and intense narrative.";
@@ -109,6 +111,25 @@ export function applyBygoneGoldenBoyModifier(selectedModifiers, checkedCharacter
     const newCharacterName = gibberishNames[Math.floor(Math.random() * gibberishNames.length)];
 
     return ` In the exact halfway point of the script, Garnold will be gruesomely killed off in a shocking and violent manner. Immediately after his death, a newly invented character named "${newCharacterName}" will appear and replace Garnold in the narrative. This new character should have a completely different personality from Garnold, should not speak clearly (perhaps only in grunts, clicks, or very fragmented, nonsensical phrases), and should contribute to the plot in an unpredictable, bizarre, or disruptive way. Garnold is permanently deceased and will not return.`;
+  }
+  return "";
+}
+
+export function applyHitlistModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+  if (selectedModifiers.includes("Hitlist")) {
+    const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientCharacters.length >= 2) {
+      // Randomly select one character to be the survivor
+      const survivorIndex = Math.floor(Math.random() * sentientCharacters.length);
+      const survivor = sentientCharacters[survivorIndex];
+      const targets = sentientCharacters.filter(name => name !== survivor);
+
+      return ` An unseen, highly skilled sniper is targeting all selected sentient characters. They will systematically and without fail eliminate every character EXCEPT FOR ${survivor}. The deaths should be sudden, brutal, and graphic, with no possibility of escape or intervention. The sniper's identity remains unknown, and their attacks are precise and unavoidable. The script should focus on the tension and the inevitable demise of the targeted characters, culminating in ${survivor} being the sole survivor.`;
+    } else if (sentientCharacters.length === 1) {
+      return ` The "Hitlist" modifier is selected, but only one sentient character (${sentientCharacters[0]}) is present. This character will be the sole survivor, and no other characters will be targeted.`;
+    } else {
+      return ` The "Hitlist" modifier is selected, but no sentient characters are present to be targeted. This effect will be ignored.`;
+    }
   }
   return "";
 }

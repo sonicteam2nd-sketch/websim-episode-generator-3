@@ -43,6 +43,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasDeadSilence = selectedModifiers.includes("Dead Silence");
   const hasRuthlessAI = selectedModifiers.includes("Ruthless AI");
   const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
+  const hasHitlist = selectedModifiers.includes("Hitlist"); // New modifier
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -155,13 +156,45 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Me When The Home Is Infact Stuck" and "Ruthless AI" modifiers cannot be used together. Please deselect one of them.';
   }
 
+  // Hitlist modifier validation
+  if (hasHitlist && checkedCharacters.length < 2) {
+    return 'The "Hitlist" modifier requires at least two characters to be selected to have a target and a survivor.';
+  }
+  if (hasHitlist && hasImmortalsCurse) {
+    return 'The "Hitlist" and "Immortals Curse" modifiers cannot be used together as they conflict on character death mechanics. Please deselect one of them.';
+  }
+  if (hasHitlist && hasMortuusVivus) {
+    return 'The "Hitlist" and "Mortuus Vivus" modifiers cannot be used together as they conflict on character death mechanics. Please deselect one of them.';
+  }
+  if (hasHitlist && hasOneByOne) {
+    return 'The "Hitlist" and "One by one" modifiers cannot be used together as they both dictate character deaths. Please deselect one of them.';
+  }
+  if (hasHitlist && hasDeathsGreeting) {
+    return 'The "Hitlist" and "Deaths Greeting" modifiers cannot be used together as they both dictate character deaths. Please deselect one of them.';
+  }
+  if (hasHitlist && hasOops) {
+    return 'The "Hitlist" and "Oops" modifiers cannot be used together as they both dictate character deaths. Please deselect one of them.';
+  }
+  if (hasHitlist && hasBygoneGoldenBoy) {
+    return 'The "Hitlist" and "Bygone Golden Boy" modifiers cannot be used together as they both dictate character deaths. Please deselect one of them.';
+  }
+  if (hasHitlist && hasWhatWeBehold) {
+    return 'The "Hitlist" and "What We Behold" modifiers cannot be used together as they conflict on character death mechanics. Please deselect one of them.';
+  }
+  if (hasHitlist && hasRustAway) {
+    return 'The "Hitlist" and "Rust Away" modifiers cannot be used together as they conflict on character death mechanics. Please deselect one of them.';
+  }
+  if (hasHitlist && hasHeartbreak) {
+    return 'The "Hitlist" and "Heartbreak (literally)" modifiers cannot be used together as they conflict on character death mechanics. Please deselect one of them.';
+  }
+
   // x2 modifier check: requires at least one *general* modifier to be enabled.
   if (hasX2) {
     const generalModifiers = [
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy", "Hitlist"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
