@@ -277,6 +277,6 @@ export const modifiers = [
   {
     id: "modifier-hitlist",
     name: "Hitlist",
-    description: "An offscreen sniper will systematically pick off every selected character without fail, leaving only one character alive by the end of the script. This character cannot be saved or stopped.",
+    description: "An offscreen sniper will systematically pick off every selected character without fail, except for one random survivor.",
   },
 ];

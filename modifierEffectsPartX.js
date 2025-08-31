@@ -1,5 +1,3 @@
-import { allCharacters } from './characterHandler.js'; // Import allCharacters if needed here too
-
 export function applyBrutalAIModifier(selectedModifiers) {
     if (selectedModifiers.includes("Brutal AI")) {
       return " The AI will attempt to make the plot exceptionally darker, more grim, and disturbingly violent than usual. Focus on elements of despair, hopelessness, and extreme brutality. This modifier should override any conflicting instructions that would soften the tone or outcome, ensuring a truly grim and intense narrative.";
@@ -119,16 +117,13 @@ export function applyHitlistModifier(selectedModifiers, checkedCharacters, inani
   if (selectedModifiers.includes("Hitlist")) {
     const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     if (sentientCharacters.length >= 2) {
-      // Randomly select one character to be the survivor
-      const survivorIndex = Math.floor(Math.random() * sentientCharacters.length);
-      const survivor = sentientCharacters[survivorIndex];
-      const targets = sentientCharacters.filter(name => name !== survivor);
-
-      return ` An unseen, highly skilled sniper is targeting all selected sentient characters. They will systematically and without fail eliminate every character EXCEPT FOR ${survivor}. The deaths should be sudden, brutal, and graphic, with no possibility of escape or intervention. The sniper's identity remains unknown, and their attacks are precise and unavoidable. The script should focus on the tension and the inevitable demise of the targeted characters, culminating in ${survivor} being the sole survivor.`;
-    } else if (sentientCharacters.length === 1) {
-      return ` The "Hitlist" modifier is selected, but only one sentient character (${sentientCharacters[0]}) is present. This character will be the sole survivor, and no other characters will be targeted.`;
+      const charactersToDie = [...sentientCharacters];
+      const survivorIndex = Math.floor(Math.random() * charactersToDie.length);
+      const survivor = charactersToDie.splice(survivorIndex, 1)[0];
+      const victims = charactersToDie.join(', ');
+      return ` An offscreen sniper is present. This sniper will systematically and without fail eliminate all selected sentient characters except for one. The survivor will be ${survivor}. The other characters (${victims}) will be killed throughout the script in brutal and graphic ways by this unseen sniper, leading to a grim and suspenseful narrative where only ${survivor} remains at the end. The sniper's actions are precise and unavoidable, leaving no hope for the victims.`;
     } else {
-      return ` The "Hitlist" modifier is selected, but no sentient characters are present to be targeted. This effect will be ignored.`;
+      return ` The "Hitlist" modifier requires at least two sentient characters to be selected. This effect will be ignored.`;
     }
   }
   return "";
