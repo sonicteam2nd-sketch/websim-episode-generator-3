@@ -279,4 +279,9 @@ export const modifiers = [
     name: "Hitlist",
     description: "An offscreen sniper will systematically pick off every selected character without fail, except for one random survivor.",
   },
+  {
+    id: "modifier-oren-voorhees",
+    name: "Oren Voorhees",
+    description: "ONLY works if Oren is selected. Oren drowns in a lake, then later rises as a mute, hockey-mask-wearing serial killer akin to Jason.",
+  },
 ];

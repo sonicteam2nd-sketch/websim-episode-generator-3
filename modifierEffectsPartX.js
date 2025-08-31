@@ -128,3 +128,10 @@ export function applyHitlistModifier(selectedModifiers, checkedCharacters, inani
   }
   return "";
 }
+
+export function applyOrenVoorheesModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("Oren Voorhees") && checkedCharacters.includes("Oren")) {
+    return " At one point in the script, Oren will drown in a lake in a gruesome and impactful scene. Much, much later in the script, he will rise again from the lake, but he will now be a mute, relentlessly violent serial killer wearing a hockey mask, akin to Jason Voorhees. He should have an insatiable urge to kill, and his actions should be terrifying and unstoppable. He will not speak, only act with brutal efficiency.";
+  }
+  return "";
+}

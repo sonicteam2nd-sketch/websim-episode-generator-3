@@ -83,7 +83,8 @@ import {
   applyPandemicModifier,
   applyHomeStuckModifier,
   applyBygoneGoldenBoyModifier,
-  applyHitlistModifier
+  applyHitlistModifier,
+  applyOrenVoorheesModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -141,6 +142,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
     const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
     const hasHitlist = selectedModifiers.includes("Hitlist");
+    const hasOrenVoorhees = selectedModifiers.includes("Oren Voorhees");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -184,6 +186,12 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // New modifier instruction: Hitlist
     if (hasHitlist) {
       modifierInstructions += applyHitlistModifier(selectedModifiers, checkedCharacters, inanimateCharacters);
+    }
+    // New modifier instruction: Oren Voorhees
+    if (hasOrenVoorhees && checkedCharacters.includes("Oren")) {
+      modifierInstructions += applyOrenVoorheesModifier(selectedModifiers, checkedCharacters);
+    } else if (hasOrenVoorhees && !checkedCharacters.includes("Oren")) {
+      modifierInstructions += ` The 'Oren Voorhees' modifier is selected, but Oren is not present. This effect will be ignored.`;
     }
 
     const generalModifiers = [];
@@ -248,6 +256,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyNoMagicModifier(selectedModifiers);
     modifierInstructions += applyPandemicModifier(selectedModifiers);
     modifierInstructions += applyHomeStuckModifier(selectedModifiers);
+    modifierInstructions += applyOrenVoorheesModifier(selectedModifiers, checkedCharacters);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
