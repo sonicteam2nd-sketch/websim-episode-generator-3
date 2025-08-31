@@ -284,4 +284,9 @@ export const modifiers = [
     name: "Oren Voorhees",
     description: "ONLY works if Oren is selected. Oren drowns in a lake, then later rises as a mute, hockey-mask-wearing serial killer akin to Jason.",
   },
+  {
+    id: "modifier-hijacked",
+    name: "Hijacked",
+    description: "At the exact middle of the script, the episode will get hijacked by an entirely random and nonsensical event, returning to normal in the very next scene.",
+  },
 ];

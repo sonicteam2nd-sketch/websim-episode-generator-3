@@ -135,3 +135,10 @@ export function applyOrenVoorheesModifier(selectedModifiers, checkedCharacters) 
   }
   return "";
 }
+
+export function applyHijackedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Hijacked")) {
+    return " In the exact middle of the script, the episode will be abruptly hijacked by an entirely random, nonsensical, and unpredictable event or scene. This hijacking can depict literally anything, from a sudden musical number by aliens to a commercial break for a bizarre product, or a fourth-wall-breaking intervention. The hijacking should be brief and jarring. Immediately in the next scene after the hijacking, the script must return to its original plot and tone as if nothing happened, with no further mention or explanation of the hijacking.";
+  }
+  return "";
+}

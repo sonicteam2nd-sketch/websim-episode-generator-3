@@ -84,7 +84,8 @@ import {
   applyHomeStuckModifier,
   applyBygoneGoldenBoyModifier,
   applyHitlistModifier,
-  applyOrenVoorheesModifier
+  applyOrenVoorheesModifier,
+  applyHijackedModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -143,6 +144,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasBygoneGoldenBoy = selectedModifiers.includes("Bygone Golden Boy");
     const hasHitlist = selectedModifiers.includes("Hitlist");
     const hasOrenVoorhees = selectedModifiers.includes("Oren Voorhees");
+    const hasHijacked = selectedModifiers.includes("Hijacked");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -192,6 +194,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
       modifierInstructions += applyOrenVoorheesModifier(selectedModifiers, checkedCharacters);
     } else if (hasOrenVoorhees && !checkedCharacters.includes("Oren")) {
       modifierInstructions += ` The 'Oren Voorhees' modifier is selected, but Oren is not present. This effect will be ignored.`;
+    }
+    // New modifier instruction: Hijacked
+    if (hasHijacked) {
+      modifierInstructions += applyHijackedModifier(selectedModifiers);
     }
 
     const generalModifiers = [];
