@@ -47,7 +47,7 @@ export const modifiers = [
   {
     id: "modifier-opposite",
     name: "Opposite",
-    description: "Inverts the personalities of all selected characters.",
+    description: "Inverts the personalities, typical behaviors, and relationships of all selected characters.",
   },
   {
     id: "modifier-school-play",
@@ -288,5 +288,10 @@ export const modifiers = [
     id: "modifier-hijacked",
     name: "Hijacked",
     description: "At the exact middle of the script, the episode will get hijacked by an entirely random and nonsensical event, returning to normal in the very next scene.",
+  },
+  {
+    id: "modifier-flesheater",
+    name: "Flesheater",
+    description: "Introduces a flesh-eating parasite that gruesomely consumes characters, leading to visible decay and agonizing death. Infection spreads easily.",
   },
 ];

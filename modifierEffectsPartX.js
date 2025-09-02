@@ -142,3 +142,10 @@ export function applyHijackedModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyFlesheaterModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Flesheater")) {
+    return " A flesh-eating parasite is present in the script's story. This parasite will infect characters, slowly and gruesomely consuming their flesh, leading to visible decay and agonizing death. The infection can spread through contact or consumption of infected material. Describe the progression of the infection and its horrific effects in vivid detail, emphasizing body horror and desperation. The parasite is highly resilient and difficult to eradicate.";
+  }
+  return "";
+}

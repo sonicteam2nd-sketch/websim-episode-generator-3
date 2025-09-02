@@ -85,7 +85,8 @@ import {
   applyBygoneGoldenBoyModifier,
   applyHitlistModifier,
   applyOrenVoorheesModifier,
-  applyHijackedModifier
+  applyHijackedModifier,
+  applyFlesheaterModifier
 } from './modifierEffectsPartX.js';
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -145,6 +146,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     const hasHitlist = selectedModifiers.includes("Hitlist");
     const hasOrenVoorhees = selectedModifiers.includes("Oren Voorhees");
     const hasHijacked = selectedModifiers.includes("Hijacked");
+    const hasFlesheater = selectedModifiers.includes("Flesheater");
 
     // Apply character-specific modifier instructions
     if (hasCrazedGunman && checkedCharacters.includes("Tunner")) {
@@ -263,6 +265,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += applyPandemicModifier(selectedModifiers);
     modifierInstructions += applyHomeStuckModifier(selectedModifiers);
     modifierInstructions += applyOrenVoorheesModifier(selectedModifiers, checkedCharacters);
+    modifierInstructions += applyFlesheaterModifier(selectedModifiers);
 
     // Apply X2 modifier instructions if hasX2 is true
     if (hasX2) {
