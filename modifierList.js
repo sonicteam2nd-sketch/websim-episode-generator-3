@@ -294,4 +294,9 @@ export const modifiers = [
     name: "Flesheater",
     description: "Introduces a flesh-eating parasite that gruesomely consumes characters, leading to visible decay and agonizing death. Infection spreads easily.",
   },
+  {
+    id: "modifier-nausea",
+    name: "Nausea",
+    description: "Turns the script into a body horror-filled mess, focusing on grotesque physical transformations, extreme discomfort, and repulsive biological details without holding back.",
+  },
 ];

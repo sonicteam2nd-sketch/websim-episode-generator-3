@@ -149,3 +149,10 @@ export function applyFlesheaterModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyNauseaModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Nausea")) {
+    return " The script will be a relentless body horror-filled mess, focusing on grotesque physical transformations, extreme discomfort, and repulsive biological details without holding back. Characters might experience spontaneous, agonizing changes to their bodies, internal organs becoming external, skin peeling, fluids oozing, or limbs contorting unnaturally. Emphasize the visceral, sickening, and disturbing aspects of these transformations and the characters' reactions of horror and pain. The world itself may also show signs of biological decay and unnatural growths.";
+  }
+  return "";
+}
