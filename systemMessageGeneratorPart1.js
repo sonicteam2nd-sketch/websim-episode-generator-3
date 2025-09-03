@@ -93,92 +93,92 @@ import {
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
   // ModifierEffectsPart1
-  "Gorefest": (sm) => applyGorefestModifier(sm),
-  "Mutation": (sm) => applyMutationModifier(sm),
-  "Swearing": (sm) => applySwearingModifier(sm),
-  "Goopy": (sm) => applyGoopyModifier(sm),
-  "Intestine Bombs": (sm) => applyIntestineBombsModifier(sm),
-  "Fresh Cut": (sm) => applyFreshCutModifier(sm),
-  "Mortuus Vivus": (sm, cc) => applyMortuusVivusModifier(sm, cc),
-  "Oops": (sm, cc, ic) => applyOopsModifier(sm, cc, ic),
-  "What We Behold": (sm) => applyWhatWeBeholdModifier(sm),
-  "Opposite": (sm) => applyOppositeModifier(sm),
-  "School Play": (sm, cc, ic) => applySchoolPlayModifier(sm, cc, ic),
-  "Helluva": (sm) => applyHelluvaModifier(sm),
-  "Musical": (sm) => applyMusicalModifier(sm),
-  "Genderbender": (sm) => applyGenderbenderModifier(sm),
-  "Soft Wenda": (sm, cc) => applySoftWendaModifier(sm, cc),
-  "Lazy Tunner": (sm, cc) => applyLazyTunnerModifier(sm, cc),
-  "Adam Sandler Movie": (sm) => applyAdamSandlerModifier(sm),
-  "Bad AI": (sm) => applyBadAIModifier(sm),
-  "Gray World": (sm, csd) => applyGrayWorldModifier(sm, csd),
-  "Straight to the point": (sm) => applyStraightToThePointModifier(sm),
-  "Old Times": (sm) => applyOldTimesModifier(sm),
+  "Gorefest": (sm, cc, ic, csd) => applyGorefestModifier(sm),
+  "Mutation": (sm, cc, ic, csd) => applyMutationModifier(sm),
+  "Swearing": (sm, cc, ic, csd) => applySwearingModifier(sm),
+  "Goopy": (sm, cc, ic, csd) => applyGoopyModifier(sm),
+  "Intestine Bombs": (sm, cc, ic, csd) => applyIntestineBombsModifier(sm),
+  "Fresh Cut": (sm, cc, ic, csd) => applyFreshCutModifier(sm),
+  "Mortuus Vivus": (sm, cc, ic, csd) => applyMortuusVivusModifier(sm, cc),
+  "Oops": (sm, cc, ic, csd) => applyOopsModifier(sm, cc, ic),
+  "What We Behold": (sm, cc, ic, csd) => applyWhatWeBeholdModifier(sm),
+  "Opposite": (sm, cc, ic, csd) => applyOppositeModifier(sm),
+  "School Play": (sm, cc, ic, csd) => applySchoolPlayModifier(sm, cc, ic),
+  "Helluva": (sm, cc, ic, csd) => applyHelluvaModifier(sm),
+  "Musical": (sm, cc, ic, csd) => applyMusicalModifier(sm),
+  "Genderbender": (sm, cc, ic, csd) => applyGenderbenderModifier(sm),
+  "Soft Wenda": (sm, cc, ic, csd) => applySoftWendaModifier(sm, cc),
+  "Lazy Tunner": (sm, cc, ic, csd) => applyLazyTunnerModifier(sm, cc),
+  "Adam Sandler Movie": (sm, cc, ic, csd) => applyAdamSandlerModifier(sm),
+  "Bad AI": (sm, cc, ic, csd) => applyBadAIModifier(sm),
+  "Gray World": (sm, cc, ic, csd) => applyGrayWorldModifier(sm, csd),
+  "Straight to the point": (sm, cc, ic, csd) => applyStraightToThePointModifier(sm),
+  "Old Times": (sm, cc, ic, csd) => applyOldTimesModifier(sm),
 
   // ModifierEffectsPart2
-  "Rust Away": (sm, cc) => applyRustAwayModifier(sm, cc),
-  "Heartbreak (literally)": (sm) => applyHeartbreakModifier(sm),
-  "Average Fanstory": (sm) => applyAverageFanstoryModifier(sm),
-  "Radder": (sm) => applyRadderModifier(sm),
-  "Immortals Curse": (sm) => applyImmortalsCurseModifier(sm),
-  "You Just Got Coconut Mall'd!": (sm) => applyCoconutMalldModifier(sm),
-  "Glass Panel": (sm) => applyGlassPanelModifier(sm),
-  "Rumble": (sm) => applyRumbleModifier(sm),
-  "Pinkiwave": (sm, cc) => applyPinkiwaveModifier(sm, cc),
-  "Behind The Scenes": (sm) => applyBehindTheScenesModifier(sm),
-  "Grossout": (sm) => applyGrossoutModifier(sm),
-  "Kings Chariot": (sm) => applyKingsChariotModifier(sm),
-  "One by one": (sm, cc) => applyOneByOneModifier(sm, cc),
-  "Deaths Greeting": (sm) => applyDeathsGreetingModifier(sm),
+  "Rust Away": (sm, cc, ic, csd) => applyRustAwayModifier(sm, cc),
+  "Heartbreak (literally)": (sm, cc, ic, csd) => applyHeartbreakModifier(sm),
+  "Average Fanstory": (sm, cc, ic, csd) => applyAverageFanstoryModifier(sm),
+  "Radder": (sm, cc, ic, csd) => applyRadderModifier(sm),
+  "Immortals Curse": (sm, cc, ic, csd) => applyImmortalsCurseModifier(sm),
+  "You Just Got Coconut Mall'd!": (sm, cc, ic, csd) => applyCoconutMalldModifier(sm),
+  "Glass Panel": (sm, cc, ic, csd) => applyGlassPanelModifier(sm),
+  "Rumble": (sm, cc, ic, csd) => applyRumbleModifier(sm),
+  "Pinkiwave": (sm, cc, ic, csd) => applyPinkiwaveModifier(sm, cc),
+  "Behind The Scenes": (sm, cc, ic, csd) => applyBehindTheScenesModifier(sm),
+  "Grossout": (sm, cc, ic, csd) => applyGrossoutModifier(sm),
+  "Kings Chariot": (sm, cc, ic, csd) => applyKingsChariotModifier(sm),
+  "One by one": (sm, cc, ic, csd) => applyOneByOneModifier(sm, cc),
+  "Deaths Greeting": (sm, cc, ic, csd) => applyDeathsGreetingModifier(sm),
 
   // ModifierEffectsPartX
-  "Brutal AI": (sm) => applyBrutalAIModifier(sm),
-  "Bloodmoon": (sm) => applyBloodmoonModifier(sm),
-  "Dead Silence": (sm) => applyDeadSilenceModifier(sm),
-  "FURWAKCX": (sm) => applyFURWAKCXModifier(sm),
-  "Silly Simon!": (sm, cc) => applySillySimonModifier(sm, cc),
-  "That Part": (sm) => applyThatPartModifier(sm),
-  "The Spring Experience": (sm, cc, ic) => applySpringExperienceModifier(sm, cc, ic),
-  "Love Is In The Air? Wrong!": (sm) => applyLoveIsWrongModifier(sm),
-  "Tyranny": (sm, cc, ic) => applyTyrannyModifier(sm, cc, ic),
-  "No Magic": (sm) => applyNoMagicModifier(sm),
-  "Pandemic": (sm) => applyPandemicModifier(sm),
-  "Me When The Home Is Infact Stuck": (sm) => applyHomeStuckModifier(sm),
-  "Bygone Golden Boy": (sm, cc) => applyBygoneGoldenBoyModifier(sm, cc),
-  "Hitlist": (sm, cc, ic) => applyHitlistModifier(sm, cc, ic),
-  "Oren Voorhees": (sm, cc) => applyOrenVoorheesModifier(sm, cc),
-  "Hijacked": (sm) => applyHijackedModifier(sm),
-  "Flesheater": (sm) => applyFlesheaterModifier(sm),
-  "Nausea": (sm) => applyNauseaModifier(sm),
+  "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),
+  "Bloodmoon": (sm, cc, ic, csd) => applyBloodmoonModifier(sm),
+  "Dead Silence": (sm, cc, ic, csd) => applyDeadSilenceModifier(sm),
+  "FURWAKCX": (sm, cc, ic, csd) => applyFURWAKCXModifier(sm),
+  "Silly Simon!": (sm, cc, ic, csd) => applySillySimonModifier(sm, cc),
+  "That Part": (sm, cc, ic, csd) => applyThatPartModifier(sm),
+  "The Spring Experience": (sm, cc, ic, csd) => applySpringExperienceModifier(sm, cc, ic),
+  "Love Is In The Air? Wrong!": (sm, cc, ic, csd) => applyLoveIsWrongModifier(sm),
+  "Tyranny": (sm, cc, ic, csd) => applyTyrannyModifier(sm, cc, ic),
+  "No Magic": (sm, cc, ic, csd) => applyNoMagicModifier(sm),
+  "Pandemic": (sm, cc, ic, csd) => applyPandemicModifier(sm),
+  "Me When The Home Is Infact Stuck": (sm, cc, ic, csd) => applyHomeStuckModifier(sm),
+  "Bygone Golden Boy": (sm, cc, ic, csd) => applyBygoneGoldenBoyModifier(sm, cc),
+  "Hitlist": (sm, cc, ic, csd) => applyHitlistModifier(sm, cc, ic),
+  "Oren Voorhees": (sm, cc, ic, csd) => applyOrenVoorheesModifier(sm, cc),
+  "Hijacked": (sm, cc, ic, csd) => applyHijackedModifier(sm),
+  "Flesheater": (sm, cc, ic, csd) => applyFlesheaterModifier(sm),
+  "Nausea": (sm, cc, ic, csd) => applyNauseaModifier(sm),
 
   // X2 Modifiers
-  "GorefestX2": (sm, x2) => applyGorefestModifierX2(sm, x2),
-  "MutationX2": (sm, x2) => applyMutationModifierX2(sm, x2),
-  "SwearingX2": (sm, x2) => applySwearingModifierX2(sm, x2),
-  "GoopyX2": (sm, x2) => applyGoopyModifierX2(sm, x2),
-  "Intestine BombsX2": (sm, x2) => applyIntestineBombsModifierX2(sm, x2),
-  "Fresh CutX2": (sm, x2) => applyFreshCutModifierX2(sm, x2),
-  "What We BeholdX2": (sm, x2) => applyWhatWeBeholdModifierX2(sm, x2),
-  "OppositeX2": (sm, x2) => applyOppositeModifierX2(sm, x2),
-  "School PlayX2": (sm, x2) => applySchoolPlayModifierX2(sm, x2),
-  "HelluvaX2": (sm, x2) => applyHelluvaModifierX2(sm, x2),
-  "MusicalX2": (sm, x2) => applyMusicalModifierX2(sm, x2),
-  "GenderbenderX2": (sm, x2) => applyGenderbenderModifierX2(sm, x2),
-  "Adam Sandler MovieX2": (sm, x2) => applyAdamSandlerModifierX2(sm, x2),
-  "Bad AIX2": (sm, x2) => applyBadAIModifierX2(sm, x2),
-  "Gray WorldX2": (sm, x2) => applyGrayWorldModifierX2(sm, x2),
-  "Old TimesX2": (sm, x2) => applyOldTimesModifierX2(sm, x2),
-  "Rust AwayX2": (sm, x2) => applyRustAwayModifierX2(sm, x2),
-  "Heartbreak (literally)X2": (sm, x2) => applyHeartbreakModifierX2(sm, x2),
-  "Average FanstoryX2": (sm, x2) => applyAverageFanstoryModifierX2(sm, x2),
-  "Immortals CurseX2": (sm, x2) => applyImmortalsCurseModifierX2(sm, x2),
-  "You Just Got Coconut Mall'd!X2": (sm, x2) => applyCoconutMalldModifierX2(sm, x2),
-  "Glass PanelX2": (sm, x2) => applyGlassPanelModifierX2(sm, x2),
-  "RumbleX2": (sm, x2) => applyRumbleModifierX2(sm, x2),
-  "Kings ChariotX2": (sm, x2) => applyKingsChariotModifierX2(sm, x2),
-  "GrossoutX2": (sm, x2) => applyGrossoutModifierX2(sm, x2),
-  "Behind The ScenesX2": (sm, x2) => applyBehindTheScenesModifierX2(sm, x2),
-  "Deaths GreetingX2": (sm, x2) => applyDeathsGreetingModifierX2(sm, x2),
+  "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
+  "MutationX2": (sm, cc, ic, csd, x2) => applyMutationModifierX2(sm, x2),
+  "SwearingX2": (sm, cc, ic, csd, x2) => applySwearingModifierX2(sm, x2),
+  "GoopyX2": (sm, cc, ic, csd, x2) => applyGoopyModifierX2(sm, x2),
+  "Intestine BombsX2": (sm, cc, ic, csd, x2) => applyIntestineBombsModifierX2(sm, x2),
+  "Fresh CutX2": (sm, cc, ic, csd, x2) => applyFreshCutModifierX2(sm, x2),
+  "What We BeholdX2": (sm, cc, ic, csd, x2) => applyWhatWeBeholdModifierX2(sm, x2),
+  "OppositeX2": (sm, cc, ic, csd, x2) => applyOppositeModifierX2(sm, x2),
+  "School PlayX2": (sm, cc, ic, csd, x2) => applySchoolPlayModifierX2(sm, x2),
+  "HelluvaX2": (sm, cc, ic, csd, x2) => applyHelluvaModifierX2(sm, x2),
+  "MusicalX2": (sm, cc, ic, csd, x2) => applyMusicalModifierX2(sm, x2),
+  "GenderbenderX2": (sm, cc, ic, csd, x2) => applyGenderbenderModifierX2(sm, x2),
+  "Adam Sandler MovieX2": (sm, cc, ic, csd, x2) => applyAdamSandlerModifierX2(sm, x2),
+  "Bad AIX2": (sm, cc, ic, csd, x2) => applyBadAIModifierX2(sm, x2),
+  "Gray WorldX2": (sm, cc, ic, csd, x2) => applyGrayWorldModifierX2(sm, x2),
+  "Old TimesX2": (sm, cc, ic, csd, x2) => applyOldTimesModifierX2(sm, x2),
+  "Rust AwayX2": (sm, cc, ic, csd, x2) => applyRustAwayModifierX2(sm, x2),
+  "Heartbreak (literally)X2": (sm, cc, ic, csd, x2) => applyHeartbreakModifierX2(sm, x2),
+  "Average FanstoryX2": (sm, cc, ic, csd, x2) => applyAverageFanstoryModifierX2(sm, x2),
+  "Immortals CurseX2": (sm, cc, ic, csd, x2) => applyImmortalsCurseModifierX2(sm, x2),
+  "You Just Got Coconut Mall'd!X2": (sm, cc, ic, csd, x2) => applyCoconutMalldModifierX2(sm, x2),
+  "Glass PanelX2": (sm, cc, ic, csd, x2) => applyGlassPanelModifierX2(sm, x2),
+  "RumbleX2": (sm, cc, ic, csd, x2) => applyRumbleModifierX2(sm, x2),
+  "Kings ChariotX2": (sm, cc, ic, csd, x2) => applyKingsChariotModifierX2(sm, x2),
+  "GrossoutX2": (sm, cc, ic, csd, x2) => applyGrossoutModifierX2(sm, x2),
+  "Behind The ScenesX2": (sm, cc, ic, csd, x2) => applyBehindTheScenesModifierX2(sm, x2),
+  "Deaths GreetingX2": (sm, cc, ic, csd, x2) => applyDeathsGreetingModifierX2(sm, x2),
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -198,7 +198,9 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
   }
 
-  // General modifiers with custom phrasing (not simple append)
+  // General modifiers with custom phrasing (not simple append) that don't have an X2 version
+  // These are handled separately as their logic is more complex or doesn't fit the X2 pattern.
+  // Importantly, these are modifiers that DO NOT have an X2 version defined in modifierEffectsPart3.js
   if (selectedModifiers.includes("Twist Ending")) {
     modifierInstructions += " The script should also incorporate: a surprising and unexpected conclusion.";
   }
@@ -212,26 +214,30 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += " The script should also incorporate: styled like a Homestuck 'Pesterlog' or 'Chit-chat' log. Dialogue should be formatted as [CHARACTER NAME]: [Text color-coded by character]. Actions and descriptions should be provided in parentheses or asterisks, similar to typical Homestuck narration. Use quirky typing quirks for each character if applicable, and maintain a webcomic-like, somewhat meta tone. Characters should refer to 'the game' or 'the session' implying a game-like setting, and use common Homestuck terms like 'Strife', 'Grists', 'Captchalogue', 'Alchemize' naturally. The story should involve puzzles, gaining abilities, and interacting through chat logs.";
   }
 
-  // Apply instructions for all other modifiers using the map
-  for (const modifierName in modifierApplicationMap) {
-    if (selectedModifiers.includes(modifierName.replace("X2", ""))) { // Check for base modifier name
-      let instruction = '';
-      const applyFunction = modifierApplicationMap[modifierName];
+  // Iterate through all possible base modifiers (by extracting base names from the map keys)
+  const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
 
-      // Handle X2 modifiers separately
-      if (modifierName.endsWith("X2")) {
-        if (hasX2 && selectedModifiers.includes(modifierName.replace("X2", ""))) {
-          instruction = applyFunction(selectedModifiers, hasX2);
-        }
-      } else {
-        // Apply base modifiers
-        // Pass necessary arguments based on common patterns
-        instruction = applyFunction(selectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
-      }
+  for (const baseModifierName of baseModifierNames) {
+    if (baseModifierName === "Twist Ending" || baseModifierName === "Bizarre" || baseModifierName === "Ruthless AI" || baseModifierName === "Me When The Home Is Infact Stuck" || baseModifierName === "Crazed Gunman" || baseModifierName === "Were-trouble") {
+        // These are handled above or have specific conditions.
+        continue;
+    }
 
-      if (instruction) {
-        modifierInstructions += instruction;
-      }
+    const hasBaseModifier = selectedModifiers.includes(baseModifierName);
+    const hasX2Version = hasX2 && selectedModifiers.includes(baseModifierName); // Check if the base modifier is also selected alongside X2
+
+    let instruction = '';
+
+    if (hasX2Version && modifierApplicationMap[`${baseModifierName}X2`]) {
+      // If the X2 modifier is active, apply its instruction
+      instruction = modifierApplicationMap[`${baseModifierName}X2`](selectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2);
+    } else if (hasBaseModifier && modifierApplicationMap[baseModifierName]) {
+      // Otherwise, if the base modifier is active (and no X2 or X2 version doesn't exist), apply its instruction
+      instruction = modifierApplicationMap[baseModifierName](selectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+    }
+
+    if (instruction) {
+      modifierInstructions += instruction;
     }
   }
 
