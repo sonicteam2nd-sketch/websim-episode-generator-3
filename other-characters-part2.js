@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character46",
     name: "Moss",
-    description: "A character that is covered in moss. They are known to be very productive. However, they spread moss spores everywhere and smell absolutely foul (they cannot control this). (they/them)",
+    description: "A character covered in moss who enjoys gardening. They are slightly timid and socially awkward. They smell awful, but they don't seem to mind. (they/them)",
     section: "other",
   },
   {
