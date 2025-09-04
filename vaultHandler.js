@@ -70,7 +70,8 @@ export function setupVault() {
     'hoptothemoon': { type: 'character', ids: ["character268"], name: "Hoppy Hopscotch" },
     'meltaway': { type: 'character', ids: ["character269"], name: "Melt" },
     'purehatred': { type: 'character', ids: ["character270"], name: "1x1x1x1" },
-    'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap" }, // New Catnap code
+    'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap" }, 
+    'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, // New Two Time code
   };
 
   // Render known codes

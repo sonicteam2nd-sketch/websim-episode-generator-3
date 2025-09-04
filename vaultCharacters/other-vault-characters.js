@@ -95,4 +95,10 @@ export const otherVaultCharacters = [
     description: "A silent cat who emanates a calming presence, gently encouraging all nearby to fall into a peaceful slumber. (he/him)",
     section: "vault",
   },
+  {
+    id: "character274",
+    name: "Two Time",
+    description: "An enigmatic individual, a little 'insane in the membrane,' who carries a sacrificial dagger. They are a devout follower of the 'Spawn Cult,' an obscure sect that worships 'The Spawn,' a fake god believed to grant a second life after death. They harbor deep secrets they are reluctant to reveal. (they/them)",
+    section: "vault",
+  },
 ];
