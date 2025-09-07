@@ -46,7 +46,9 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasHitlist = selectedModifiers.includes("Hitlist");
   const hasOrenVoorhees = selectedModifiers.includes("Oren Voorhees");
   const hasHijacked = selectedModifiers.includes("Hijacked"); 
-  const hasFlesheater = selectedModifiers.includes("Flesheater"); // New modifier check
+  const hasFlesheater = selectedModifiers.includes("Flesheater");
+  const hasDustTunner = selectedModifiers.includes("DustTunner");
+  const hasWendaSelected = checkedCharacters.includes("Wenda");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -132,6 +134,14 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Oren Voorhees" modifier requires "Oren" to be selected. Please select Oren or uncheck the modifier.';
   }
 
+  // New modifier validation: DustTunner
+  if (hasDustTunner && (!hasTunnerSelected || !hasWendaSelected)) {
+    return 'The "DustTunner" modifier requires both "Tunner" AND "Wenda" to be selected. Please select both characters or uncheck the modifier.';
+  }
+  if (hasDustTunner && hasOneByOne) {
+    return 'The "DustTunner" and "One by one" modifiers cannot be used together. Please deselect one of them.';
+  }
+
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -174,7 +184,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy", "Hitlist", "Oren Voorhees", "Hijacked", "Flesheater" // Add the new modifier here
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy", "Hitlist", "Oren Voorhees", "Hijacked", "Flesheater", "Nausea", "DustTunner"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

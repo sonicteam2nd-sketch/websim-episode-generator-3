@@ -156,3 +156,10 @@ export function applyNauseaModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyDustTunnerModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("DustTunner") && checkedCharacters.includes("Tunner") && checkedCharacters.includes("Wenda")) {
+    return ` Tunner is the only character who is fully aware that Wenda is repeatedly killing everyone and then "resetting" the timeline to do it again. Tunner has endured countless resets, and this cyclical trauma has driven him to the brink of insanity. He has had enough. Before Wenda can execute her next reset, Tunner decides to take matters into his own hands. He will go out and systematically kill every other character himself. Each kill should visibly and tangibly increase Tunner's power, making him stronger and more determined. This accumulation of power will culminate in a final, climactic confrontation where Tunner faces off against Wenda, aiming to permanently break the loop and end the suffering she has caused him. Describe Tunner's escalating insanity, his ruthless efficiency in eliminating others, his growing power, and the epic final battle with Wenda. Wenda should be portrayed as surprised and confused by Tunner's actions and power, as he has defied her expectations.`;
+  }
+  return "";
+}

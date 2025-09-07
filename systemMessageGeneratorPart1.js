@@ -87,7 +87,8 @@ import {
   applyOrenVoorheesModifier,
   applyHijackedModifier,
   applyFlesheaterModifier,
-  applyNauseaModifier
+  applyNauseaModifier,
+  applyDustTunnerModifier
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -150,6 +151,7 @@ const modifierApplicationMap = {
   "Hijacked": (sm, cc, ic, csd) => applyHijackedModifier(sm),
   "Flesheater": (sm, cc, ic, csd) => applyFlesheaterModifier(sm),
   "Nausea": (sm, cc, ic, csd) => applyNauseaModifier(sm),
+  "DustTunner": (sm, cc, ic, csd) => applyDustTunnerModifier(sm, cc),
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),

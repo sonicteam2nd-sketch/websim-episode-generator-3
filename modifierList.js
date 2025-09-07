@@ -299,4 +299,9 @@ export const modifiers = [
     name: "Nausea",
     description: "Turns the script into a body horror-filled mess, focusing on grotesque physical transformations, extreme discomfort, and repulsive biological details without holding back.",
   },
+  {
+    id: "modifier-dusttunner",
+    name: "DustTunner",
+    description: "ONLY works if Tunner AND Wenda are selected. Tunner is aware Wenda keeps resetting the timeline after killing everyone. Driven insane by resets, he decides to kill everyone himself, gaining power with each kill, to finally stop Wenda's cycle of suffering. (Cannot be used with 'One by one'.)",
+  },
 ];
