@@ -1,15 +1,15 @@
 export function applyBrutalAIModifier(selectedModifiers) {
-    if (selectedModifiers.includes("Brutal AI")) {
-      return " The AI will attempt to make the plot exceptionally darker, more grim, and disturbingly violent than usual. Focus on elements of despair, hopelessness, and extreme brutality. This modifier should override any conflicting instructions that would soften the tone or outcome, ensuring a truly grim and intense narrative.";
-    }
-    return "";
+  if (selectedModifiers.includes("Brutal AI")) {
+    return " The AI will attempt to make the plot exceptionally darker, more grim, and disturbingly violent than usual. Focus on elements of despair, hopelessness, and extreme brutality. This modifier should override any conflicting instructions that would soften the tone or outcome, ensuring a truly grim and intense narrative.";
   }
+  return "";
+}
 
 export function applyBloodmoonModifier(selectedModifiers) {
-    if (selectedModifiers.includes("Bloodmoon")) {
-        return " During the night, the moon will turn blood red. Any characters exposed to the blood-red moon will become extremely hostile and aggressive, noticeable by their completely red eyes. This effect lasts for the entire duration of the night and immediately disappears as soon as daytime hits, returning characters to their normal personalities.";
-    }
-    return "";
+  if (selectedModifiers.includes("Bloodmoon")) {
+    return " During the night, the moon will turn blood red. Any characters exposed to the blood-red moon will become extremely hostile and aggressive, noticeable by their completely red eyes. This effect lasts for the entire duration of the night and immediately disappears as soon as daytime hits, returning characters to their normal personalities.";
+  }
+  return "";
 }
 
 export function applyDeadSilenceModifier(selectedModifiers) {
@@ -159,7 +159,7 @@ export function applyNauseaModifier(selectedModifiers) {
 
 export function applyDustTunnerModifier(selectedModifiers, checkedCharacters) {
   if (selectedModifiers.includes("DustTunner") && checkedCharacters.includes("Tunner") && checkedCharacters.includes("Wenda")) {
-    return ` Tunner is the only character who is fully aware that Wenda is repeatedly killing everyone and then "resetting" the timeline to do it again. Tunner has endured countless resets, and this cyclical trauma has driven him to the brink of insanity. He has had enough. Before Wenda can execute her next reset, Tunner decides to take matters into his own hands. He will go out and systematically kill every other character himself. Each kill should visibly and tangibly increase Tunner's power, making him stronger and more determined. This accumulation of power will culminate in a final, climactic confrontation where Tunner faces off against Wenda, aiming to permanently break the loop and end the suffering she has caused him. Describe Tunner's escalating insanity, his ruthless efficiency in eliminating others, his growing power, and the epic final battle with Wenda. Wenda should be portrayed as surprised and confused by Tunner's actions and power, as he has defied her expectations.`;
+    return ` Tunner is the only character (apart from Wenda) who is fully aware that Wenda is repeatedly killing everyone and then "resetting" the timeline to do it again. Wenda, now acting maliciously, enjoys this cycle and her cruel manipulations. Tunner has endured countless resets, and this cyclical trauma has driven him to the brink of insanity. He has had enough. Before Wenda can execute her next reset, Tunner decides to take matters into his own hands. He will go out and systematically kill every other character himself. Each kill should visibly and tangibly increase Tunner's power, making him stronger and more determined. This accumulation of power will culminate in a final, climactic confrontation where Tunner faces off against Wenda, aiming to permanently break the loop and end the suffering she has caused him. Describe Tunner's escalating insanity, his ruthless efficiency in eliminating others, his growing power, and the epic final battle with Wenda. Wenda should be portrayed as surprised and confused by Tunner's actions and power, as he has defied her expectations. No other characters should be aware of the loop or Wenda's true nature.`;
   }
   return "";
 }
