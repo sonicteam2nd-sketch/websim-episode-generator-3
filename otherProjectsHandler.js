@@ -2,42 +2,29 @@ export function setupOtherProjects() {
   const otherProjectsButton = document.getElementById('other-projects-button');
   const otherProjectsOverlay = document.getElementById('other-projects-overlay');
   const closeOtherProjectsButton = document.getElementById('close-other-projects');
-  const projectsListDiv = document.getElementById('projects-list');
+  const otherProjectsList = document.getElementById('other-projects-list');
 
   const projects = [
-    {
-      name: "Smiling Critters Episode Generator",
-      description: "Generate episodes for the Smiling Critters from Poppy Playtime Chapter 3.",
-      url: "https://websim.com/@RabieBubFan/smiling-critters-episode-generator"
-    },
-    {
-      name: "Ship Story Generator",
-      description: "Create a love story between two characters you choose!",
-      url: "https://websim.com/@RabieBubFan/ship-story-generator"
-    },
-    {
-      name: "ABGER - AI-Based Game Engine (R)",
-      description: "An experimental AI-based game engine where you describe game elements.",
-      url: "https://websim.com/@RabieBubFan/abger"
-    },
-    // Add more projects here as needed
+    { name: "Smiling Critters Episode Generator", url: "https://websim.com/@RabieBubFan/smiling-critters-episode-generator" },
+    { name: "Ship Story Generator", url: "https://websim.com/@RabieBubFan/ship-story-generator" },
+    { name: "Abgerny Episode Generator", url: "https://websim.com/@RabieBubFan/abger" },
   ];
 
   function renderProjects() {
-    projectsListDiv.innerHTML = '';
+    otherProjectsList.innerHTML = ''; // Clear existing list
     projects.forEach(project => {
-      const projectItem = document.createElement('div');
-      projectItem.classList.add('project-item');
-      projectItem.innerHTML = `
-        <a href="${project.url}" target="_blank">${project.name}</a>
-        <p>${project.description}</p>
-      `;
-      projectsListDiv.appendChild(projectItem);
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = project.url;
+      link.textContent = project.name;
+      link.target = "_blank"; // Open in new tab
+      listItem.appendChild(link);
+      otherProjectsList.appendChild(listItem);
     });
   }
 
   otherProjectsButton.addEventListener('click', () => {
-    renderProjects(); // Render projects every time it's opened to ensure freshness
+    renderProjects(); // Render projects every time the menu is opened
     otherProjectsOverlay.style.display = 'flex';
   });
 
