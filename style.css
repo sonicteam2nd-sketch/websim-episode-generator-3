@@ -121,7 +121,8 @@ body.dark-mode button:hover {
 #help-button,
 #dark-mode-toggle,
 #vault-button,
-#modifiers-button {
+#modifiers-button,
+#other-projects-button {
   position: absolute;
   top: 20px;
   width: 40px;
@@ -159,11 +160,17 @@ body.dark-mode button:hover {
     font-size: 20px;
 }
 
+#other-projects-button {
+    right: 220px; /* Position next to modifiers button */
+    font-size: 20px;
+}
+
 
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
-body.dark-mode #modifiers-button {
+body.dark-mode #modifiers-button,
+body.dark-mode #other-projects-button {
   background-color: #007bff;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
 }
@@ -171,20 +178,23 @@ body.dark-mode #modifiers-button {
 #help-button:hover,
 #dark-mode-toggle:hover,
 #vault-button:hover,
-#modifiers-button:hover {
+#modifiers-button:hover,
+#other-projects-button:hover {
   background-color: #367c39;
 }
 
 body.dark-mode #help-button:hover,
 body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
-body.dark-mode #modifiers-button:hover {
+body.dark-mode #modifiers-button:hover,
+body.dark-mode #other-projects-button:hover {
   background-color: #0056b3;
 }
 
 #instructions-overlay,
 #vault-overlay,
-#modifiers-overlay {
+#modifiers-overlay,
+#other-projects-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -200,7 +210,8 @@ body.dark-mode #modifiers-button:hover {
 
 #instructions-box,
 #vault-box,
-#modifiers-box {
+#modifiers-box,
+#other-projects-box {
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
@@ -214,13 +225,15 @@ body.dark-mode #modifiers-button:hover {
 }
 
 /* Counter-rotate the vault box when body is upside down */
-body.upside-down-mode #vault-box {
+body.upside-down-mode #vault-box,
+body.upside-down-mode #other-projects-box {
     transform: rotate(-180deg);
 }
 
 body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
-body.dark-mode #modifiers-box {
+body.dark-mode #modifiers-box,
+body.dark-mode #other-projects-box {
   background-color: #222;
   color: #eee;
   box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.7);
@@ -228,14 +241,16 @@ body.dark-mode #modifiers-box {
 
 #instructions-box h2,
 #vault-box h2,
-#modifiers-box h2 {
+#modifiers-box h2,
+#other-projects-box h2 {
   margin-top: 0;
   color: #4CAF50;
 }
 
 body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
-body.dark-mode #modifiers-box h2 {
+body.dark-mode #modifiers-box h2,
+body.dark-mode #other-projects-box h2 {
   color: #007bff;
 }
 
@@ -260,7 +275,8 @@ body.dark-mode #modifiers-box h2 {
 
 #close-instructions,
 #close-vault,
-#close-modifiers {
+#close-modifiers,
+#close-other-projects {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -273,7 +289,8 @@ body.dark-mode #modifiers-box h2 {
 
  body.dark-mode #close-instructions,
  body.dark-mode #close-vault,
- body.dark-mode #close-modifiers {
+ body.dark-mode #close-modifiers,
+ body.dark-mode #close-other-projects {
    color: #bbb;
 }
 
@@ -420,6 +437,66 @@ body.dark-mode #modifier-search-bar {
 body.dark-mode .modifier-description {
     color: #bbb;
 }
+
+#projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+.project-item {
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode .project-item {
+  background-color: #333;
+  border-color: #555;
+}
+
+.project-item:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .project-item:hover {
+  background-color: #444;
+}
+
+.project-item a {
+  font-weight: bold;
+  color: #4CAF50;
+  text-decoration: none;
+  font-size: 1.1em;
+  display: block; /* Make the whole area clickable for the link */
+  margin-bottom: 5px;
+}
+
+body.dark-mode .project-item a {
+  color: #007bff;
+}
+
+.project-item a:hover {
+  text-decoration: underline;
+}
+
+.project-item p {
+  font-size: 0.9em;
+  color: #555;
+}
+
+body.dark-mode .project-item p {
+  color: #ccc;
+}
+
 
 #output {
   width: 80%;

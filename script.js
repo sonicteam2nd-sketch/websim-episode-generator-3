@@ -19,6 +19,7 @@ import {
   setupModifiers
 } from './modifierHandler.js';
 import { setupGenerator } from './generatorHandler.js';
+import { setupOtherProjects } from './otherProjectsHandler.js'; // Import the new handler
 // Import the modifiers array (though not directly used here, it's good for consistency if needed later)
 import { modifiers } from './modifierList.js';
 
@@ -49,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupInstructions();
   setupVault();
   setupModifiers(); // This will now dynamically load modifiers
+  setupOtherProjects(); // Setup the new other projects menu
 
   setupGenerator(promptInput, generateButton, outputDiv, lengthSlider); 
 

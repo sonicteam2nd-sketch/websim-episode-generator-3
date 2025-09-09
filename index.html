@@ -38,7 +38,8 @@
       "./modifierEffectsPart2.js": "/modifierEffectsPart2.js",
       "modifierEffectsPart3": "./modifierEffectsPart3.js",
       "./modifierInstructions.js": "/modifierInstructions.js",
-      "./modifierValidation.js": "/modifierValidation.js"
+      "./modifierValidation.js": "/modifierValidation.js",
+      "./otherProjectsHandler.js": "/otherProjectsHandler.js"
     }
   }
   </script>
@@ -49,6 +50,7 @@
   <div id="vault-button">🔑</div> 
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
+  <div id="other-projects-button">🚖</div>
 
   <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
 
@@ -115,7 +117,6 @@
       <button id="close-instructions">&times;</button>
       <h2>Instructions</h2>
       <p>Welcome to the Sprunki Episode Generator!</p>
-      <p>Here's how to use it:</p>
       <ul>
         <li>Enter a prompt in the text area describing the episode you want to generate.</li>
         <li>Select at least two or more characters from the lists below who you want to be in the episode. Use the search bars to find characters easily.
@@ -134,6 +135,7 @@
         <li>Click the "🛠️" (Modifiers) button to open the Modifiers menu and apply various effects to your script. Modifiers can drastically change the tone, style, and content of the generated script, adding unique twists like gore, musical numbers, or personality inversions. Be sure to check the description of each modifier for its specific effect and any character requirements!</li>
         <li>Click the "🔑" (Vault) button to open the Vault and unlock special characters with secret codes.</li>
         <li>In the "Custom Characters" section, you can create and manage your own characters by providing a name and description.</li>
+        <li>Click the "🚖" (Other Projects) button to see more projects by the creator.</li>
       </ul>
       <p>Have fun creating your own Sprunki episodes!</p>
     </div>
@@ -164,6 +166,16 @@
       <input type="text" id="modifier-search-bar" placeholder="Search modifiers...">
       <div id="modifiers-list">
         <!-- Modifiers will be dynamically loaded here by modifierHandler.js -->
+      </div>
+    </div>
+  </div>
+
+  <div id="other-projects-overlay">
+    <div id="other-projects-box">
+      <button id="close-other-projects">&times;</button>
+      <h2>Other Projects by RabieBubFan</h2>
+      <div id="projects-list">
+        <!-- Projects will be dynamically loaded here by otherProjectsHandler.js -->
       </div>
     </div>
   </div>
