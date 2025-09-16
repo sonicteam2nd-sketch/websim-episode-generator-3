@@ -304,4 +304,9 @@ export const modifiers = [
     name: "DustTunner",
     description: "ONLY works if Tunner AND Wenda are selected. Tunner is aware Wenda keeps resetting the timeline after killing everyone. Driven insane by resets, he decides to kill everyone himself, gaining power with each kill, to finally stop Wenda's cycle of suffering. (Cannot be used with 'One by one'.)",
   },
+  {
+    id: "modifier-cutaway-gag",
+    name: "Remember The Time That...",
+    description: "Introduces Family Guy-esque cutaway gags into the script. These are brief, unrelated comedic flashbacks or scenes triggered by a character's dialogue.",
+  },
 ];
