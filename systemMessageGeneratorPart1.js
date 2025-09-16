@@ -89,7 +89,7 @@ import {
   applyFlesheaterModifier,
   applyNauseaModifier,
   applyDustTunnerModifier,
-  applyCutawayGagModifier
+  applyFamilyGuyCutawayModifier
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -153,7 +153,7 @@ const modifierApplicationMap = {
   "Flesheater": (sm, cc, ic, csd) => applyFlesheaterModifier(sm),
   "Nausea": (sm, cc, ic, csd) => applyNauseaModifier(sm),
   "DustTunner": (sm, cc, ic, csd) => applyDustTunnerModifier(sm, cc),
-  "Remember The Time That...": (sm, cc, ic, csd) => applyCutawayGagModifier(sm),
+  "Remember The Time That...": (sm, cc, ic, csd) => applyFamilyGuyCutawayModifier(sm),
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
