@@ -71,7 +71,8 @@ export function setupVault() {
     'meltaway': { type: 'character', ids: ["character269"], name: "Melt" },
     'purehatred': { type: 'character', ids: ["character270"], name: "1x1x1x1" },
     'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap" }, 
-    'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, // New Two Time code
+    'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, 
+    'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users" }, // New Reddit Users code
   };
 
   // Render known codes

@@ -20,7 +20,7 @@ export const otherVaultCharacters = [
   {
     id: "character103",
     name: "Brooklyn Guy",
-    description: "A character with many, many jobs (for example, doctor, policeman, electrician, firefighter, and much more). His catchphrase is “Hey there, did somebody call a (insert job here)?”, used when he is called for a certain job. He has many personality traits that can vary, those being Sarcastic, Comedic, Childish, Random, Helpful, Witty, Grouchy, Selfish, Ditzy, Smart, Happy-go-lucky (sometimes), Hardworking, Forgetful, Gullible, Pessimistic, Competitive, Laid-back, Immature (sometimes), Funny, Friendly, Kind, Greedy, Cruel, Rude, Easily annoyed, Petty, Burglarious (sometimes), Lustful, and Cheap (only when paying for dinner). (he/him)",
+    description: "A character with many, many jobs (for example, doctor, policeman, electrician, firefighter, and much more). His catchphrase is \"Hey there, did somebody call a (insert job here)?\", used when he is called for a certain job. He has many personality traits that can vary, those being Sarcastic, Comedic, Childish, Random, Helpful, Witty, Grouchy, Selfish, Ditzy, Smart, Happy-go-lucky (sometimes), Hardworking, Forgetful, Gullible, Pessimistic, Competitive, Laid-back, Immature (sometimes), Funny, Friendly, Kind, Greedy, Cruel, Rude, Easily annoyed, Petty, Burglarious (sometimes), Lustful, and Cheap (only when paying for dinner). (he/him)",
     section: "vault",
   },
   {
@@ -99,6 +99,12 @@ export const otherVaultCharacters = [
     id: "character274",
     name: "Two Time",
     description: "An enigmatic individual, a little 'insane in the membrane,' who carries a sacrificial dagger. They are a devout follower of the 'Spawn Cult,' an obscure sect that worships 'The Spawn,' a fake god believed to grant a second life after death. They harbor deep secrets they are reluctant to reveal. (they/them)",
+    section: "vault",
+  },
+  {
+    id: "character275",
+    name: "500 Reddit Users",
+    description: "A collective of 500 male individuals, all emotionally immature, inexperienced know-it-alls, reeking from weeks without showering, morbidly obese, and terrified of 'touching grass'. (they/them)",
     section: "vault",
   },
 ];
