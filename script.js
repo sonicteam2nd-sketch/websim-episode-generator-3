@@ -18,7 +18,7 @@ import {
 import {
   setupModifiers
 } from './modifierHandler.js';
-import { setupGenerator } from './generatorHandler.js';
+import { setupGenerator, setupSaveScript } from './generatorHandler.js';
 import { setupOtherProjects } from './otherProjectsHandler.js'; // Import the new handler
 // Import the modifiers array (though not directly used here, it's good for consistency if needed later)
 import { modifiers } from './modifierList.js';
@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectAllButton = document.getElementById('select-all-characters');
   const mainTitle = document.getElementById('main-title'); 
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
+  const saveScriptButton = document.getElementById('save-script'); // Get the new save button
 
   // Custom character elements
   const customCharacterNameInput = document.getElementById('custom-character-name');
@@ -52,7 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupModifiers(); // This will now dynamically load modifiers
   setupOtherProjects(); // Setup the new other projects menu
 
-  setupGenerator(promptInput, generateButton, outputDiv, lengthSlider); 
+  setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton); 
+  setupSaveScript(outputDiv, saveScriptButton);
 
   // Add event listener to update word count display when slider moves
   lengthSlider.addEventListener('input', () => {

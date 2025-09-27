@@ -17,9 +17,13 @@ import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
  * @param {HTMLButtonElement} generateButton - The generate script button element.
  * @param {HTMLDivElement} outputDiv - The output div element.
  * @param {HTMLInputElement} lengthSlider - The length slider element.
+ * @param {HTMLButtonElement} saveScriptButton - The save script button element.
  */
-export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider) {
+export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton) {
   generateButton.addEventListener('click', async () => {
+    // Hide save button initially
+    saveScriptButton.style.display = 'none';
+
     const prompt = promptInput.value;
     const selectedCharactersData = getSelectedCharactersWithDescriptions();
     const checkedCharacters = selectedCharactersData.map(char => char.name);
@@ -101,12 +105,38 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
       if (data) {
         outputDiv.innerHTML = data;
+        // Show save button on successful generation
+        saveScriptButton.style.display = 'block';
       } else {
         outputDiv.textContent = 'Error generating script. Please try again.';
       }
     } catch (error) {
       console.error('Error:', error);
       outputDiv.textContent = 'An error occurred. Please try again.';
+    }
+  });
+}
+
+/**
+ * Sets up the event listener for saving the generated script as a TXT file.
+ * @param {HTMLDivElement} outputDiv - The output div element containing the script.
+ * @param {HTMLButtonElement} saveScriptButton - The save script button element.
+ */
+export function setupSaveScript(outputDiv, saveScriptButton) {
+  saveScriptButton.addEventListener('click', () => {
+    const scriptContent = outputDiv.textContent;
+    if (scriptContent && scriptContent !== 'Generating...' && scriptContent !== 'Please enter a prompt.' && scriptContent.trim().length > 0) {
+      const blob = new Blob([scriptContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sprunki_episode_script.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      alert('No script generated yet, or script content is empty/error message.');
     }
   });
 }
