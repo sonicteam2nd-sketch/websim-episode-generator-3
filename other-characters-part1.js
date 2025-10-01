@@ -14,7 +14,7 @@ const characters = [
   {
     id: "character23",
     name: "Sulfur",
-    description: "A chill, although very loud character who hates being interrupted. He has a habit of squinting his eyes at someone when they say something he disagrees with. He also knows ACID pretty well. (he/him)",
+    description: "A bipolar character who has frequent mood swings between being chill and laid-back to being extremely energetic and hyperreactive. (he/him)",
     section: "other",
   },
   {
