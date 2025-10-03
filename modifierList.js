@@ -309,4 +309,9 @@ export const modifiers = [
     name: "Remember The Time That...",
     description: "Introduces Family Guy-esque cutaway gags into the script. These should be short, unrelated, and often absurd comedic flashbacks or hypothetical scenarios, usually triggered by a character's dialogue.",
   },
+  {
+    id: "modifier-how2basic",
+    name: "How2Basic Treatment",
+    description: "Every time a character mentions the word 'egg' (or related words like 'eggshells', 'omelet', etc.), a random character will immediately have an egg thrown directly at them.",
+  },
 ];

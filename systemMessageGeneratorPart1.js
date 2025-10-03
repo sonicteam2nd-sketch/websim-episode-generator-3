@@ -67,6 +67,7 @@ import {
   applyGrossoutModifierX2,
   applyBehindTheScenesModifierX2,
   applyDeathsGreetingModifierX2,
+  applyHow2BasicTreatmentModifierX2, // New Import
 } from './modifierEffectsPart3.js';
 
 import {
@@ -89,7 +90,8 @@ import {
   applyFlesheaterModifier,
   applyNauseaModifier,
   applyDustTunnerModifier,
-  applyFamilyGuyCutawayModifier
+  applyFamilyGuyCutawayModifier,
+  applyHow2BasicTreatmentModifier, // New Import
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -154,6 +156,7 @@ const modifierApplicationMap = {
   "Nausea": (sm, cc, ic, csd) => applyNauseaModifier(sm),
   "DustTunner": (sm, cc, ic, csd) => applyDustTunnerModifier(sm, cc),
   "Remember The Time That...": (sm, cc, ic, csd) => applyFamilyGuyCutawayModifier(sm),
+  "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm), // New base modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
@@ -183,6 +186,7 @@ const modifierApplicationMap = {
   "GrossoutX2": (sm, cc, ic, csd, x2) => applyGrossoutModifierX2(sm, x2),
   "Behind The ScenesX2": (sm, cc, ic, csd, x2) => applyBehindTheScenesModifierX2(sm, x2),
   "Deaths GreetingX2": (sm, cc, ic, csd, x2) => applyDeathsGreetingModifierX2(sm, x2),
+  "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), // New X2 modifier
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {

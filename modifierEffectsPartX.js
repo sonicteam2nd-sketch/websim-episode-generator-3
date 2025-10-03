@@ -170,3 +170,10 @@ export function applyFamilyGuyCutawayModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyHow2BasicTreatmentModifier(selectedModifiers) {
+  if (selectedModifiers.includes("How2Basic Treatment")) {
+    return " Every time a character mentions the word 'egg', 'eggshell', 'omelet', or any other word directly referring to eggs, a completely random character will immediately have a raw egg violently thrown directly at them. Describe the messy aftermath and the target's reaction.";
+  }
+  return "";
+}

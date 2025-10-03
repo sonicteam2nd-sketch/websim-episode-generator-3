@@ -187,3 +187,9 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     return "";
   }
 
+export function applyHow2BasicTreatmentModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("How2Basic Treatment") && hasX2) {
+    return " This is the X2 version of the 'How2Basic Treatment'. Every time a character mentions the word 'egg' (or related words), the scene descends into utter chaos: multiple random characters are simultaneously pelted with not only raw eggs, but also flour, milk, butter, and other baking ingredients, resulting in an immediate, chaotic, and sticky mess that completely halts the conversation. This action should be extremely disruptive and recurring.";
+  }
+  return "";
+}
