@@ -1,5 +1,5 @@
 /**
- * Validates selected modifiers and returns an error message if any conflicts or requirements are not met.
+ * Validates selected modifiers and returns an error message if any conflicts or requirements are met.
  * @param {string[]} selectedModifiers - Names of selected modifiers.
  * @param {string[]} checkedCharacters - Names of selected characters.
  * @returns {string|null} An error message if validation fails, otherwise null.
@@ -50,6 +50,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasDustTunner = selectedModifiers.includes("DustTunner");
   const hasWendaSelected = checkedCharacters.includes("Wenda");
   const hasFamilyGuyCutaway = selectedModifiers.includes("Remember The Time That...");
+  const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -185,7 +186,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy", "Hitlist", "Oren Voorhees", "Hijacked", "Flesheater", "Nausea", "DustTunner", "Remember The Time That...", "How2Basic Treatment"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Radder", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Pinkiwave", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "FURWAKCX", "Silly Simon!", "The Spring Experience", "Love Is In The Air? Wrong!", "Pandemic", "Me When The Home Is Infact Stuck", "Bygone Golden Boy", "Hitlist", "Oren Voorhees", "Hijacked", "Flesheater", "Nausea", "DustTunner", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

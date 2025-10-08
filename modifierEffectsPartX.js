@@ -177,3 +177,14 @@ export function applyHow2BasicTreatmentModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyHiddenHopeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("▇▇▇▇▇▇▇▇")) {
+    return ` The structure and tone of the script MUST follow these four quarters precisely:
+    1. **First Quarter:** The script plays out normally, as usual, following the prompt and character personalities.
+    2. **Second Quarter:** The script introduces slight grammatical errors, and characters begin to act uncanny. They should start to overuse punctuation (e.g., repeating ?, !, or . multiple times) in their dialogue and movements should be described as janky or unnatural.
+    3. **Third Quarter:** The sky stays permanently pitch black, but characters should not acknowledge or notice this change in the environment. Halfway through this quarter, the characters' bodies begin to show visible signs of rot and decay (e.g., skin discoloration, visible decomposition), yet they still pay no mind to their deteriorating state.
+    4. **Fourth Quarter:** The script completely abandons the original episode concept/plot line. After a brief transition marked by a black screen or simple scene break, the scene depicts ALL selected characters standing together, staring into space. They must not say a single word or make any sound whatsoever. They will then slowly start to rot and decay even more intensely, until nothing of them remains. After they are all completely gone, the script immediately comes to a close with a final fade to black followed only by the words "END.".`;
+  }
+  return "";
+}

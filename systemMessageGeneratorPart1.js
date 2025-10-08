@@ -92,6 +92,7 @@ import {
   applyDustTunnerModifier,
   applyFamilyGuyCutawayModifier,
   applyHow2BasicTreatmentModifier, // New Import
+  applyHiddenHopeModifier, // New Import
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -157,6 +158,7 @@ const modifierApplicationMap = {
   "DustTunner": (sm, cc, ic, csd) => applyDustTunnerModifier(sm, cc),
   "Remember The Time That...": (sm, cc, ic, csd) => applyFamilyGuyCutawayModifier(sm),
   "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm), // New base modifier
+  "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), // New hidden modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),

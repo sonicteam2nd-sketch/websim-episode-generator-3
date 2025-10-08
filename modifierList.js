@@ -314,4 +314,9 @@ export const modifiers = [
     name: "How2Basic Treatment",
     description: "Every time a character mentions the word 'egg' (or related words like 'eggshells', 'omelet', etc.), a random character will immediately have an egg thrown directly at them.",
   },
+  {
+    id: "modifier-hidden-hope",
+    name: "▇▇▇▇▇▇▇▇",
+    description: "Hope is nothing but a mere concept.",
+  },
 ];

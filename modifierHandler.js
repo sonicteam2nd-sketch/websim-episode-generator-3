@@ -1,5 +1,9 @@
 import { modifiers } from './modifierList.js';
 
+// Define the unlock key and modifier ID for the hidden feature
+const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
+const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
+
 export function setupModifiers() {
   const modifiersButton = document.getElementById('modifiers-button');
   const modifiersOverlay = document.getElementById('modifiers-overlay');
@@ -11,8 +15,17 @@ export function setupModifiers() {
   function renderModifiers(searchTerm = '') {
     modifiersListDiv.innerHTML = ''; // Clear existing list
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
+    
+    const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
 
     modifiers.forEach(modifier => {
+      // Check if the modifier is the hidden one and if it's locked
+      const isHiddenModifier = modifier.id === HIDDEN_HOPE_MODIFIER_ID;
+      if (isHiddenModifier && !isHiddenHopeUnlocked) {
+          // If it's the hidden modifier and not unlocked, skip rendering
+          return;
+      }
+      
       // Only render modifiers that match the search term or if search term is empty
       if (modifier.name.toLowerCase().includes(lowerCaseSearchTerm) || modifier.description.toLowerCase().includes(lowerCaseSearchTerm)) {
         const modifierItem = document.createElement('div');
