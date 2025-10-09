@@ -193,3 +193,10 @@ export function applyHow2BasicTreatmentModifierX2(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyWeatherConductModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Weather Conduct") && hasX2) {
+    return " The weather is catastrophically chaotic. The changes are instant and life-threatening, combining bizarre and extreme elements like simultaneous freezing rain and volcanic ash, anti-gravity zones, or spontaneous localized hurricanes that suck up the ground. The weather is a primary, relentless antagonist, making basic survival extremely difficult.";
+  }
+  return "";
+}

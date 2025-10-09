@@ -188,3 +188,10 @@ export function applyHiddenHopeModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyWeatherConductModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Weather Conduct")) {
+    return " The weather in the setting goes completely crazy. This means frequent, sudden, and extreme changes, such as lightning storms followed immediately by tropical heat, raining bizarre objects (like fish or small appliances), impossible weather phenomena (like purple snow or localized anti-gravity wind), or microclimates changing every few minutes. Ensure the environment is highly unstable and unpredictable due to this chaotic weather.";
+  }
+  return "";
+}

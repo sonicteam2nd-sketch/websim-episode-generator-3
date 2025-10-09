@@ -315,6 +315,11 @@ export const modifiers = [
     description: "Every time a character mentions the word 'egg' (or related words like 'eggshells', 'omelet', etc.), a random character will immediately have an egg thrown directly at them.",
   },
   {
+    id: "modifier-weather-conduct",
+    name: "Weather Conduct",
+    description: "The weather goes completely crazy (e.g., sudden snow, raining fish, impossible lightning).",
+  },
+  {
     id: "modifier-hidden-hope",
     name: "▇▇▇▇▇▇▇▇",
     description: "Hope is nothing but a mere concept.",

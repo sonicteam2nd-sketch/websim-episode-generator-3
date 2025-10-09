@@ -68,6 +68,7 @@ import {
   applyBehindTheScenesModifierX2,
   applyDeathsGreetingModifierX2,
   applyHow2BasicTreatmentModifierX2, // New Import
+  applyWeatherConductModifierX2,
 } from './modifierEffectsPart3.js';
 
 import {
@@ -93,6 +94,7 @@ import {
   applyFamilyGuyCutawayModifier,
   applyHow2BasicTreatmentModifier, // New Import
   applyHiddenHopeModifier, // New Import
+  applyWeatherConductModifier,
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -159,6 +161,7 @@ const modifierApplicationMap = {
   "Remember The Time That...": (sm, cc, ic, csd) => applyFamilyGuyCutawayModifier(sm),
   "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm), // New base modifier
   "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), // New hidden modifier
+  "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm), // New modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
@@ -189,6 +192,7 @@ const modifierApplicationMap = {
   "Behind The ScenesX2": (sm, cc, ic, csd, x2) => applyBehindTheScenesModifierX2(sm, x2),
   "Deaths GreetingX2": (sm, cc, ic, csd, x2) => applyDeathsGreetingModifierX2(sm, x2),
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), // New X2 modifier
+  "Weather ConductX2": (sm, cc, ic, csd, x2) => applyWeatherConductModifierX2(sm, x2), // New X2 modifier
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
