@@ -83,6 +83,19 @@ export function setupVault() {
       p.innerHTML = `<strong>${code}</strong>`;
       vaultCodesListDiv.appendChild(p);
     });
+
+    // Add hint for hidden modifier if not unlocked
+    const isHiddenHopeUnlocked = localStorage.getItem('hiddenHopeUnlocked') === 'true';
+    
+    if (!isHiddenHopeUnlocked) {
+        const hintP = document.createElement('p');
+        // Hint text: "fifty times. dark toggle."
+        hintP.textContent = "Hint: Fifty clicks on the 🌙 toggle."; 
+        hintP.style.marginTop = '10px';
+        hintP.style.fontSize = '0.8em';
+        hintP.style.fontStyle = 'normal';
+        vaultCodesListDiv.appendChild(hintP);
+    }
   }
 
   // Set initial state of the toggle button and section visibility
