@@ -119,6 +119,12 @@ const characters = [
     description: "Vineria's sister, a refined and poised botanist with a deep, almost reverent, fascination for all things toxic and venomous. She meticulously cultivates a garden of deadly flora like poison ivy, nightshade, and hemlock, often speaking of their intricate beauty and potent properties in a calm, academic tone. Her formal demeanor rarely wavers, even when discussing the most lethal of plant life. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character21",
+    name: "Scurvy",
+    description: "Simon's older brother, Scurvy is the epitome of a stereotypical jock. He's relentlessly confident in his physical prowess and speed, and is quite the showoff, constantly flexing or boasting about his achievements, sometimes to the annoyance of others. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
