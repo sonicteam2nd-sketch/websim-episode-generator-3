@@ -39,6 +39,15 @@ import {
   applyDeathsGreetingModifier,
 } from './modifierEffectsPart2.js';
 
+// Placeholder imports for Part 4 & 5 (for future use)
+import {
+// Future non-X2 functions from Part 4 go here
+} from './modifierEffectsPart4.js';
+
+import {
+// Future non-X2 functions from Part 5 go here
+} from './modifierEffectsPart5.js';
+
 import {
   applyGorefestModifierX2,
   applyMutationModifierX2,
@@ -137,6 +146,10 @@ const modifierApplicationMap = {
   "Kings Chariot": (sm, cc, ic, csd) => applyKingsChariotModifier(sm),
   "One by one": (sm, cc, ic, csd) => applyOneByOneModifier(sm, cc),
   "Deaths Greeting": (sm, cc, ic, csd) => applyDeathsGreetingModifier(sm),
+
+  // Modifiers from Part 4 (Future Use)
+
+  // Modifiers from Part 5 (Future Use)
 
   // ModifierEffectsPartX
   "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),
