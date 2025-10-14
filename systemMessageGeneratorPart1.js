@@ -46,6 +46,7 @@ import {
 
 import {
 // Future non-X2 functions from Part 5 go here
+  applyBoredSmashingModifier,
 } from './modifierEffectsPart5.js';
 
 import {
@@ -150,6 +151,7 @@ const modifierApplicationMap = {
   // Modifiers from Part 4 (Future Use)
 
   // Modifiers from Part 5 (Future Use)
+  "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
 
   // ModifierEffectsPartX
   "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),

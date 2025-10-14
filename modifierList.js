@@ -324,4 +324,9 @@ export const modifiers = [
     name: "▇▇▇▇▇▇▇▇",
     description: "Hope is nothing but a mere concept.",
   },
+  {
+    id: "modifier-bored-smashing",
+    name: "Bored Smashing",
+    description: "Every time a character mentions or uses technology/tech, the YouTuber Plainrock124 appears to destroy the device, then disappears. The person who encountered him will not remember him.",
+  },
 ];
