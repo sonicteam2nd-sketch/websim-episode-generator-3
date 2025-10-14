@@ -329,4 +329,9 @@ export const modifiers = [
     name: "Bored Smashing",
     description: "Every time a character mentions or uses technology/tech, the YouTuber Plainrock124 appears to destroy the device, then disappears. The person who encountered him will not remember him.",
   },
+  {
+    id: "modifier-chicken-jockey",
+    name: "CHICKEN JOCKEY!",
+    description: "Every time a character says the words 'Chicken', 'Jockey', or both words together, every character around them will cheer loudly and throw large amounts of popcorn and other food/drink items in the air. A mess is guaranteed to be made.",
+  },
 ];

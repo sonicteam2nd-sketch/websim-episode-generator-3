@@ -7,3 +7,10 @@ export function applyBoredSmashingModifier(selectedModifiers) {
   return "";
 }
 
+export function applyChickenJockeyModifier(selectedModifiers) {
+  if (selectedModifiers.includes("CHICKEN JOCKEY!")) {
+    return " Every time a character mentions the words 'Chicken', 'Jockey', or both words together, every character around them will immediately cheer loudly and throw large amounts of popcorn, drinks, and other food items into the air, creating a significant mess. This reaction must happen instantly upon the mention of the words.";
+  }
+  return "";
+}
+

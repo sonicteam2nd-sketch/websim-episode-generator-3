@@ -47,6 +47,7 @@ import {
 import {
 // Future non-X2 functions from Part 5 go here
   applyBoredSmashingModifier,
+  applyChickenJockeyModifier, // Import new base modifier
 } from './modifierEffectsPart5.js';
 
 import {
@@ -79,6 +80,7 @@ import {
   applyDeathsGreetingModifierX2,
   applyHow2BasicTreatmentModifierX2, // New Import
   applyWeatherConductModifierX2,
+  applyChickenJockeyModifierX2, // Import new X2 modifier
 } from './modifierEffectsPart3.js';
 
 import {
@@ -177,6 +179,8 @@ const modifierApplicationMap = {
   "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm), // New base modifier
   "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), // New hidden modifier
   "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm), // New modifier
+  "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
+  "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), // New modifier base
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
@@ -208,6 +212,7 @@ const modifierApplicationMap = {
   "Deaths GreetingX2": (sm, cc, ic, csd, x2) => applyDeathsGreetingModifierX2(sm, x2),
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), // New X2 modifier
   "Weather ConductX2": (sm, cc, ic, csd, x2) => applyWeatherConductModifierX2(sm, x2), // New X2 modifier
+  "CHICKEN JOCKEY!X2": (sm, cc, ic, csd, x2) => applyChickenJockeyModifierX2(sm, x2), // New X2 modifier
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {

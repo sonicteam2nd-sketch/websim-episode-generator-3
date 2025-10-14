@@ -200,3 +200,10 @@ export function applyWeatherConductModifierX2(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyChickenJockeyModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("CHICKEN JOCKEY!") && hasX2) {
+    return " This is the X2 version of the 'CHICKEN JOCKEY!' modifier. Every time the trigger words ('Chicken', 'Jockey', or both) are used, the resulting chaos is explosive: characters not only cheer and throw food but also launch entire concession stands, large pieces of furniture, and potentially themselves into the air in a frenzy of excitement. The mess created is catastrophic and involves sticky, inedible, or dangerous items (e.g., hot nacho cheese, entire barrels of soda). The chaos should be extremely disruptive and recurring.";
+  }
+  return "";
+}
