@@ -125,6 +125,12 @@ const characters = [
     description: "Simon's older brother, Scurvy is the epitome of a stereotypical jock. He's relentlessly confident in his physical prowess and speed, and is quite the showoff, constantly flexing or boasting about his achievements, sometimes to the annoyance of others. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character22",
+    name: "Fungly",
+    description: "Vineria's twin brother, Fungly is an exuberantly extroverted character with a boundless enthusiasm for all things fungal. He rarely meets a stranger and often incorporates fungi themes into his appearance or conversation. He shares a close, harmonious relationship with his sister, Vineria. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
