@@ -128,7 +128,7 @@ const characters = [
   {
     id: "character22",
     name: "Fungly",
-    description: "Vineria's twin brother, Fungly is an exuberantly extroverted character with a boundless enthusiasm for all things fungal. He rarely meets a stranger and often incorporates fungi themes into his appearance or conversation. He shares a close, harmonious relationship with his sister, Vineria. (he/him)",
+    description: "Vineria's twin brother, Fungly is an exceptionally loquacious individual who thrives on conversation and rarely encounters a silence he doesn't want to fill. He possesses an almost obsessive enthusiasm for mycology (the study of fungi), often incorporating fungal facts and analogies into his rambling speeches. Despite his chatter, he shares a close, friendly bond with Vineria. (he/him)",
     section: "selfmade",
   },
 ];
