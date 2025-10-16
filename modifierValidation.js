@@ -51,6 +51,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasWendaSelected = checkedCharacters.includes("Wenda");
   const hasFamilyGuyCutaway = selectedModifiers.includes("Remember The Time That...");
   const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
+  const hasBrokenUp = selectedModifiers.includes("Broken Up"); // NEW
+
+  // Helper character checks
+  const hasOrenSelected = checkedCharacters.includes("Oren");
+  const hasPinkiSelected = checkedCharacters.includes("Pinki");
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -76,7 +81,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Mortuus Vivus" modifier requires "Jevin" to be selected. Please select Jevin or uncheck the modifier.';
   }
 
-  if (hasDeSlangified && !checkedCharacters.includes("Oren")) {
+  if (hasDeSlangified && !hasOrenSelected) {
     return 'The "De-Slangified" modifier requires "Oren" to be selected. Please select Oren or uncheck the modifier.';
   }
 
@@ -132,8 +137,13 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   }
 
   // New modifier validation: Oren Voorhees
-  if (hasOrenVoorhees && !checkedCharacters.includes("Oren")) {
+  if (hasOrenVoorhees && !hasOrenSelected) {
     return 'The "Oren Voorhees" modifier requires "Oren" to be selected. Please select Oren or uncheck the modifier.';
+  }
+
+  // New modifier validation: Broken Up
+  if (hasBrokenUp && (!hasOrenSelected || !hasPinkiSelected)) {
+    return 'The "Broken Up" modifier requires both "Oren" AND "Pinki" to be selected. Please select both characters or uncheck the modifier.';
   }
 
   // New modifier validation: DustTunner

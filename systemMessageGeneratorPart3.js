@@ -31,28 +31,54 @@ export function generateSystemMessage(
     const hasLazyTunner = selectedModifiers.includes("Lazy Tunner");
     const hasGrayWorld = selectedModifiers.includes("Gray World");
     const hasDeSlangified = selectedModifiers.includes("De-Slangified");
+    const hasBrokenUp = selectedModifiers.includes("Broken Up"); // NEW
 
     const grayCharacter = selectedCharactersData.find(char => char.name === "Gray");
 
     // Extract pronouns from the original description or use a fallback
     const originalPronounsMatch = character.description.match(/\((.*?)\)/);
     const originalPronouns = originalPronounsMatch ? originalPronounsMatch[0] : '(gender unspecified)';
+    
+    const isOren = character.name === "Oren";
+    const isPinki = character.name === "Pinki";
+    
+    let descriptionToUse = character.description;
 
+    // 1. Handle full personality overrides (Soft Wenda, Lazy Tunner, Gray World)
     if (hasSoftWenda && character.name === "Wenda") {
-      return `Wenda: A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions. ${originalPronouns}`;
+      descriptionToUse = `A sweet, cuddly, and affectionate character, acting very soft and gentle in all interactions.`;
+      return `${character.name}: ${descriptionToUse} ${originalPronouns}`;
     }
     if (hasLazyTunner && character.name === "Tunner") {
-      return `Tunner: A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff. ${originalPronouns}`;
+      descriptionToUse = `A very lazy and irresponsible sheriff who usually sleeps, even when danger is present. He constantly naps or tries to avoid work, acting completely unlike a stereotypical sheriff.`;
+      return `${character.name}: ${descriptionToUse} ${originalPronouns}`;
     }
     // If "Gray World" is active, apply Gray's personality to all characters *except Gray itself*
     if (hasGrayWorld && grayCharacter && character.name !== "Gray") {
-      return `${character.name}: They have the personality of Gray: very unhappy, rarely smile, and are not depressed. ${originalPronouns}`;
+      descriptionToUse = `They have the personality of Gray: very unhappy, rarely smile, and are not depressed.`;
+      return `${character.name}: ${descriptionToUse} ${originalPronouns}`;
     }
-    // Override personality for De-Slangified Oren
-    if (hasDeSlangified && character.name === "Oren") {
-      return `Oren: A laid-back character who speaks normally, without using any slang. He is also dating Pinki. ${originalPronouns}`;
+
+    // 2. Handle De-Slangified Oren (partial override + relationship status)
+    if (isOren && hasDeSlangified) {
+      const datingStatus = hasBrokenUp ? 'He is single and no longer dating Pinki.' : 'He is also dating Pinki.';
+      descriptionToUse = `A laid-back character who speaks normally, without using any slang. ${datingStatus}`;
+      return `${character.name}: ${descriptionToUse} ${originalPronouns}`;
     }
-    return `${character.name}: ${character.description}`;
+    
+    // 3. Handle Broken Up for default Oren/Pinki description where DeSlangified is not active
+    if (hasBrokenUp) {
+        if (isOren) {
+            // Remove the dating part from the default description
+            descriptionToUse = descriptionToUse.replace(/He is also dating Pinki\./i, 'He is single and no longer dating Pinki.');
+        } else if (isPinki) {
+            // Remove the dating part from the default description
+            descriptionToUse = descriptionToUse.replace(/She is dating Oren\./i, 'She is single and no longer dating Oren.');
+        }
+    }
+
+    // 4. Fallback/Default Case
+    return `${character.name}: ${descriptionToUse}`;
   }).join('; ');
 
   let selectedCharacterRelationships = "";

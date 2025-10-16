@@ -42,6 +42,7 @@ import {
 // Placeholder imports for Part 4 & 5 (for future use)
 import {
 // Future non-X2 functions from Part 4 go here
+  applyBrokenUpModifier, // New Import
 } from './modifierEffectsPart4.js';
 
 import {
@@ -151,9 +152,11 @@ const modifierApplicationMap = {
   "Deaths Greeting": (sm, cc, ic, csd) => applyDeathsGreetingModifier(sm),
 
   // Modifiers from Part 4 (Future Use)
+  "Broken Up": (sm, cc, ic, csd) => applyBrokenUpModifier(sm), // New Entry
 
   // Modifiers from Part 5 (Future Use)
   "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
+  "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), // New modifier base
 
   // ModifierEffectsPartX
   "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),

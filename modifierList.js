@@ -334,4 +334,9 @@ export const modifiers = [
     name: "CHICKEN JOCKEY!",
     description: "Every time a character says the words 'Chicken', 'Jockey', or both words together, every character around them will cheer loudly and throw large amounts of popcorn and other food/drink items in the air. A mess is guaranteed to be made.",
   },
+  {
+    id: "modifier-broken-up",
+    name: "Broken Up",
+    description: "ONLY works if Oren AND Pinki are selected. Oren and Pinki are no longer dating.",
+  },
 ];
