@@ -131,6 +131,12 @@ const characters = [
     description: "Vineria's twin brother, Fungly is an exceptionally loquacious individual who thrives on conversation and rarely encounters a silence he doesn't want to fill. He possesses an almost obsessive enthusiasm for mycology (the study of fungi), often incorporating fungal facts and analogies into his rambling speeches. Despite his chatter, he shares a close, friendly bond with Vineria. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character23",
+    name: "Jam Bot",
+    description: "A radical robot built by Goldshine. It speaks exclusively in bodacious 80s slang ('tubular', 'gnarly', 'dude') and lives only to party, crank the music up to eleven, and host the grooviest dance-offs imaginable. (it/its)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
