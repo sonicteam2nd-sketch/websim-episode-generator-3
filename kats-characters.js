@@ -50,7 +50,7 @@ const characters = [
   {
     id: "character77",
     name: "Voidus",
-    description: "A pitch-black catlike character who appears ominous, but in reality he is actually quite docile. He doesn't seem to talk much. (he/him)",
+    description: "A pitch-black catlike character who appears ominous, but in reality he is actually quite docile. He doesn't seem to talk much. He is in a relationship with Dingus. (he/him)",
     section: "KATS",
   },
   {
@@ -68,7 +68,7 @@ const characters = [
   {
     id: "character80",
     name: "Dingus",
-    description: "A catlike character who is full of whimsy. She is also a bit derpy. (she/her)",
+    description: "A catlike character who is full of whimsy. She is also a bit derpy. She is in a relationship with Voidus. (she/her)",
     section: "KATS",
   },
   {
