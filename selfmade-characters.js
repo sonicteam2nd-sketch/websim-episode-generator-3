@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character1",
     name: "Wartner",
-    description: "Tunner's father. A kindhearted Texan man who specializes in playing the banjo. He also likes telling tales about his younger years. (he/him)",
+    description: "Tunner's father, and Tulip's loving husband. A kindhearted Texan man who specializes in playing the banjo. He also likes telling tales about his younger years. (he/him)",
     section: "selfmade",
   },
   {
@@ -141,6 +141,12 @@ const characters = [
     id: "character24",
     name: "Waiter Bot",
     description: "A compact, impeccably polite automaton, standing roughly half the height of a typical person. Built by Afidie for maximum efficiency and flawless service, it operates with unwavering formality, speaking in crisp, precise tones. It dedicates its existence to the art of waiting tables, navigating busy areas with surprising grace, and ensuring every order is delivered with robot precision and a courteous, if unfeeling, bow. (it/its)",
+    section: "selfmade",
+  },
+  {
+    id: "character25",
+    name: "Tulip",
+    description: "Tunner's loving mother, Tulip is a vibrant, highly sociable character whose energy fuels any room she enters. She is exceptionally talkative, relishing every opportunity for conversation, especially since face-to-face visits with her busy sheriff son are a rare treat that she deeply cherishes. She is happily married to Wartner. (she/her)",
     section: "selfmade",
   },
 ];
