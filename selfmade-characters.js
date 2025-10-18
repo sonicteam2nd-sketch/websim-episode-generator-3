@@ -137,6 +137,12 @@ const characters = [
     description: "A radical robot built by Goldshine. It speaks exclusively in bodacious 80s slang ('tubular', 'gnarly', 'dude') and lives only to party, crank the music up to eleven, and host the grooviest dance-offs imaginable. (it/its)",
     section: "selfmade",
   },
+  {
+    id: "character24",
+    name: "Waiter Bot",
+    description: "A compact, impeccably polite automaton, standing roughly half the height of a typical person. Built by Afidie for maximum efficiency and flawless service, it operates with unwavering formality, speaking in crisp, precise tones. It dedicates its existence to the art of waiting tables, navigating busy areas with surprising grace, and ensuring every order is delivered with robot precision and a courteous, if unfeeling, bow. (it/its)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;

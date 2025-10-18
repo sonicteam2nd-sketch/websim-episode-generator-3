@@ -35,7 +35,8 @@ export const inanimateCharacters = new Set([
     "Delicious Pie", // Object
      "Imperfect Clone", // Always hangs, doesn't interact much
      "Subject 101", // Suffering husk, unlikely to interact
-     "Jam Bot" // Machine/Robot
+     "Jam Bot", // Machine/Robot
+     "Waiter Bot" // Machine/Robot
 ]);
 
 // List of characters whose descriptions indicate they speak in ALL CAPS
