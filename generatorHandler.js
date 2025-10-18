@@ -29,10 +29,13 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const checkedCharacters = selectedCharactersData.map(char => char.name);
     const sliderValue = parseInt(lengthSlider.value, 10);
 
-    const minWordCount = 800;
-    const maxWordCount = 80000;
-    const targetWordCount = minWordCount + (maxWordCount - minWordCount) * (sliderValue / 80000);
-    const rangeDelta = 1000;
+    const minWordCount = 1000;
+    const maxWordCount = 200000;
+    const sliderMax = 100;
+    const rangeWordCount = maxWordCount - minWordCount;
+
+    const targetWordCount = minWordCount + rangeWordCount * (sliderValue / sliderMax);
+    const rangeDelta = 2000;
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
     const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
     const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;

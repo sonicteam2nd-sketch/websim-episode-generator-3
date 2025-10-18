@@ -40,10 +40,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
 
   // Initial display of word count based on slider's default value
-  const minWordCount = 800;
-  const maxWordCount = 80000;
+  const minWordCount = 1000;
+  const maxWordCount = 200000;
+  const sliderMax = 100;
+  const range = maxWordCount - minWordCount;
   const initialSliderValue = parseInt(lengthSlider.value, 10);
-  const initialTargetWordCount = Math.round(minWordCount + (maxWordCount - minWordCount) * (initialSliderValue / 80000));
+  const initialTargetWordCount = Math.round(minWordCount + range * (initialSliderValue / sliderMax));
   wordCountDisplay.textContent = `(${initialTargetWordCount} Words)`;
 
   renderCharacters(); 
@@ -59,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Add event listener to update word count display when slider moves
   lengthSlider.addEventListener('input', () => {
     const sliderValue = parseInt(lengthSlider.value, 10);
-    const targetWordCount = Math.round(minWordCount + (maxWordCount - minWordCount) * (sliderValue / 80000));
+    const targetWordCount = Math.round(minWordCount + range * (sliderValue / sliderMax));
     wordCountDisplay.textContent = `(${targetWordCount} Words)`;
   });
 
