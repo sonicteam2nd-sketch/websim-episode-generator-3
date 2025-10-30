@@ -108,6 +108,7 @@ import {
   applyHow2BasicTreatmentModifier, // New Import
   applyHiddenHopeModifier, // New Import
   applyWeatherConductModifier,
+  apply19thCenturyModifier, // New Import
 } from './modifierEffectsPartX.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -157,6 +158,7 @@ const modifierApplicationMap = {
   // Modifiers from Part 5 (Future Use)
   "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
   "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), // New modifier base
+  "19th Century": (sm, cc, ic, csd) => apply19thCenturyModifier(sm), // New modifier
 
   // ModifierEffectsPartX
   "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),

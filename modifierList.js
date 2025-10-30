@@ -339,4 +339,9 @@ export const modifiers = [
     name: "Broken Up",
     description: "ONLY works if Oren AND Pinki are selected. Oren and Pinki are no longer dating.",
   },
+  {
+    id: "modifier-19th-century",
+    name: "19th Century",
+    description: "Prohibits the script from mentioning any modern elements, technology (like cell phones, cars, computers), or contemporary cultural references, forcing a setting and language consistent with the 19th century (1800-1899).",
+  },
 ];

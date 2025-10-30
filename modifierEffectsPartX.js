@@ -195,3 +195,10 @@ export function applyWeatherConductModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function apply19thCenturyModifier(selectedModifiers) {
+  if (selectedModifiers.includes("19th Century")) {
+    return " The script must strictly adhere to a 19th-century setting (1800-1899). Prohibit the mentioning or inclusion of any modern technology (cell phones, cars, computers, advanced robotics, modern media), slang, or contemporary cultural references. Language, setting, and plot elements should be consistent with this era, focusing on historical or fictional elements appropriate for the 1800s.";
+  }
+  return "";
+}
