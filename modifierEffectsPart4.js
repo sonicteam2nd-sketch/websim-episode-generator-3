@@ -8,3 +8,31 @@ export function applyBrokenUpModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyBrutalAIModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Brutal AI")) {
+    return " The AI will attempt to make the plot exceptionally darker, more grim, and disturbingly violent than usual. Focus on elements of despair, hopelessness, and extreme brutality. This modifier should override any conflicting instructions that would soften the tone or outcome, ensuring a truly grim and intense narrative.";
+  }
+  return "";
+}
+
+export function applyBloodmoonModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Bloodmoon")) {
+    return " During the night, the moon will turn blood red. Any characters exposed to the blood-red moon will become extremely hostile and aggressive, noticeable by their completely red eyes. This effect lasts for the entire duration of the night and immediately disappears as soon as daytime hits, returning characters to their normal personalities.";
+  }
+  return "";
+}
+
+export function applyDeadSilenceModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Dead Silence")) {
+    return " The script's setting and plot should be heavily inspired by 'A Quiet Place.' The environment is inhabited by blind, highly sensitive creatures that hunt anything making noise. Characters must remain as silent as possible to survive. Every sound, no matter how small, has dire consequences and should be emphasized. Dialogue should be minimal and communicated through whispers, gestures, or sign language when absolutely necessary, focusing on the suspense and tension of a world where sound means death.";
+  }
+  return "";
+}
+
+export function applyFURWAKCXModifier(selectedModifiers) {
+  if (selectedModifiers.includes("FURWAKCX")) {
+    return " OWAKCX will spend the entire script making a fursona. This involves him constantly drawing, sketching, and refining his fursona design, excitedly talking about it or showing progress to other characters who might be confused or react humorously. At the very end of the script, OWAKCX will proudly reveal his finished fursona to everyone. Describe the fursona in detail and the reactions of the characters to it.";
+  }
+  return "";
+}

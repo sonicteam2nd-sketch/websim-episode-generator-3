@@ -43,12 +43,22 @@ import {
 import {
 // Future non-X2 functions from Part 4 go here
   applyBrokenUpModifier, // New Import
+  applyBrutalAIModifier,
+  applyBloodmoonModifier,
+  applyDeadSilenceModifier,
+  applyFURWAKCXModifier,
 } from './modifierEffectsPart4.js';
 
 import {
 // Future non-X2 functions from Part 5 go here
   applyBoredSmashingModifier,
   applyChickenJockeyModifier, // Import new base modifier
+  applySillySimonModifier,
+  applyThatPartModifier,
+  applySpringExperienceModifier,
+  applyLoveIsWrongModifier,
+  applyTyrannyModifier,
+  apply19thCenturyModifier, // Import new base modifier
 } from './modifierEffectsPart5.js';
 
 import {
@@ -85,15 +95,6 @@ import {
 } from './modifierEffectsPart3.js';
 
 import {
-  applyBrutalAIModifier,
-  applyBloodmoonModifier,
-  applyDeadSilenceModifier,
-  applyFURWAKCXModifier,
-  applySillySimonModifier,
-  applyThatPartModifier,
-  applySpringExperienceModifier,
-  applyLoveIsWrongModifier,
-  applyTyrannyModifier,
   applyNoMagicModifier,
   applyPandemicModifier,
   applyHomeStuckModifier,
@@ -103,13 +104,15 @@ import {
   applyHijackedModifier,
   applyFlesheaterModifier,
   applyNauseaModifier,
+} from './modifierEffectsPart6.js';
+
+import {
   applyDustTunnerModifier,
   applyFamilyGuyCutawayModifier,
-  applyHow2BasicTreatmentModifier, // New Import
-  applyHiddenHopeModifier, // New Import
+  applyHow2BasicTreatmentModifier,
+  applyHiddenHopeModifier,
   applyWeatherConductModifier,
-  apply19thCenturyModifier, // New Import
-} from './modifierEffectsPartX.js';
+} from './modifierEffectsPart7.js';
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
@@ -152,24 +155,24 @@ const modifierApplicationMap = {
   "One by one": (sm, cc, ic, csd) => applyOneByOneModifier(sm, cc),
   "Deaths Greeting": (sm, cc, ic, csd) => applyDeathsGreetingModifier(sm),
 
-  // Modifiers from Part 4 (Future Use)
-  "Broken Up": (sm, cc, ic, csd) => applyBrokenUpModifier(sm), // New Entry
-
-  // Modifiers from Part 5 (Future Use)
-  "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
-  "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), // New modifier base
-  "19th Century": (sm, cc, ic, csd) => apply19thCenturyModifier(sm), // New modifier
-
-  // ModifierEffectsPartX
+  // Modifiers from Part 4
+  "Broken Up": (sm, cc, ic, csd) => applyBrokenUpModifier(sm),
   "Brutal AI": (sm, cc, ic, csd) => applyBrutalAIModifier(sm),
   "Bloodmoon": (sm, cc, ic, csd) => applyBloodmoonModifier(sm),
   "Dead Silence": (sm, cc, ic, csd) => applyDeadSilenceModifier(sm),
   "FURWAKCX": (sm, cc, ic, csd) => applyFURWAKCXModifier(sm),
+
+  // Modifiers from Part 5
+  "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
+  "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), 
   "Silly Simon!": (sm, cc, ic, csd) => applySillySimonModifier(sm, cc),
   "That Part": (sm, cc, ic, csd) => applyThatPartModifier(sm),
   "The Spring Experience": (sm, cc, ic, csd) => applySpringExperienceModifier(sm, cc, ic),
   "Love Is In The Air? Wrong!": (sm, cc, ic, csd) => applyLoveIsWrongModifier(sm),
   "Tyranny": (sm, cc, ic, csd) => applyTyrannyModifier(sm, cc, ic),
+  "19th Century": (sm, cc, ic, csd) => apply19thCenturyModifier(sm),
+
+  // Modifiers from Part 6
   "No Magic": (sm, cc, ic, csd) => applyNoMagicModifier(sm),
   "Pandemic": (sm, cc, ic, csd) => applyPandemicModifier(sm),
   "Me When The Home Is Infact Stuck": (sm, cc, ic, csd) => applyHomeStuckModifier(sm),
@@ -179,13 +182,13 @@ const modifierApplicationMap = {
   "Hijacked": (sm, cc, ic, csd) => applyHijackedModifier(sm),
   "Flesheater": (sm, cc, ic, csd) => applyFlesheaterModifier(sm),
   "Nausea": (sm, cc, ic, csd) => applyNauseaModifier(sm),
+
+  // Modifiers from Part 7
   "DustTunner": (sm, cc, ic, csd) => applyDustTunnerModifier(sm, cc),
   "Remember The Time That...": (sm, cc, ic, csd) => applyFamilyGuyCutawayModifier(sm),
-  "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm), // New base modifier
-  "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), // New hidden modifier
-  "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm), // New modifier
-  "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
-  "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), // New modifier base
+  "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm),
+  "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), 
+  "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm),
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),

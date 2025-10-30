@@ -1,0 +1,39 @@
+export function applyDustTunnerModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("DustTunner") && checkedCharacters.includes("Tunner") && checkedCharacters.includes("Wenda")) {
+    return ` Tunner is the only character (apart from Wenda) who is fully aware that Wenda is repeatedly killing everyone and then "resetting" the timeline to do it again. Wenda, now acting maliciously, enjoys this cycle and her cruel manipulations. Tunner has endured countless resets, and this cyclical trauma has driven him to the brink of insanity. He has had enough. Before Wenda can execute her next reset, Tunner decides to take matters into his own hands. He will go out and systematically kill every other character himself. Each kill should visibly and tangibly increase Tunner's power, making him stronger and more determined. While killing others (except Wenda), Tunner should feel a slight hint of regret for his actions. This accumulation of power will culminate in a final, climactic confrontation where Tunner faces off against Wenda, aiming to permanently break the loop and end the suffering she has caused him. Describe Tunner's escalating insanity, his ruthless efficiency in eliminating others (interspersed with moments of regret), his growing power, and the epic final battle with Wenda. Wenda should be portrayed as surprised and confused by Tunner's actions and power, as he has defied her expectations. No other characters should be aware of the loop or Wenda's true nature.`;
+  }
+  return "";
+}
+
+export function applyFamilyGuyCutawayModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Remember The Time That...")) {
+    return " Introduce Family Guy-esque cutaway gags into the script. These should be short, completely unrelated, and often absurd comedic flashbacks or hypothetical scenarios. A cutaway gag is usually triggered by a character's dialogue, where a specific phrase or idea sparks a character (or sometimes the narration) to say 'Oh, that reminds me of the time when...' or 'It's like that time...' and then immediately cut to a brief, self-contained scene that has no bearing on the main plot but provides a quick laugh. These gags should be distinct scenes, clearly marked as CUTAWAY, and then return immediately to the main scene.";
+  }
+  return "";
+}
+
+export function applyHow2BasicTreatmentModifier(selectedModifiers) {
+  if (selectedModifiers.includes("How2Basic Treatment")) {
+    return " Every time a character mentions the word 'egg', 'eggshell', 'omelet', or any other word directly referring to eggs, a completely random character will immediately have a raw egg violently thrown directly at them. Describe the messy aftermath and the target's reaction.";
+  }
+  return "";
+}
+
+export function applyHiddenHopeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("▇▇▇▇▇▇▇▇")) {
+    return ` The structure and tone of the script MUST follow these four quarters precisely:
+    1. **First Quarter:** The script plays out normally, as usual, following the prompt and character personalities.
+    2. **Second Quarter:** The script introduces slight grammatical errors, and characters begin to act uncanny. They should start to overuse punctuation (e.g., repeating ?, !, or . multiple times) in their dialogue and movements should be described as janky or unnatural.
+    3. **Third Quarter:** The sky stays permanently pitch black, but characters should not acknowledge or notice this change in the environment. Halfway through this quarter, the characters' bodies begin to show visible signs of rot and decay (e.g., skin discoloration, visible decomposition), yet they still pay no mind to their deteriorating state.
+    4. **Fourth Quarter:** The script completely abandons the original episode concept/plot line. After a brief transition marked by a black screen or simple scene break, the scene depicts ALL selected characters standing together, staring into space. They must not say a single word or make any sound whatsoever. They will then slowly start to rot and decay even more intensely, until nothing of them remains. After they are all completely gone, the script immediately comes to a close with a final fade to black followed only by the words "END.".`;
+  }
+  return "";
+}
+
+export function applyWeatherConductModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Weather Conduct")) {
+    return " The weather in the setting goes completely crazy. This means frequent, sudden, and extreme changes, such as lightning storms followed immediately by tropical heat, raining bizarre objects (like fish or small appliances), impossible weather phenomena (like purple snow or localized anti-gravity wind), or microclimates changing every few minutes. Ensure the environment is highly unstable and unpredictable due to this chaotic weather.";
+  }
+  return "";
+}
+
