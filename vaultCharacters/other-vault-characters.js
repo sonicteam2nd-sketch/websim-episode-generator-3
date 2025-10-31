@@ -107,4 +107,10 @@ export const otherVaultCharacters = [
     description: "A collective of 500 male individuals, all emotionally immature, inexperienced know-it-alls, reeking from weeks without showering, morbidly obese, and terrified of 'touching grass'. (they/them)",
     section: "vault",
   },
+  {
+    id: "character276",
+    name: "Pursuer",
+    description: "A silent, unnervingly graceful humanoid figure, known only as the apex predator 'Pursuer'. His hunting prowess is unmatched, dedicated solely to obtaining 'fresh meat'—the living flesh of his victims. He favors using razor-sharp bare claws for brutal efficiency, though in desperate times, he can draw the massive, sheathed sword from his back. When the hunt is momentarily paused, this terrifying entity can sometimes be heard playing melancholic tunes on a small, haunting harmonica. (he/him)",
+    section: "vault",
+  },
 ];

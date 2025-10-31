@@ -73,6 +73,7 @@ export function setupVault() {
     'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap" }, 
     'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, 
     'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users" }, // New Reddit Users code
+    'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer" }, // New Pursuer code
   };
 
   // Render known codes
