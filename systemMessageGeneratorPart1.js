@@ -112,6 +112,7 @@ import {
   applyHow2BasicTreatmentModifier,
   applyHiddenHopeModifier,
   applyWeatherConductModifier,
+  applyWrongModifier, // New Import
 } from './modifierEffectsPart7.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -189,6 +190,7 @@ const modifierApplicationMap = {
   "How2Basic Treatment": (sm, cc, ic, csd) => applyHow2BasicTreatmentModifier(sm),
   "▇▇▇▇▇▇▇▇": (sm, cc, ic, csd) => applyHiddenHopeModifier(sm), 
   "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm),
+  "WRONG!": (sm, cc, ic, csd) => applyWrongModifier(sm), // New Modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),

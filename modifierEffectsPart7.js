@@ -37,3 +37,9 @@ export function applyWeatherConductModifier(selectedModifiers) {
   return "";
 }
 
+export function applyWrongModifier(selectedModifiers) {
+  if (selectedModifiers.includes("WRONG!")) {
+    return " Every time a character knowingly lies or makes a statement that is provably false within the context of the narrative, a loud, jarring 'WRONG!' game show buzzer sound will instantly play. This sound effect must be clearly described in the narration immediately following the lie, and characters should react to the unexpected loud noise.";
+  }
+  return "";
+}

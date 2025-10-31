@@ -344,4 +344,9 @@ export const modifiers = [
     name: "19th Century",
     description: "Prohibits the script from mentioning any modern elements, technology (like cell phones, cars, computers), or contemporary cultural references, forcing a setting and language consistent with the 19th century (1800-1899).",
   },
+  {
+    id: "modifier-wrong",
+    name: "WRONG!",
+    description: "Every time a character lies, a loud incorrect game show buzzer will play. This sound effect should be described in the narration immediately after the lie is spoken.",
+  },
 ];
