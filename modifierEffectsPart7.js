@@ -43,3 +43,10 @@ export function applyWrongModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyEpisodeBrudModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Episode Brud")) {
+    return " Brud will have his own detailed, parallel subplot or B-storyline that interweaves with the main episode's plot. This sidestory should focus entirely on Brud's perspective, possibly involving his bucket, his inability to speak full sentences, or a surprisingly deep emotional journey, contrasting sharply with the A-plot. Ensure Brud's storyline is significant and given substantial detail throughout the script.";
+  }
+  return "";
+}

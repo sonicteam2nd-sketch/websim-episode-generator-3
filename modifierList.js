@@ -349,4 +349,9 @@ export const modifiers = [
     name: "WRONG!",
     description: "Every time a character lies, a loud incorrect game show buzzer will play. This sound effect should be described in the narration immediately after the lie is spoken.",
   },
+  {
+    id: "modifier-episode-brud",
+    name: "Episode Brud",
+    description: "ONLY works if Brud is selected. Gives Brud his very own detailed side story which runs parallel to the main plot.",
+  },
 ];

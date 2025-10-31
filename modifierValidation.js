@@ -52,6 +52,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasFamilyGuyCutaway = selectedModifiers.includes("Remember The Time That...");
   const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
   const hasBrokenUp = selectedModifiers.includes("Broken Up"); // NEW
+  const hasEpisodeBrud = selectedModifiers.includes("Episode Brud"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
@@ -152,6 +153,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   }
   if (hasDustTunner && hasOneByOne) {
     return 'The "DustTunner" and "One by one" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  // New modifier validation: Episode Brud
+  if (hasEpisodeBrud && !checkedCharacters.includes("Brud")) {
+    return 'The "Episode Brud" modifier requires "Brud" to be selected. Please select Brud or uncheck the modifier.';
   }
 
   // Homestuck modifier conflict checks
