@@ -155,6 +155,12 @@ const characters = [
     description: "A silent, ominous harbinger of immediate catastrophe. Fortole appears seemingly from nowhere, delivering chilling, painstakingly detailed prophecies of a great and imminent danger, describing the devastation with unnerving precision. She vanishes as swiftly as she arrives, leaving listeners terrified and bewildered. Inevitably, the exact disaster she foretold strikes mere minutes later, validating her terrifying reputation as a mysterious, ephemeral oracle. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character327",
+    name: "MTcyODgw",
+    description: "The deranged father of OWAKCX, recently escaped from a mental asylum. He has absolutely no concept of personal space, often crowding characters while gleefully discussing graphic, unsettling, or inappropriate topics in lurid detail, which makes everyone around him profoundly uncomfortable. His favorite hobby is setting off illegal fireworks in crowded public areas. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
