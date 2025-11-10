@@ -354,4 +354,9 @@ export const modifiers = [
     name: "Episode Brud",
     description: "ONLY works if Brud is selected. Gives Brud his very own detailed side story which runs parallel to the main plot.",
   },
+  {
+    id: "modifier-bloodshed",
+    name: "BLOODSHED",
+    description: "An extremely intensified version of Gorefest. Every single gory detail of injury, suffering, death, and dismemberment MUST be explained in exhaustive, clinical, and repulsive detail, leaving absolutely nothing out. This must be the most visceral, hyper-detailed violence possible.",
+  },
 ];

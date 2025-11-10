@@ -53,6 +53,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
   const hasBrokenUp = selectedModifiers.includes("Broken Up"); // NEW
   const hasEpisodeBrud = selectedModifiers.includes("Episode Brud"); // NEW
+  const hasBloodshed = selectedModifiers.includes("BLOODSHED"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
@@ -160,6 +161,14 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Episode Brud" modifier requires "Brud" to be selected. Please select Brud or uncheck the modifier.';
   }
 
+  // BLOODSHED conflicts (Incompatible with non-narrative focused styles)
+  if (hasBloodshed) {
+      if (hasSchoolPlay) return 'The "BLOODSHED" modifier conflicts with "School Play" (due to tone). Please deselect one.';
+      if (hasPandemic) return 'The "BLOODSHED" modifier conflicts with "Pandemic" (detailed gore is difficult in a video conference setting). Please deselect one.';
+      if (hasHomeStuck) return 'The "BLOODSHED" modifier conflicts with "Me When The Home Is Infact Stuck" (detailed gore is incompatible with Pesterlog format). Please deselect one.';
+      if (hasDeadSilence) return 'The "BLOODSHED" modifier conflicts with "Dead Silence" (detailed gore descriptions break the silence mechanic). Please deselect one.';
+  }
+  
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -202,7 +211,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!", "BLOODSHED"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

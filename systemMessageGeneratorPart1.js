@@ -114,6 +114,7 @@ import {
   applyWeatherConductModifier,
   applyWrongModifier, // New Import
   applyEpisodeBrudModifier, // New Import
+  applyBloodshedModifier, // New Import
 } from './modifierEffectsPart7.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -193,6 +194,7 @@ const modifierApplicationMap = {
   "Weather Conduct": (sm, cc, ic, csd) => applyWeatherConductModifier(sm),
   "WRONG!": (sm, cc, ic, csd) => applyWrongModifier(sm), // New Modifier
   "Episode Brud": (sm, cc, ic, csd) => applyEpisodeBrudModifier(sm), // New Modifier
+  "BLOODSHED": (sm, cc, ic, csd) => applyBloodshedModifier(sm), // New Modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),

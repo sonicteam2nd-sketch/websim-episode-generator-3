@@ -50,3 +50,10 @@ export function applyEpisodeBrudModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyBloodshedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("BLOODSHED")) {
+    return " The script must depict violence with EXTREME, UNRELENTING detail, far surpassing standard gore. Every single gory detail of injury, dismemberment, bodily harm, and the process of dying MUST be explained in exhaustive, clinical, and utterly repulsive detail. NOT A SINGLE DETAIL OF THE GORY STUFF IS LEFT OUT. Focus on body horror, anatomical destruction, and prolonged suffering to create the most visceral and hyper-detailed violence possible. If a character dies, the description of their death must be sickeningly detailed and thorough.";
+  }
+  return "";
+}
