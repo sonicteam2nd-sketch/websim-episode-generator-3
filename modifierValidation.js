@@ -161,14 +161,6 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Episode Brud" modifier requires "Brud" to be selected. Please select Brud or uncheck the modifier.';
   }
 
-  // BLOODSHED conflicts (Incompatible with non-narrative focused styles)
-  if (hasBloodshed) {
-      if (hasSchoolPlay) return 'The "BLOODSHED" modifier conflicts with "School Play" (due to tone). Please deselect one.';
-      if (hasPandemic) return 'The "BLOODSHED" modifier conflicts with "Pandemic" (detailed gore is difficult in a video conference setting). Please deselect one.';
-      if (hasHomeStuck) return 'The "BLOODSHED" modifier conflicts with "Me When The Home Is Infact Stuck" (detailed gore is incompatible with Pesterlog format). Please deselect one.';
-      if (hasDeadSilence) return 'The "BLOODSHED" modifier conflicts with "Dead Silence" (detailed gore descriptions break the silence mechanic). Please deselect one.';
-  }
-  
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
