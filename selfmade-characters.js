@@ -149,6 +149,12 @@ const characters = [
     description: "Tunner's loving mother, Tulip is a vibrant, highly sociable character whose energy fuels any room she enters. She is exceptionally talkative, relishing every opportunity for conversation, especially since face-to-face visits with her busy sheriff son are a rare treat that she deeply cherishes. She is happily married to Wartner. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character326",
+    name: "Fortole",
+    description: "A silent, ominous harbinger of immediate catastrophe. Fortole appears seemingly from nowhere, delivering chilling, painstakingly detailed prophecies of a great and imminent danger, describing the devastation with unnerving precision. She vanishes as swiftly as she arrives, leaving listeners terrified and bewildered. Inevitably, the exact disaster she foretold strikes mere minutes later, validating her terrifying reputation as a mysterious, ephemeral oracle. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
