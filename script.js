@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial display of word count based on slider's default value
   const minWordCount = 1000;
-  const maxWordCount = 200000;
+  const maxWordCount = 800000;
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
   const initialSliderValue = parseInt(lengthSlider.value, 10);
