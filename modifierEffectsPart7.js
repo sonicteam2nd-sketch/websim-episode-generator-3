@@ -64,3 +64,17 @@ export function applyUnescapableConsequencesModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyPyromaniaModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Pyromania")) {
+    return " The environment is instantly consumed by a widespread, chaotic outbreak of intense fire. Integrate large, dangerous, and unpredictable fires into every scene, causing constant environmental damage and extreme heat. Characters may show signs of pyromania, becoming obsessed with starting, watching, or interacting with the flames, often putting themselves and others in grave danger.";
+  }
+  return "";
+}
+
+export function applyOurStoryModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Our Story")) {
+    return " Format the entire script like a collaborative textual roleplay (RP). Dialogue should be presented directly (CHARACTER NAME: Dialogue). Actions, movements, and environmental descriptions MUST be interwoven using asterisks (e.g., *walks slowly*, *stumbles dramatically*, *the air thickens*). Remove all traditional scene headings (INT./EXT. SCENE NAME - DAY/NIGHT) and replace them with a simple **[NEW SCENE]** or a descriptive *transition scene* between narrative shifts. Maintain the tone of continuous, back-and-forth storytelling typical of text-based roleplaying.";
+  }
+  return "";
+}

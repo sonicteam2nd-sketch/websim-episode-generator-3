@@ -364,4 +364,14 @@ export const modifiers = [
     name: "Unescapable Consequences",
     description: "The script will follow a Final Destination-esque plot. Death, once escaped, will relentlessly pursue the characters through a chain of increasingly unlikely and gruesome accidents, ensuring the characters meet their inevitable and predetermined fate.",
   },
+  {
+    id: "modifier-pyromania",
+    name: "Pyromania",
+    description: "The environment is plagued by a sudden and uncontrollable outbreak of chaotic fires. Characters may exhibit extreme obsession with starting or watching fires, adding a constant element of danger.",
+  },
+  {
+    id: "modifier-our-story",
+    name: "Our Story",
+    description: "Styles the script like a textual roleplay (RP). Dialogue should be preceded by the character name, and actions and descriptions must be interwoven using asterisks (e.g., *Character laughs and pulls out a sword*). The tone should resemble collaborative storytelling.",
+  },
 ];

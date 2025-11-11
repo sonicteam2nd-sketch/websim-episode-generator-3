@@ -116,6 +116,8 @@ import {
   applyEpisodeBrudModifier, // New Import
   applyBloodshedModifier, // New Import
   applyUnescapableConsequencesModifier, // New Import
+  applyPyromaniaModifier, // New Import
+  applyOurStoryModifier, // New Import
 } from './modifierEffectsPart7.js';
 
 // Consolidate modifier application logic into a single object for clarity
@@ -197,6 +199,8 @@ const modifierApplicationMap = {
   "Episode Brud": (sm, cc, ic, csd) => applyEpisodeBrudModifier(sm), // New Modifier
   "BLOODSHED": (sm, cc, ic, csd) => applyBloodshedModifier(sm), // New Modifier
   "Unescapable Consequences": (sm, cc, ic, csd) => applyUnescapableConsequencesModifier(sm), // New Modifier
+  "Pyromania": (sm, cc, ic, csd) => applyPyromaniaModifier(sm), // New Modifier
+  "Our Story": (sm, cc, ic, csd) => applyOurStoryModifier(sm), // New Modifier
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
