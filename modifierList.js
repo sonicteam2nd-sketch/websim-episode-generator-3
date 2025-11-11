@@ -359,4 +359,9 @@ export const modifiers = [
     name: "BLOODSHED",
     description: "An extremely intensified version of Gorefest. Every single gory detail of injury, suffering, death, and dismemberment MUST be explained in exhaustive, clinical, and repulsive detail, leaving absolutely nothing out. This must be the most visceral, hyper-detailed violence possible.",
   },
+  {
+    id: "modifier-unescapable-consequences",
+    name: "Unescapable Consequences",
+    description: "The script will follow a Final Destination-esque plot. Death, once escaped, will relentlessly pursue the characters through a chain of increasingly unlikely and gruesome accidents, ensuring the characters meet their inevitable and predetermined fate.",
+  },
 ];

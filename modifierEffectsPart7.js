@@ -57,3 +57,10 @@ export function applyBloodshedModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyUnescapableConsequencesModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Unescapable Consequences")) {
+    return " The script must follow a Final Destination-esque narrative structure. If a character narrowly escapes death in one instance, they become marked, and Death will relentlessly pursue them through a series of increasingly elaborate, improbable, and gruesome accidents, ensuring they meet their inevitable, predetermined fate. Emphasize the relentless, unstoppable nature of the final consequence.";
+  }
+  return "";
+}
