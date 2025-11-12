@@ -78,3 +78,33 @@ export function applyOurStoryModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyMysteriousPitModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Mysterious pit in the middle of town")) {
+    return " A massive, inexplicable pit appears in the main setting. This pit emits strange, unsettling, and sometimes psychic noises. It possesses a weak, unpredictable gravitational pull, occasionally drawing objects or characters toward its dark, unseen depths. Integrate this environmental hazard and mystery throughout the narrative.";
+  }
+  return "";
+}
+
+export function applyMarketCrashModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Market Crash")) {
+    return " All forms of currency (money, digital credits, gold, etc.) become instantly and universally worthless. This economic collapse should cause immediate societal chaos, including panic, looting, massive inflation, and a rapid shift towards bartering, survival instincts, and general desperation among the characters.";
+  }
+  return "";
+}
+
+export function applyHowUnfortunateModifier(selectedModifiers) {
+  if (selectedModifiers.includes("How Unfortunate")) {
+    
+    // Look for the special marker injected by getModifierInstructions
+    const randomModifierMarker = selectedModifiers.find(mod => mod.startsWith('RANDOM_MODIFIER_'));
+    
+    if (randomModifierMarker) {
+        const actualName = randomModifierMarker.replace('RANDOM_MODIFIER_', '');
+        // We ensure the system message includes the instruction to apply the random modifier's effect.
+        // The actual effect instruction is generated elsewhere in getModifierInstructions' loop.
+        return ` The modifier "How Unfortunate" is active! This has randomly enabled the modifier: "${actualName}". The effects of "${actualName}" MUST be applied to the script.`;
+    }
+  }
+  return "";
+}

@@ -118,7 +118,12 @@ import {
   applyUnescapableConsequencesModifier, // New Import
   applyPyromaniaModifier, // New Import
   applyOurStoryModifier, // New Import
+  applyMysteriousPitModifier, // New Import
+  applyMarketCrashModifier, // New Import
+  applyHowUnfortunateModifier, // New Import
 } from './modifierEffectsPart7.js';
+
+import { modifiers } from './modifierList.js'; // Import the full modifier list
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
@@ -201,6 +206,9 @@ const modifierApplicationMap = {
   "Unescapable Consequences": (sm, cc, ic, csd) => applyUnescapableConsequencesModifier(sm), // New Modifier
   "Pyromania": (sm, cc, ic, csd) => applyPyromaniaModifier(sm), // New Modifier
   "Our Story": (sm, cc, ic, csd) => applyOurStoryModifier(sm), // New Modifier
+  "Mysterious pit in the middle of town": (sm, cc, ic, csd) => applyMysteriousPitModifier(sm), // New Modifier
+  "Market Crash": (sm, cc, ic, csd) => applyMarketCrashModifier(sm), // New Modifier
+  "How Unfortunate": (sm, cc, ic, csd) => applyHowUnfortunateModifier(sm), // The actual instruction is generated here.
 
   // X2 Modifiers
   "GorefestX2": (sm, cc, ic, csd, x2) => applyGorefestModifierX2(sm, x2),
@@ -236,15 +244,63 @@ const modifierApplicationMap = {
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
+  
+  // --- Start of How Unfortunate Logic ---
+  let tempSelectedModifiers = [...selectedModifiers];
+  
+  if (tempSelectedModifiers.includes("How Unfortunate")) {
+    const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
+    // Access localStorage directly as this runs in the browser environment
+    const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
+    
+    // Define modifiers to exclude from the random pool
+    const excludedIds = new Set(tempSelectedModifiers);
+    excludedIds.add('x2'); 
+    
+    // Character-specific or Meta modifiers that shouldn't be randomly activated to avoid validation/logic errors
+    const excludedForRandom = new Set([
+        "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
+        "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
+        "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
+        "Episode Brud", "Were-trouble", "How Unfortunate", 
+        // Also exclude modifiers handled in the special custom logic block (to avoid potential confusion)
+        "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
+    ]);
+
+    let availableModifiers = modifiers
+        .filter(mod => {
+            const isSelected = excludedIds.has(mod.name);
+            const isExcluded = excludedForRandom.has(mod.name);
+            const isHiddenAndLocked = (mod.id === 'modifier-hidden-hope' && !isHiddenHopeUnlocked);
+            return !isSelected && !isExcluded && !isHiddenAndLocked;
+        })
+        .map(mod => mod.name);
+
+    if (availableModifiers.length > 0) {
+      const randomIndex = Math.floor(Math.random() * availableModifiers.length);
+      const randomlyActivatedModifier = availableModifiers[randomIndex];
+      
+      // Inject the random modifier into the temporary list for instruction generation
+      tempSelectedModifiers.push(randomlyActivatedModifier);
+      
+      // Use a special marker in the list to identify it later when applying the How Unfortunate instruction
+      tempSelectedModifiers.push(`RANDOM_MODIFIER_${randomlyActivatedModifier}`);
+    }
+  }
+  
+  const finalSelectedModifiers = tempSelectedModifiers;
+  // --- End of How Unfortunate Logic ---
+  
+  
   let modifierInstructions = "";
 
-  const hasX2 = selectedModifiers.includes("x2");
+  const hasX2 = finalSelectedModifiers.includes("x2");
 
   // Handle character-specific modifiers directly first, as they often have custom text or conditions
-  if (selectedModifiers.includes("Crazed Gunman") && checkedCharacters.includes("Tunner")) {
+  if (finalSelectedModifiers.includes("Crazed Gunman") && checkedCharacters.includes("Tunner")) {
     modifierInstructions += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
   }
-  if (selectedModifiers.includes("Were-trouble")) {
+  if (finalSelectedModifiers.includes("Were-trouble")) {
     if (werewolfCharacterName) {
       modifierInstructions += ` One of the selected characters, specifically ${werewolfCharacterName}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
     } else {
@@ -255,21 +311,24 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
   // General modifiers with custom phrasing (not simple append) that don't have an X2 version
   // These are handled separately as their logic is more complex or doesn't fit the X2 pattern.
   // Importantly, these are modifiers that DO NOT have an X2 version defined in modifierEffectsPart3.js
-  if (selectedModifiers.includes("Twist Ending")) {
+  if (finalSelectedModifiers.includes("Twist Ending")) {
     modifierInstructions += " The script should also incorporate: a surprising and unexpected conclusion.";
   }
-  if (selectedModifiers.includes("Bizarre")) {
+  if (finalSelectedModifiers.includes("Bizarre")) {
     modifierInstructions += " The script should also incorporate: styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
   }
-  if (selectedModifiers.includes("Ruthless AI")) {
+  if (finalSelectedModifiers.includes("Ruthless AI")) {
     modifierInstructions += " The script should also incorporate: a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
   }
-  if (selectedModifiers.includes("Me When The Home Is Infact Stuck")) {
+  if (finalSelectedModifiers.includes("Me When The Home Is Infact Stuck")) {
     modifierInstructions += " The script should also incorporate: styled like a Homestuck 'Pesterlog' or 'Chit-chat' log. Dialogue should be formatted as [CHARACTER NAME]: [Text color-coded by character]. Actions and descriptions should be provided in parentheses or asterisks, similar to typical Homestuck narration. Use quirky typing quirks for each character if applicable, and maintain a webcomic-like, somewhat meta tone. Characters should refer to 'the game' or 'the session' implying a game-like setting, and use common Homestuck terms like 'Strife', 'Grists', 'Captchalogue', 'Alchemize' naturally. The story should involve puzzles, gaining abilities, and interacting through chat logs.";
   }
 
   // Iterate through all possible base modifiers (by extracting base names from the map keys)
   const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
+  
+  // Array to store instructions for random modifier and How Unfortunate itself
+  let randomAndUnfortunateInstructions = [];
 
   for (const baseModifierName of baseModifierNames) {
     if (baseModifierName === "Twist Ending" || baseModifierName === "Bizarre" || baseModifierName === "Ruthless AI" || baseModifierName === "Me When The Home Is Infact Stuck" || baseModifierName === "Crazed Gunman" || baseModifierName === "Were-trouble") {
@@ -277,23 +336,38 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         continue;
     }
 
-    const hasBaseModifier = selectedModifiers.includes(baseModifierName);
-    const hasX2Version = hasX2 && selectedModifiers.includes(baseModifierName); // Check if the base modifier is also selected alongside X2
+    const hasBaseModifier = finalSelectedModifiers.includes(baseModifierName) || finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
+    const hasX2Version = hasX2 && finalSelectedModifiers.includes(baseModifierName);
+    const isRandomlyActivated = finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
+    const isHowUnfortunate = baseModifierName === "How Unfortunate";
+
+    if (!hasBaseModifier && !hasX2Version && !isHowUnfortunate) {
+        continue;
+    }
 
     let instruction = '';
 
     if (hasX2Version && modifierApplicationMap[`${baseModifierName}X2`]) {
-      // If the X2 modifier is active, apply its instruction
-      instruction = modifierApplicationMap[`${baseModifierName}X2`](selectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2);
+      instruction = modifierApplicationMap[`${baseModifierName}X2`](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2);
     } else if (hasBaseModifier && modifierApplicationMap[baseModifierName]) {
-      // Otherwise, if the base modifier is active (and no X2 or X2 version doesn't exist), apply its instruction
-      instruction = modifierApplicationMap[baseModifierName](selectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+      instruction = modifierApplicationMap[baseModifierName](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
     }
 
     if (instruction) {
-      modifierInstructions += instruction;
+      if (isHowUnfortunate || isRandomlyActivated) {
+          randomAndUnfortunateInstructions.push(instruction);
+      } else {
+          // Normal modifier instruction
+          modifierInstructions += instruction;
+      }
     }
   }
+
+  // Append the How Unfortunate instruction block last, if present
+  if (randomAndUnfortunateInstructions.length > 0) {
+      modifierInstructions += randomAndUnfortunateInstructions.join('');
+  }
+
 
   return modifierInstructions;
 }

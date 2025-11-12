@@ -374,4 +374,19 @@ export const modifiers = [
     name: "Our Story",
     description: "Styles the script like a textual roleplay (RP). Dialogue should be preceded by the character name, and actions and descriptions must be interwoven using asterisks (e.g., *Character laughs and pulls out a sword*). The tone should resemble collaborative storytelling.",
   },
+  {
+    id: "modifier-mysterious-pit",
+    name: "Mysterious pit in the middle of town",
+    description: "A massive, inexplicable pit appears in the main setting. It emits strange, unsettling noises and possesses a weak gravitational pull, occasionally drawing objects or characters toward its dark depths, adding environmental mystery and peril.",
+  },
+  {
+    id: "modifier-market-crash",
+    name: "Market Crash",
+    description: "All forms of currency become instantly worthless, leading to immediate economic collapse. The plot should focus on the resulting societal chaos, including panic, inflation, looting, or a rapid, desperate shift to bartering and survival tactics.",
+  },
+  {
+    id: "modifier-how-unfortunate",
+    name: "How Unfortunate",
+    description: "Enables one random modifier that is currently not enabled, introducing an unpredictable and often conflicting element to the script.",
+  },
 ];
