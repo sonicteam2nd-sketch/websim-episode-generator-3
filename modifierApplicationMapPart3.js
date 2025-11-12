@@ -3,7 +3,7 @@ import {
   applyHiddenHopeModifier, applyWeatherConductModifier, applyWrongModifier,
   applyEpisodeBrudModifier, applyBloodshedModifier, applyUnescapableConsequencesModifier,
   applyPyromaniaModifier, applyOurStoryModifier, applyMysteriousPitModifier,
-  applyMarketCrashModifier, applyHowUnfortunateModifier,
+  applyMarketCrashModifier, applyHowUnfortunateModifier, applyFreshServingsOfSlopModifier,
 } from './modifierEffectsPart7.js';
 
 export const modifierApplicationMapPart3 = {
@@ -22,5 +22,6 @@ export const modifierApplicationMapPart3 = {
   "Mysterious pit in the middle of town": (sm, cc, ic, csd) => applyMysteriousPitModifier(sm), 
   "Market Crash": (sm, cc, ic, csd) => applyMarketCrashModifier(sm), 
   "How Unfortunate": (sm, cc, ic, csd) => applyHowUnfortunateModifier(sm), 
+  "Fresh servings of SLOP": (sm, cc, ic, csd) => applyFreshServingsOfSlopModifier(sm), 
 };
 

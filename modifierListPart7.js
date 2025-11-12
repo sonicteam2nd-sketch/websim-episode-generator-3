@@ -59,4 +59,9 @@ export const modifiersPart7 = [
     name: "How Unfortunate",
     description: "Enables one random modifier that is currently not enabled, introducing an unpredictable and often conflicting element to the script.",
   },
+  {
+    id: "modifier-slop",
+    name: "Fresh servings of SLOP",
+    description: "Styles the script like a chaotic, low-effort 'kids content farm' video (e.g., highly repetitive scenes, excessive sound effects, simple colors, strange character crossovers, loud and over-the-top energy).",
+  },
 ];

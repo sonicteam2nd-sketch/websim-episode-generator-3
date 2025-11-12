@@ -17,7 +17,7 @@ import {
 
 import {
   applyHow2BasicTreatmentModifierX2, applyWeatherConductModifierX2, 
-  applyChickenJockeyModifierX2, 
+  applyChickenJockeyModifierX2, applyFreshServingsOfSlopModifierX2,
 } from './modifierEffectsPart3.js';
 
 export const modifierApplicationMapPart2 = {
@@ -53,5 +53,6 @@ export const modifierApplicationMapPart2 = {
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), 
   "Weather ConductX2": (sm, cc, ic, csd, x2) => applyWeatherConductModifierX2(sm, x2), 
   "CHICKEN JOCKEY!X2": (sm, cc, ic, csd, x2) => applyChickenJockeyModifierX2(sm, x2), 
+  "Fresh servings of SLOPX2": (sm, cc, ic, csd, x2) => applyFreshServingsOfSlopModifierX2(sm, x2),
 };
 

@@ -108,3 +108,10 @@ export function applyHowUnfortunateModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyFreshServingsOfSlopModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Fresh servings of SLOP")) {
+    return " The entire script must be styled like a chaotic, repetitive, and low-effort 'kids content farm' video. This includes: extremely high, chaotic energy; repetitive scenes or actions; over-the-top, screaming, or hyperactive dialogue; frequent, simple, and disruptive sound effects (e.g., 'BOING!', 'SPLAT!', 'YAY!'); use of bright, garish colors in descriptions; and nonsensical plot progression common in this type of content. Keep the tone loud, manic, and simplistic.";
+  }
+  return "";
+}
