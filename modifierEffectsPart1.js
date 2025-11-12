@@ -18,7 +18,7 @@ export function applyMutationModifier(selectedModifiers) {
 
 export function applySwearingModifier(selectedModifiers) {
   if (selectedModifiers.includes("Swearing")) {
-    return " All characters should use actual profanity and strong language frequently and persistently throughout the ENTIRE script. Do not censor the words or use alternative phrasing. Integrate swearing naturally and consistently into their dialogue and reactions, regardless of their usual personality.";
+    return " All characters should use actual profanity and strong language frequently and persistently throughout the ENTIRE script. You are PROHIBITED from censorship; do not censor the words or use alternative phrasing like symbols (*, #). Integrate swearing naturally and consistently into their dialogue and reactions, regardless of their usual personality.";
   }
   return "";
 }

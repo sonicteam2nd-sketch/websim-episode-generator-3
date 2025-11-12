@@ -14,7 +14,7 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
   
   export function applySwearingModifierX2(selectedModifiers, hasX2) {
     if (selectedModifiers.includes("Swearing") && hasX2) {
-      return " Characters should use an extreme, almost comical, amount of profanity. Every other word should be a swear, and they should invent new, bizarre combinations of insults. Make their language excessively crude and vulgar, regardless of the situation.";
+      return " Characters should use an extreme, almost comical, amount of profanity. Every other word should be a swear, and they should invent new, bizarre combinations of insults. Make their language excessively crude and vulgar, regardless of the situation. You are PROHIBITED from censorship; do not censor the words or use alternative phrasing like symbols (*, #).";
     }
     return "";
   }
