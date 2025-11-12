@@ -21,6 +21,7 @@ export const modifiersPart6 = [
   },
   {
     id: "modifier-nausea",
+    name: "Nausea",
     description: "Turns the script into a body horror-filled mess, focusing on grotesque physical transformations, extreme discomfort, and repulsive biological details without holding back.",
   },
   {
