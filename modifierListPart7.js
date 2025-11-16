@@ -64,4 +64,29 @@ export const modifiersPart7 = [
     name: "Fresh servings of SLOP",
     description: "Styles the script like a chaotic, low-effort 'kids content farm' video (e.g., highly repetitive scenes, excessive sound effects, simple colors, strange character crossovers, loud and over-the-top energy).",
   },
+  {
+    id: "modifier-grave-mistake",
+    name: "Grave Mistake",
+    description: "If a character makes even the slightest mistake (verbal slip, small stumble, minor factual error, etc.), they will immediately drop dead on the spot.",
+  },
+  {
+    id: "modifier-jovial",
+    name: "Jovial",
+    description: "The script becomes an unrelentingly wholesome and positive comedy where no bad events can occur. Every conflict resolves instantly with excessive good cheer.",
+  },
+  {
+    id: "modifier-white-coat",
+    name: "White Coat",
+    description: "The environment is experiencing heavy, persistent snowfall and cold weather throughout the entire script.",
+  },
+  {
+    id: "modifier-neck-is-red",
+    name: "Neck is Red",
+    description: "All selected characters are replaced with versions of themselves who are extremely proud blue-collar workers (tradesmen, factory workers, laborers) with simple, hardworking attitudes.",
+  },
+  {
+    id: "modifier-haunted",
+    name: "Haunted",
+    description: "ONLY works if Black is selected. Black is recently deceased and haunts the other characters as a silent, menacing phantom. The script must mention news of his recent death.",
+  },
 ];

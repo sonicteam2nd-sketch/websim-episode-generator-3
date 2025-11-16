@@ -115,3 +115,38 @@ export function applyFreshServingsOfSlopModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyGraveMistakeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Grave Mistake")) {
+    return " If any character makes even the slightest mistake (e.g., a verbal slip, a small stumble, a minor factual error, misplacing an item, failing a minor task), they will immediately, instantly, and graphically drop dead on the spot. Characters should be acutely aware of this danger, creating immense tension, and deaths should be frequent and unavoidable.";
+  }
+  return "";
+}
+
+export function applyJovialModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Jovial")) {
+    return " The script must be an unrelentingly wholesome and absurdly positive comedy. No negative emotions, serious conflicts, or bad events are allowed. Every potential conflict must resolve instantly with excessive good cheer, laughter, or sudden bursts of happiness, making the narrative overwhelmingly lighthearted and optimistic.";
+  }
+  return "";
+}
+
+export function applyWhiteCoatModifier(selectedModifiers) {
+  if (selectedModifiers.includes("White Coat")) {
+    return " The weather environment for the entire script is characterized by heavy, persistent snowfall and intense cold. Integrate the difficulty and aesthetic of a severe winter setting into all scenes and actions.";
+  }
+  return "";
+}
+
+export function applyNeckIsRedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Neck is Red")) {
+    return " All selected characters are replaced with versions of themselves who are extremely proud, simple, and hardworking blue-collar workers (e.g., plumbers, factory line operators, mechanics, truckers, miners). Their dialogue should reflect practical concerns, a straightforward attitude, and perhaps some working-class slang. Their primary goal revolves around their job or labor.";
+  }
+  return "";
+}
+
+export function applyHauntedModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("Haunted") && checkedCharacters.includes("Black")) {
+    return ` Black is recently deceased and is reported in the script's narration or dialogue (perhaps via a news report) as having died in a mysterious or violent manner. Black now exists as a silent, intensely menacing phantom/ghost who haunts the other selected characters. He cannot speak and only interacts by generating terrifying chills, causing objects to move mysteriously, or casting unnerving shadows, constantly tormenting the living characters.`;
+  }
+  return "";
+}

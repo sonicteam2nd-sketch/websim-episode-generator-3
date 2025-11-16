@@ -54,10 +54,16 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasBrokenUp = selectedModifiers.includes("Broken Up"); // NEW
   const hasEpisodeBrud = selectedModifiers.includes("Episode Brud"); // NEW
   const hasBloodshed = selectedModifiers.includes("BLOODSHED"); // NEW
+  const hasGraveMistake = selectedModifiers.includes("Grave Mistake"); // NEW
+  const hasJovial = selectedModifiers.includes("Jovial"); // NEW
+  const hasWhiteCoat = selectedModifiers.includes("White Coat"); // NEW
+  const hasNeckIsRed = selectedModifiers.includes("Neck is Red"); // NEW
+  const hasHaunted = selectedModifiers.includes("Haunted"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
   const hasPinkiSelected = checkedCharacters.includes("Pinki");
+  const hasBlackSelected = checkedCharacters.includes("Black"); // Check for Black
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -161,6 +167,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Episode Brud" modifier requires "Brud" to be selected. Please select Brud or uncheck the modifier.';
   }
 
+  // New modifier validation: Haunted
+  if (hasHaunted && !hasBlackSelected) {
+    return 'The "Haunted" modifier requires "Black" to be selected. Please select Black or uncheck the modifier.';
+  }
+
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -203,7 +214,8 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Gorefest", "Twist Ending", "Mutation", "Swearing", "Bizarre", "Musical",
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
-      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!", "BLOODSHED", "Unescapable Consequences", "Pyromania", "Our Story", "Mysterious pit in the middle of town", "Market Crash", "How Unfortunate", "Fresh servings of SLOP"
+      "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!", "BLOODSHED", "Unescapable Consequences", "Pyromania", "Our Story", "Mysterious pit in the middle of town", "Market Crash", "How Unfortunate", "Fresh servings of SLOP",
+      "Grave Mistake", "Jovial", "White Coat", "Neck is Red" // Add new general modifiers
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

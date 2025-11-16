@@ -214,3 +214,31 @@ export function applyFreshServingsOfSlopModifierX2(selectedModifiers, hasX2) {
   }
   return "";
 }
+
+export function applyGraveMistakeModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Grave Mistake") && hasX2) {
+    return " Mistakes are catastrophic and fatal. Not only does the character die instantly and violently, but their mistake triggers a localized, dramatic collapse of reality or the immediate setting (e.g., the floor drops out, the sky turns purple and explodes, the script formatting breaks), making the environment lethal and unstable.";
+  }
+  return "";
+}
+
+export function applyJovialModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Jovial") && hasX2) {
+    return " The relentless positivity is amplified into an uncanny, manic state. Characters are compelled to smile constantly and laugh hysterically, even when experiencing extreme pain, injury, or witnessing horrifying events. Their laughter should sound unnatural, strained, and slightly terrifying, suggesting a complete breakdown of genuine emotion in favor of forced, exaggerated happiness.";
+  }
+  return "";
+}
+
+export function applyWhiteCoatModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("White Coat") && hasX2) {
+    return " A catastrophic, ongoing blizzard is occurring. Visibility is zero, movement is severely impaired by deep snow and high winds, and the cold is immediately life-threatening, causing frostbite and hypothermia to sentient characters in minutes. Survival against the elements becomes the main, brutal conflict.";
+  }
+  return "";
+}
+
+export function applyNeckIsRedModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Neck is Red") && hasX2) {
+    return " All characters are hyper-intense blue-collar workers. They are extremely proud, stubborn, and aggressive about their trades, constantly arguing about work quality and refusing to use any modern technology or sophisticated language. Their dialogue should be dominated by trade jargon, loud complaints, and a mutual distrust of anything 'white collar.'";
+  }
+  return "";
+}

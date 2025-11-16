@@ -4,7 +4,16 @@ import {
   applyEpisodeBrudModifier, applyBloodshedModifier, applyUnescapableConsequencesModifier,
   applyPyromaniaModifier, applyOurStoryModifier, applyMysteriousPitModifier,
   applyMarketCrashModifier, applyHowUnfortunateModifier, applyFreshServingsOfSlopModifier,
+  applyGraveMistakeModifier, applyJovialModifier, applyWhiteCoatModifier, 
+  applyNeckIsRedModifier, applyHauntedModifier,
 } from './modifierEffectsPart7.js';
+
+import {
+  applyHow2BasicTreatmentModifierX2, applyWeatherConductModifierX2, 
+  applyChickenJockeyModifierX2, applyFreshServingsOfSlopModifierX2,
+  applyGraveMistakeModifierX2, applyJovialModifierX2, applyWhiteCoatModifierX2, 
+  applyNeckIsRedModifierX2,
+} from './modifierEffectsPart3.js';
 
 export const modifierApplicationMapPart3 = {
   // Modifiers from Part 7
@@ -23,5 +32,20 @@ export const modifierApplicationMapPart3 = {
   "Market Crash": (sm, cc, ic, csd) => applyMarketCrashModifier(sm), 
   "How Unfortunate": (sm, cc, ic, csd) => applyHowUnfortunateModifier(sm), 
   "Fresh servings of SLOP": (sm, cc, ic, csd) => applyFreshServingsOfSlopModifier(sm), 
+  "Grave Mistake": (sm, cc, ic, csd) => applyGraveMistakeModifier(sm), 
+  "Jovial": (sm, cc, ic, csd) => applyJovialModifier(sm), 
+  "White Coat": (sm, cc, ic, csd) => applyWhiteCoatModifier(sm), 
+  "Neck is Red": (sm, cc, ic, csd) => applyNeckIsRedModifier(sm), 
+  "Haunted": (sm, cc, ic, csd) => applyHauntedModifier(sm, cc), 
+
+  // X2 Modifiers for Part 7 effects (from Part 3)
+  "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), 
+  "Weather ConductX2": (sm, cc, ic, csd, x2) => applyWeatherConductModifierX2(sm, x2), 
+  "CHICKEN JOCKEY!X2": (sm, cc, ic, csd, x2) => applyChickenJockeyModifierX2(sm, x2), 
+  "Fresh servings of SLOPX2": (sm, cc, ic, csd, x2) => applyFreshServingsOfSlopModifierX2(sm, x2),
+  "Grave MistakeX2": (sm, cc, ic, csd, x2) => applyGraveMistakeModifierX2(sm, x2),
+  "JovialX2": (sm, cc, ic, csd, x2) => applyJovialModifierX2(sm, x2),
+  "White CoatX2": (sm, cc, ic, csd, x2) => applyWhiteCoatModifierX2(sm, x2),
+  "Neck is RedX2": (sm, cc, ic, csd, x2) => applyNeckIsRedModifierX2(sm, x2),
 };
 
