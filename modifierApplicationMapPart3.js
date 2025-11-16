@@ -13,7 +13,7 @@ import {
   applyChickenJockeyModifierX2, applyFreshServingsOfSlopModifierX2,
   applyGraveMistakeModifierX2, applyJovialModifierX2, applyWhiteCoatModifierX2, 
   applyNeckIsRedModifierX2,
-} from './modifierEffectsPart3.js';
+} from './modifierEffectsX2Part2.js';
 
 export const modifierApplicationMapPart3 = {
   // Modifiers from Part 7
@@ -48,4 +48,3 @@ export const modifierApplicationMapPart3 = {
   "White CoatX2": (sm, cc, ic, csd, x2) => applyWhiteCoatModifierX2(sm, x2),
   "Neck is RedX2": (sm, cc, ic, csd, x2) => applyNeckIsRedModifierX2(sm, x2),
 };
-

@@ -27,7 +27,7 @@ import {
   applyCoconutMalldModifierX2, applyGlassPanelModifierX2, applyRumbleModifierX2, 
   applyKingsChariotModifierX2, applyGrossoutModifierX2, 
   applyBehindTheScenesModifierX2, applyDeathsGreetingModifierX2,
-} from './modifierEffectsPart3.js';
+} from './modifierEffectsX2Part1.js';
 
 
 export const modifierApplicationMapPart1 = {
@@ -99,4 +99,3 @@ export const modifierApplicationMapPart1 = {
   "Behind The ScenesX2": (sm, cc, ic, csd, x2) => applyBehindTheScenesModifierX2(sm, x2),
   "Deaths GreetingX2": (sm, cc, ic, csd, x2) => applyDeathsGreetingModifierX2(sm, x2),
 };
-
