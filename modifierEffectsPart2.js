@@ -28,7 +28,7 @@ export function applyRustAwayModifier(selectedModifiers, checkedCharacters) {
   
   export function applyImmortalsCurseModifier(selectedModifiers) {
     if (selectedModifiers.includes("Immortals Curse")) {
-      return " If any character suffers an injury that would typically be fatal, they do not die. Instead, they remain alive, enduring the full pain and physical consequences of the injury without succumbing. Describe their sustained suffering and resilience to death.";
+      return " The entire concept of death is removed from the narrative. If any character suffers an injury that would typically be fatal, they do not die. Instead, they remain alive, enduring the full pain and physical consequences of the injury without succumbing. Describe their sustained suffering and resilience to death.";
     }
     return "";
   }

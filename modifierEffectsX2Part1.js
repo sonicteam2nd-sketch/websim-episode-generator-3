@@ -133,7 +133,7 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
   
   export function applyImmortalsCurseModifierX2(selectedModifiers, hasX2) {
     if (selectedModifiers.includes("Immortals Curse") && hasX2) {
-      return " The injuries become even more horrific and prolonged, with characters visibly suffering in extreme detail but unable to die. Describe their unending agony and disfigurement in visceral terms, highlighting the absolute despair of their inescapable pain.";
+      return " The entire concept of death is removed from the narrative. The injuries become even more horrific and prolonged, with characters visibly suffering in extreme detail but unable to die. Describe their unending agony and disfigurement in visceral terms, highlighting the absolute despair of their inescapable pain.";
     }
     return "";
   }
@@ -186,4 +186,3 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     }
     return "";
   }
-
