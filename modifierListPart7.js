@@ -94,4 +94,9 @@ export const modifiersPart7 = [
     name: "IM OUT OF EGGS",
     description: "In a scene much later into the script, all active characters attempt to bake in the same kitchen spot, which quickly devolves into chaos.",
   },
+  {
+    id: "modifier-good-morning",
+    name: "Good Morning",
+    description: "Before the script's main plot begins, there will be an introductory scene depicting the selected characters waking up.",
+  },
 ];

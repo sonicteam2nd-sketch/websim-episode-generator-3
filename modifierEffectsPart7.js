@@ -157,3 +157,10 @@ export function applyImOutOfEggsModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyGoodMorningModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Good Morning")) {
+      return " Before the main plot of the script begins, include a distinct, detailed introductory scene showing all selected characters waking up, reacting to the morning, and preparing for the day. This scene should establish the time and setting immediately before transitioning into the primary narrative.";
+    }
+    return "";
+  }
