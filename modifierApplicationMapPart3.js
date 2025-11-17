@@ -5,7 +5,7 @@ import {
   applyPyromaniaModifier, applyOurStoryModifier, applyMysteriousPitModifier,
   applyMarketCrashModifier, applyHowUnfortunateModifier, applyFreshServingsOfSlopModifier,
   applyGraveMistakeModifier, applyJovialModifier, applyWhiteCoatModifier, 
-  applyNeckIsRedModifier, applyHauntedModifier,
+  applyNeckIsRedModifier, applyHauntedModifier, applyImOutOfEggsModifier,
 } from './modifierEffectsPart7.js';
 
 import {
@@ -37,6 +37,7 @@ export const modifierApplicationMapPart3 = {
   "White Coat": (sm, cc, ic, csd) => applyWhiteCoatModifier(sm), 
   "Neck is Red": (sm, cc, ic, csd) => applyNeckIsRedModifier(sm), 
   "Haunted": (sm, cc, ic, csd) => applyHauntedModifier(sm, cc), 
+  "IM OUT OF EGGS": (sm, cc, ic, csd) => applyImOutOfEggsModifier(sm), 
 
   // X2 Modifiers for Part 7 effects (from Part 3)
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), 

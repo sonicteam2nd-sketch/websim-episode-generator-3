@@ -89,4 +89,9 @@ export const modifiersPart7 = [
     name: "Haunted",
     description: "ONLY works if Black is selected. Black is recently deceased and haunts the other characters as a silent, menacing phantom. The script must mention news of his recent death.",
   },
+  {
+    id: "modifier-im-out-of-eggs",
+    name: "IM OUT OF EGGS",
+    description: "In a scene much later into the script, all active characters attempt to bake in the same kitchen spot, which quickly devolves into chaos.",
+  },
 ];
