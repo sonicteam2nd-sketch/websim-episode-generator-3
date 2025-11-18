@@ -164,3 +164,10 @@ export function applyGoodMorningModifier(selectedModifiers) {
     }
     return "";
   }
+
+export function applyGoodNightModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Good Night")) {
+      return " After the main plot of the script concludes, include a distinct, detailed epilogue scene showing all selected characters winding down, preparing for bed, and going to sleep. This scene should establish the time (late night) and provide a reflective, calm closing to the narrative.";
+    }
+    return "";
+}

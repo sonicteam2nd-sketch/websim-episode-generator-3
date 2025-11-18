@@ -99,4 +99,9 @@ export const modifiersPart7 = [
     name: "Good Morning",
     description: "Before the script's main plot begins, there will be an introductory scene depicting the selected characters waking up.",
   },
+  {
+    id: "modifier-good-night",
+    name: "Good Night",
+    description: "After the script's main plot concludes, there will be an epilogue scene depicting the selected characters winding down and going to sleep.",
+  },
 ];

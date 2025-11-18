@@ -54,3 +54,24 @@ export function applyNeckIsRedModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyGoodMorningModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Good Morning") && hasX2) {
+    return " The waking up scene is extremely dramatic, loud, and extended. Each character's waking process is an elaborate, chaotic event involving multiple alarms, accidental slapstick, existential dread upon waking, or complex morning routines that are exaggerated for effect. This introductory scene must be significantly lengthy and highly detailed.";
+  }
+  return "";
+}
+
+export function applyImOutOfEggsModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("IM OUT OF EGGS") && hasX2) {
+    return " The kitchen chaos scene later in the script is instantly catastrophic and involves not just baking chaos, but the complete physical destruction of the kitchen environment and potential structural damage to the building. The chaos is amplified by involving dangerous elements like exploding appliances, characters actively attacking each other with industrial kitchen tools, and the sentient butter starting an armed rebellion. The baking project is completely forgotten in favor of the ensuing melee, leading to severe injuries or gruesome deaths, as the scene descends into unrecoverable pandemonium.";
+  }
+  return "";
+}
+
+export function applyGoodNightModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Good Night") && hasX2) {
+    return " The winding down is elaborate, drawn out, and filled with highly specific, meticulous, and perhaps bizarre nightly rituals for each character (e.g., performing a 10-step nightly security check, meticulously polishing their shoes, engaging in strange meditation practices). The sleep scene itself should be detailed, showing the unusual sleeping arrangements and deep, often unsettling, dreams of the characters. This scene must be noticeably long and detailed.";
+  }
+  return "";
+}
+
