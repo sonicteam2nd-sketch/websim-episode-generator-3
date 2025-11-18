@@ -153,7 +153,21 @@ export function applyHauntedModifier(selectedModifiers, checkedCharacters) {
 
 export function applyImOutOfEggsModifier(selectedModifiers) {
   if (selectedModifiers.includes("IM OUT OF EGGS")) {
-    return " In a scene much later into the script, all active selected characters MUST attempt a baking project simultaneously in the same confined kitchen space. This situation must quickly and completely devolve into utter chaos, featuring bizarre, escalating incidents. Examples of chaos you must consider incorporating: A character accidentally putting another character into the oven; a character realizing they forgot to purchase the fridge; the butter somehow becoming sentient and fighting back against the characters; excessive amounts of ingredients being spilled or mixed incorrectly, leading to physical comedy or minor bodily harm.";
+    return " In a scene much later into the script, all active selected characters MUST attempt a baking project simultaneously in the same confined kitchen space. This situation must quickly and completely devolve into utter chaos, featuring bizarre, escalating incidents. Examples of chaos you must consider incorporating: A character accidentally putting another character into the oven, which is then turned on; a character realizing they forgot to purchase the fridge; the butter somehow becoming sentient and fighting back against the characters; excessive amounts of ingredients being spilled or mixed incorrectly, leading to physical comedy or minor bodily harm.";
   }
   return "";
+}
+
+export function applyGoodMorningModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Good Morning")) {
+      return " Before the main plot of the script begins, include a distinct, detailed introductory scene showing all selected characters waking up, reacting to the morning, and preparing for the day. This scene should establish the time and setting immediately before transitioning into the primary narrative.";
+    }
+    return "";
+  }
+
+export function applyGoodNightModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Good Night")) {
+      return " After the main plot of the script concludes, include a distinct, detailed epilogue scene showing all selected characters winding down, preparing for bed, and going to sleep. This scene should establish the time (late night) and provide a reflective, calm closing to the narrative.";
+    }
+    return "";
 }
