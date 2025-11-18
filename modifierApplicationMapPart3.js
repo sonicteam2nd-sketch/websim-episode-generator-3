@@ -5,16 +5,14 @@ import {
   applyPyromaniaModifier, applyOurStoryModifier, applyMysteriousPitModifier,
   applyMarketCrashModifier, applyHowUnfortunateModifier, applyFreshServingsOfSlopModifier,
   applyGraveMistakeModifier, applyJovialModifier, applyWhiteCoatModifier, 
-  applyNeckIsRedModifier, applyHauntedModifier, applyImOutOfEggsModifier, applyGoodMorningModifier,
-  applyGoodNightModifier,
+  applyNeckIsRedModifier, applyHauntedModifier, applyImOutOfEggsModifier,
 } from './modifierEffectsPart7.js';
 
 import {
   applyHow2BasicTreatmentModifierX2, applyWeatherConductModifierX2, 
   applyChickenJockeyModifierX2, applyFreshServingsOfSlopModifierX2,
   applyGraveMistakeModifierX2, applyJovialModifierX2, applyWhiteCoatModifierX2, 
-  applyNeckIsRedModifierX2, applyGoodMorningModifierX2, applyImOutOfEggsModifierX2, 
-  applyGoodNightModifierX2,
+  applyNeckIsRedModifierX2,
 } from './modifierEffectsX2Part2.js';
 
 export const modifierApplicationMapPart3 = {
@@ -40,8 +38,6 @@ export const modifierApplicationMapPart3 = {
   "Neck is Red": (sm, cc, ic, csd) => applyNeckIsRedModifier(sm), 
   "Haunted": (sm, cc, ic, csd) => applyHauntedModifier(sm, cc), 
   "IM OUT OF EGGS": (sm, cc, ic, csd) => applyImOutOfEggsModifier(sm), 
-  "Good Morning": (sm, cc, ic, csd) => applyGoodMorningModifier(sm),
-  "Good Night": (sm, cc, ic, csd) => applyGoodNightModifier(sm),
 
   // X2 Modifiers for Part 7 effects (from Part 3)
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), 
@@ -52,7 +48,4 @@ export const modifierApplicationMapPart3 = {
   "JovialX2": (sm, cc, ic, csd, x2) => applyJovialModifierX2(sm, x2),
   "White CoatX2": (sm, cc, ic, csd, x2) => applyWhiteCoatModifierX2(sm, x2),
   "Neck is RedX2": (sm, cc, ic, csd, x2) => applyNeckIsRedModifierX2(sm, x2),
-  "Good MorningX2": (sm, cc, ic, csd, x2) => applyGoodMorningModifierX2(sm, x2),
-  "IM OUT OF EGGSX2": (sm, cc, ic, csd, x2) => applyImOutOfEggsModifierX2(sm, x2),
-  "Good NightX2": (sm, cc, ic, csd, x2) => applyGoodNightModifierX2(sm, x2),
 };
