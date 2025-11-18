@@ -153,7 +153,7 @@ export function applyHauntedModifier(selectedModifiers, checkedCharacters) {
 
 export function applyImOutOfEggsModifier(selectedModifiers) {
   if (selectedModifiers.includes("IM OUT OF EGGS")) {
-    return " In a scene much later into the script, all active selected characters MUST attempt a baking project simultaneously in the same confined kitchen space. This situation must quickly and completely devolve into utter chaos, featuring bizarre, escalating incidents. Examples of chaos you must consider incorporating: A character accidentally putting another character into the oven; a character realizing they forgot to purchase the fridge; the butter somehow becoming sentient and fighting back against the characters; excessive amounts of ingredients being spilled or mixed incorrectly, leading to physical comedy or minor bodily harm.";
+    return " In a scene much later into the script, all active selected characters MUST attempt a baking project simultaneously in the same confined kitchen space. This situation must quickly and completely devolve into utter chaos, featuring bizarre, escalating incidents. Examples of chaos you must consider incorporating: A character accidentally putting another character into the oven (which is turned ON); a character realizing they forgot to purchase the fridge; the butter somehow becoming sentient and fighting back against the characters; excessive amounts of ingredients being spilled or mixed incorrectly, leading to physical comedy or minor bodily harm.";
   }
   return "";
 }
