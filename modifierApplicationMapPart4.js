@@ -2,7 +2,7 @@ import {
     applyTheFloorIsLavaModifier, applyDramaticReadingModifier, applyPixelatedModifier,
     applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
     applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
-    applyInceptionModifier,
+    applyInceptionModifier, applyForHeHadSeenEverythingModifier,
 } from './modifierEffectsPart8.js';
 
 // No X2 versions planned for now, just adding the base modifiers.
@@ -19,4 +19,5 @@ export const modifierApplicationMapPart4 = {
     "The Uncanny Valley": (sm, cc, ic, csd) => applyUncannyValleyModifier(sm),
     "Fuzzy Logic": (sm, cc, ic, csd) => applyFuzzyLogicModifier(sm),
     "Inception": (sm, cc, ic, csd) => applyInceptionModifier(sm),
+    "For He Had Seen Everything": (sm, cc, ic, csd) => applyForHeHadSeenEverythingModifier(sm),
 };

@@ -68,3 +68,10 @@ export function applyInceptionModifier(selectedModifiers) {
     }
     return "";
 }
+
+export function applyForHeHadSeenEverythingModifier(selectedModifiers) {
+    if (selectedModifiers.includes("For He Had Seen Everything")) {
+        return " The entire script must be narrated by a single, formal, third-person narrator (similar to the Thomas the Tank Engine narrator). This narrator MUST speak all character dialogue instead of the characters speaking themselves, and also describe all actions, thoughts, and emotions. The format should be: NARRATOR: [Description of action, scene, or dialogue spoken for the character]. Character names should only appear when the narrator is referencing them. Dialogue should be integrated naturally into the narrator's prose.";
+    }
+    return "";
+}

@@ -61,6 +61,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasHaunted = selectedModifiers.includes("Haunted"); // NEW
   const hasAwHuh = selectedModifiers.includes("Aw- HUH?!?"); // NEW
   const hasBadFailsons = selectedModifiers.includes("Bad Failsons"); // NEW
+  const hasForHeHadSeenEverything = selectedModifiers.includes("For He Had Seen Everything"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
@@ -192,6 +193,20 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'cannot.change.fate.remove.modifier("Aw- HUH?!?")';
   }
 
+  // New modifier validation: For He Had Seen Everything conflicts
+  if (hasForHeHadSeenEverything && hasDramaticReading) {
+      return 'The "For He Had Seen Everything" and "Dramatic Reading" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasSchoolPlay) {
+      return 'The "For He Had Seen Everything" and "School Play" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && selectedModifiers.includes("Our Story")) {
+      return 'The "For He Had Seen Everything" and "Our Story" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasHomeStuck) {
+      return 'The "For He Had Seen Everything" and "Me When The Home Is Infact Stuck" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+
   // Homestuck modifier conflict checks
   if (hasHomeStuck && hasSchoolPlay) {
     return 'The "Me When The Home Is Infact Stuck" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -235,7 +250,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
       "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!", "BLOODSHED", "Unescapable Consequences", "Pyromania", "Our Story", "Mysterious pit in the middle of town", "Market Crash", "How Unfortunate", "Fresh servings of SLOP",
-      "Grave Mistake", "Jovial", "White Coat", "Neck is Red", "IM OUT OF EGGS", "Good Morning", "Good Night", "Aw- HUH?!?", "The Floor is Lava", "Dramatic Reading", "Pixelated", "Sudden Anime Transformation", "Mumblecore", "Reality Check", "The Uncanny Valley", "Fuzzy Logic", "Inception"
+      "Grave Mistake", "Jovial", "White Coat", "Neck is Red", "IM OUT OF EGGS", "Good Morning", "Good Night", "Aw- HUH?!?", "The Floor is Lava", "Dramatic Reading", "Pixelated", "Sudden Anime Transformation", "Mumblecore", "Reality Check", "Bad Failsons", "The Uncanny Valley", "Fuzzy Logic", "Inception", "For He Had Seen Everything"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");

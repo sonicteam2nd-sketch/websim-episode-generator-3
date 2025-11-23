@@ -49,4 +49,9 @@ export const modifiersPart8 = [
     name: "Inception",
     description: "The script frequently uses dream logic, reality bending elements, and suggests the characters might be stuck within multiple layers of dreams.",
   },
+  {
+    id: "modifier-for-he-had-seen-everything",
+    name: "For He Had Seen Everything",
+    description: "A formal narrator speaks all dialogue for the characters and describes their actions, similar to the Thomas the Tank Engine narrator.",
+  },
 ];
