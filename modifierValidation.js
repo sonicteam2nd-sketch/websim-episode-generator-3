@@ -181,7 +181,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Aw- HUH?!?" and "DustTunner" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
   }
   if (hasAwHuh && hasHiddenHope) {
-    return 'The "Aw- HUH?!?" and "▇▇▇▇▇▇▇▇" modifiers cannot be used together, as the former conflicts with the final quarter of the latter. Please deselect one of them.';
+    return 'cannot.change.fate.remove.modifier("Aw- HUH?!?")';
   }
 
   // Homestuck modifier conflict checks
