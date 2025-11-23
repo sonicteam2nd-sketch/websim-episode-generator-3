@@ -1,6 +1,7 @@
 import { modifierApplicationMapPart1 } from './modifierApplicationMapPart1.js';
 import { modifierApplicationMapPart2 } from './modifierApplicationMapPart2.js';
 import { modifierApplicationMapPart3 } from './modifierApplicationMapPart3.js';
+import { modifierApplicationMapPart4 } from './modifierApplicationMapPart4.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 
@@ -9,6 +10,7 @@ const modifierApplicationMap = {
   ...modifierApplicationMapPart1,
   ...modifierApplicationMapPart2,
   ...modifierApplicationMapPart3,
+  ...modifierApplicationMapPart4,
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -30,7 +32,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
         "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
         "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
-        "Episode Brud", "Were-trouble", "How Unfortunate", 
+        "Episode Brud", "Were-trouble", "How Unfortunate", "Bad Failsons",
         // Also exclude modifiers handled in the special custom logic block (to avoid potential confusion)
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
     ]);

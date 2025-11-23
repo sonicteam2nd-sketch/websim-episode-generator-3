@@ -60,11 +60,14 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasNeckIsRed = selectedModifiers.includes("Neck is Red"); // NEW
   const hasHaunted = selectedModifiers.includes("Haunted"); // NEW
   const hasAwHuh = selectedModifiers.includes("Aw- HUH?!?"); // NEW
+  const hasBadFailsons = selectedModifiers.includes("Bad Failsons"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
   const hasPinkiSelected = checkedCharacters.includes("Pinki");
   const hasBlackSelected = checkedCharacters.includes("Black"); // Check for Black
+  const hasClukrSelected = checkedCharacters.includes("Clukr"); // Check for Clukr
+  const hasGarnoldSelected = checkedCharacters.includes("Garnold"); // Check for Garnold
 
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
@@ -173,6 +176,11 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
     return 'The "Haunted" modifier requires "Black" to be selected. Please select Black or uncheck the modifier.';
   }
 
+  // New modifier validation: Bad Failsons
+  if (hasBadFailsons && (!hasClukrSelected || !hasGarnoldSelected)) {
+    return 'The "Bad Failsons" modifier requires both "Clukr" AND "Garnold" to be selected. Please select both characters or uncheck the modifier.';
+  }
+  
   // New modifier validation: Aw- HUH?!? conflicts
   if (hasAwHuh && hasOneByOne) {
     return 'The "Aw- HUH?!?" and "One by one" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
@@ -227,7 +235,7 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       "Ruthless AI", "Opposite", "School Play", "Helluva", "Goopy", "Genderbender",
       "Adam Sandler Movie", "Bad AI", "Gray World", "Intestine Bombs", "Fresh Cut",
       "What We Behold", "Straight to the point", "Old Times", "Heartbreak (literally)", "Average Fanstory", "Immortals Curse", "You Just Got Coconut Mall'd!", "Glass Panel", "Rumble", "Behind The Scenes", "Grossout", "Kings Chariot", "Deaths Greeting", "Brutal AI", "Bloodmoon", "Dead Silence", "That Part", "The Spring Experience", "Love Is In The Air? Wrong!", "Tyranny", "No Magic", "Pandemic", "Me When The Home Is Infact Stuck", "Hitlist", "Hijacked", "Flesheater", "Nausea", "Remember The Time That...", "How2Basic Treatment", "▇▇▇▇▇▇▇▇", "Weather Conduct", "Bored Smashing", "CHICKEN JOCKEY!", "19th Century", "WRONG!", "BLOODSHED", "Unescapable Consequences", "Pyromania", "Our Story", "Mysterious pit in the middle of town", "Market Crash", "How Unfortunate", "Fresh servings of SLOP",
-      "Grave Mistake", "Jovial", "White Coat", "Neck is Red", "IM OUT OF EGGS", "Good Morning", "Good Night", "Aw- HUH?!?" // Add new general modifiers
+      "Grave Mistake", "Jovial", "White Coat", "Neck is Red", "IM OUT OF EGGS", "Good Morning", "Good Night", "Aw- HUH?!?", "The Floor is Lava", "Dramatic Reading", "Pixelated", "Sudden Anime Transformation", "Mumblecore", "Reality Check", "The Uncanny Valley", "Fuzzy Logic", "Inception"
     ]; 
     
     const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
