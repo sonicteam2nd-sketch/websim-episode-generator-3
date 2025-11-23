@@ -161,6 +161,12 @@ const characters = [
     description: "The deranged father of OWAKCX, recently escaped from a mental asylum. He has absolutely no concept of personal space, often crowding characters while gleefully discussing graphic, unsettling, or inappropriate topics in lurid detail, which makes everyone around him profoundly uncomfortable. His favorite hobby is setting off illegal fireworks in crowded public areas. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character328",
+    name: "Masjien",
+    description: "Clukr's brother and Afidie's father. He is a laid-back guy who works as a skilled welder and genuinely enjoys his profession. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
