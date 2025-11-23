@@ -113,4 +113,10 @@ export const otherVaultCharacters = [
     description: "A silent, unnervingly graceful humanoid figure, known only as the apex predator 'Pursuer'. His hunting prowess is unmatched, dedicated solely to obtaining 'fresh meat'—the living flesh of his victims. He favors using razor-sharp bare claws for brutal efficiency, though in desperate times, he can draw the massive, sheathed sword from his back. When the hunt is momentarily paused, this terrifying entity can sometimes be heard playing melancholic tunes on a small, haunting harmonica. (he/him)",
     section: "vault",
   },
+  {
+    id: "character277",
+    name: "A Quarter Of Twitters Userbase",
+    description: "A highly sensitive, intensely irritable entity that takes 99% of opinions too seriously, often spiraling into furious arguments over minor disagreements. They are overly obsessed with 'shipping' and queer relationships (yaoi/yuri) to the point of being unbearable and frequently attempt to shoehorn these obsessions into unrelated conversations. They use a multitude of pronouns (e.g., they/them, xe/xem, fae/faer, star/stars, all pronouns).",
+    section: "vault",
+  },
 ];
