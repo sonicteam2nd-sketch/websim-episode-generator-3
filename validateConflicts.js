@@ -1,0 +1,147 @@
+import { modifiers } from './modifierList.js';
+
+const generalModifiers = modifiers.map(mod => mod.name).filter(name => ![
+  "x2", "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
+  "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
+  "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
+  "Episode Brud", "Haunted", "Bad Failsons"
+].includes(name));
+
+export function validateConflicts(selectedModifiers) {
+  const hasX2 = selectedModifiers.includes("x2");
+  const hasHelluva = selectedModifiers.includes("Helluva");
+  const hasSchoolPlay = selectedModifiers.includes("School Play");
+  const hasGoopy = selectedModifiers.includes("Goopy");
+  const hasMutation = selectedModifiers.includes("Mutation");
+  const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus");
+  const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse");
+  const hasOneByOne = selectedModifiers.includes("One by one");
+  const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
+  const hasDustTunner = selectedModifiers.includes("DustTunner");
+  const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
+  const hasAwHuh = selectedModifiers.includes("Aw- HUH?!?");
+  const hasForHeHadSeenEverything = selectedModifiers.includes("For He Had Seen Everything");
+  const hasDramaticReading = selectedModifiers.includes("Dramatic Reading");
+  const hasOurStory = selectedModifiers.includes("Our Story");
+  const hasHomeStuck = selectedModifiers.includes("Me When The Home Is Infact Stuck");
+  const hasOldTimes = selectedModifiers.includes("Old Times");
+  const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
+  const hasBadAI = selectedModifiers.includes("Bad AI");
+  const hasAverageFanstory = selectedModifiers.includes("Average Fanstory");
+  const hasPandemic = selectedModifiers.includes("Pandemic");
+  const hasDeadSilence = selectedModifiers.includes("Dead Silence");
+  const hasBrutalAI = selectedModifiers.includes("Brutal AI");
+  const hasRuthlessAI = selectedModifiers.includes("Ruthless AI");
+  const hasTheFloorIsLava = selectedModifiers.includes("The Floor is Lava");
+  const hasInception = selectedModifiers.includes("Inception");
+  const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE");
+  const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!");
+  const has19thCentury = selectedModifiers.includes("19th Century");
+
+  // Setting/Narrative Style Conflicts
+  if (hasHelluva && hasSchoolPlay) {
+    return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasGoopy && hasMutation) {
+    return 'The "Goopy" and "Mutation" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  // Death Logic Conflicts
+  if (hasImmortalsCurse && hasMortuusVivus) {
+    return 'The "Immortals Curse" and "Mortuus Vivus" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasOneByOne && hasSoftWenda) {
+    return 'The "One by one" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  // Loop/Death Overrides Conflicts
+  if (hasAwHuh && hasOneByOne) {
+    return 'The "Aw- HUH?!?" and "One by one" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
+  }
+  if (hasAwHuh && hasDustTunner) {
+    return 'The "Aw- HUH?!?" and "DustTunner" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
+  }
+  if (hasAwHuh && hasHiddenHope) {
+    return 'cannot.change.fate.remove.modifier("Aw- HUH?!?")';
+  }
+
+  // Narrator/Format Conflicts (For He Had Seen Everything)
+  if (hasForHeHadSeenEverything && hasDramaticReading) {
+      return 'The "For He Had Seen Everything" and "Dramatic Reading" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasSchoolPlay) {
+      return 'The "For He Had Seen Everything" and "School Play" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasOurStory) {
+      return 'The "For He Had Seen Everything" and "Our Story" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasHomeStuck) {
+      return 'The "For He Had Seen Everything" and "Me When The Home Is Infact Stuck" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasTheFloorIsLava) {
+      return 'The "For He Had Seen Everything" and "The Floor is Lava" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasInception) {
+      return 'The "For He Had Seen Everything" and "Inception" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasWeGotGhostsInThisHouse) {
+      return 'The "For He Had Seen Everything" and "WE GOT GHOSTS IN THIS HOUSE" modifiers conflict in narrative structure. Please deselect one of them.';
+  }
+
+  // Homestuck Conflicts (Me When The Home Is Infact Stuck)
+  const homestuckConflicts = [
+      { check: hasSchoolPlay, name: '"School Play"' },
+      { check: hasHelluva, name: '"Helluva"' },
+      { check: hasOldTimes, name: '"Old Times"' },
+      { check: hasBehindTheScenes, name: '"Behind The Scenes"' },
+      { check: hasBadAI, name: '"Bad AI"' },
+      { check: hasAverageFanstory, name: '"Average Fanstory"' },
+      { check: hasPandemic, name: '"Pandemic"' },
+      { check: hasDeadSilence, name: '"Dead Silence"' },
+      { check: hasBrutalAI, name: '"Brutal AI"' },
+      { check: hasRuthlessAI, name: '"Ruthless AI"' },
+  ];
+
+  if (hasHomeStuck) {
+      for (const conflict of homestuckConflicts) {
+          if (conflict.check) {
+              return `The "Me When The Home Is Infact Stuck" and ${conflict.name} modifiers cannot be used together. Please deselect one of them.`;
+          }
+      }
+  }
+
+  // Phasmophobia Conflicts (WE GOT GHOSTS IN THIS HOUSE)
+  const phasmaConflicts = [
+      { check: hasGoopy, name: '"Goopy"' },
+      { check: hasDeadSilence, name: '"Dead Silence"' },
+      { check: hasPandemic, name: '"Pandemic"' },
+      { check: hasHomeStuck, name: '"Me When The Home Is Infact Stuck"' },
+      { check: hasOldTimes, name: '"Old Times"' },
+      { check: hasSchoolPlay, name: '"School Play"' },
+      { check: hasHelluva, name: '"Helluva"' },
+      { check: hasCoconutMall, name: '"You Just Got Coconut Mall\'d!""' },
+      { check: has19thCentury, name: '"19th Century"' },
+      { check: hasTheFloorIsLava, name: '"The Floor is Lava"' },
+      { check: hasInception, name: '"Inception"' },
+      { check: hasOurStory, name: '"Our Story"' },
+  ];
+
+  if (hasWeGotGhostsInThisHouse) {
+      for (const conflict of phasmaConflicts) {
+          if (conflict.check) {
+              return `The "WE GOT GHOSTS IN THIS HOUSE" and ${conflict.name} modifiers conflict in setting/structure. Please deselect one of them.`;
+          }
+      }
+  }
+
+  // X2 Validation
+  if (hasX2) {
+    const hasAnyGeneralModifier = selectedModifiers.some(mod => generalModifiers.includes(mod) && mod !== "x2");
+
+    if (!hasAnyGeneralModifier) {
+      return 'The "x2" modifier requires at least one other non-character-specific modifier to be enabled. Please select another general modifier or uncheck "x2".';
+    }
+  }
+
+  return null;
+}
