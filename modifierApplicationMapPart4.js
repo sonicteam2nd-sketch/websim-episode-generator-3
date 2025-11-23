@@ -3,6 +3,7 @@ import {
     applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
     applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
     applyInceptionModifier, applyForHeHadSeenEverythingModifier,
+    applyWeGotGhostsInThisHouseModifier,
 } from './modifierEffectsPart8.js';
 
 // No X2 versions planned for now, just adding the base modifiers.
@@ -20,4 +21,5 @@ export const modifierApplicationMapPart4 = {
     "Fuzzy Logic": (sm, cc, ic, csd) => applyFuzzyLogicModifier(sm),
     "Inception": (sm, cc, ic, csd) => applyInceptionModifier(sm),
     "For He Had Seen Everything": (sm, cc, ic, csd) => applyForHeHadSeenEverythingModifier(sm),
+    "WE GOT GHOSTS IN THIS HOUSE": (sm, cc, ic, csd) => applyWeGotGhostsInThisHouseModifier(sm),
 };

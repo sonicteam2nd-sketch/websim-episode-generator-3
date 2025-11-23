@@ -54,4 +54,9 @@ export const modifiersPart8 = [
     name: "For He Had Seen Everything",
     description: "A formal narrator speaks all dialogue for the characters and describes their actions, similar to the Thomas the Tank Engine narrator.",
   },
+  {
+    id: "modifier-ghosts-in-the-house",
+    name: "WE GOT GHOSTS IN THIS HOUSE",
+    description: "The characters are transported to the universe of Phasmophobia, becoming ghost hunters who must investigate a location haunted by a specific, dangerous ghost.",
+  },
 ];

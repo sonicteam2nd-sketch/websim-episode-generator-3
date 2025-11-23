@@ -62,6 +62,10 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   const hasAwHuh = selectedModifiers.includes("Aw- HUH?!?"); // NEW
   const hasBadFailsons = selectedModifiers.includes("Bad Failsons"); // NEW
   const hasForHeHadSeenEverything = selectedModifiers.includes("For He Had Seen Everything"); // NEW
+  const hasTheFloorIsLava = selectedModifiers.includes("The Floor is Lava");
+  const hasInception = selectedModifiers.includes("Inception");
+  const hasOurStory = selectedModifiers.includes("Our Story");
+  const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE"); // NEW
 
   // Helper character checks
   const hasOrenSelected = checkedCharacters.includes("Oren");
@@ -198,13 +202,22 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
       return 'The "For He Had Seen Everything" and "Dramatic Reading" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
   }
   if (hasForHeHadSeenEverything && hasSchoolPlay) {
-      return 'The "For He Had Seen Everything" and "School Play" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+      return 'The "For He Had Seen Everything" and "School Play" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
   }
-  if (hasForHeHadSeenEverything && selectedModifiers.includes("Our Story")) {
+  if (hasForHeHadSeenEverything && hasOurStory) {
       return 'The "For He Had Seen Everything" and "Our Story" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
   }
   if (hasForHeHadSeenEverything && hasHomeStuck) {
       return 'The "For He Had Seen Everything" and "Me When The Home Is Infact Stuck" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasTheFloorIsLava) {
+      return 'The "For He Had Seen Everything" and "The Floor is Lava" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasInception) {
+      return 'The "For He Had Seen Everything" and "Inception" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasWeGotGhostsInThisHouse) {
+      return 'The "For He Had Seen Everything" and "WE GOT GHOSTS IN THIS HOUSE" modifiers conflict in narrative structure. Please deselect one of them.';
   }
 
   // Homestuck modifier conflict checks
@@ -237,6 +250,44 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   }
   if (hasHomeStuck && hasRuthlessAI) {
     return 'The "Me When The Home Is Infact Stuck" and "Ruthless AI" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  // New modifier validation: WE GOT GHOSTS IN THIS HOUSE conflicts
+  if (hasWeGotGhostsInThisHouse && hasGoopy) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Goopy" modifiers conflict in setting. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasDeadSilence) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Dead Silence" modifiers conflict in setting approach. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasPandemic) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Pandemic" modifiers conflict in setting approach. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasHomeStuck) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Me When The Home Is Infact Stuck" modifiers conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasOldTimes) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Old Times" modifiers conflict in setting. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasSchoolPlay) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "School Play" modifiers conflict in narrative structure. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasHelluva) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Helluva" modifiers conflict in tone/setting. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && selectedModifiers.includes("You Just Got Coconut Mall'd!")) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "You Just Got Coconut Mall\'d!" modifiers conflict in setting. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && selectedModifiers.includes("19th Century")) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "19th Century" modifiers conflict in setting. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasTheFloorIsLava) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "The Floor is Lava" modifiers conflict in primary environmental hazard. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasInception) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Inception" modifiers conflict in core reality premise. Please deselect one of them.';
+  }
+  if (hasWeGotGhostsInThisHouse && hasOurStory) {
+    return 'The "WE GOT GHOSTS IN THIS HOUSE" and "Our Story" modifiers conflict in narrative structure. Please deselect one of them.';
   }
 
   if (hasHitlist && checkedCharacters.length < 2) {

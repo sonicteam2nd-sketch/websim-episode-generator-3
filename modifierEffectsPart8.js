@@ -75,3 +75,10 @@ export function applyForHeHadSeenEverythingModifier(selectedModifiers) {
     }
     return "";
 }
+
+export function applyWeGotGhostsInThisHouseModifier(selectedModifiers) {
+    if (selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE")) {
+        return " The entire script takes place within the universe of Phasmophobia. The selected characters are now ghost hunters (or are forced into the role) tasked with investigating a dark, haunted location (e.g., a farmhouse, asylum, school). The narrative must strictly adhere to Phasmophobia elements: characters use ghost hunting equipment (Spirit Box, EMF Reader, Thermometer, Camera, Crucifixes, Smudge Sticks), attempt to identify a specific ghost type (e.g., Phantom, Demon, Oni, Banshee) based on gathered evidence, manage sanity levels, and deal with the threat of the ghost initiating a hunt. The atmosphere must be tense, focused on stealth, and highly suspenseful.";
+    }
+    return "";
+}
