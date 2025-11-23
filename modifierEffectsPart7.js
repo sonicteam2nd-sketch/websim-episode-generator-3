@@ -178,3 +178,10 @@ export function applyAwHuhModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyWhatModifier(selectedModifiers) {
+  if (selectedModifiers.includes("What")) {
+    return " At some point in the script, all selected characters will be abruptly and violently teleported to the universe of the game DOOM (specifically, Hell or a demon-infested environment). They must remain in this brutal, gore-filled, and demonic setting for exactly 5 distinct, consecutive scenes before being violently teleported back to the original setting, potentially having sustained injuries or psychological trauma from their time in the DOOM universe.";
+  }
+  return "";
+}

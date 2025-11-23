@@ -109,4 +109,9 @@ export const modifiersPart7 = [
     name: "Aw- HUH?!?",
     description: "If a character dies in the script, they will come back later like nothing even happened. Overrides any 'death is permanent' context.",
   },
+  {
+    id: "modifier-what",
+    name: "What",
+    description: "At some point in the script, every enabled character will be sent to the DOOM universe for 5 scenes and then immediately sent back.",
+  },
 ];
