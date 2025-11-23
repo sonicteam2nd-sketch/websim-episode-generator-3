@@ -171,3 +171,10 @@ export function applyGoodNightModifier(selectedModifiers) {
     }
     return "";
 }
+
+export function applyAwHuhModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Aw- HUH?!?")) {
+    return " The 'Aw- HUH?!?' effect is active. If any character dies or is killed, they must revive or return to the plot later as if nothing detrimental happened to them, completely ignoring their previous demise, body state, or injuries. This ability overrides ALL contexts of death permanence, including default script rules and other modifiers, ensuring that death is always temporary.";
+  }
+  return "";
+}

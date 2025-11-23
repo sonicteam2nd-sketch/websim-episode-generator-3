@@ -104,4 +104,9 @@ export const modifiersPart7 = [
     name: "Good Night",
     description: "After the script's main plot concludes, there will be an epilogue scene depicting the selected characters winding down and going to sleep.",
   },
+  {
+    id: "modifier-aw-huh",
+    name: "Aw- HUH?!?",
+    description: "If a character dies in the script, they will come back later like nothing even happened. Overrides any 'death is permanent' context.",
+  },
 ];
