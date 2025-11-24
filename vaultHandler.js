@@ -74,7 +74,7 @@ export function setupVault() {
     'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, 
     'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users" }, // New Reddit Users code
     'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer" }, // New Pursuer code
-    'ERMACTUALLY': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase" }, // New Twitter character code
+    'ermactually': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase" }, // New Twitter character code
   };
 
   // Render known codes
