@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
 
   // Initial display of word count based on slider's default value
-  const minWordCount = 1000;
+  const minWordCount = 50000;
   const maxWordCount = 800000;
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
