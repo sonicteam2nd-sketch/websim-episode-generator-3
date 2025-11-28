@@ -20,6 +20,8 @@ import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
  * @param {HTMLButtonElement} saveScriptButton - The save script button element.
  */
 export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton) {
+  const loadingOverlay = document.getElementById('loading-overlay');
+
   generateButton.addEventListener('click', async () => {
     // Hide save button initially
     saveScriptButton.style.display = 'none';
@@ -80,7 +82,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       return;
     }
 
-    outputDiv.textContent = 'Generating...';
+    outputDiv.textContent = ''; // Clear output text immediately
+    loadingOverlay.style.display = 'flex'; // Show loading screen
 
     // Use the new generateSystemMessage function
     const systemMessage = generateSystemMessage(
@@ -106,6 +109,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       })
       const data = response.content;
 
+      loadingOverlay.style.display = 'none'; // Hide loading screen
+      
       if (data) {
         outputDiv.innerHTML = data;
         // Show save button on successful generation
@@ -115,6 +120,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       }
     } catch (error) {
       console.error('Error:', error);
+      loadingOverlay.style.display = 'none'; // Hide loading screen on error
       outputDiv.textContent = 'An error occurred. Please try again.';
     }
   });
