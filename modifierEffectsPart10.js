@@ -5,3 +5,10 @@ export function applyAreYouKiddingMeModifier(selectedModifiers) {
   return "";
 }
 
+export function applyRetirementHomeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Retirement Home")) {
+    return " Every selected character is now aged up significantly, with the majority of them being elderly (e.g., 75+ years old). Their dialogue and actions must reflect this age: they should move slower, complain about aches and pains, tell long irrelevant stories from the past, use outdated slang, and generally behave like seniors, while retaining their core personalities and relationships.";
+  }
+  return "";
+}
+
