@@ -10,4 +10,5 @@ export * from './modifierEffectsPart5.js';
 export * from './modifierEffectsPart6.js';
 export * from './modifierEffectsPart7.js';
 export * from './modifierEffectsPart8.js';
+export * from './modifierEffectsPart9.js';
 

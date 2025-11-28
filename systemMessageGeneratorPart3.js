@@ -114,6 +114,8 @@ export function generateSystemMessage(
   
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
   
+  Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?" overrides death permanence).
+  
   Additional Instructions and Modifiers to incorporate:
   ${allCapsInstruction}${modifierInstructions}
   

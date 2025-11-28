@@ -2,6 +2,7 @@ import { modifierApplicationMapPart1 } from './modifierApplicationMapPart1.js';
 import { modifierApplicationMapPart2 } from './modifierApplicationMapPart2.js';
 import { modifierApplicationMapPart3 } from './modifierApplicationMapPart3.js';
 import { modifierApplicationMapPart4 } from './modifierApplicationMapPart4.js';
+import { modifierApplicationMapPart5 } from './modifierApplicationMapPart5.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 
@@ -11,6 +12,7 @@ const modifierApplicationMap = {
   ...modifierApplicationMapPart2,
   ...modifierApplicationMapPart3,
   ...modifierApplicationMapPart4,
+  ...modifierApplicationMapPart5,
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
@@ -78,22 +80,6 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
   }
 
-  // General modifiers with custom phrasing (not simple append) that don't have an X2 version
-  // These are handled separately as their logic is more complex or doesn't fit the X2 pattern.
-  // Importantly, these are modifiers that DO NOT have an X2 version defined in modifierEffectsPart3.js
-  if (finalSelectedModifiers.includes("Twist Ending")) {
-    modifierInstructions += " The script should also incorporate: a surprising and unexpected conclusion.";
-  }
-  if (finalSelectedModifiers.includes("Bizarre")) {
-    modifierInstructions += " The script should also incorporate: styled like an episode of JoJo's Bizarre Adventure, including dramatic poses, intense reactions, unique dialogue pacing, and over-the-top events, while still keeping the core plot.";
-  }
-  if (finalSelectedModifiers.includes("Ruthless AI")) {
-    modifierInstructions += " The script should also incorporate: a darker, more violent, and unpredictable tone, allowing for harsher plot points or character actions than usual.";
-  }
-  if (finalSelectedModifiers.includes("Me When The Home Is Infact Stuck")) {
-    modifierInstructions += " The script should also incorporate: styled like a Homestuck 'Pesterlog' or 'Chit-chat' log. Dialogue should be formatted as [CHARACTER NAME]: [Text color-coded by character]. Actions and descriptions should be provided in parentheses or asterisks, similar to typical Homestuck narration. Use quirky typing quirks for each character if applicable, and maintain a webcomic-like, somewhat meta tone. Characters should refer to 'the game' or 'the session' implying a game-like setting, and use common Homestuck terms like 'Strife', 'Grists', 'Captchalogue', 'Alchemize' naturally. The story should involve puzzles, gaining abilities, and interacting through chat logs.";
-  }
-
   // Iterate through all possible base modifiers (by extracting base names from the map keys)
   const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
   
@@ -101,7 +87,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
   let randomAndUnfortunateInstructions = [];
 
   for (const baseModifierName of baseModifierNames) {
-    if (baseModifierName === "Twist Ending" || baseModifierName === "Bizarre" || baseModifierName === "Ruthless AI" || baseModifierName === "Me When The Home Is Infact Stuck" || baseModifierName === "Crazed Gunman" || baseModifierName === "Were-trouble") {
+    if (baseModifierName === "Crazed Gunman" || baseModifierName === "Were-trouble") {
         // These are handled above or have specific conditions.
         continue;
     }
