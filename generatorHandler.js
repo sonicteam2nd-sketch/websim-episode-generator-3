@@ -82,8 +82,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       return;
     }
 
-    outputDiv.textContent = ''; // Clear output text immediately
-    loadingOverlay.style.display = 'flex'; // Show loading screen
+    outputDiv.textContent = 'Generating...'; // Clear output text immediately and set loading message
+    // loadingOverlay.style.display = 'flex'; // Show loading screen
 
     // Use the new generateSystemMessage function
     const systemMessage = generateSystemMessage(
@@ -109,7 +109,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       })
       const data = response.content;
 
-      loadingOverlay.style.display = 'none'; // Hide loading screen
+      // loadingOverlay.style.display = 'none'; // Hide loading screen
       
       if (data) {
         outputDiv.innerHTML = data;
@@ -120,7 +120,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       }
     } catch (error) {
       console.error('Error:', error);
-      loadingOverlay.style.display = 'none'; // Hide loading screen on error
+      // loadingOverlay.style.display = 'none'; // Hide loading screen on error
       outputDiv.textContent = 'An error occurred. Please try again.';
     }
   });
