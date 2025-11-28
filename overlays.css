@@ -1,0 +1,260 @@
+/* Styles for Overlays (Instructions, Vault, Modifiers, Other Projects) */
+
+#instructions-overlay,
+#vault-overlay,
+#modifiers-overlay,
+#other-projects-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  display: none;
+}
+
+#instructions-box,
+#vault-box,
+#modifiers-box,
+#other-projects-box {
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  color: #1a1a1a;
+  position: relative;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Counter-rotate the vault box when body is upside down */
+body.upside-down-mode #vault-box,
+body.upside-down-mode #other-projects-box {
+    transform: rotate(-180deg);
+}
+
+body.dark-mode #instructions-box,
+body.dark-mode #vault-box,
+body.dark-mode #modifiers-box,
+body.dark-mode #other-projects-box {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+#instructions-box h2,
+#vault-box h2,
+#modifiers-box h2,
+#other-projects-box h2 {
+  margin-top: 0;
+  color: #FF9800;
+  border-bottom: 2px solid #FF9800;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+body.dark-mode #instructions-box h2,
+body.dark-mode #vault-box h2,
+body.dark-mode #modifiers-box h2,
+body.dark-mode #other-projects-box h2 {
+  color: #FFB74D;
+  border-color: #FFB74D;
+}
+
+#instructions-box p,
+#other-projects-box p {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+#instructions-box ul,
+#other-projects-box ul {
+  margin-bottom: 15px;
+  padding-left: 20px;
+}
+
+#instructions-box li,
+#other-projects-box li {
+  margin-bottom: 8px;
+}
+
+#instructions-box {
+  max-height: 80%; /* Adjusted for scrollability */
+  overflow-y: auto; /* Added scrollbar */
+}
+
+#close-instructions,
+#close-vault,
+#close-modifiers,
+#close-other-projects {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #555;
+}
+
+ body.dark-mode #close-instructions,
+ body.dark-mode #close-vault,
+ body.dark-mode #close-modifiers,
+ body.dark-mode #close-other-projects {
+   color: #aaa;
+}
+
+#vault-code-input {
+    width: calc(100% - 24px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+     background-color: #f8f8f8;
+    color: #333;
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode #vault-code-input {
+    background-color: #444;
+    color: #eee;
+    border-color: #666;
+}
+
+ #vault-submit {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#vault-codes-section {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+    transition: max-height 0.3s ease-out, border-color 0.3s ease;
+    overflow: hidden; /* Hide overflowing content when collapsed */
+}
+
+body.dark-mode #vault-codes-section {
+    border-color: #666;
+}
+
+#vault-codes-section.collapsed {
+    max-height: 30px; /* Small height when collapsed, enough for the title */
+}
+
+#vault-codes-section:not(.collapsed) {
+    max-height: 500px; /* Adjust as needed for expanded height */
+}
+
+#toggle-vault-codes {
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #FF9800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* To push arrow to the right */
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #toggle-vault-codes {
+    color: #FFB74D;
+}
+
+#vault-codes-list {
+    margin-top: 10px;
+    max-height: 300px; /* Allow scrolling for codes list */
+    overflow-y: auto;
+    padding-right: 10px; /* Space for scrollbar */
+}
+
+#vault-codes-list p {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    line-height: 1.3;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #vault-codes-list p {
+    color: #eee;
+}
+
+#vault-codes-list strong {
+    color: #FF9800;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode #vault-codes-list strong {
+    color: #FFB74D;
+}
+
+#modifier-search-bar {
+  width: calc(100% - 24px);
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background-color: #f8f8f8;
+  color: #333;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode #modifier-search-bar {
+  background-color: #3a3a4c;
+  color: #eee;
+  border-color: #555;
+}
+
+#modifiers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  /* Add scrolling */
+  max-height: 60vh; /* Set a maximum height */
+  overflow-y: auto; /* Add vertical scroll if content exceeds height */
+  padding-right: 15px; /* Add padding for the scrollbar */
+}
+
+.modifier-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Allow description to wrap */
+}
+
+.modifier-item label {
+  margin-left: 10px;
+  font-weight: 600;
+  margin-right: 8px; /* Add some space between label and description */
+  color: #333;
+}
+
+body.dark-mode .modifier-item label {
+    color: #ccc;
+}
+
+.modifier-description {
+    font-size: 0.85em;
+    color: #777;
+    font-style: italic;
+    margin-left: 35px; /* Align with checkbox+label indent */
+    flex-basis: 100%; /* Force description to new line on smaller screens */
+    transition: color 0.3s ease;
+}
+
+body.dark-mode .modifier-description {
+    color: #a0a0a0;
+}

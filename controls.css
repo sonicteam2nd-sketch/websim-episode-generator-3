@@ -1,0 +1,216 @@
+/* Button, Slider, and Control styles */
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  background-color: #FF9800;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  max-width: 90%;
+}
+
+body.dark-mode button {
+  background-color: #FFB74D;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+button:hover {
+  background-color: #FB8C00;
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode button:hover {
+  background-color: #FFA726;
+}
+
+#help-button,
+#dark-mode-toggle,
+#vault-button,
+#modifiers-button,
+#other-projects-button {
+  position: absolute;
+  top: 30px;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background-color: #FF9800;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#help-button {
+    right: 20px;
+}
+
+#dark-mode-toggle {
+    right: 90px;
+    font-size: 20px;
+}
+
+#vault-button {
+    right: 145px;
+    font-size: 20px;
+}
+
+#modifiers-button {
+    right: 200px;
+    font-size: 20px;
+}
+
+#other-projects-button {
+  right: 255px; /* Adjust position */
+  font-size: 20px;
+}
+
+
+body.dark-mode #help-button,
+body.dark-mode #dark-mode-toggle,
+body.dark-mode #vault-button,
+body.dark-mode #modifiers-button,
+body.dark-mode #other-projects-button {
+  background-color: #FFB74D;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#help-button:hover,
+#dark-mode-toggle:hover,
+#vault-button:hover,
+#modifiers-button:hover,
+#other-projects-button:hover {
+  background-color: #FB8C00;
+  transform: translateY(-1px);
+}
+
+body.dark-mode #help-button:hover,
+body.dark-mode #dark-mode-toggle:hover,
+body.dark-mode #vault-button:hover,
+body.dark-mode #modifiers-button:hover,
+body.dark-mode #other-projects-button:hover {
+  background-color: #FFA726;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #FF9800;
+  border-radius: 6px;
+  background-color: #f0f4f8;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode input[type="checkbox"] {
+  border-color: #FFB74D;
+  background-color: #3a3a4c;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #FF9800;
+  border-color: #FF9800;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  background-size: 70%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.dark-mode input[type="checkbox"]:checked {
+  background-color: #FFB74D;
+  border-color: #FFB74D;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+#length-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  margin-bottom: 5px; /* Reduced margin to bring the counter closer */
+  color: #FF9800;
+  font-weight: 600;
+  text-shadow: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+body.dark-mode #length-controls {
+  color: #FFB74D;
+  text-shadow: none;
+}
+
+#word-count-display {
+  margin-top: 5px; /* Added margin to position it below the slider */
+  margin-bottom: 25px; /* Increased space between counter and next button */
+  color: #555;
+  font-weight: 500;
+  text-shadow: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+body.dark-mode #word-count-display {
+  color: #aaa;
+  text-shadow: none;
+}
+
+#length-slider {
+  width: 300px;
+  margin: 0 15px;
+  appearance: none;
+  height: 6px;
+  background: #ccc;
+  outline: none;
+  opacity: 0.7;
+  transition: opacity .2s, background 0.3s ease;
+  border-radius: 3px;
+}
+
+body.dark-mode #length-slider {
+  background: #555;
+}
+
+#length-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FF9800;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode #length-slider::-webkit-slider-thumb {
+  background: #FFB74D;
+}
+
+#length-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FF9800;
+  cursor: pointer;
+   transition: background 0.3s ease;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode #length-slider::-moz-range-thumb {
+   background: #FFB74D;
+}
+
+/* Style for the new Select All Characters button */
+#select-all-characters {
+    margin-top: 20px; /* Adjusted margin top to place it below generate button */
+    margin-bottom: 30px; /* Keep some space below the button */
+}
