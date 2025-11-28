@@ -6,6 +6,7 @@ import { modifiersPart5 } from './modifierListPart5.js';
 import { modifiersPart6 } from './modifierListPart6.js';
 import { modifiersPart7 } from './modifierListPart7.js';
 import { modifiersPart8 } from './modifierListPart8.js';
+import { modifiersPart9 } from './modifierListPart9.js'; // Import new part
 
 export const modifiers = [
     ...modifiersPart1,
@@ -16,4 +17,5 @@ export const modifiers = [
     ...modifiersPart6,
     ...modifiersPart7,
     ...modifiersPart8,
+    ...modifiersPart9, // Add new part
 ];

@@ -54,9 +54,4 @@ export const modifiersPart1 = [
     name: "School Play",
     description: "Styles the script like a script for a school play (simplified language, clear entrances/exits, basic stage directions). (Cannot be used with 'Helluva')",
   },
-  {
-    id: "modifier-are-you-kidding-me",
-    name: "Are You Kidding Me?",
-    description: "The conflict of the story will be solved in the most inconvenient, mundane, or anticlimactic way possible.",
-  },
 ];
