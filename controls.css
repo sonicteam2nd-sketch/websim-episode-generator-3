@@ -3,7 +3,7 @@
 button {
   padding: 14px 28px;
   font-size: 18px;
-  background-color: #FF9800;
+  background-color: #4CAF50;
   color: white;
   border: none;
   border-radius: 10px;
@@ -15,18 +15,18 @@ button {
 }
 
 body.dark-mode button {
-  background-color: #FFB74D;
+  background-color: #81C784;
   box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 button:hover {
-  background-color: #FB8C00;
+  background-color: #43A047;
   transform: translateY(-2px);
   box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode button:hover {
-  background-color: #FFA726;
+  background-color: #66BB6A;
 }
 
 #help-button,
@@ -39,7 +39,7 @@ body.dark-mode button:hover {
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background-color: #FF9800;
+  background-color: #4CAF50;
   color: white;
   font-size: 20px;
   font-weight: bold;
@@ -82,7 +82,7 @@ body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
 body.dark-mode #modifiers-button,
 body.dark-mode #other-projects-button {
-  background-color: #FFB74D;
+  background-color: #81C784;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
 }
 
@@ -91,7 +91,7 @@ body.dark-mode #other-projects-button {
 #vault-button:hover,
 #modifiers-button:hover,
 #other-projects-button:hover {
-  background-color: #FB8C00;
+  background-color: #43A047;
   transform: translateY(-1px);
 }
 
@@ -100,14 +100,14 @@ body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
 body.dark-mode #modifiers-button:hover,
 body.dark-mode #other-projects-button:hover {
-  background-color: #FFA726;
+  background-color: #66BB6A;
 }
 
 input[type="checkbox"] {
   appearance: none;
   width: 22px;
   height: 22px;
-  border: 2px solid #FF9800;
+  border: 2px solid #4CAF50;
   border-radius: 6px;
   background-color: #f0f4f8;
   cursor: pointer;
@@ -115,13 +115,13 @@ input[type="checkbox"] {
 }
 
 body.dark-mode input[type="checkbox"] {
-  border-color: #FFB74D;
+  border-color: #81C784;
   background-color: #3a3a4c;
 }
 
 input[type="checkbox"]:checked {
-  background-color: #FF9800;
-  border-color: #FF9800;
+  background-color: #4CAF50;
+  border-color: #4CAF50;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
   background-size: 70%;
   background-position: center;
@@ -129,8 +129,8 @@ input[type="checkbox"]:checked {
 }
 
 body.dark-mode input[type="checkbox"]:checked {
-  background-color: #FFB74D;
-  border-color: #FFB74D;
+  background-color: #81C784;
+  border-color: #81C784;
    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
 }
 
@@ -139,14 +139,14 @@ body.dark-mode input[type="checkbox"]:checked {
   align-items: center;
   margin-top: 5px;
   margin-bottom: 5px; /* Reduced margin to bring the counter closer */
-  color: #FF9800;
+  color: #4CAF50;
   font-weight: 600;
   text-shadow: none;
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 body.dark-mode #length-controls {
-  color: #FFB74D;
+  color: #81C784;
   text-shadow: none;
 }
 
@@ -185,28 +185,28 @@ body.dark-mode #length-slider {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #FF9800;
+  background: #4CAF50;
   cursor: pointer;
   transition: background 0.3s ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode #length-slider::-webkit-slider-thumb {
-  background: #FFB74D;
+  background: #81C784;
 }
 
 #length-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #FF9800;
+  background: #4CAF50;
   cursor: pointer;
    transition: background 0.3s ease;
    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode #length-slider::-moz-range-thumb {
-   background: #FFB74D;
+   background: #81C784;
 }
 
 /* Style for the new Select All Characters button */

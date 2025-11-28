@@ -24,7 +24,7 @@ body.dark-mode .character-section {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  color: #FF9800;
+  color: #4CAF50;
   border-bottom: 1px solid #eee; /* Subtle separator */
   padding-bottom: 10px;
   margin-top: 0;
@@ -33,7 +33,7 @@ body.dark-mode .character-section {
 }
 
 body.dark-mode .character-section h2 {
-    color: #FFB74D;
+    color: #81C784;
     border-color: #444;
 }
 
