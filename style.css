@@ -4,7 +4,7 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 30px 10px 40px; /* Increased top/bottom padding */
-  background: linear-gradient(135deg, #f0f4f8, #e0e7ee); /* Light, modern background */
+  background: linear-gradient(135deg, #e8f5e9, #dcedc8); /* Light, modern greenish background */
   color: #1a1a1a; /* Darker text */
   position: relative;
   /* Needed for positioning the help, tophat, and vault buttons */
@@ -54,7 +54,7 @@ body.upside-down-mode {
 }
 
 h1 {
-  color: #3f51b5; /* Primary accent color */
+  color: #2e7d32; /* Primary accent color changed to dark green for contrast */
   text-shadow: none;
   margin-bottom: 25px;
   font-size: 2.5em;
