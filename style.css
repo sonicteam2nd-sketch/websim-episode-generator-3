@@ -63,7 +63,7 @@ h1 {
 
 body.dark-mode h1,
 body.dark-mode #linktext {
-  color: #7986cb; /* Lighter accent for dark mode */
+  color: #FFB74D; /* Lighter accent for dark mode */
   text-shadow: none;
 }
 
@@ -89,20 +89,21 @@ body.dark-mode textarea {
 }
 
 textarea:focus {
-  border-color: #3f51b5;
+  border-color: #FF9800;
   outline: none;
-  box-shadow: 0 4px 12px rgba(63, 81, 181, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3); /* Soft shadow for lift */
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 body.dark-mode textarea:focus {
-   border-color: #7986cb;
-   box-shadow: 0 4px 12px rgba(121, 134, 203, 0.3);
+   border-color: #FFB74D;
+   box-shadow: 0 4px 12px rgba(255, 183, 77, 0.3);
 }
 
 button {
   padding: 14px 28px;
   font-size: 18px;
-  background-color: #3f51b5;
+  background-color: #FF9800;
   color: white;
   border: none;
   border-radius: 10px;
@@ -114,18 +115,18 @@ button {
 }
 
 body.dark-mode button {
-  background-color: #7986cb;
+  background-color: #FFB74D;
   box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 button:hover {
-  background-color: #303f9f;
+  background-color: #FB8C00;
   transform: translateY(-2px);
   box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode button:hover {
-  background-color: #5c6bc0;
+  background-color: #FFA726;
 }
 
 #help-button,
@@ -138,7 +139,7 @@ body.dark-mode button:hover {
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background-color: #3f51b5;
+  background-color: #FF9800;
   color: white;
   font-size: 20px;
   font-weight: bold;
@@ -181,7 +182,7 @@ body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
 body.dark-mode #modifiers-button,
 body.dark-mode #other-projects-button {
-  background-color: #7986cb;
+  background-color: #FFB74D;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
 }
 
@@ -190,7 +191,7 @@ body.dark-mode #other-projects-button {
 #vault-button:hover,
 #modifiers-button:hover,
 #other-projects-button:hover {
-  background-color: #303f9f;
+  background-color: #FB8C00;
   transform: translateY(-1px);
 }
 
@@ -199,7 +200,7 @@ body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
 body.dark-mode #modifiers-button:hover,
 body.dark-mode #other-projects-button:hover {
-  background-color: #5c6bc0;
+  background-color: #FFA726;
 }
 
 #instructions-overlay,
@@ -255,8 +256,8 @@ body.dark-mode #other-projects-box {
 #modifiers-box h2,
 #other-projects-box h2 {
   margin-top: 0;
-  color: #3f51b5;
-  border-bottom: 2px solid #3f51b5;
+  color: #FF9800;
+  border-bottom: 2px solid #FF9800;
   padding-bottom: 5px;
   margin-bottom: 20px;
 }
@@ -265,8 +266,8 @@ body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
 body.dark-mode #modifiers-box h2,
 body.dark-mode #other-projects-box h2 {
-  color: #7986cb;
-  border-color: #7986cb;
+  color: #FFB74D;
+  border-color: #FFB74D;
 }
 
 #instructions-box p,
@@ -361,7 +362,7 @@ body.dark-mode #vault-codes-section {
 #toggle-vault-codes {
     cursor: pointer;
     font-size: 1.1em;
-    color: #3f51b5;
+    color: #FF9800;
     margin-bottom: 10px;
     display: flex;
     align-items: center;
@@ -370,7 +371,7 @@ body.dark-mode #vault-codes-section {
 }
 
 body.dark-mode #toggle-vault-codes {
-    color: #7986cb;
+    color: #FFB74D;
 }
 
 #vault-codes-list {
@@ -393,12 +394,12 @@ body.dark-mode #vault-codes-list p {
 }
 
 #vault-codes-list strong {
-    color: #3f51b5;
+    color: #FF9800;
     transition: color 0.3s ease;
 }
 
 body.dark-mode #vault-codes-list strong {
-    color: #7986cb;
+    color: #FFB74D;
 }
 
 #modifier-search-bar {
@@ -508,7 +509,7 @@ body.dark-mode .character-section {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  color: #3f51b5;
+  color: #FF9800;
   border-bottom: 1px solid #eee; /* Subtle separator */
   padding-bottom: 10px;
   margin-top: 0;
@@ -517,7 +518,7 @@ body.dark-mode .character-section {
 }
 
 body.dark-mode .character-section h2 {
-    color: #7986cb;
+    color: #FFB74D;
     border-color: #444;
 }
 
@@ -623,7 +624,7 @@ input[type="checkbox"] {
   appearance: none;
   width: 22px;
   height: 22px;
-  border: 2px solid #3f51b5;
+  border: 2px solid #FF9800;
   border-radius: 6px;
   background-color: #f0f4f8;
   cursor: pointer;
@@ -631,13 +632,13 @@ input[type="checkbox"] {
 }
 
 body.dark-mode input[type="checkbox"] {
-  border-color: #7986cb;
+  border-color: #FFB74D;
   background-color: #3a3a4c;
 }
 
 input[type="checkbox"]:checked {
-  background-color: #3f51b5;
-  border-color: #3f51b5;
+  background-color: #FF9800;
+  border-color: #FF9800;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
   background-size: 70%;
   background-position: center;
@@ -645,8 +646,8 @@ input[type="checkbox"]:checked {
 }
 
 body.dark-mode input[type="checkbox"]:checked {
-  background-color: #7986cb;
-  border-color: #7986cb;
+  background-color: #FFB74D;
+  border-color: #FFB74D;
    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
 }
 
@@ -655,14 +656,14 @@ body.dark-mode input[type="checkbox"]:checked {
   align-items: center;
   margin-top: 5px;
   margin-bottom: 5px; /* Reduced margin to bring the counter closer */
-  color: #3f51b5;
+  color: #FF9800;
   font-weight: 600;
   text-shadow: none;
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 body.dark-mode #length-controls {
-  color: #7986cb;
+  color: #FFB74D;
   text-shadow: none;
 }
 
@@ -702,28 +703,28 @@ body.dark-mode #length-slider {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #3f51b5;
+  background: #FF9800;
   cursor: pointer;
   transition: background 0.3s ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode #length-slider::-webkit-slider-thumb {
-  background: #7986cb;
+  background: #FFB74D;
 }
 
 #length-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #3f51b5;
+  background: #FF9800;
   cursor: pointer;
    transition: background 0.3s ease;
    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 body.dark-mode #length-slider::-moz-range-thumb {
-   background: #7986cb;
+   background: #FFB74D;
 }
 
 /* Style for the new Select All Characters button */
