@@ -37,3 +37,163 @@ body.rainbow-mode {
 body.upside-down-mode {
     transform: rotate(180deg);
 }
+
+/* RED MODE UI OVERHAUL */
+body.red-mode h1,
+body.red-mode #main-title {
+    color: #B71C1C; /* Dark Red Title */
+}
+
+body.red-mode.dark-mode h1,
+body.red-mode.dark-mode #main-title {
+    color: #EF5350; /* Light Red Title in Dark Mode */
+}
+
+/* Buttons (Generate, Select All, Modals buttons) */
+body.red-mode button:not(#remove-selected-custom-characters) {
+    background-color: #D32F2F; /* Primary Red */
+    box-shadow: 0px 6px 15px rgba(211, 47, 47, 0.4);
+}
+
+body.red-mode.dark-mode button:not(#remove-selected-custom-characters) {
+    background-color: #EF5350; /* Lighter Red Accent */
+    box-shadow: 0px 6px 15px rgba(239, 83, 80, 0.4);
+}
+
+body.red-mode button:not(#remove-selected-custom-characters):hover {
+    background-color: #B71C1C; /* Darker Red Hover */
+}
+
+body.red-mode.dark-mode button:not(#remove-selected-custom-characters):hover {
+    background-color: #D32F2F; /* Primary Red Hover in Dark Mode */
+}
+
+/* Toggle Buttons (Help, Vault, Modifiers, Dark Mode Toggle) */
+body.red-mode #help-button,
+body.red-mode #dark-mode-toggle,
+body.red-mode #vault-button,
+body.red-mode #modifiers-button,
+body.red-mode #other-projects-button {
+    background-color: #D32F2F;
+}
+
+body.red-mode.dark-mode #help-button,
+body.red-mode.dark-mode #dark-mode-toggle,
+body.red-mode.dark-mode #vault-button,
+body.red-mode.dark-mode #modifiers-button,
+body.red-mode.dark-mode #other-projects-button {
+    background-color: #EF5350;
+}
+
+body.red-mode #help-button:hover,
+body.red-mode #dark-mode-toggle:hover,
+body.red-mode #vault-button:hover,
+body.red-mode #modifiers-button:hover,
+body.red-mode #other-projects-button:hover {
+    background-color: #B71C1C;
+}
+
+body.red-mode.dark-mode #help-button:hover,
+body.red-mode.dark-mode #dark-mode-toggle:hover,
+body.red-mode.dark-mode #vault-button:hover,
+body.red-mode.dark-mode #modifiers-button:hover,
+body.red-mode.dark-mode #other-projects-button:hover {
+    background-color: #D32F2F;
+}
+
+/* Checkboxes */
+body.red-mode input[type="checkbox"] {
+    border-color: #D32F2F;
+}
+
+body.red-mode.dark-mode input[type="checkbox"] {
+    border-color: #EF5350;
+}
+
+body.red-mode input[type="checkbox"]:checked {
+    background-color: #D32F2F;
+    border-color: #D32F2F;
+}
+
+body.red-mode.dark-mode input[type="checkbox"]:checked {
+    background-color: #EF5350;
+    border-color: #EF5350;
+}
+
+/* Sliders and Controls */
+body.red-mode #length-controls {
+    color: #D32F2F;
+}
+
+body.red-mode.dark-mode #length-controls {
+    color: #EF5350;
+}
+
+body.red-mode #length-slider::-webkit-slider-thumb {
+    background: #D32F2F;
+}
+
+body.red-mode.dark-mode #length-slider::-webkit-slider-thumb {
+    background: #EF5350;
+}
+
+body.red-mode #length-slider::-moz-range-thumb {
+    background: #D32F2F;
+}
+
+body.red-mode.dark-mode #length-slider::-moz-range-thumb {
+    background: #EF5350;
+}
+
+/* Overlay Headers (H2 in modifiers/vault/instructions) */
+body.red-mode #instructions-box h2,
+body.red-mode #vault-box h2,
+body.red-mode #modifiers-box h2,
+body.red-mode #other-projects-box h2 {
+    color: #D32F2F;
+    border-color: #D32F2F;
+}
+
+body.red-mode.dark-mode #instructions-box h2,
+body.red-mode.dark-mode #vault-box h2,
+body.red-mode.dark-mode #modifiers-box h2,
+body.red-mode.dark-mode #other-projects-box h2 {
+    color: #EF5350;
+    border-color: #EF5350;
+}
+
+/* Vault codes toggle link color and strong text */
+body.red-mode #toggle-vault-codes,
+body.red-mode #vault-codes-list strong {
+    color: #D32F2F;
+}
+body.red-mode.dark-mode #toggle-vault-codes,
+body.red-mode.dark-mode #vault-codes-list strong {
+    color: #EF5350;
+}
+
+/* Character section titles */
+body.red-mode .character-section h2 {
+    color: #D32F2F;
+}
+body.red-mode.dark-mode .character-section h2 {
+    color: #EF5350;
+}
+
+/* Loader spinner color */
+body.red-mode .loader {
+    border-top-color: #D32F2F; 
+}
+body.red-mode.dark-mode .loader {
+    border-top-color: #EF5350; 
+}
+
+/* Ensure textareas focus border color is red */
+body.red-mode textarea:focus {
+    border-color: #D32F2F;
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.5); 
+}
+body.red-mode.dark-mode textarea:focus {
+    border-color: #EF5350;
+    box-shadow: 0 4px 12px rgba(239, 83, 80, 0.5);
+}
