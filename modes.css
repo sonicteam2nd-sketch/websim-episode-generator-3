@@ -41,31 +41,33 @@ body.upside-down-mode {
 /* RED MODE UI OVERHAUL */
 body.red-mode h1,
 body.red-mode #main-title {
-    color: #B71C1C; /* Dark Red Title */
+    color: #FFEB3B; /* Bright Yellow Title for Contrast */
 }
 
 body.red-mode.dark-mode h1,
 body.red-mode.dark-mode #main-title {
-    color: #EF5350; /* Light Red Title in Dark Mode */
+    color: #FFEE58; /* Slightly lighter yellow for dark mode contrast */
 }
 
 /* Buttons (Generate, Select All, Modals buttons) */
 body.red-mode button:not(#remove-selected-custom-characters) {
-    background-color: #D32F2F; /* Primary Red */
-    box-shadow: 0px 6px 15px rgba(211, 47, 47, 0.4);
+    background-color: #333333; /* Dark background for contrast */
+    color: #FFEB3B; /* Yellow text */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.5);
 }
 
 body.red-mode.dark-mode button:not(#remove-selected-custom-characters) {
-    background-color: #EF5350; /* Lighter Red Accent */
-    box-shadow: 0px 6px 15px rgba(239, 83, 80, 0.4);
+    background-color: #1A1A1A; /* Even darker background for dark mode */
+    color: #FFEE58; /* Yellow text */
+    box-shadow: 0px 6px 15px rgba(255, 235, 59, 0.4);
 }
 
 body.red-mode button:not(#remove-selected-custom-characters):hover {
-    background-color: #B71C1C; /* Darker Red Hover */
+    background-color: #1A1A1A; /* Hover state: Darker background */
 }
 
 body.red-mode.dark-mode button:not(#remove-selected-custom-characters):hover {
-    background-color: #D32F2F; /* Primary Red Hover in Dark Mode */
+    background-color: #000000; /* Darkest hover */
 }
 
 /* Toggle Buttons (Help, Vault, Modifiers, Dark Mode Toggle) */
@@ -74,7 +76,8 @@ body.red-mode #dark-mode-toggle,
 body.red-mode #vault-button,
 body.red-mode #modifiers-button,
 body.red-mode #other-projects-button {
-    background-color: #D32F2F;
+    background-color: #333333;
+    color: #FFEB3B;
 }
 
 body.red-mode.dark-mode #help-button,
@@ -82,7 +85,8 @@ body.red-mode.dark-mode #dark-mode-toggle,
 body.red-mode.dark-mode #vault-button,
 body.red-mode.dark-mode #modifiers-button,
 body.red-mode.dark-mode #other-projects-button {
-    background-color: #EF5350;
+    background-color: #1A1A1A;
+    color: #FFEE58;
 }
 
 body.red-mode #help-button:hover,
@@ -90,7 +94,7 @@ body.red-mode #dark-mode-toggle:hover,
 body.red-mode #vault-button:hover,
 body.red-mode #modifiers-button:hover,
 body.red-mode #other-projects-button:hover {
-    background-color: #B71C1C;
+    background-color: #1A1A1A;
 }
 
 body.red-mode.dark-mode #help-button:hover,
@@ -98,51 +102,53 @@ body.red-mode.dark-mode #dark-mode-toggle:hover,
 body.red-mode.dark-mode #vault-button:hover,
 body.red-mode.dark-mode #modifiers-button:hover,
 body.red-mode.dark-mode #other-projects-button:hover {
-    background-color: #D32F2F;
+    background-color: #000000;
 }
 
 /* Checkboxes */
 body.red-mode input[type="checkbox"] {
-    border-color: #D32F2F;
+    border-color: #FFEB3B;
 }
 
 body.red-mode.dark-mode input[type="checkbox"] {
-    border-color: #EF5350;
+    border-color: #FFEE58;
 }
 
 body.red-mode input[type="checkbox"]:checked {
-    background-color: #D32F2F;
-    border-color: #D32F2F;
+    background-color: #FFEB3B;
+    border-color: #FFEB3B;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
 }
 
 body.red-mode.dark-mode input[type="checkbox"]:checked {
-    background-color: #EF5350;
-    border-color: #EF5350;
+    background-color: #FFEE58;
+    border-color: #FFEE58;
+     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
 }
 
 /* Sliders and Controls */
 body.red-mode #length-controls {
-    color: #D32F2F;
+    color: #FFEB3B;
 }
 
 body.red-mode.dark-mode #length-controls {
-    color: #EF5350;
+    color: #FFEE58;
 }
 
 body.red-mode #length-slider::-webkit-slider-thumb {
-    background: #D32F2F;
+    background: #FFEB3B;
 }
 
 body.red-mode.dark-mode #length-slider::-webkit-slider-thumb {
-    background: #EF5350;
+    background: #FFEE58;
 }
 
 body.red-mode #length-slider::-moz-range-thumb {
-    background: #D32F2F;
+    background: #FFEB3B;
 }
 
 body.red-mode.dark-mode #length-slider::-moz-range-thumb {
-    background: #EF5350;
+    background: #FFEE58;
 }
 
 /* Overlay Headers (H2 in modifiers/vault/instructions) */
@@ -150,50 +156,50 @@ body.red-mode #instructions-box h2,
 body.red-mode #vault-box h2,
 body.red-mode #modifiers-box h2,
 body.red-mode #other-projects-box h2 {
-    color: #D32F2F;
-    border-color: #D32F2F;
+    color: #FFEB3B;
+    border-color: #333; /* Dark border for contrast */
 }
 
 body.red-mode.dark-mode #instructions-box h2,
 body.red-mode.dark-mode #vault-box h2,
 body.red-mode.dark-mode #modifiers-box h2,
 body.red-mode.dark-mode #other-projects-box h2 {
-    color: #EF5350;
-    border-color: #EF5350;
+    color: #FFEE58;
+    border-color: #1A1A1A; /* Even darker border */
 }
 
 /* Vault codes toggle link color and strong text */
 body.red-mode #toggle-vault-codes,
 body.red-mode #vault-codes-list strong {
-    color: #D32F2F;
+    color: #FFEB3B;
 }
 body.red-mode.dark-mode #toggle-vault-codes,
 body.red-mode.dark-mode #vault-codes-list strong {
-    color: #EF5350;
+    color: #FFEE58;
 }
 
 /* Character section titles */
 body.red-mode .character-section h2 {
-    color: #D32F2F;
+    color: #FFEB3B;
 }
 body.red-mode.dark-mode .character-section h2 {
-    color: #EF5350;
+    color: #FFEE58;
 }
 
 /* Loader spinner color */
 body.red-mode .loader {
-    border-top-color: #D32F2F; 
+    border-top-color: #FFEB3B; 
 }
 body.red-mode.dark-mode .loader {
-    border-top-color: #EF5350; 
+    border-top-color: #FFEE58; 
 }
 
-/* Ensure textareas focus border color is red */
+/* Ensure textareas focus border color is yellow */
 body.red-mode textarea:focus {
-    border-color: #D32F2F;
-    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.5); 
+    border-color: #FFEB3B;
+    box-shadow: 0 4px 12px rgba(255, 235, 59, 0.5); 
 }
 body.red-mode.dark-mode textarea:focus {
-    border-color: #EF5350;
-    box-shadow: 0 4px 12px rgba(239, 83, 80, 0.5);
+    border-color: #FFEE58;
+    box-shadow: 0 4px 12px rgba(255, 238, 88, 0.5);
 }
