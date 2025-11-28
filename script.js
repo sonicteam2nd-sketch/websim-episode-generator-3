@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainTitle = document.getElementById('main-title'); 
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
   const saveScriptButton = document.getElementById('save-script'); // Get the new save button
+  const loadingOverlay = document.getElementById('loading-overlay'); // Get the loading overlay element
 
   // Custom character elements
   const customCharacterNameInput = document.getElementById('custom-character-name');
@@ -125,4 +126,9 @@ document.addEventListener('DOMContentLoaded', () => {
       pPressCount = 0; 
     }
   });
+  
+  // Hide loading overlay after initial setup is complete
+  if (loadingOverlay) {
+      loadingOverlay.style.display = 'none';
+  }
 });

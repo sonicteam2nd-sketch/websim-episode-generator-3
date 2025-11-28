@@ -694,7 +694,7 @@ body.dark-mode #remove-selected-custom-characters:hover {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.85);
-    display: none; /* Start hidden */
+    display: flex; /* Start visible */
     flex-direction: column;
     justify-content: center;
     align-items: center;
