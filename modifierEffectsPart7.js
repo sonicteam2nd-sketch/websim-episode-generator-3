@@ -185,3 +185,10 @@ export function applyWhatModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyBloodshedGorefestCombinedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("BLOODSHED") && selectedModifiers.includes("Gorefest")) {
+    return " The script must be a continuous, overwhelming, puke-inducing gory mess with NO narrative breaks from the extreme violence. Every scene, action, and piece of dialogue must be interwoven with the most repulsive, visceral, and hyper-detailed depictions of dismemberment, bodily functions, internal organs, and unrelenting suffering. The sheer intensity and continuity of the gore must be maximized to the point of being sickeningly excessive. This combined effect supersedes the individual 'Gorefest' and 'BLOODSHED' effects.";
+  }
+  return "";
+}

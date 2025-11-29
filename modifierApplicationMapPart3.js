@@ -7,6 +7,7 @@ import {
   applyGraveMistakeModifier, applyJovialModifier, applyWhiteCoatModifier, 
   applyNeckIsRedModifier, applyHauntedModifier, applyImOutOfEggsModifier, applyGoodMorningModifier,
   applyGoodNightModifier, applyAwHuhModifier, applyWhatModifier,
+  applyBloodshedGorefestCombinedModifier,
 } from './modifierEffectsPart7.js';
 
 import {
@@ -44,6 +45,9 @@ export const modifierApplicationMapPart3 = {
   "Good Night": (sm, cc, ic, csd) => applyGoodNightModifier(sm),
   "Aw- HUH?!?": (sm, cc, ic, csd) => applyAwHuhModifier(sm),
   "What": (sm, cc, ic, csd) => applyWhatModifier(sm),
+
+  // New combined modifier mapping
+  "BloodshedGorefestCombined": (sm, cc, ic, csd) => applyBloodshedGorefestCombinedModifier(sm),
 
   // X2 Modifiers for Part 7 effects (from Part 3)
   "How2Basic TreatmentX2": (sm, cc, ic, csd, x2) => applyHow2BasicTreatmentModifierX2(sm, x2), 

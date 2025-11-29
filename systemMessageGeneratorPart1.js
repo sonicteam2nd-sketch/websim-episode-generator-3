@@ -82,6 +82,18 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
   }
 
+  // --- Start: Combined Gore/Bloodshed Check ---
+  const hasGorefest = finalSelectedModifiers.includes("Gorefest");
+  const hasBloodshed = finalSelectedModifiers.includes("BLOODSHED");
+  let suppressGoreAndBloodshed = false;
+
+  if (hasGorefest && hasBloodshed) {
+    // Generate instruction for combined effect
+    modifierInstructions += modifierApplicationMap["BloodshedGorefestCombined"](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+    suppressGoreAndBloodshed = true;
+  }
+  // --- End: Combined Gore/Bloodshed Check ---
+
   // Iterate through all possible base modifiers (by extracting base names from the map keys)
   const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
   
@@ -93,7 +105,12 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         // These are handled above or have specific conditions.
         continue;
     }
-
+    
+    // Suppression check:
+    if (suppressGoreAndBloodshed && (baseModifierName === "Gorefest" || baseModifierName === "BLOODSHED" || baseModifierName === "BloodshedGorefestCombined")) {
+        continue;
+    }
+    
     const hasBaseModifier = finalSelectedModifiers.includes(baseModifierName) || finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
     const hasX2Version = hasX2 && finalSelectedModifiers.includes(baseModifierName) && modifierApplicationMap[`${baseModifierName}X2`];
     const isRandomlyActivated = finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
