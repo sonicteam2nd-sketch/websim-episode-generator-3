@@ -12,3 +12,10 @@ export function applyRetirementHomeModifier(selectedModifiers) {
   return "";
 }
 
+export function applyGourdfestModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Gourdfest")) {
+    return " The script environment must be permeated by countless pumpkins, gourds, and squash growing everywhere—on walls, floors, ceilings, and characters. Integrate this pervasive presence of gourds into scene descriptions and obstacles.";
+  }
+  return "";
+}
+

@@ -9,4 +9,9 @@ export const modifiersPart9 = [
     name: "Retirement Home",
     description: "Every character is aged up significantly, with the majority of them now being elderly.",
   },
+  {
+    id: "modifier-gourdfest",
+    name: "Gourdfest",
+    description: "There are pumpkins growing everywhere in the environment.",
+  },
 ];
