@@ -3,6 +3,7 @@ import {
     applyRetirementHomeModifier,
     applyGourdfestModifier,
     applyHeyGuysItsMeCharlieModifier,
+    applyNoooooooModifier,
 } from './modifierEffectsPart10.js';
 
 export const modifierApplicationMapPart6 = {
@@ -10,5 +11,6 @@ export const modifierApplicationMapPart6 = {
     "Retirement Home": (sm, cc, ic, csd) => applyRetirementHomeModifier(sm),
     "Gourdfest": (sm, cc, ic, csd) => applyGourdfestModifier(sm),
     "Hey Guys Its Me Charlie": (sm, cc, ic, csd) => applyHeyGuysItsMeCharlieModifier(sm),
+    "NOOOOOOOO": (sm, cc, ic, csd) => applyNoooooooModifier(sm, cc),
 };
 

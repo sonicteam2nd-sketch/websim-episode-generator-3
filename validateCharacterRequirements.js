@@ -13,6 +13,7 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   const hasRaddySelected = checkedCharacters.includes("Raddy");
   const hasJevinSelected = checkedCharacters.includes("Jevin");
   const hasOWAKCXSelected = checkedCharacters.includes("OWAKCX");
+  const hasMrTreeSelected = checkedCharacters.includes("Mr. Tree");
 
   // Character requirement checks
   if (selectedModifiers.includes("Crazed Gunman") && !hasTunnerSelected) {
@@ -71,6 +72,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   }
   if (selectedModifiers.includes("Bad Failsons") && (!hasClukrSelected || !hasGarnoldSelected)) {
     return 'The "Bad Failsons" modifier requires both "Clukr" AND "Garnold" to be selected. Please select both characters or uncheck the modifier.';
+  }
+  if (selectedModifiers.includes("NOOOOOOOO") && !hasMrTreeSelected) {
+    return 'The "NOOOOOOOO" modifier requires "Mr. Tree" to be selected. Please select Mr. Tree or uncheck the modifier.';
   }
 
   // General requirement checks (like counts or combinations)

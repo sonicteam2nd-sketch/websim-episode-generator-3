@@ -26,3 +26,28 @@ export function applyHeyGuysItsMeCharlieModifier(selectedModifiers) {
   return "";
 }
 
+export function applyNoooooooModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("NOOOOOOOO") && checkedCharacters.includes("Mr. Tree")) {
+    const nonImmuneCharacters = checkedCharacters.filter(name => name !== "Mr. Tree");
+    if (nonImmuneCharacters.length > 0) {
+        const randomCharacter = nonImmuneCharacters[Math.floor(Math.random() * nonImmuneCharacters.length)];
+        // Define a set of random, mundane reasons
+        const reasons = [
+            "because the character needed wood to build a surprisingly complex birdhouse.",
+            "because the tree was blocking the character's view of a really good TV show on the horizon.",
+            "to make room for a new, inexplicably large hot tub.",
+            "due to an unfortunate incident involving a very small dog and a surprisingly sharp axe.",
+            "because the character thought it looked vaguely threatening.",
+            "for lumber to construct a mediocre shelf.",
+            "because the character mistakenly believed the tree was sentient and owed them money."
+        ];
+        const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+
+        return ` The beloved character Mr. Tree will be tragically and inevitably cut down by ${randomCharacter} for a random reason: ${randomReason} This event must be depicted as irreversible and can happen at any time in the script, though it should be impactful.`;
+    } else {
+        return " The 'NOOOOOOOO' modifier is selected, but Mr. Tree is the only character selected. This effect will be ignored.";
+    }
+  }
+  return "";
+}
+

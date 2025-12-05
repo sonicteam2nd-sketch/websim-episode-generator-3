@@ -19,4 +19,9 @@ export const modifiersPart9 = [
     name: "Hey Guys Its Me Charlie",
     description: "Anyone who dies will turn to dust/sand shortly after death.",
   },
+  {
+    id: "modifier-nooooooo",
+    name: "NOOOOOOOO",
+    description: "ONLY works if Mr. Tree is selected. He will be inevitably cut down by a random character for a random reason.",
+  },
 ];
