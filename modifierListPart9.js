@@ -24,4 +24,9 @@ export const modifiersPart9 = [
     name: "NOOOOOOOO",
     description: "ONLY works if Mr. Tree is selected. He will be inevitably cut down by a random character for a random reason.",
   },
+  {
+    id: "modifier-what-you-deserve",
+    name: "What You Deserve",
+    description: "ONLY works if Gray AND Wenda are selected. Gray will kidnap Wenda, torture/kill her, grind her body into soup, leave a fake note, and serve the soup to unsuspecting characters. Gray will not be caught.",
+  },
 ];

@@ -51,3 +51,10 @@ export function applyNoooooooModifier(selectedModifiers, checkedCharacters) {
   return "";
 }
 
+export function applyWhatYouDeserveModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("What You Deserve") && checkedCharacters.includes("Gray") && checkedCharacters.includes("Wenda")) {
+    return ` A major subplot must be introduced where Gray, acting uncharacteristically malicious and cruel (despite his description stating he is not depressed), announces he is making soup for everyone. A few hours after this announcement, Gray will break into Wenda's house, kidnap her, and subject her to graphic, detailed torture while relentlessly hurling HARSH, specific insults at her. This torture sequence should be extensive and last for multiple scenes as Gray gets bored very slowly. He will then gruesomely kill her, grind her body into the soup, and leave a detailed sticky note on Wenda's door, feigning it as a note from Wenda stating she moved away permanently to prevent suspicion. In the scene immediately following, Gray serves the Wenda-soup to the other unsuspecting characters, who all praise it as the best soup they have ever tasted. Gray MUST NOT be caught or suspected by anyone.`;
+  }
+  return "";
+}
+

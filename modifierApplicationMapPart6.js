@@ -4,6 +4,7 @@ import {
     applyGourdfestModifier,
     applyHeyGuysItsMeCharlieModifier,
     applyNoooooooModifier,
+    applyWhatYouDeserveModifier,
 } from './modifierEffectsPart10.js';
 
 export const modifierApplicationMapPart6 = {
@@ -12,5 +13,6 @@ export const modifierApplicationMapPart6 = {
     "Gourdfest": (sm, cc, ic, csd) => applyGourdfestModifier(sm),
     "Hey Guys Its Me Charlie": (sm, cc, ic, csd) => applyHeyGuysItsMeCharlieModifier(sm),
     "NOOOOOOOO": (sm, cc, ic, csd) => applyNoooooooModifier(sm, cc),
+    "What You Deserve": (sm, cc, ic, csd) => applyWhatYouDeserveModifier(sm, cc),
 };
 

@@ -14,6 +14,7 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   const hasJevinSelected = checkedCharacters.includes("Jevin");
   const hasOWAKCXSelected = checkedCharacters.includes("OWAKCX");
   const hasMrTreeSelected = checkedCharacters.includes("Mr. Tree");
+  const hasGraySelected = checkedCharacters.includes("Gray"); // Check for Gray
 
   // Character requirement checks
   if (selectedModifiers.includes("Crazed Gunman") && !hasTunnerSelected) {
@@ -75,6 +76,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   }
   if (selectedModifiers.includes("NOOOOOOOO") && !hasMrTreeSelected) {
     return 'The "NOOOOOOOO" modifier requires "Mr. Tree" to be selected. Please select Mr. Tree or uncheck the modifier.';
+  }
+  if (selectedModifiers.includes("What You Deserve") && (!hasGraySelected || !hasWendaSelected)) {
+    return 'The "What You Deserve" modifier requires both "Gray" AND "Wenda" to be selected. Please select both characters or uncheck the modifier.';
   }
 
   // General requirement checks (like counts or combinations)
