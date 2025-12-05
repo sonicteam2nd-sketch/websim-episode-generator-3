@@ -14,4 +14,9 @@ export const modifiersPart9 = [
     name: "Gourdfest",
     description: "There are pumpkins growing everywhere in the environment.",
   },
+  {
+    id: "modifier-charlie",
+    name: "Hey Guys Its Me Charlie",
+    description: "Anyone who dies will turn to dust/sand shortly after death.",
+  },
 ];

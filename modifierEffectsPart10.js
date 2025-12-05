@@ -19,3 +19,10 @@ export function applyGourdfestModifier(selectedModifiers) {
   return "";
 }
 
+export function applyHeyGuysItsMeCharlieModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Hey Guys Its Me Charlie")) {
+    return " When any character dies in the script, their body must immediately crumble into dust or sand shortly after death, leaving behind no physical remains other than this fine particulate matter. This effect should be noted in the description of any death event.";
+  }
+  return "";
+}
+
