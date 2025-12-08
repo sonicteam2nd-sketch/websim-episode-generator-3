@@ -52,8 +52,18 @@ export function applyNoooooooModifier(selectedModifiers, checkedCharacters) {
 }
 
 export function applyWhatYouDeserveModifier(selectedModifiers, checkedCharacters) {
-  if (selectedModifiers.includes("What You Deserve") && checkedCharacters.includes("Gray") && checkedCharacters.includes("Wenda")) {
+  // Only apply if Deserved Justice is NOT active, otherwise Deserved Justice provides the main instruction for this subplot.
+  if (selectedModifiers.includes("What You Deserve") && checkedCharacters.includes("Gray") && checkedCharacters.includes("Wenda") && !selectedModifiers.includes("Deserved Justice")) {
     return ` A major subplot must be introduced where Gray, acting uncharacteristically malicious and cruel (despite his description stating he is not depressed), announces he is making soup for everyone. A few hours after this announcement, Gray will break into Wenda's house, kidnap her, and subject her to graphic, detailed torture while relentlessly hurling HARSH, specific insults at her. This torture sequence should be extensive and last for multiple scenes as Gray gets bored very slowly. He will then gruesomely kill her, grind her body into the soup, and leave a detailed sticky note on Wenda's door, feigning it as a note from Wenda stating she moved away permanently to prevent suspicion. In the scene immediately following, Gray serves the Wenda-soup to the other unsuspecting characters, who all praise it as the best soup they have ever tasted. Gray MUST NOT be caught or suspected by anyone.`;
+  }
+  return "";
+}
+
+export function applyDeservedJusticeModifier(selectedModifiers, checkedCharacters) {
+  // Note: Validation ensures "What You Deserve" is also selected if this is active.
+  if (selectedModifiers.includes("Deserved Justice") && selectedModifiers.includes("What You Deserve") && checkedCharacters.includes("Gray") && checkedCharacters.includes("Wenda") && checkedCharacters.includes("Tunner")) {
+    // We explicitly state the base plot of 'What You Deserve' must happen first, then the override kicks in.
+    return ` The subplot involving Gray kidnapping, torturing, killing Wenda, grinding her into soup, and leaving the fake note MUST occur first (as described in "What You Deserve", minus the part where Gray is not caught). Then, when Gray serves the soup, Tunner MUST make a credible excuse to leave, taking his untouched bowl of soup with him (e.g., 'Gotta check on a stray dog', 'Urgent sheriff business'). Tunner then immediately investigates the soup's contents at his secret lab, where he discovers Wenda's remains, confirming Gray's horrific act. Tunner will then wait patiently for the absolute perfect moment, specifically the very last scene of the script, to capture Gray, publicly expose his crime to everyone, and ensure Gray receives justice. Gray MUST be caught and exposed at the end. Note: If Deserved Justice is active, the Gray MUST NOT be caught clause from What You Deserve is ignored.`;
   }
   return "";
 }

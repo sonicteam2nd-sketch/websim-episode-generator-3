@@ -80,6 +80,15 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("What You Deserve") && (!hasGraySelected || !hasWendaSelected)) {
     return 'The "What You Deserve" modifier requires both "Gray" AND "Wenda" to be selected. Please select both characters or uncheck the modifier.';
   }
+  if (selectedModifiers.includes("Deserved Justice") && (!hasGraySelected || !hasWendaSelected || !hasTunnerSelected || !selectedModifiers.includes("What You Deserve"))) {
+    let errorMsg = 'The "Deserved Justice" modifier requires "Gray", "Wenda", and "Tunner" to be selected, AND the "What You Deserve" modifier must be active.';
+    if (!selectedModifiers.includes("What You Deserve")) {
+        errorMsg = 'The "Deserved Justice" modifier requires the "What You Deserve" modifier to be active.';
+    } else if (!hasGraySelected || !hasWendaSelected || !hasTunnerSelected) {
+         errorMsg = 'The "Deserved Justice" modifier requires "Gray", "Wenda", and "Tunner" to be selected.';
+    }
+    return errorMsg;
+  }
 
   // General requirement checks (like counts or combinations)
   if (selectedModifiers.includes("What We Behold") && !selectedModifiers.includes("Gorefest")) {

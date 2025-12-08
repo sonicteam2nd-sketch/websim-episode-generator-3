@@ -29,4 +29,9 @@ export const modifiersPart9 = [
     name: "What You Deserve",
     description: "ONLY works if Gray AND Wenda are selected. Gray will kidnap Wenda, torture/kill her, grind her body into soup, leave a fake note, and serve the soup to unsuspecting characters. Gray will not be caught.",
   },
+  {
+    id: "modifier-deserved-justice",
+    name: "Deserved Justice",
+    description: "ONLY works if 'What You Deserve', Gray, Wenda, AND Tunner are selected. Tunner investigates the soup, discovers its true contents, and exposes/captures Gray by the end of the script.",
+  },
 ];
