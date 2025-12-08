@@ -68,3 +68,17 @@ export function applyDeservedJusticeModifier(selectedModifiers, checkedCharacter
   return "";
 }
 
+export function applyKatModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+    if (selectedModifiers.includes("K.A.T")) {
+        // Need to filter sentient characters based on `inanimateCharacters` set.
+        const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+        if (sentientCharacters.length >= 2) {
+            const combatants = sentientCharacters.join(', ');
+            return ` Nearing the end of the script, all sentient characters (${combatants}) must be suddenly and simultaneously knocked unconscious and immediately transported to a mysterious, gladiatorial arena environment. In this arena, they are forced to fight each other to the death using unique knives. Each combatant's knife should be described as having a different, bizarre, and powerful ability (e.g., a knife that shoots lightning, a knife that induces intense fear, a knife that heals the wielder when it cuts others). The fight must be bloody, violent, and result in all but one character dying. Only the last survivor will be returned to the original setting (or the script ends with their survival in the arena).`;
+        } else {
+            return ` The "K.A.T" modifier requires at least two sentient characters to be selected. This effect will be ignored.`;
+        }
+    }
+    return "";
+}
+

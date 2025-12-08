@@ -34,4 +34,9 @@ export const modifiersPart9 = [
     name: "Deserved Justice",
     description: "ONLY works if 'What You Deserve', Gray, Wenda, AND Tunner are selected. Tunner investigates the soup, discovers its true contents, and exposes/captures Gray by the end of the script.",
   },
+  {
+    id: "modifier-kat",
+    name: "K.A.T",
+    description: "Nearing the end of the script, all sentient characters will be knocked out and transported to an arena, where they must fight to the death with knifes that all have loads of different abilities (somehow).",
+  },
 ];
