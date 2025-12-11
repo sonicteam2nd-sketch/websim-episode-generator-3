@@ -277,7 +277,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
             // In interactive mode, save button is managed by renderInteractiveStory
         } else {
             // Standard script generation
-            outputDiv.innerHTML = data;
+            outputDiv.innerHTML = `<pre>${data}</pre>`;
             saveScriptButton.style.display = 'block';
         }
       } else {

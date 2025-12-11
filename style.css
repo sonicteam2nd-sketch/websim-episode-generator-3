@@ -485,6 +485,13 @@ body.dark-mode #output {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
+#output pre {
+  font-family: inherit; /* Inherits the body's font: 'Inter', 'Arial', sans-serif */
+  white-space: pre-wrap; /* Ensure lines wrap */
+  word-break: break-word; /* Ensure long words break */
+  margin: 0; /* Remove default padding/margin from pre */
+}
+
 
 #linktext {
   color: white;
