@@ -1,5 +1,5 @@
 import { modifiers } from './modifierList.js';
-import { allCharacters, inanimateCharacters, getSelectedCharactersWithDescriptions } from './characterHandler.js';
+import { allCharacters, inanimateCharacters, getSelectedCharactersWithDescriptions, unlockedVaultCharacterIds } from './characterHandler.js';
 
 // Define the unlock key and modifier ID for the hidden feature
 const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
@@ -22,8 +22,13 @@ function saveStoryModeConfig(config) {
 }
 
 function getPlayableCharacters() {
-    // We only care about sentient characters defined in allCharacters
-    return allCharacters.filter(char => !inanimateCharacters.has(char.name));
+    // Filter to include only sentient and UNLOCKED characters
+    const unlockedCharacters = allCharacters.filter(char => 
+        !char.isVault || unlockedVaultCharacterIds.has(char.id)
+    );
+    
+    // Then filter out inanimate ones
+    return unlockedCharacters.filter(char => !inanimateCharacters.has(char.name));
 }
 
 function renderStoryModeConfigs(modifiersListDiv, configs) {
