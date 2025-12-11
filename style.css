@@ -472,10 +472,10 @@ body.dark-mode .modifier-description {
   background-color: #fff;
   white-space: pre-wrap;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  font-family: 'Arial', sans-serif;
   color: #1a1a1a;
   transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
   line-height: 1.5; /* Increased line height for readability */
+  word-break: break-word; /* Ensure long strings wrap */
   text-indent: 0; /* Remove indentation */
 }
 
