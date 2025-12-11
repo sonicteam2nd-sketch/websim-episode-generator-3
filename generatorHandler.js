@@ -50,8 +50,8 @@ function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, story
     storySegmentDiv.innerHTML = `<pre>${storyPart}</pre>`; // Use pre tag to preserve formatting/whitespace from AI script structure
     outputDiv.appendChild(storySegmentDiv);
 
-    // Remove any previous choices
-    outputDiv.querySelectorAll('.interactive-choices').forEach(c => c.remove());
+    // Remove any previous choices and retry buttons
+    outputDiv.querySelectorAll('.interactive-choices, .retry-container').forEach(c => c.remove());
     
     // Auto-scroll to the bottom of the content
     outputDiv.scrollTop = outputDiv.scrollHeight;
@@ -141,29 +141,30 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
     if (generationInProgress) return;
     generationInProgress = true;
     
+    // 1. Remove any previous retry button/error messages before proceeding
+    outputDiv.querySelectorAll('.retry-container').forEach(c => c.remove());
+    
     // Visually disable all choice buttons (and custom input/button if they exist)
     outputDiv.querySelectorAll('.choice-button, #custom-choice-input, #custom-choice-input + button').forEach(el => {
         el.disabled = true;
         el.style.opacity = 0.5;
     });
-    
-    // If it's a standard choice, append the selection visually.
+
+    // 2. Display user choice in UI
     if (!choiceText.startsWith("My Custom Choice is:")) {
-        outputDiv.innerHTML += `<p><strong>> You chose: ${choiceText}</strong></p>`;
+        outputDiv.innerHTML += `<p class="user-choice-display"><strong>> You chose: ${choiceText}</strong></p>`;
     } else {
-        // If it's a custom choice, extract the text and display it clearly
-        // Expected format: My Custom Choice is: "TEXT"
         const choiceMatch = choiceText.match(/^My Custom Choice is: "(.*)"$/);
         const displayChoice = choiceMatch ? choiceMatch[1] : choiceText;
-        outputDiv.innerHTML += `<p><strong>> You chose (Custom): ${displayChoice}</strong></p>`;
+        outputDiv.innerHTML += `<p class="user-choice-display"><strong>> You chose (Custom): ${displayChoice}</strong></p>`;
     }
 
     outputDiv.scrollTop = outputDiv.scrollHeight;
 
-    // Add the user's choice to history. If it's a custom choice, the message must start with the marker 
-    // for the AI to pick it up, as instructed in the system message.
+    // 3. Prepare message content and add to history
     const messageContent = choiceText.startsWith("My Custom Choice is:") ? choiceText : `My choice is: "${choiceText}". Continue the story.`;
     
+    // We push the user choice optimistically, and remove it on API failure.
     conversationHistory.push({
         role: "user",
         content: messageContent,
@@ -178,8 +179,8 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
     outputDiv.scrollTop = outputDiv.scrollHeight;
 
 
-    const systemMessage = conversationHistory[0].content; // The initial system message remains the same
-    // Only send the last 10 messages of history + system message
+    const systemMessage = conversationHistory[0].content; 
+    // Only send the last 10 messages of history (which includes the new user message) + system message
     const historyToSend = conversationHistory.slice(-10); 
 
     try {
@@ -188,32 +189,90 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
             json: true,
         });
 
-        // Remove loading indicator
+        // 4. Success: Clean up and render next part
         if(document.getElementById('story-loading-indicator')) {
              document.getElementById('story-loading-indicator').remove();
         }
+        
+        // Remove the user choice display, as the new story part will render below
+        outputDiv.querySelectorAll('.user-choice-display').forEach(el => el.remove());
         
         const data = response.content;
         
         // Add AI response to history
         conversationHistory.push({ role: "assistant", content: data });
 
-        // Need to pass storyModeConfigs here again. Let's make sure we retrieve them.
         const currentConfigs = getStoryModeConfigs();
-        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, currentConfigs); // PASS CONFIGS
+        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, currentConfigs); 
 
     } catch (error) {
         console.error('Error continuing interactive story:', error);
+        
+        // 5. Failure: Clean up, display error, and show retry button
         if(document.getElementById('story-loading-indicator')) {
              document.getElementById('story-loading-indicator').remove();
         }
-        outputDiv.innerHTML += `<p><strong>[COMMUNICATION ERROR: Could not continue the story. Try re-generating the entire episode.]</strong></p>`;
-        generationInProgress = false;
-        // Re-enable buttons if possible, or mark as failed
-        outputDiv.querySelectorAll('.choice-button, #custom-choice-input, #custom-choice-input + button').forEach(el => {
-            el.disabled = false;
-            el.style.opacity = 1.0;
+        
+        // Crucially, remove the user message from history if the API call failed,
+        // so when we retry, we don't duplicate the user prompt.
+        // The last item added was the user message.
+        if (conversationHistory.length > 1 && conversationHistory[conversationHistory.length - 1].role === 'user') {
+            conversationHistory.pop();
+        }
+
+        // Remove the temporary choice display
+        outputDiv.querySelectorAll('.user-choice-display').forEach(el => el.remove());
+
+
+        const retryContainer = document.createElement('div');
+        retryContainer.classList.add('retry-container');
+        retryContainer.style.marginTop = '15px';
+        retryContainer.style.paddingTop = '10px';
+        retryContainer.style.borderTop = '2px solid #d32f2f'; // Use a prominent red border
+        retryContainer.style.backgroundColor = 'rgba(211, 47, 47, 0.1)';
+        retryContainer.style.borderRadius = '8px';
+        retryContainer.style.padding = '15px';
+
+        // Match background style based on dark mode
+        if (document.body.classList.contains('dark-mode')) {
+             retryContainer.style.backgroundColor = 'rgba(139, 0, 0, 0.4)';
+             retryContainer.style.borderTopColor = '#e57373';
+        }
+
+        const errorMessage = document.createElement('p');
+        errorMessage.innerHTML = '<strong>[COMMUNICATION ERROR: Could not continue the story.]</strong>';
+        errorMessage.style.color = '#d32f2f';
+        if (document.body.classList.contains('dark-mode')) {
+             errorMessage.style.color = '#e57373';
+        }
+        retryContainer.appendChild(errorMessage);
+
+        const retryButton = document.createElement('button');
+        retryButton.textContent = 'Retry Last Action';
+        retryButton.classList.add('choice-button'); // Use existing button style
+        retryButton.style.backgroundColor = '#d32f2f'; // Red color
+        retryButton.style.marginTop = '10px';
+        retryButton.style.width = '100%';
+
+        retryButton.addEventListener('click', () => {
+             // We don't need to remove the container here, as the successful call to handleChoice will take care of it,
+             // but we need to remove all existing choices/retry attempts if they exist.
+             // We manually remove elements that might persist if handleChoice fails again immediately.
+             outputDiv.querySelectorAll('.interactive-choices, .retry-container, .user-choice-display').forEach(el => el.remove());
+             
+             // Re-enable generation lock and attempt the last choice again
+             handleChoice(choiceText, outputDiv, saveButton, lengthSlider);
         });
+
+        retryContainer.appendChild(retryButton);
+        outputDiv.appendChild(retryContainer);
+
+        generationInProgress = false;
+        
+        outputDiv.scrollTop = outputDiv.scrollHeight;
+
+        // Ensure buttons in the failed interaction area are not active/visible
+        outputDiv.querySelectorAll('.interactive-choices').forEach(c => c.remove());
     }
 }
 
