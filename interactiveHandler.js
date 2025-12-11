@@ -75,7 +75,7 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
     if (!choiceText.startsWith("My Custom Choice is:")) {
         outputDiv.innerHTML += `<p class="user-choice-display"><strong>> You chose: ${choiceText}</strong></p>`;
     } else {
-        const choiceMatch = choiceText.match(/^My Custom Choice is: "(.*)"/$);
+        const choiceMatch = choiceText.match(/^My Custom Choice is: "(.*)"$/);
         const displayChoice = choiceMatch ? choiceMatch[1] : choiceText;
         outputDiv.innerHTML += `<p class="user-choice-display"><strong>> You chose (Custom): ${displayChoice}</strong></p>`;
     }
