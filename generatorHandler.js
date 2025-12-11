@@ -30,8 +30,9 @@ let generationInProgress = false;
  * @param {HTMLDivElement} outputDiv - The output div element.
  * @param {HTMLInputElement} lengthSlider - The length slider element.
  * @param {HTMLButtonElement} saveScriptButton - The save script button element.
+ * @param {HTMLInputElement} manualLengthInput - The manual word count input element.
  */
-export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton) {
+export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput) {
   const loadingOverlay = document.getElementById('loading-overlay');
 
   generateButton.addEventListener('click', async () => {
@@ -44,14 +45,20 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const prompt = promptInput.value;
     const selectedCharactersData = getSelectedCharactersWithDescriptions();
     const checkedCharacters = selectedCharactersData.map(char => char.name);
-    const sliderValue = parseInt(lengthSlider.value, 10);
+
+    // Use the value from the manual input, ensuring it's clamped to bounds
+    let targetWordCount = parseInt(manualLengthInput.value, 10);
 
     const minWordCount = 50000;
     const maxWordCount = 800000;
-    const sliderMax = 100;
-    const rangeWordCount = maxWordCount - minWordCount;
-
-    const targetWordCount = minWordCount + rangeWordCount * (sliderValue / sliderMax);
+    
+    if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
+        targetWordCount = minWordCount;
+    } else if (targetWordCount > maxWordCount) {
+        targetWordCount = maxWordCount;
+    }
+    
+    // Calculate the range around the input target word count
     const rangeDelta = 2000;
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
     const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);

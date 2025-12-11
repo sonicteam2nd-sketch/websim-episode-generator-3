@@ -224,6 +224,47 @@ body.dark-mode #length-slider::-moz-range-thumb {
     justify-content: flex-start;
 }
 
+/* New Length Controls Container */
+#length-controls-container {
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px; /* Added margin to push it down from modes control */
+}
+
+#manual-length-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+body.dark-mode #manual-length-input-container {
+    color: #81C784;
+}
+
+#manual-length-input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 120px;
+    text-align: center;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    color: #333;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode #manual-length-input {
+    background-color: #3a3a4c;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
 .mode-toggle {
     display: flex;
     align-items: center;

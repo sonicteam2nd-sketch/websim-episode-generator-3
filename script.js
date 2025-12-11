@@ -40,15 +40,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const customCharacterDescriptionInput = document.getElementById('custom-character-description');
   const addCustomCharacterButton = document.getElementById('add-custom-character');
   const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
+  
+  // NEW: Manual length input
+  const manualLengthInput = document.getElementById('manual-length-input');
 
-  // Initial display of word count based on slider's default value
+  // Constants for length calculation
   const minWordCount = 50000;
   const maxWordCount = 800000;
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
-  const initialSliderValue = parseInt(lengthSlider.value, 10);
-  const initialTargetWordCount = Math.round(minWordCount + range * (initialSliderValue / sliderMax));
-  wordCountDisplay.textContent = `(${initialTargetWordCount} Words)`;
+
+  /**
+   * Calculates the target word count from the slider value (0-100).
+   */
+  function calculateWordCountFromSlider(sliderValue) {
+    return Math.round(minWordCount + range * (sliderValue / sliderMax));
+  }
+
+  /**
+   * Calculates the slider value (0-100) from the target word count.
+   */
+  function calculateSliderFromWordCount(wordCount) {
+    const clampedCount = Math.min(maxWordCount, Math.max(minWordCount, wordCount));
+    return Math.round(((clampedCount - minWordCount) / range) * sliderMax);
+  }
+
+  /**
+   * Updates the word count display element.
+   */
+  function updateWordCountDisplay(wordCount) {
+    // Format number with commas for display
+    wordCountDisplay.textContent = `(${wordCount.toLocaleString()} Words)`;
+  }
+
+  // Initial display of word count based on manual input's default value
+  // Ensure the manual input value is respected for initialization (425000 by default in index.html)
+  let initialTargetWordCount = parseInt(manualLengthInput.value, 10);
+  
+  // Ensure the slider is correctly positioned and display is updated
+  lengthSlider.value = calculateSliderFromWordCount(initialTargetWordCount);
+  updateWordCountDisplay(initialTargetWordCount);
 
   renderCharacters(); 
   setupDarkMode();
@@ -58,14 +89,39 @@ document.addEventListener('DOMContentLoaded', () => {
   setupOtherProjects(); // Setup the new other projects menu
   setupStoryModeToggle(); // NEW CALL
 
-  setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton); 
+  setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
   setupSaveScript(outputDiv, saveScriptButton);
 
-  // Add event listener to update word count display when slider moves
+  // Add event listener to synchronize controls when slider moves
   lengthSlider.addEventListener('input', () => {
     const sliderValue = parseInt(lengthSlider.value, 10);
-    const targetWordCount = Math.round(minWordCount + range * (sliderValue / sliderMax));
-    wordCountDisplay.textContent = `(${targetWordCount} Words)`;
+    const targetWordCount = calculateWordCountFromSlider(sliderValue);
+    
+    manualLengthInput.value = targetWordCount;
+    updateWordCountDisplay(targetWordCount);
+  });
+  
+  // Add event listener to synchronize controls when manual input changes
+  manualLengthInput.addEventListener('input', () => {
+      let inputValue = parseInt(manualLengthInput.value, 10);
+      
+      // If input is invalid (NaN), treat it as the minimum possible value temporarily for clamping
+      if (isNaN(inputValue)) {
+          inputValue = minWordCount;
+      }
+      
+      // Clamp the value
+      let clampedValue = Math.min(maxWordCount, Math.max(minWordCount, inputValue));
+      
+      // If the displayed value is different from the clamped value, update the input field value
+      // This helps visually reinforce the min/max limits.
+      if (parseInt(manualLengthInput.value, 10) !== clampedValue) {
+          manualLengthInput.value = clampedValue;
+      }
+
+      // Update slider position and display
+      lengthSlider.value = calculateSliderFromWordCount(clampedValue);
+      updateWordCountDisplay(clampedValue);
   });
 
   selectAllButton.addEventListener('click', () => {
