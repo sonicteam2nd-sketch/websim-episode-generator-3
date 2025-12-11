@@ -156,6 +156,27 @@ export function setupModifiers() {
          renderStoryModeConfigs(modifiersListDiv, storyModeConfigs);
     }
     
+    // --- Start: General Modifiers Subsection ---
+    const generalModifiersSection = document.createElement('div');
+    generalModifiersSection.classList.add('modifier-config-section');
+    
+    if (searchTerm === '') {
+        // Only show header and description if not actively searching
+        generalModifiersSection.innerHTML = `
+            <h3>General Modifiers</h3>
+            <p style="font-size: 0.9em; margin-bottom: 10px; color: #777;">Toggles for effects that alter the script's content, tone, or style. Toggle 'x2' to intensify other modifiers.</p>
+        `;
+    }
+    
+    const innerListContainer = document.createElement('div');
+    innerListContainer.id = 'general-modifiers-list-inner';
+    innerListContainer.style.display = 'flex';
+    innerListContainer.style.flexDirection = 'column';
+    innerListContainer.style.gap = '10px';
+
+    generalModifiersSection.appendChild(innerListContainer);
+    modifiersListDiv.appendChild(generalModifiersSection);
+    
     const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
 
     modifiers.forEach(modifier => {
@@ -198,7 +219,7 @@ export function setupModifiers() {
         modifierItem.appendChild(label);
         modifierItem.appendChild(description);
 
-        modifiersListDiv.appendChild(modifierItem);
+        innerListContainer.appendChild(modifierItem); // Append to the inner list container
       }
     });
   }
