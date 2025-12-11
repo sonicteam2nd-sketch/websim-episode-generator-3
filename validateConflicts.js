@@ -1,4 +1,5 @@
 import { modifiers } from './modifierList.js';
+import { isStoryModeEnabled } from './storyModeHandler.js';
 
 const generalModifiers = modifiers.map(mod => mod.name).filter(name => ![
   "x2", "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
@@ -37,6 +38,29 @@ export function validateConflicts(selectedModifiers) {
   const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE");
   const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!");
   const has19thCentury = selectedModifiers.includes("19th Century");
+  
+  const isInteractive = isStoryModeEnabled(); // Check interactive status
+
+  // Story Mode Conflicts
+  if (isInteractive) {
+      const interactiveConflicts = [
+          { check: hasForHeHadSeenEverything, name: '"For He Had Seen Everything"' },
+          { check: hasDramaticReading, name: '"Dramatic Reading"' },
+          { check: hasOurStory, name: '"Our Story"' },
+          { check: hasHomeStuck, name: '"Me When The Home Is Infact Stuck"' },
+          { check: hasOldTimes, name: '"Old Times"' },
+          { check: hasSchoolPlay, name: '"School Play"' },
+          { check: hasBehindTheScenes, name: '"Behind The Scenes"' },
+          { check: selectedModifiers.includes("Straight to the point"), name: '"Straight to the point"' },
+          { check: hasDeadSilence, name: '"Dead Silence"' },
+      ];
+
+      for (const conflict of interactiveConflicts) {
+          if (conflict.check) {
+              return `The Story Mode (Interactive) cannot be used with the ${conflict.name} modifier due to incompatible script formats or structure rules. Please disable one or the other.`;
+          }
+      }
+  }
 
   // Setting/Narrative Style Conflicts
   if (hasHelluva && hasSchoolPlay) {

@@ -214,3 +214,44 @@ body.dark-mode #length-slider::-moz-range-thumb {
     margin-top: 20px; /* Adjusted margin top to place it below generate button */
     margin-bottom: 30px; /* Keep some space below the button */
 }
+
+/* New Story Mode Controls */
+#modes-controls {
+    width: 90%;
+    max-width: 700px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+body.dark-mode .mode-toggle {
+    color: #81C784;
+}
+
+/* Styling for interactive choices in output */
+.interactive-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #ccc;
+}
+
+body.dark-mode .interactive-choices {
+    border-top-color: #444;
+}
+
+.choice-button {
+    padding: 10px 15px;
+    font-size: 16px;
+    width: 100%;
+}

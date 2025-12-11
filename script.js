@@ -22,6 +22,7 @@ import { setupGenerator, setupSaveScript } from './generatorHandler.js';
 import { setupOtherProjects } from './otherProjectsHandler.js'; // Import the new handler
 // Import the modifiers array (though not directly used here, it's good for consistency if needed later)
 import { modifiers } from './modifierList.js';
+import { setupStoryModeToggle } from './storyModeHandler.js'; // NEW IMPORT
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupVault();
   setupModifiers(); // This will now dynamically load modifiers
   setupOtherProjects(); // Setup the new other projects menu
+  setupStoryModeToggle(); // NEW CALL
 
   setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton); 
   setupSaveScript(outputDiv, saveScriptButton);

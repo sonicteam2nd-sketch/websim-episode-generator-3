@@ -22,6 +22,7 @@ export function generateSystemMessage(
   inanimateCharacters,
   allCapsCharacters,
   userPrompt,
+  isInteractive = false // NEW PARAMETER
 ) {
   const modifierInstructions = getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters);
 
@@ -102,7 +103,30 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  const systemMessage = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development. Write a script including detailed scene headings (e.g., INT. COFFEE SHOP - DAY), character names, and dialogue. Aim for approximately ${wordCountRange} words as a guideline, but prioritize narrative completeness and pacing over hitting the exact word count. Every generated line of the script must contain meaningful dialogue or action; strictly avoid generating large, empty blocks of whitespace, unnecessary padding, or repetitive boilerplate to inflate the word count. The script should be formatted for easy reading, minimizing distracting characters like asterisks for actions, and focusing on clean presentation. Avoid using HTML tags. Get straight to the script immediately, without including extra framing text like titles, opening notes, or setting descriptions. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script MUST be complete, satisfyingly resolve the core plot unless prevented by a modifier, and conclude naturally (with an "END." marker at the very end). It should always be errorless. Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.
+  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development. Write a script including detailed scene headings (e.g., INT. COFFEE SHOP - DAY), character names, and dialogue. Aim for approximately ${wordCountRange} words as a guideline, but prioritize narrative completeness and pacing over hitting the exact word count. Every generated line of the script must contain meaningful dialogue or action; strictly avoid generating large, empty blocks of whitespace, unnecessary padding, or repetitive boilerplate to inflate the word count. The script should be formatted for easy reading, minimizing distracting characters like asterisks for actions, and focusing on clean presentation. Avoid using HTML tags. Get straight to the script immediately, without including extra framing text like titles, opening notes, or setting descriptions. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script MUST be complete, satisfyingly resolve the core plot unless prevented by a modifier, and conclude naturally (with an "END." marker at the very end). It should always be errorless. Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
+
+  let interactiveInstruction = '';
+  if (isInteractive) {
+      // Override the standard output format with interactive requirements
+      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide 2 distinct, impactful choices that continue the narrative.
+
+      Your response MUST be ONLY a JSON object that strictly adheres to this JSON schema, and include no other text or explanation:
+      {
+        "story_part": "String containing the narrative segment, formatted like a script with scene headings (e.g., INT. LOCATION - DAY) and character dialogue (CHARACTER NAME: Dialogue). This part should be roughly ${Math.round(parseInt(wordCountRange.split('-')[1]) / 5)} words long.",
+        "choices": [
+          { "text": "Choice 1 description (up to 20 words)", "choice_id": "c1" },
+          { "text": "Choice 2 description (up to 20 words)", "choice_id": "c2" }
+        ],
+        "is_finished": false // Set this to true ONLY when the story reaches its definitive conclusion or END.
+      }
+      
+      When the story concludes, set "is_finished": true and ensure the "story_part" ends with the "END." marker. If "is_finished" is true, the "choices" array should be empty. Every subsequent user message will contain their previous choice; use that choice and the conversation history to generate the next segment and new choices. Ensure the narrative progression respects all previous choices. The total cumulative length of the story should aim for the requested word count range.`;
+      
+      interactiveInstruction = `\n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**`;
+  }
+
+
+  const systemMessage = `${baseInstruction}
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
@@ -114,12 +138,12 @@ export function generateSystemMessage(
   
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
   
-  Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?" overrides death permanence).
+  Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}
+  ${allCapsInstruction}${modifierInstructions}${interactiveInstruction}
   
-  Begin the script now:`;
+  ${isInteractive ? `Begin the story now, responding STRICTLY with the required JSON structure:` : `Begin the script now:`}`;
 
   return systemMessage;
 }
