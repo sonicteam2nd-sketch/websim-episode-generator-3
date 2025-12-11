@@ -1,6 +1,5 @@
 import mainCharacters from 'mainCharacters';
-import otherCharactersPart1 from 'otherCharactersPart1';
-import otherCharactersPart2 from 'otherCharactersPart2';
+import otherCharacters from 'otherCharacters'; // Use consolidated file
 import katsCharacters from 'katsCharacters';
 import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
 import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
@@ -52,8 +51,7 @@ let unlockedVaultCharacterIds = new Set(JSON.parse(localStorage.getItem('unlocke
 function populateCharacterData() {
     allCharactersData = [
         ...mainCharacters,
-        ...otherCharactersPart1,
-        ...otherCharactersPart2,
+        ...otherCharacters, // Use consolidated characters
         ...selfmadeCharacters,
         ...katsCharacters,
         ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
