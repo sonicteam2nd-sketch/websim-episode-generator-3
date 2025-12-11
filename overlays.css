@@ -59,12 +59,25 @@ body.dark-mode #other-projects-box {
   margin-bottom: 20px;
 }
 
+#modifiers-box .modifier-config-section h3 {
+    margin-top: 20px;
+    color: #4CAF50;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
 body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
 body.dark-mode #modifiers-box h2,
 body.dark-mode #other-projects-box h2 {
   color: #81C784;
   border-color: #81C784;
+}
+
+body.dark-mode #modifiers-box .modifier-config-section h3 {
+    color: #81C784;
+    border-color: #444;
 }
 
 #instructions-box p,

@@ -4,7 +4,8 @@ import {
   allCapsCharacters,
 } from './characterHandler.js';
 import {
-  getSelectedModifiers
+  getSelectedModifiers,
+  getStoryModeConfigs,
 } from './modifierHandler.js';
 import { validateModifiers } from './modifierValidation.js';
 import { isStoryModeEnabled } from './storyModeHandler.js';
@@ -16,10 +17,10 @@ let conversationHistory = [];
 let generationInProgress = false;
 let isCurrentSessionInteractive = false;
 
-// Define the expected JSON format for interactive mode
+// Define the expected JSON format for interactive mode (Note: Schema structure dynamically adjusted in systemMessageGenerator)
 const INTERACTIVE_SCHEMA = {
     story_part: "string",
-    choices: [{ text: "string", choice_id: "string" }, { text: "string", choice_id: "string" }],
+    choices: [{ text: "string", choice_id: "string" }], // Simplified for logging reference
     is_finished: "boolean"
 };
 
@@ -187,12 +188,19 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
     const selectedModifiers = getSelectedModifiers();
+    const storyModeConfigs = getStoryModeConfigs(); // Get new configs
 
     const validationError = validateModifiers(selectedModifiers, checkedCharacters);
     if (validationError) {
       outputDiv.textContent = validationError;
       generationInProgress = false; // Ensure lock is reset
       return;
+    }
+    
+    // Display warning if character control is disabled due to missing selection
+    if (isCurrentSessionInteractive && storyModeConfigs.warning) {
+        // Since we cleared outputDiv, show the warning first.
+        outputDiv.innerHTML = `<p style="color: orange; font-weight: bold;">[WARNING]: ${storyModeConfigs.warning}</p>`;
     }
 
     let werewolfCharacterName = null;
@@ -243,7 +251,8 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       inanimateCharacters,
       allCapsCharacters,
       prompt,
-      isCurrentSessionInteractive // Pass interactive mode status
+      isCurrentSessionInteractive, // Pass interactive mode status
+      storyModeConfigs // Pass configurations
     );
     
     // Store initial system message in history for interactive mode

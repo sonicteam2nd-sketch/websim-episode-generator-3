@@ -1,10 +1,148 @@
 import { modifiers } from './modifierList.js';
+import { allCharacters, inanimateCharacters, getSelectedCharactersWithDescriptions } from './characterHandler.js';
 
 // Define the unlock key and modifier ID for the hidden feature
 const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
 const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
+const STORY_MODE_CONFIG_KEY = 'storyModeConfigs';
+
+// Load initial configuration from local storage
+function loadStoryModeConfig() {
+    const defaultConfigs = {
+        playableCharacterEnabled: false,
+        playableCharacterName: null,
+        numberOfChoices: 2 // Default value
+    };
+    const stored = localStorage.getItem(STORY_MODE_CONFIG_KEY);
+    return stored ? { ...defaultConfigs, ...JSON.parse(stored) } : defaultConfigs;
+}
+
+function saveStoryModeConfig(config) {
+    localStorage.setItem(STORY_MODE_CONFIG_KEY, JSON.stringify(config));
+}
+
+function getPlayableCharacters() {
+    // We only care about sentient characters defined in allCharacters
+    return allCharacters.filter(char => !inanimateCharacters.has(char.name));
+}
+
+function renderStoryModeConfigs(modifiersListDiv, configs) {
+    // 1. Create the new subsection
+    const configSection = document.createElement('div');
+    configSection.classList.add('modifier-config-section');
+    configSection.innerHTML = `
+        <h3>Story Mode Configs</h3>
+        <p style="font-size: 0.9em; margin-bottom: 10px; color: #777;">Note: These settings only apply when Story Mode (Interactive) is enabled on the main page.</p>
+        <div id="playable-character-config" class="modifier-item" style="margin-bottom: 10px; flex-wrap: nowrap;">
+            <input type="checkbox" id="config-playable-char-toggle">
+            <label for="config-playable-char-toggle">Specific Playable Character</label>
+        </div>
+        <div id="playable-character-dropdown-container" style="margin-left: 30px; margin-bottom: 15px; display: none; width: calc(100% - 30px);">
+             <p style="font-size: 0.9em; margin-bottom: 5px;">Select Character (Must be Active in Main List):</p>
+             <select id="config-playable-char-select" style="padding: 8px; border-radius: 6px; width: 100%; box-sizing: border-box; background-color: #fff; border: 1px solid #ccc; color: #333;">
+                 <option value="">-- None Selected --</option>
+             </select>
+        </div>
+        <div id="number-of-choices-config" style="margin-top: 15px; margin-bottom: 15px;">
+            <p style="font-size: 0.9em; margin-bottom: 5px;">Number Of Choices: <span id="choice-count-display">${configs.numberOfChoices}</span></p>
+            <input type="range" id="config-choice-count-slider" min="2" max="6" value="${configs.numberOfChoices}" style="width: 100%;">
+        </div>
+    `;
+    modifiersListDiv.appendChild(configSection);
+
+    // Dark mode colors for the select box
+    const selectBox = configSection.querySelector('#config-playable-char-select');
+    if (document.body.classList.contains('dark-mode')) {
+        selectBox.style.backgroundColor = '#3a3a4c';
+        selectBox.style.borderColor = '#555';
+        selectBox.style.color = '#eee';
+    }
+
+    // 2. Populate Dropdown and setup elements
+    const playableCharToggle = configSection.querySelector('#config-playable-char-toggle');
+    const playableCharContainer = configSection.querySelector('#playable-character-dropdown-container');
+    const playableCharSelect = configSection.querySelector('#config-playable-char-select');
+    const choiceCountSlider = configSection.querySelector('#config-choice-count-slider');
+    const choiceCountDisplay = configSection.querySelector('#choice-count-display');
+
+    // Populate the dropdown with ALL sentient characters
+    const playableCharacters = getPlayableCharacters();
+    playableCharacters.forEach(char => {
+        const option = document.createElement('option');
+        option.value = char.name;
+        option.textContent = char.name;
+        playableCharSelect.appendChild(option);
+    });
+
+    // Set initial state from configs
+    playableCharToggle.checked = configs.playableCharacterEnabled;
+    playableCharSelect.value = configs.playableCharacterName || '';
+
+    if (configs.playableCharacterEnabled) {
+        playableCharContainer.style.display = 'block';
+    }
+
+    // 3. Add Event Listeners for persistence and UI changes
+
+    const updateConfig = () => {
+        saveStoryModeConfig(configs);
+    };
+
+    // Toggle Listener
+    playableCharToggle.addEventListener('change', () => {
+        configs.playableCharacterEnabled = playableCharToggle.checked;
+        playableCharContainer.style.display = playableCharToggle.checked ? 'block' : 'none';
+        
+        // If disabled, clear the selected character name visually, but keep it in storage until next selection
+        if (!playableCharToggle.checked) {
+            // Note: We keep the name in storage to remember last selection, but disable the feature logic
+        } else {
+            // If enabled, ensure we select the default if none is chosen
+            if (!configs.playableCharacterName && playableCharacters.length > 0) {
+                 configs.playableCharacterName = playableCharSelect.value || playableCharacters[0].name;
+                 playableCharSelect.value = configs.playableCharacterName;
+            } else if (playableCharSelect.value === "") {
+                 configs.playableCharacterName = null;
+            } else {
+                 configs.playableCharacterName = playableCharSelect.value;
+            }
+        }
+        updateConfig();
+    });
+
+    // Dropdown Listener
+    playableCharSelect.addEventListener('change', () => {
+        configs.playableCharacterName = playableCharSelect.value || null;
+        // If a character is selected, ensure the toggle is on
+        if (configs.playableCharacterName) {
+             configs.playableCharacterEnabled = true;
+             playableCharToggle.checked = true;
+             playableCharContainer.style.display = 'block';
+        } else {
+            // If "-- None Selected --" is chosen, disable the toggle and feature
+            configs.playableCharacterEnabled = false;
+            playableCharToggle.checked = false;
+            playableCharContainer.style.display = 'none';
+        }
+        updateConfig();
+    });
+
+    // Slider Listener
+    choiceCountSlider.addEventListener('input', () => {
+        configs.numberOfChoices = parseInt(choiceCountSlider.value, 10);
+        choiceCountDisplay.textContent = configs.numberOfChoices;
+        updateConfig();
+    });
+}
+
 
 export function setupModifiers() {
+  const modifiersButton = document.getElementById('modifiers-button');
+  const modifiersOverlay = document.getElementById('modifiers-overlay');
+  const closeModifiersButton = document.getElementById('close-modifiers');
+  const modifiersListDiv = document.getElementById('modifiers-list');
+  const modifierSearchBar = document.getElementById('modifier-search-bar'); // Get the new search bar
+
   const modifiersButton = document.getElementById('modifiers-button');
   const modifiersOverlay = document.getElementById('modifiers-overlay');
   const closeModifiersButton = document.getElementById('close-modifiers');
@@ -15,6 +153,14 @@ export function setupModifiers() {
   function renderModifiers(searchTerm = '') {
     modifiersListDiv.innerHTML = ''; // Clear existing list
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
+    
+    // Load config state
+    const storyModeConfigs = loadStoryModeConfig();
+    
+    // Render story mode configs first if no search term is active
+    if (searchTerm === '') {
+         renderStoryModeConfigs(modifiersListDiv, storyModeConfigs);
+    }
     
     const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
 
@@ -66,11 +212,27 @@ export function setupModifiers() {
   // Initial render
   renderModifiers();
 
+  // Initial render
+  renderModifiers();
+
   // Modifiers functionality
   modifiersButton.addEventListener('click', () => {
     modifiersOverlay.style.display = 'flex';
     // Re-render modifiers to reflect any search or state changes when opening
     renderModifiers(modifierSearchBar.value); 
+    // Manual adjustment for select box dark mode if needed
+    const selectBox = document.getElementById('config-playable-char-select');
+    if (selectBox) {
+        if (document.body.classList.contains('dark-mode')) {
+            selectBox.style.backgroundColor = '#3a3a4c';
+            selectBox.style.borderColor = '#555';
+            selectBox.style.color = '#eee';
+        } else {
+            selectBox.style.backgroundColor = '#fff';
+            selectBox.style.borderColor = '#ccc';
+            selectBox.style.color = '#333';
+        }
+    }
   });
 
   closeModifiersButton.addEventListener('click', () => {
@@ -99,3 +261,35 @@ export function getSelectedModifiers() {
   });
   return selected;
 }
+
+export function getStoryModeConfigs() {
+    const configs = loadStoryModeConfig();
+    
+    // Check if the selected playable character is actually selected in the main character list
+    const currentlySelectedCharacters = getSelectedCharactersWithDescriptions().map(c => c.name);
+    
+    if (configs.playableCharacterEnabled && configs.playableCharacterName) {
+        if (!currentlySelectedCharacters.includes(configs.playableCharacterName)) {
+            // If the selected character is not active in the main interface, disable the feature.
+            return { 
+                ...configs, 
+                playableCharacterEnabled: false, 
+                warning: `Playable character "${configs.playableCharacterName}" is not currently selected on the main page. Disabling player control for this run.` 
+            };
+        }
+        
+        // Final sanity check: Ensure the selected playable character is sentient
+        const sentientCharacters = getPlayableCharacters().map(c => c.name);
+        if (!sentientCharacters.includes(configs.playableCharacterName)) {
+             return { 
+                ...configs, 
+                playableCharacterEnabled: false, 
+                warning: `Playable character "${configs.playableCharacterName}" is inanimate and cannot be controlled. Disabling player control for this run.` 
+            };
+        }
+    }
+
+    return configs;
+}
+
+export { loadStoryModeConfig }; // Exporting helper for use in generatorHandler
