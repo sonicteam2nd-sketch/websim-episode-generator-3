@@ -11,7 +11,8 @@ function loadStoryModeConfig() {
     const defaultConfigs = {
         playableCharacterEnabled: false,
         playableCharacterName: null,
-        numberOfChoices: 2 // Default value
+        numberOfChoices: 2, // Default value
+        customChoiceEnabled: false // NEW default
     };
     const stored = localStorage.getItem(STORY_MODE_CONFIG_KEY);
     return stored ? { ...defaultConfigs, ...JSON.parse(stored) } : defaultConfigs;
@@ -52,6 +53,11 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
             <p style="font-size: 0.9em; margin-bottom: 5px;">Number Of Choices: <span id="choice-count-display">${configs.numberOfChoices}</span></p>
             <input type="range" id="config-choice-count-slider" min="2" max="6" value="${configs.numberOfChoices}" style="width: 100%;">
         </div>
+        <div id="custom-choice-config" class="modifier-item" style="margin-bottom: 10px; flex-wrap: nowrap;">
+            <input type="checkbox" id="config-custom-choice-toggle">
+            <label for="config-custom-choice-toggle">Enable Custom Choice</label>
+            <span class="modifier-description" style="margin-left: 0; padding-top: 5px; flex-basis: 100%;">Adds an extra option allowing you to type your own action/dialogue during interactive segments.</span>
+        </div>
     `;
     modifiersListDiv.appendChild(configSection);
 
@@ -70,6 +76,9 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
     const choiceCountSlider = configSection.querySelector('#config-choice-count-slider');
     const choiceCountDisplay = configSection.querySelector('#choice-count-display');
 
+    // NEW: Get Custom Choice Toggle element
+    const customChoiceToggle = configSection.querySelector('#config-custom-choice-toggle');
+
     // Populate the dropdown with ALL sentient characters
     const playableCharacters = getPlayableCharacters();
     playableCharacters.forEach(char => {
@@ -82,6 +91,9 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
     // Set initial state from configs
     playableCharToggle.checked = configs.playableCharacterEnabled;
     playableCharSelect.value = configs.playableCharacterName || '';
+
+    // NEW: Set initial state for custom choice toggle
+    customChoiceToggle.checked = configs.customChoiceEnabled;
 
     if (configs.playableCharacterEnabled) {
         playableCharContainer.style.display = 'block';
@@ -136,6 +148,12 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
     choiceCountSlider.addEventListener('input', () => {
         configs.numberOfChoices = parseInt(choiceCountSlider.value, 10);
         choiceCountDisplay.textContent = configs.numberOfChoices;
+        updateConfig();
+    });
+
+    // NEW: Custom Choice Toggle Listener
+    customChoiceToggle.addEventListener('change', () => {
+        configs.customChoiceEnabled = customChoiceToggle.checked;
         updateConfig();
     });
 }

@@ -27,7 +27,7 @@ const INTERACTIVE_SCHEMA = {
 /**
  * Handles rendering the story part and setting up choice buttons.
  */
-function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider) {
+function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, storyModeConfigs) {
     let storyPart;
     let choices;
     let isFinished;
@@ -76,6 +76,59 @@ function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider) {
         button.addEventListener('click', () => handleChoice(choice.text, outputDiv, saveButton, lengthSlider));
         choicesDiv.appendChild(button);
     });
+    
+    // --- Custom Choice Implementation ---
+    if (storyModeConfigs.customChoiceEnabled) {
+        const customChoiceContainer = document.createElement('div');
+        customChoiceContainer.style.marginTop = '15px';
+        
+        const inputField = document.createElement('textarea');
+        inputField.id = 'custom-choice-input';
+        inputField.placeholder = storyModeConfigs.playableCharacterEnabled && storyModeConfigs.playableCharacterName
+            ? `What should ${storyModeConfigs.playableCharacterName} say or do? (e.g., "I shout 'Surprise!' and jump out.")`
+            : `Enter your custom choice here...`;
+        inputField.style.width = '100%';
+        inputField.style.height = '60px';
+        inputField.style.marginBottom = '10px';
+        inputField.style.padding = '10px';
+        inputField.style.fontSize = '1em';
+        inputField.style.borderRadius = '8px';
+        inputField.style.boxSizing = 'border-box';
+        
+        // Check for dark mode to style the textarea correctly
+        if (document.body.classList.contains('dark-mode')) {
+             inputField.style.backgroundColor = '#2b2b3a';
+             inputField.style.color = '#e0e0e0';
+             inputField.style.borderColor = '#444';
+        } else {
+             inputField.style.backgroundColor = '#fff';
+             inputField.style.color = '#333';
+             inputField.style.borderColor = '#ccc';
+        }
+
+        
+        const submitCustomButton = document.createElement('button');
+        submitCustomButton.classList.add('choice-button');
+        submitCustomButton.textContent = 'Submit Custom Choice';
+        submitCustomButton.style.backgroundColor = '#FFC107'; // A distinct color
+        submitCustomButton.style.color = '#1a1a1a';
+        
+        submitCustomButton.addEventListener('click', () => {
+            const customText = inputField.value.trim();
+            if (customText) {
+                // Prepend custom marker for the AI system message
+                const choiceMarker = `My Custom Choice is: "${customText}"`;
+                handleChoice(choiceMarker, outputDiv, saveButton, lengthSlider);
+            } else {
+                alert("Please enter a custom choice.");
+            }
+        });
+        
+        customChoiceContainer.appendChild(inputField);
+        customChoiceContainer.appendChild(submitCustomButton);
+        choicesDiv.appendChild(customChoiceContainer);
+    }
+    // --- End Custom Choice Implementation ---
 
     outputDiv.appendChild(choicesDiv);
     generationInProgress = false;
@@ -88,20 +141,32 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
     if (generationInProgress) return;
     generationInProgress = true;
     
-    // Visually disable all choice buttons
-    outputDiv.querySelectorAll('.choice-button').forEach(btn => {
-        btn.disabled = true;
-        btn.style.opacity = 0.5;
+    // Visually disable all choice buttons (and custom input/button if they exist)
+    outputDiv.querySelectorAll('.choice-button, #custom-choice-input, #custom-choice-input + button').forEach(el => {
+        el.disabled = true;
+        el.style.opacity = 0.5;
     });
     
-    // Append the user's choice to the displayed story output
-    outputDiv.innerHTML += `<p><strong>> You chose: ${choiceText}</strong></p>`;
+    // If it's a standard choice, append the selection visually.
+    if (!choiceText.startsWith("My Custom Choice is:")) {
+        outputDiv.innerHTML += `<p><strong>> You chose: ${choiceText}</strong></p>`;
+    } else {
+        // If it's a custom choice, extract the text and display it clearly
+        // Expected format: My Custom Choice is: "TEXT"
+        const choiceMatch = choiceText.match(/^My Custom Choice is: "(.*)"$/);
+        const displayChoice = choiceMatch ? choiceMatch[1] : choiceText;
+        outputDiv.innerHTML += `<p><strong>> You chose (Custom): ${displayChoice}</strong></p>`;
+    }
+
     outputDiv.scrollTop = outputDiv.scrollHeight;
 
-    // Add the user's choice to history
+    // Add the user's choice to history. If it's a custom choice, the message must start with the marker 
+    // for the AI to pick it up, as instructed in the system message.
+    const messageContent = choiceText.startsWith("My Custom Choice is:") ? choiceText : `My choice is: "${choiceText}". Continue the story.`;
+    
     conversationHistory.push({
         role: "user",
-        content: `My choice is: "${choiceText}". Continue the story.`,
+        content: messageContent,
     });
     
     // Temporary loading indicator below the last action
@@ -133,7 +198,9 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
         // Add AI response to history
         conversationHistory.push({ role: "assistant", content: data });
 
-        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider);
+        // Need to pass storyModeConfigs here again. Let's make sure we retrieve them.
+        const currentConfigs = getStoryModeConfigs();
+        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, currentConfigs); // PASS CONFIGS
 
     } catch (error) {
         console.error('Error continuing interactive story:', error);
@@ -143,9 +210,9 @@ async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
         outputDiv.innerHTML += `<p><strong>[COMMUNICATION ERROR: Could not continue the story. Try re-generating the entire episode.]</strong></p>`;
         generationInProgress = false;
         // Re-enable buttons if possible, or mark as failed
-        outputDiv.querySelectorAll('.choice-button').forEach(btn => {
-            btn.disabled = false;
-            btn.style.opacity = 1.0;
+        outputDiv.querySelectorAll('.choice-button, #custom-choice-input, #custom-choice-input + button').forEach(el => {
+            el.disabled = false;
+            el.style.opacity = 1.0;
         });
     }
 }
@@ -282,7 +349,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
             conversationHistory.push({ role: "assistant", content: data });
             // Clear the temporary 'Generating...' text before rendering the story.
             outputDiv.innerHTML = ''; 
-            renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider);
+            renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, storyModeConfigs); // PASS CONFIGS
             // In interactive mode, save button is managed by renderInteractiveStory
         } else {
             // Standard script generation

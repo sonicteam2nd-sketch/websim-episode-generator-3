@@ -106,7 +106,7 @@ export function generateSystemMessage(
 
   let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development. Write a script including detailed scene headings (e.g., INT. COFFEE SHOP - DAY), character names, and dialogue. Aim for approximately ${wordCountRange} words as a guideline, but prioritize narrative completeness and pacing over hitting the exact word count. Every generated line of the script must contain meaningful dialogue or action; strictly avoid generating large, empty blocks of whitespace, unnecessary padding, or repetitive boilerplate to inflate the word count. The script should be formatted for easy reading, minimizing distracting characters like asterisks for actions, and focusing on clean presentation. Avoid using HTML tags. Get straight to the script immediately, without including extra framing text like titles, opening notes, or setting descriptions. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script MUST be complete, satisfyingly resolve the core plot unless prevented by a modifier, and conclude naturally (with an "END." marker at the very end). It should always be errorless. Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
 
-  const { playableCharacterEnabled, playableCharacterName, numberOfChoices } = storyModeConfigs;
+  const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled } = storyModeConfigs;
   const segmentLength = Math.round(parseInt(wordCountRange.split('-')[1]) / 5);
 
   let interactiveInstruction = '';
@@ -118,12 +118,17 @@ export function generateSystemMessage(
           choiceArraySchema.push(`{ "text": "Choice ${i} description (up to 20 words)", "choice_id": "c${i}" }`);
       }
       
+      let customChoiceNote = '';
+      if (customChoiceEnabled) {
+          customChoiceNote = ` The user is also given an option to input a custom action/dialogue (a "Custom Choice"). If the user's subsequent message begins with "My Custom Choice is:", you MUST prioritize using that custom input to continue the story, ignoring the provided choices.`;
+      }
+      
       if (playableCharacterEnabled && playableCharacterName) {
            playableCharInstruction = `\n\n**PLAYER CONTROL ACTIVE:** The user is controlling **${playableCharacterName}**. When it is ${playableCharacterName}'s turn to speak or act, or when a major decision directly affects them, the choices you provide MUST represent ${playableCharacterName}'s potential actions/dialogue. In the next story segment, immediately reflect the user's previous choice as ${playableCharacterName}'s action or speech. All other characters continue to be controlled by you.`;
       }
 
       // Override the standard output format with interactive requirements
-      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative.
+      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
 
       Your response MUST be ONLY a JSON object that strictly adheres to this JSON schema, and include no other text or explanation:
       {
@@ -157,7 +162,7 @@ export function generateSystemMessage(
   Additional Instructions and Modifiers to incorporate:
   ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
   
-  ${isInteractive ? `Begin the story now, responding STRICTLY with the required JSON structure:` : `Begin the script now:`}`;
+  Begin the story now, responding STRICTLY with the required JSON structure:`;
 
   return systemMessage;
 }
