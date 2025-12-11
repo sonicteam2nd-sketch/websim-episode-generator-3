@@ -39,7 +39,7 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
     configSection.innerHTML = `
         <h3>Story Mode Configs</h3>
         <p style="font-size: 0.9em; margin-bottom: 10px; color: #777;">Note: These settings only apply when Story Mode (Interactive) is enabled on the main page.</p>
-        <div id="playable-character-config" class="modifier-item" style="margin-bottom: 10px; flex-wrap: nowrap;">
+        <div id="playable-character-config" class="modifier-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="config-playable-char-toggle">
             <label for="config-playable-char-toggle">Specific Playable Character</label>
         </div>
@@ -53,10 +53,10 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
             <p style="font-size: 0.9em; margin-bottom: 5px;">Number Of Choices: <span id="choice-count-display">${configs.numberOfChoices}</span></p>
             <input type="range" id="config-choice-count-slider" min="2" max="6" value="${configs.numberOfChoices}" style="width: 100%;">
         </div>
-        <div id="custom-choice-config" class="modifier-item" style="margin-bottom: 10px; flex-wrap: nowrap;">
+        <div id="custom-choice-config" class="modifier-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="config-custom-choice-toggle">
             <label for="config-custom-choice-toggle">Enable Custom Choice</label>
-            <span class="modifier-description" style="margin-left: 0; padding-top: 5px; flex-basis: 100%;">Adds an extra option allowing you to type your own action/dialogue during interactive segments.</span>
+            <span class="modifier-description">Adds an extra option allowing you to type your own action or dialogue, alongside the standard choices provided by the AI. This lets you guide the story in an unpredictable way.</span>
         </div>
     `;
     modifiersListDiv.appendChild(configSection);
