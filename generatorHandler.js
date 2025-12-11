@@ -74,6 +74,29 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       return;
     }
     
+    let werewolfCharacterName = null;
+    const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+    if (hasWereTrouble) {
+      const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+
+      const promptLower = prompt.toLowerCase();
+      for (const charName of nonImmuneSelectedCharacters) {
+        if (promptLower.includes(charName.toLowerCase())) {
+          werewolfCharacterName = charName;
+          break;
+        }
+      }
+
+      if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
+        const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
+        werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
+      } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
+        outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
+        generationInProgress = false; // Ensure lock is reset
+        return;
+      }
+    }
+    
     // Determine Mode and Prepare System Message
     const interactiveSession = initializeInteractiveSession(
         prompt,
@@ -124,29 +147,6 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
           }];
          // Set local lock for non-interactive mode
          generationInProgress = true; 
-    }
-
-    let werewolfCharacterName = null;
-    const hasWereTrouble = selectedModifiers.includes("Were-trouble");
-    if (hasWereTrouble) {
-      const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
-
-      const promptLower = prompt.toLowerCase();
-      for (const charName of nonImmuneSelectedCharacters) {
-        if (promptLower.includes(charName.toLowerCase())) {
-          werewolfCharacterName = charName;
-          break;
-        }
-      }
-
-      if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
-        const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
-        werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
-      } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
-        outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
-        generationInProgress = false; // Ensure lock is reset
-        return;
-      }
     }
 
     if (!prompt) {
