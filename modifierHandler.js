@@ -143,12 +143,6 @@ export function setupModifiers() {
   const modifiersListDiv = document.getElementById('modifiers-list');
   const modifierSearchBar = document.getElementById('modifier-search-bar'); // Get the new search bar
 
-  const modifiersButton = document.getElementById('modifiers-button');
-  const modifiersOverlay = document.getElementById('modifiers-overlay');
-  const closeModifiersButton = document.getElementById('close-modifiers');
-  const modifiersListDiv = document.getElementById('modifiers-list');
-  const modifierSearchBar = document.getElementById('modifier-search-bar'); // Get the new search bar
-
   // Render modifiers dynamically
   function renderModifiers(searchTerm = '') {
     modifiersListDiv.innerHTML = ''; // Clear existing list
@@ -208,9 +202,6 @@ export function setupModifiers() {
       }
     });
   }
-
-  // Initial render
-  renderModifiers();
 
   // Initial render
   renderModifiers();
