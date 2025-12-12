@@ -136,6 +136,7 @@ export function generateSystemMessage(
         "choices": [
           ${choiceArraySchema.join(',\n          ')}
         ],
+        "dead_characters": ["Character Name", "Another Name"], // OPTIONAL. List of characters who died permanently in this segment and will not return (unless overridden by Aw- HUH?!? modifier).
         "is_finished": false // Set this to true ONLY when the story reaches its definitive conclusion or END.
       }
       
