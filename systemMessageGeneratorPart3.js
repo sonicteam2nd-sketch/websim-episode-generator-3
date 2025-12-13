@@ -104,7 +104,16 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development. Write a script including detailed scene headings (e.g., INT. COFFEE SHOP - DAY), character names, and dialogue. Aim for approximately ${wordCountRange} words as a guideline, but prioritize narrative completeness and pacing over hitting the exact word count. Every generated line of the script must contain meaningful dialogue or action; strictly avoid generating large, empty blocks of whitespace, unnecessary padding, or repetitive boilerplate to inflate the word count. The script should be formatted for easy reading, minimizing distracting characters like asterisks for actions, and focusing on clean presentation. Avoid using HTML tags. Get straight to the script immediately, without including extra framing text like titles, opening notes, or setting descriptions. Divide the script into distinct scenes with clear, descriptive scene headings. The generated script MUST be complete, satisfyingly resolve the core plot unless prevented by a modifier, and conclude naturally (with an "END." marker at the very end). It should always be errorless. Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
+  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development.
+
+For non-interactive mode, adhere strictly to the format:
+1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
+2. Use detailed, all-caps scene headings (e.g., INT. COFFEE SHOP - DAY) and dialogue formatted as: CHARACTER NAME: Dialogue.
+3. Aim for approximately ${wordCountRange} words as a guideline, prioritizing narrative completeness and pacing over word count.
+4. Avoid large empty blocks, unnecessary padding, or repetitive text.
+5. The script MUST be complete, errorless, resolve the core plot unless specified otherwise, and conclude naturally with an "END." marker.
+
+Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
 
   const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled } = storyModeConfigs;
   const segmentLength = Math.round(parseInt(wordCountRange.split('-')[1]) / 5);
@@ -163,7 +172,29 @@ export function generateSystemMessage(
   Additional Instructions and Modifiers to incorporate:
   ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
   
-  Begin the story now, responding STRICTLY with the required JSON structure:`;
+  // Determine final instruction based on mode
+  let finalInstruction = isInteractive 
+      ? "Begin the story now, responding STRICTLY with the required JSON structure:"
+      : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
+
+  const systemMessage = `${baseInstruction}
+  
+  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
+  
+  All character dialogue should be structured as: [CHARACTER NAME]: [DIALOGUE].
+  
+  Use the provided descriptions as a strong guide for character personalities, typical behaviors, and relationships. For characters with multiple traits, prioritize their most prominent or frequently mentioned traits in dialogue and actions, but feel free to incorporate other, less prominent traits in specific scenarios or for comedic effect, ensuring the character remains consistent overall.
+  
+  Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}.
+  
+  Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
+  
+  Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
+  
+  Additional Instructions and Modifiers to incorporate:
+  ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
+  
+  ${finalInstruction}`;
 
   return systemMessage;
 }
