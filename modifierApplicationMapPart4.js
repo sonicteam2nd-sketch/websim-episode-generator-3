@@ -2,10 +2,6 @@ import {
     applyTheFloorIsLavaModifier, applyDramaticReadingModifier, applyPixelatedModifier,
     applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
     applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
-import {
-    applyTheFloorIsLavaModifier, applyDramaticReadingModifier, applyPixelatedModifier,
-    applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
-    applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
     applyInceptionModifier, applyForHeHadSeenEverythingModifier,
     applyWeGotGhostsInThisHouseModifier,
 } from './modifierEffectsPart8.js';
