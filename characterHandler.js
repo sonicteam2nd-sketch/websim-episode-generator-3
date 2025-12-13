@@ -326,3 +326,16 @@ export { unlockedVaultCharacterIds };
 export { allCharacterNames };
 // Export allCharactersData for the secret unlock button
 export { allCharactersData };
+
+/**
+ * Returns a list of all currently available (unlocked & non-inanimate) characters.
+ */
+export function getPlayableCharacters() {
+    // Filter to include only sentient and UNLOCKED characters
+    const unlockedCharacters = allCharactersData.filter(char =>
+        !char.isVault || unlockedVaultCharacterIds.has(char.id)
+    );
+
+    // Then filter out inanimate ones
+    return unlockedCharacters.filter(char => !inanimateCharacters.has(char.name));
+}

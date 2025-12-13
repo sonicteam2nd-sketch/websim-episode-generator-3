@@ -7,7 +7,7 @@ const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
 const STORY_MODE_CONFIG_KEY = 'storyModeConfigs';
 
 // Load initial configuration from local storage
-function loadStoryModeConfig() {
+export function loadStoryModeConfig() {
     const defaultConfigs = {
         playableCharacterEnabled: false,
         playableCharacterName: null,
@@ -18,7 +18,7 @@ function loadStoryModeConfig() {
     return stored ? { ...defaultConfigs, ...JSON.parse(stored) } : defaultConfigs;
 }
 
-function saveStoryModeConfig(config) {
+export function saveStoryModeConfig(config) {
     localStorage.setItem(STORY_MODE_CONFIG_KEY, JSON.stringify(config));
 }
 
@@ -327,4 +327,4 @@ export function getStoryModeConfigs() {
     return configs;
 }
 
-export { loadStoryModeConfig }; // Exporting helper for use in generatorHandler
+export { loadStoryModeConfig, saveStoryModeConfig };

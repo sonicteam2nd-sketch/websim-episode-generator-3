@@ -4,7 +4,9 @@ import {
   unlockVaultCharacter,
   allCharactersData,
   addCustomCharacter, // Import new custom character functions
-  removeSelectedCustomCharacters // Import new custom character functions
+  removeSelectedCustomCharacters, // Import new custom character functions
+  inanimateCharacters, // Import inanimate characters set
+  getPlayableCharacters // Import function to get playable characters
 } from './characterHandler.js';
 import {
   setupDarkMode
@@ -20,17 +22,18 @@ import {
 } from './modifierHandler.js';
 import { setupGenerator, setupSaveScript } from './generatorHandler.js';
 import { setupOtherProjects } from './otherProjectsHandler.js'; // Import the new handler
-// Import the modifiers array (though not directly used here, it's good for consistency if needed later)
 import { modifiers } from './modifierList.js';
-import { setupStoryModeToggle } from './storyModeHandler.js'; // NEW IMPORT
+import { loadStoryModeConfig, saveStoryModeConfig } from './modifierHandler.js';
+import { setupStoryModeToggle, isStoryModeEnabled } from './storyModeHandler.js'; // NEW IMPORT
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
   const generateButton = document.getElementById('generate');
+  const superRandomizerButton = document.getElementById('super-randomizer');
   const outputDiv = document.getElementById('output');
   const lengthSlider = document.getElementById('length-slider');
   const selectAllButton = document.getElementById('select-all-characters');
-  const mainTitle = document.getElementById('main-title'); 
+  const mainTitle = document.getElementById('main-title');
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
   const saveScriptButton = document.getElementById('save-script'); // Get the new save button
   const loadingOverlay = document.getElementById('loading-overlay'); // Get the loading overlay element
@@ -49,6 +52,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const maxWordCount = 800000;
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
+
+  // Helper for generating random integer within range
+  function getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
 
   /**
    * Calculates the target word count from the slider value (0-100).
@@ -158,6 +168,164 @@ document.addEventListener('DOMContentLoaded', () => {
 
   removeSelectedCustomCharactersButton.addEventListener('click', () => {
     removeSelectedCustomCharacters();
+  });
+
+  // ===================================
+  // Super Randomizer Logic
+  // ===================================
+
+  // Sample random prompts
+  const randomPrompts = [
+      "The characters discover a portal to a dimension made entirely of sentient gelatin.",
+      "A mandatory fun day is enforced by an unstoppable robot programmed for maximum joy.",
+      "Someone accidentally drinks an anti-gravity potion and floats away forever.",
+      "The entire episode is a highly meta musical about the struggle of episodic writing.",
+      "A massive, ancient entity awakens beneath the town because someone forgot to pay their electricity bill.",
+      "The characters must survive a massive food fight organized by a disgruntled cafeteria worker.",
+      "A character attempts to teach everyone how to knit, with catastrophic results.",
+      "A rogue time machine sends everyone back to the Jurassic period, but they only brought snacks.",
+      "They all wake up miniaturized inside a discarded soda can, which is now being pursued by a curious insect.",
+      "The main group is forced to star in a low-budget, poorly dubbed martial arts film to pay off a debt.",
+  ];
+  
+  // Helper to get a random element from an array
+  function getRandomElement(arr) {
+      if (!arr || arr.length === 0) return null;
+      return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  // Function to handle character selection randomization
+  function randomizeCharacters() {
+      const playableCharacters = getPlayableCharacters();
+      const minChars = 2; // Minimum required characters
+      const maxChars = Math.min(10, playableCharacters.length);
+      const targetCount = getRandomInt(minChars, maxChars);
+      
+      // 1. Deselect all first
+      document.querySelectorAll('input[name="character"]').forEach(checkbox => {
+          checkbox.checked = false;
+      });
+
+      // 2. Shuffle and select unique characters
+      const shuffledCharacters = playableCharacters.sort(() => 0.5 - Math.random());
+      const selectedForRandomization = shuffledCharacters.slice(0, targetCount);
+
+      // 3. Check the selected ones
+      selectedForRandomization.forEach(char => {
+          const checkbox = document.getElementById(char.id);
+          if (checkbox) {
+              checkbox.checked = true;
+          }
+      });
+  }
+
+  // Function to handle modifier randomization
+  function randomizeModifiers() {
+      // Character-specific/dependent modifiers to avoid auto-selecting during randomization
+      const excludedModifiers = new Set([
+           "x2", "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified",
+           "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX",
+           "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner",
+           "Episode Brud", "Haunted", "Bad Failsons", "Deserved Justice", "What You Deserve",
+           "NOOOOOOOO", "K.A.T" // Too complex/dependent
+      ]);
+      
+      const generalModifiers = modifiers.filter(mod => !excludedModifiers.has(mod.name));
+      
+      // 1. Clear all modifier localStorage states
+      modifiers.forEach(mod => {
+          localStorage.removeItem(mod.id);
+      });
+
+      // 2. Select a random count (0-5)
+      const targetCount = getRandomInt(0, 5);
+      const shuffledModifiers = generalModifiers.sort(() => 0.5 - Math.random());
+      const selectedForRandomization = shuffledModifiers.slice(0, targetCount); // These are the full modifier objects
+      
+      // 3. Handle x2 randomization (10% chance if any other modifier is selected)
+      if (selectedForRandomization.length > 0 && Math.random() < 0.1) {
+          const x2Mod = modifiers.find(m => m.name === "x2");
+          if (x2Mod) {
+              localStorage.setItem(x2Mod.id, 'true');
+          }
+      }
+
+      // 4. Save the selected modifiers to localStorage
+      selectedForRandomization.forEach(mod => {
+          localStorage.setItem(mod.id, 'true');
+      });
+  }
+
+  // Function to handle story mode randomization and configs
+  function randomizeStoryMode() {
+      const storyModeCheckbox = document.getElementById('story-mode-checkbox');
+      const shouldBeInteractive = Math.random() < 0.5; // 50% chance
+
+      storyModeCheckbox.checked = shouldBeInteractive;
+      localStorage.setItem('storyModeActive', shouldBeInteractive);
+      
+      const configs = loadStoryModeConfig();
+      
+      if (shouldBeInteractive) {
+          // Randomize configs
+          const playableCharacters = getPlayableCharacters();
+          
+          // a) Playable Character Toggle (50% chance to enable)
+          configs.playableCharacterEnabled = Math.random() < 0.5;
+          
+          if (configs.playableCharacterEnabled && playableCharacters.length > 0) {
+              configs.playableCharacterName = getRandomElement(playableCharacters).name;
+          } else {
+              configs.playableCharacterName = null;
+          }
+          
+          // b) Number of Choices (2 to 6)
+          configs.numberOfChoices = getRandomInt(2, 6);
+          
+          // c) Custom Choice Toggle (50% chance to enable)
+          configs.customChoiceEnabled = Math.random() < 0.5;
+      } else {
+          // If Story Mode is off, ensure configs are nominally off too (though they persist)
+           configs.playableCharacterEnabled = false;
+      }
+
+      saveStoryModeConfig(configs);
+  }
+  
+  // Function to handle prompt randomization
+  function randomizePrompt() {
+      promptInput.value = getRandomElement(randomPrompts);
+  }
+  
+  // Function to handle length randomization
+  function randomizeLength() {
+      const targetWordCount = getRandomInt(minWordCount, maxWordCount);
+      manualLengthInput.value = targetWordCount;
+      lengthSlider.value = calculateSliderFromWordCount(targetWordCount);
+      updateWordCountDisplay(targetWordCount);
+  }
+  
+  superRandomizerButton.addEventListener('click', () => {
+      // 1. Randomize Prompt
+      randomizePrompt();
+      
+      // 2. Randomize Length
+      randomizeLength();
+      
+      // 3. Randomize Characters 
+      randomizeCharacters();
+      
+      // 4. Randomize Story Mode and Configs
+      randomizeStoryMode();
+
+      // 5. Randomize Modifiers
+      randomizeModifiers();
+      
+      // Visual feedback and re-render of UI elements relying on local state
+      renderCharacters(); 
+      
+      // Alert ensures the user knows the state is updated and gives feedback
+      alert("Everything has been randomized! Check your selections, modifiers, and the Story Mode toggle.");
   });
 
   let pPressCount = 0;
