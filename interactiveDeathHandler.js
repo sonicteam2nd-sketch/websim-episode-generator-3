@@ -62,24 +62,40 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
 
             // Pattern to remove: " *Name: anything, followed by '; ' or end of block."
             if (descriptionsBlock.includes(`${deadCharName}:`)) {
-                 // Match deadCharName: ... until the next semicolon/space or end of block. The 's' flag is necessary here too.
+                 // 1. Remove the target entry: Name: Description... up to next separator or end.
+                 // Use a greedy match for content to ensure the whole description is captured.
                  let removalPattern = new RegExp(`\\s*${escapedName}:.*?(?:;\\s*|$)`, 's');
                  let newDescriptionsBlock = descriptionsBlock.replace(removalPattern, '');
 
-                 // Clean up any double spaces, leading/trailing semicolons, or extra whitespace introduced by removal
+                 // 2. Clean up resulting orphaned separators and whitespace.
                  newDescriptionsBlock = newDescriptionsBlock.replace(/; ; /g, '; ').trim();
+                 // Collapse multiple semicolons
+                 newDescriptionsBlock = newDescriptionsBlock.replace(/;\s*;/g, ';').trim();
+                 
+                 // Remove leading semicolon/space if one was orphaned at the start
                  if (newDescriptionsBlock.startsWith('; ')) {
                      newDescriptionsBlock = newDescriptionsBlock.substring(2).trim();
                  }
+
+                 // Remove trailing semicolon if one remains
                  if (newDescriptionsBlock.endsWith(';')) {
                      newDescriptionsBlock = newDescriptionsBlock.substring(0, newDescriptionsBlock.length - 1).trim();
                  }
 
-                 // Reconstruct the full block string
-                 const newFullDescString = descPrefix + newDescriptionsBlock + descSuffix;
+                 // Handle empty block case
+                 if (newDescriptionsBlock.length === 0) {
+                     newDescriptionsBlock = 'None.';
+                 }
                  
-                 // Replace the original match (which included prefix and suffix) with the new string
-                 systemMessage = systemMessage.replace(descMatch[0], newFullDescString);
+                 // Only proceed if a substantial change occurred
+                 if (newDescriptionsBlock !== originalDescriptionsBlock) {
+                     
+                     // Reconstruct the full block string
+                     const newFullDescString = descPrefix + newDescriptionsBlock + descSuffix;
+                     
+                     // Replace the original match (which included prefix and suffix) with the new string
+                     systemMessage = systemMessage.replace(descMatch[0], newFullDescString);
+                 }
             }
         }
         
@@ -106,6 +122,10 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
             });
             relationshipsBlock = relationshipsBlock.replace(/\s*;\s*\./g, ';.').trim(); // Ensure no "; ."
             relationshipsBlock = relationshipsBlock.replace(/  +/g, ' ').trim();
+            
+            // NEW: Clean up leading/trailing periods/spaces/semicolons if removal left orphans.
+            relationshipsBlock = relationshipsBlock.replace(/^[\s\.;]+/, '').trim();
+            relationshipsBlock = relationshipsBlock.replace(/[\s\.;]+$/, '').trim();
             
             // If the block is empty now, replace with 'None mentioned.'
              if (relationshipsBlock === '' || relationshipsBlock === '.') {
