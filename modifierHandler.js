@@ -326,5 +326,3 @@ export function getStoryModeConfigs() {
 
     return configs;
 }
-
-export { loadStoryModeConfig, saveStoryModeConfig };
