@@ -16,6 +16,7 @@ import {
 import { 
     renderInteractiveStory 
 } from './interactiveRenderer.js';
+import { getStoryModeConfigs } from './modifierHandler.js'; // Added missing import for configs
 
 
 // Export necessary state references/getters for generatorHandler.js and setupSaveScript

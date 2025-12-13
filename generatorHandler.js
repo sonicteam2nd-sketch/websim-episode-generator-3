@@ -18,11 +18,11 @@ import {
     renderInteractiveStory, 
     conversationHistory, // Import state references
     isCurrentSessionInteractive,
-    generationInProgress as interactiveGenerationInProgress,
+    generationInProgress as interactiveGenerationInProgress, // Reference interactive lock
     getNarrativeContentFromHistory
 } from './interactiveHandler.js';
 
-let generationInProgress = false;
+let generationInProgress = false; // Internal lock for non-interactive mode
 
 /**
  * Sets up the event listener for the script generation button.
@@ -37,7 +37,12 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
   const loadingOverlay = document.getElementById('loading-overlay');
 
   generateButton.addEventListener('click', async () => {
-    // Reset interaction state handled by calling initializeInteractiveSession if active
+    
+    // Check global lock first (using locks for both modes)
+    if (generationInProgress || interactiveGenerationInProgress()) return;
+    
+    // Lock the generation process for non-interactive mode (default assumption)
+    generationInProgress = true; 
     
     // Hide save button initially
     saveScriptButton.style.display = 'none';
@@ -47,6 +52,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     const selectedCharactersData = getSelectedCharactersWithDescriptions();
     const checkedCharacters = selectedCharactersData.map(char => char.name);
 
+    // 1. Determine Target Word Count Range
     // Use the value from the manual input, ensuring it's clamped to bounds
     let targetWordCount = parseInt(manualLengthInput.value, 10);
 
@@ -75,12 +81,14 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       return;
     }
     
+    // 2. Handle Werewolf Logic
     let werewolfCharacterName = null;
     const hasWereTrouble = selectedModifiers.includes("Were-trouble");
     if (hasWereTrouble) {
       const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
 
       const promptLower = prompt.toLowerCase();
+      // Try finding a character mentioned in the prompt first
       for (const charName of nonImmuneSelectedCharacters) {
         if (promptLower.includes(charName.toLowerCase())) {
           werewolfCharacterName = charName;
@@ -88,6 +96,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
         }
       }
 
+      // If not found in prompt, select randomly
       if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
         const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
         werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
@@ -98,7 +107,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       }
     }
     
-    // Determine Mode and Prepare System Message
+    // 3. Initialize Interactive Session (if applicable)
     const interactiveSession = initializeInteractiveSession(
         prompt,
         checkedCharacters,
@@ -112,21 +121,22 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
 
     if (interactiveSession.error) {
          outputDiv.textContent = interactiveSession.error;
+         generationInProgress = false; // Safety lock release
          return;
     }
     
     let messagesToSend;
-    let isInteractiveMode;
+    let isInteractiveMode = interactiveSession.isInteractive;
     let systemMessage;
 
-    if (interactiveSession.isInteractive) {
-        isInteractiveMode = true;
+    if (isInteractiveMode) {
+        // Interactive mode handles its own lock via interactiveState/handler
         messagesToSend = interactiveSession.initialMessages;
-        // Lock management is now handled inside interactiveHandler
-        systemMessage = interactiveSession.initialMessages[0].content; // Store system message for context display if needed
+        systemMessage = interactiveSession.initialMessages[0].content; 
+        // We temporarily release the local lock here, as interactiveState will take over
+        generationInProgress = false; 
     } else {
-        isInteractiveMode = false;
-        // For non-interactive mode, generate the system message directly for the API call
+        // Standard generation logic
         systemMessage = generateSystemMessage(
             checkedCharacters,
             selectedCharactersData,
@@ -136,7 +146,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
             inanimateCharacters,
             allCapsCharacters,
             prompt,
-            false, // isInteractive = false
+            false, 
             storyModeConfigs
         );
          messagesToSend = [{
@@ -146,45 +156,41 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
             role: "user",
             content: prompt,
           }];
-         // Set local lock for non-interactive mode
-         generationInProgress = true; 
+         // Lock remains true, set at the start of the function
     }
 
     if (!prompt) {
       outputDiv.textContent = 'Please enter a prompt.';
-      generationInProgress = false; // Ensure lock is reset
+      generationInProgress = false;
       return;
     }
 
     if (checkedCharacters.length < 2) {
       outputDiv.textContent = 'Please select at least two or more characters.';
-      generationInProgress = false; // Ensure lock is reset
+      generationInProgress = false;
       return;
     }
 
+    // 4. API Call and Rendering
     outputDiv.textContent = 'Generating...'; 
-    // generationInProgress = true; // Lock set above for non-interactive mode
+    loadingOverlay.style.display = 'flex';
 
     try {
       const response = await websim.chat.completions.create({
         messages: messagesToSend,
-        json: isInteractiveMode, // Request JSON if interactive
+        json: isInteractiveMode, 
       })
       const data = response.content;
 
-      // Release lock for non-interactive mode only; interactive lock managed in interactiveHandler
-      if (!isInteractiveMode) {
-         generationInProgress = false; 
-      }
+      loadingOverlay.style.display = 'none';
 
       if (data) {
         if (isInteractiveMode) {
-             // Add initial AI response to history
+            // Add initial AI response to history
             conversationHistory.push({ role: "assistant", content: data });
-            // Clear the temporary 'Generating...' text before rendering the story.
+
             outputDiv.innerHTML = ''; 
-            renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, storyModeConfigs); // PASS CONFIGS
-            // In interactive mode, save button is managed by renderInteractiveStory
+            renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs); 
         } else {
             // Standard script generation
             outputDiv.innerHTML = `<pre>${data}</pre>`;
@@ -195,11 +201,13 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
       }
     } catch (error) {
       console.error('Error:', error);
-      // Ensure local lock is released if non-interactive mode failed
-      if (!isInteractiveMode) {
-        generationInProgress = false;
-      }
       outputDiv.textContent = 'An error occurred. Please try again.';
+    } finally {
+        loadingOverlay.style.display = 'none';
+        // Release lock for non-interactive mode only
+        if (!isInteractiveMode) {
+           generationInProgress = false;
+        }
     }
   });
 }
