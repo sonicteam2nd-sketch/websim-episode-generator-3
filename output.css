@@ -13,6 +13,8 @@
   line-height: 1.5; 
   word-break: break-word; 
   text-indent: 0; 
+  max-height: 60vh; /* Set a maximum height for scrollability */
+  overflow-y: auto; /* Enable vertical scrolling */
 }
 
 body.dark-mode #output {
