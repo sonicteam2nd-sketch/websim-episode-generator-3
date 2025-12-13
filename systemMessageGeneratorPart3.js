@@ -173,7 +173,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
   ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
   
   // Determine final instruction based on mode
-  let finalInstruction = isInteractive 
+  const finalInstruction = isInteractive 
       ? "Begin the story now, responding STRICTLY with the required JSON structure:"
       : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
 
