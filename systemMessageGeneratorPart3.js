@@ -155,29 +155,12 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
   }
 
 
-  const systemMessage = `${baseInstruction}
-  
-  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
-  
-  All character dialogue should be structured as: [CHARACTER NAME]: [DIALOGUE].
-  
-  Use the provided descriptions as a strong guide for character personalities, typical behaviors, and relationships. For characters with multiple traits, prioritize their most prominent or frequently mentioned traits in dialogue and actions, but feel free to incorporate other, less prominent traits in specific scenarios or for comedic effect, ensuring the character remains consistent overall.
-  
-  Here are the descriptions for the characters involved: ${selectedCharacterDescriptions}.
-  
-  Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships.trim() || 'None mentioned.'}
-  
-  Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
-  
-  Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
-  
   // Determine final instruction based on mode
   const finalInstruction = isInteractive 
       ? "Begin the story now, responding STRICTLY with the required JSON structure:"
       : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
 
-  const systemMessage = `${baseInstruction}
+  const finalSystemMessage = `${baseInstruction}
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
@@ -196,5 +179,5 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
   
   ${finalInstruction}`;
 
-  return systemMessage;
+  return finalSystemMessage;
 }
