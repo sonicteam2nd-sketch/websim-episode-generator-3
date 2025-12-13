@@ -41,6 +41,21 @@ body.dark-mode #output {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* Custom scrollbar for WebKit browsers */
+#output::-webkit-scrollbar {
+    width: 8px;
+    background-color: transparent;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background-color: #4CAF50;
+    border-radius: 4px;
+}
+
+body.dark-mode #output::-webkit-scrollbar-thumb {
+    background-color: #81C784;
+}
+
 #output pre {
   font-family: inherit; 
   white-space: pre-wrap; 
