@@ -1,7 +1,25 @@
+#output-title {
+    width: 90%;
+    max-width: 700px;
+    margin-top: 30px;
+    margin-bottom: 0;
+    padding: 0 25px; 
+    box-sizing: border-box;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #1b5e20; /* Dark green accent */
+    text-align: left;
+    align-self: center;
+}
+
+body.dark-mode #output-title {
+    color: #81C784; /* Light green accent */
+}
+
 #output {
   width: 90%;
   max-width: 700px;
-  margin-top: 30px;
+  margin-top: 10px; /* Reduced margin, relying on title for main spacing */
   padding: 25px;
   border: none;
   border-radius: 12px;
