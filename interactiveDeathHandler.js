@@ -20,39 +20,50 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
 
     deceasedNames.forEach(deadCharName => {
         // 1. Remove from the "MUST appear" list
-        // Note: The list ends before the literal string ". You MUST NOT include any other characters"
-        const charListRegex = /The following characters MUST appear in the script\. Use their names exactly as spelled here: (.*?)\. You MUST NOT include/s;
+        // Find: (The following characters MUST appear in the script. Use their names exactly as spelled here: )(.+?)(. You MUST NOT include)
+        const charListRegex = /(The following characters MUST appear in the script\. Use their names exactly as spelled here: )([\s\S]+?)(\. You MUST NOT include)/s;
         const match1 = systemMessage.match(charListRegex);
 
-        if (match1 && match1[1]) {
-            const originalListContent = match1[1];
+        if (match1 && match1[2]) { // match1[2] is the list content
+            const listPrefix = match1[1];
+            const originalListContent = match1[2];
+            const listSuffix = match1[3];
+            
             // Split, trim, filter, remove dead character
-            const currentList = originalListContent.trim().split(/,\\s*/).map(name => name.trim()).filter(name => name && name !== deadCharName);
+            const currentList = originalListContent.trim().split(/,\s*/).filter(name => name && name.trim() !== deadCharName);
 
             // Check if the character was actually in the list before replacement
             if (originalListContent.includes(deadCharName)) {
                 const newList = currentList.join(', ');
-                // Replace the original list content with the new list
-                systemMessage = systemMessage.replace(originalListContent, newList); 
+                
+                // Construct the new list string, ensuring it fits back cleanly
+                const newFullListString = listPrefix + newList + listSuffix;
+                
+                // Replace the entire block found by match1
+                systemMessage = systemMessage.replace(match1[0], newFullListString); 
                 charactersRemoved++;
             }
         }
 
         // 2. Remove description from the "Here are the descriptions" list
-        // The description block ends before "\n\nHere are notable relationships"
-        const descSectionRegex = /(Here are the descriptions for the characters involved: )(.+?)(\\n\\nHere are notable relationships)/s;
+        // Find: (Here are the descriptions for the characters involved: )(.+?)(\n\nHere are notable relationships)
+        // Using \s* and \n\n to capture the section boundaries correctly for template literal output
+        const descSectionRegex = /(Here are the descriptions for the characters involved: )\s*([\s\S]+?)\s*(\n\nHere are notable relationships)/;
         const descMatch = systemMessage.match(descSectionRegex);
 
         if (descMatch) {
+            const descPrefix = descMatch[1];
             let descriptionsBlock = descMatch[2].trim();
+            const descSuffix = descMatch[3];
+            
             const originalDescriptionsBlock = descriptionsBlock;
 
-            const escapedName = deadCharName.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+            const escapedName = deadCharName.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&');
 
             // Pattern to remove: " *Name: anything, followed by '; ' or end of block."
-            // We ensure that we only remove if the name is found in the block to avoid needless replacement.
             if (descriptionsBlock.includes(`${deadCharName}:`)) {
-                 let removalPattern = new RegExp(` *${escapedName}:.*?(?:; |$)`, 's');
+                 // Match deadCharName: ... until the next semicolon/space or end of block. The 's' flag is necessary here too.
+                 let removalPattern = new RegExp(`\\s*${escapedName}:.*?(?:;\\s*|$)`, 's');
                  let newDescriptionsBlock = descriptionsBlock.replace(removalPattern, '');
 
                  // Clean up any double spaces, leading/trailing semicolons, or extra whitespace introduced by removal
@@ -64,12 +75,55 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
                      newDescriptionsBlock = newDescriptionsBlock.substring(0, newDescriptionsBlock.length - 1).trim();
                  }
 
-                 // Replace the original description block content in the system message
-                 systemMessage = systemMessage.replace(originalDescriptionsBlock, newDescriptionsBlock);
+                 // Reconstruct the full block string
+                 const newFullDescString = descPrefix + newDescriptionsBlock + descSuffix;
+                 
+                 // Replace the original match (which included prefix and suffix) with the new string
+                 systemMessage = systemMessage.replace(descMatch[0], newFullDescString);
             }
         }
+        
+        // 3. Remove from the "Here are notable relationships" block
+        const relationshipsRegex = /(Here are notable relationships between selected characters based on their descriptions: )([\s\S]+?)(\s*Additional Instructions and Modifiers to incorporate:)/;
+        const relMatch = systemMessage.match(relationshipsRegex);
+
+        if (relMatch) {
+            const relPrefix = relMatch[1];
+            let relationshipsBlock = relMatch[2].trim();
+            const relSuffix = relMatch[3];
+            
+            const originalRelationshipsBlock = relationshipsBlock;
+            
+            // Pattern to remove relationship sentences explicitly mentioning the dead character's mention of another character.
+            const deathPhrase = new RegExp(`${deadCharName}'s description mentions.*?(?:\\.|$)`, 'gi');
+            relationshipsBlock = relationshipsBlock.replace(deathPhrase, '').trim();
+
+            // Clean up periods and resulting whitespace/multiple spaces
+            relationshipsBlock = relationshipsBlock.replace(/\s*\.\s*/g, '. ').trim();
+            relationshipsBlock = relationshipsBlock.replace(/\s*([A-Za-z]+)\s*\.\s*;/g, (match, p1) => {
+                 // Clean up sentences ending in a period followed by a semicolon
+                 return `${p1}; `;
+            });
+            relationshipsBlock = relationshipsBlock.replace(/\s*;\s*\./g, ';.').trim(); // Ensure no "; ."
+            relationshipsBlock = relationshipsBlock.replace(/  +/g, ' ').trim();
+            
+            // If the block is empty now, replace with 'None mentioned.'
+             if (relationshipsBlock === '' || relationshipsBlock === '.') {
+                relationshipsBlock = 'None mentioned.';
+            }
+
+            if (relationshipsBlock !== originalRelationshipsBlock) {
+                const newFullRelString = relPrefix + relationshipsBlock + relSuffix;
+                // Replace the original match (which included prefix and suffix) with the new string
+                systemMessage = systemMessage.replace(relMatch[0], newFullRelString);
+            }
+        }
+        
     });
 
+    // Final clean up of multiple newlines/whitespace that might have resulted from removals
+    systemMessage = systemMessage.replace(/\n\s*\n/g, '\n\n').trim();
+    
     // Display a note to the user in the output div (not stored in history)
     if (charactersRemoved > 0) {
         outputDiv.innerHTML += `<p style=\"color: #d32f2f; font-weight: bold; margin-top: 10px;\">[NARRATIVE UPDATE: ${deceasedNames.join(', ')} died and will be permanently removed from the story.]</p>`;
