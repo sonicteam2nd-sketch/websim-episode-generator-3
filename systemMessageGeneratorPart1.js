@@ -37,8 +37,10 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
         "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
         "Episode Brud", "Were-trouble", "How Unfortunate", "Bad Failsons",
-        // Also exclude modifiers handled in the special custom logic block (to avoid potential confusion)
+        // Death/Subplot Overrides/Format Overrides (Expanded for robustness):
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
+        "Grave Mistake", "Hey Guys Its Me Charlie", "K.A.T", "What You Deserve", 
+        "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse",
     ]);
 
     let availableModifiers = modifiers

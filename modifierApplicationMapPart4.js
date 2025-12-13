@@ -2,11 +2,19 @@ import {
     applyTheFloorIsLavaModifier, applyDramaticReadingModifier, applyPixelatedModifier,
     applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
     applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
+import {
+    applyTheFloorIsLavaModifier, applyDramaticReadingModifier, applyPixelatedModifier,
+    applySuddenAnimeTransformationModifier, applyMumblecoreModifier, applyRealityCheckModifier,
+    applyBadFailsonsModifier, applyUncannyValleyModifier, applyFuzzyLogicModifier,
     applyInceptionModifier, applyForHeHadSeenEverythingModifier,
     applyWeGotGhostsInThisHouseModifier,
 } from './modifierEffectsPart8.js';
 
-// No X2 versions planned for now, just adding the base modifiers.
+import { 
+    applyTheFloorIsLavaModifierX2, applyDramaticReadingModifierX2, 
+    applyPixelatedModifierX2,
+} from './modifierEffectsX2Part3.js';
+
 
 export const modifierApplicationMapPart4 = {
     // Modifiers from Part 8
@@ -22,4 +30,9 @@ export const modifierApplicationMapPart4 = {
     "Inception": (sm, cc, ic, csd) => applyInceptionModifier(sm),
     "For He Had Seen Everything": (sm, cc, ic, csd) => applyForHeHadSeenEverythingModifier(sm),
     "WE GOT GHOSTS IN THIS HOUSE": (sm, cc, ic, csd) => applyWeGotGhostsInThisHouseModifier(sm),
+    
+    // X2 Modifiers for Part 8 effects
+    "The Floor is LavaX2": (sm, cc, ic, csd, x2) => applyTheFloorIsLavaModifierX2(sm, x2),
+    "Dramatic ReadingX2": (sm, cc, ic, csd, x2) => applyDramaticReadingModifierX2(sm, x2),
+    "PixelatedX2": (sm, cc, ic, csd, x2) => applyPixelatedModifierX2(sm, x2),
 };

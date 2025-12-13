@@ -1,0 +1,49 @@
+export function applyTheFloorIsLavaModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("The Floor is Lava") && hasX2) {
+        return " The floor is not just lava, but the lava rises rapidly, consuming lower surfaces. Characters must move with extreme speed and precision, and the surfaces they stand on quickly degrade or collapse, forcing non-stop, desperate movement and impossible acrobatics. The heat is scorching and causes minor burns if characters stay still for too long.";
+    }
+    return "";
+}
+
+export function applyDramaticReadingModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Dramatic Reading") && hasX2) {
+        return " The narrator becomes physically present and is an overbearing, critical, and often antagonistic figure. The narrator not only details everything but frequently interrupts characters to correct their 'delivery' or chastise them for thinking 'off-script' thoughts, turning the narrative into a meta-conflict between the characters and the oppressive, overly dramatic narrator.";
+    }
+    return "";
+}
+
+export function applyPixelatedModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Pixelated") && hasX2) {
+        return " The pixelation is hyper-aggressive and constantly 'breaking.' Characters randomly clip through objects, have their colors glitch violently, suffer from catastrophic texture errors (e.g., their face becomes a wall texture), and occasionally revert to 1-bit monochrome graphics briefly, making the world highly unstable and visually chaotic.";
+    }
+    return "";
+}
+
+export function applyAreYouKiddingMeModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Are You Kidding Me?") && hasX2) {
+        return " The primary conflict is resolved not just anticlimactically, but instantly and aggressively, by a force that openly mocks the characters and the reader for expecting anything more. The resolution should be insultingly brief, nonsensical, and possibly involve a character realizing they just forgot the plot, leading to maximum frustration.";
+    }
+    return "";
+}
+
+export function applyRetirementHomeModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Retirement Home") && hasX2) {
+        return " All characters are extremely frail and suffering from severe, distracting geriatric issues (e.g., hearing loss, extreme short-term memory loss, chronic back pain, constant need for naps, aggressive confusion). Their dialogue often devolves into unintelligible mumbling or circular arguments, making any coherent plot progression extremely difficult due to their physical and mental decline.";
+    }
+    return "";
+}
+
+export function applyGourdfestModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Gourdfest") && hasX2) {
+        return " The gourds are sentient, aggressive, and carnivorous. The environment is now a lethal maze of monstrous, attacking pumpkins and squash that actively pursue and attempt to consume the characters, turning the script into a survival horror scenario.";
+    }
+    return "";
+}
+
+export function applyHeyGuysItsMeCharlieModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Hey Guys Its Me Charlie") && hasX2) {
+        return " When a character dies, they explode into a fine, choking cloud of dust/sand immediately. The dust is intensely irritating, causes temporary blindness and coughing fits in nearby characters, and is difficult to clean, leaving a persistent residue of the deceased in the environment.";
+    }
+    return "";
+}
+
