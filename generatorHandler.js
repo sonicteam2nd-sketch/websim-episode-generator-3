@@ -18,7 +18,8 @@ import {
     renderInteractiveStory, 
     conversationHistory, // Import state references
     isCurrentSessionInteractive,
-    generationInProgress as interactiveGenerationInProgress 
+    generationInProgress as interactiveGenerationInProgress,
+    getNarrativeContentFromHistory
 } from './interactiveHandler.js';
 
 let generationInProgress = false;
@@ -210,7 +211,16 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
  */
 export function setupSaveScript(outputDiv, saveScriptButton) {
   saveScriptButton.addEventListener('click', () => {
-    const scriptContent = outputDiv.textContent;
+    let scriptContent;
+    
+    if (isCurrentSessionInteractive && conversationHistory.length > 1) {
+        // If interactive mode was used and finished, reconstruct the clean script from history.
+        scriptContent = getNarrativeContentFromHistory();
+    } else {
+        // For non-interactive mode, use the direct text content (which should be clean <pre> data).
+        scriptContent = outputDiv.textContent;
+    }
+    
     if (scriptContent && scriptContent !== 'Generating...' && scriptContent !== 'Please enter a prompt.' && scriptContent.trim().length > 0) {
       const blob = new Blob([scriptContent], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);

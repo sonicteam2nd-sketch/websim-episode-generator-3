@@ -7,7 +7,40 @@ let generationInProgress = false;
 let isCurrentSessionInteractive = false;
 
 // Export state and setup helpers
-export { conversationHistory, isCurrentSessionInteractive, generationInProgress };
+export { conversationHistory, isCurrentSessionInteractive, generationInProgress, getNarrativeContentFromHistory };
+
+/**
+ * Reconstructs the full narrative from the conversation history,
+ * stripping out system messages, user choices, and extracting only the story parts.
+ * @returns {string} The reconstructed full script text.
+ */
+export function getNarrativeContentFromHistory() {
+    let fullScript = "";
+    
+    // Start iterating from index 1 to skip the system message
+    for (let i = 1; i < conversationHistory.length; i++) {
+        const message = conversationHistory[i];
+        
+        if (message.role === 'user') {
+            // Skip user input/choices
+            continue; 
+        }
+        
+        if (message.role === 'assistant') {
+            try {
+                const jsonResponse = JSON.parse(message.content.trim());
+                if (jsonResponse.story_part) {
+                    fullScript += jsonResponse.story_part + '\n\n';
+                }
+            } catch (e) {
+                // If a message couldn't be parsed, skip it.
+                console.warn("Skipping unparseable history entry during save.", e);
+            }
+        }
+    }
+    
+    return fullScript.trim();
+}
 
 /**
  * Updates the system message (first entry in history) to permanently exclude deceased characters.
