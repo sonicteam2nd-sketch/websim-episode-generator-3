@@ -7,7 +7,7 @@ let generationInProgress = false;
 let isCurrentSessionInteractive = false;
 
 // Export state and setup helpers
-export { conversationHistory, isCurrentSessionInteractive, generationInProgress, getNarrativeContentFromHistory };
+export { conversationHistory, isCurrentSessionInteractive, generationInProgress };
 
 /**
  * Reconstructs the full narrative from the conversation history,
