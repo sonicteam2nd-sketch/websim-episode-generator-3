@@ -110,22 +110,23 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
             
             const originalRelationshipsBlock = relationshipsBlock;
             
+            // Need to use the escaped name from step 2 for safety
+            const escapedNameForRelationships = deadCharName.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&');
+
             // Pattern to remove relationship sentences explicitly mentioning the dead character's mention of another character.
-            const deathPhrase = new RegExp(`${deadCharName}'s description mentions.*?(?:\\.|$)`, 'gi');
+            // A relationship sentence ends with a period followed by a space, or the end of the block.
+            // We use a non-greedy match.
+            const deathPhrase = new RegExp(`${escapedNameForRelationships}'s description mentions.*?(?:\\. |$)`, 'gi');
             relationshipsBlock = relationshipsBlock.replace(deathPhrase, '').trim();
 
-            // Clean up periods and resulting whitespace/multiple spaces
+            // Clean up residual commas, periods, and excessive whitespace after removal
+            relationshipsBlock = relationshipsBlock.replace(/\s*,\s*/g, ', ').trim();
             relationshipsBlock = relationshipsBlock.replace(/\s*\.\s*/g, '. ').trim();
-            relationshipsBlock = relationshipsBlock.replace(/\s*([A-Za-z]+)\s*\.\s*;/g, (match, p1) => {
-                 // Clean up sentences ending in a period followed by a semicolon
-                 return `${p1}; `;
-            });
-            relationshipsBlock = relationshipsBlock.replace(/\s*;\s*\./g, ';.').trim(); // Ensure no "; ."
             relationshipsBlock = relationshipsBlock.replace(/  +/g, ' ').trim();
             
-            // NEW: Clean up leading/trailing periods/spaces/semicolons if removal left orphans.
-            relationshipsBlock = relationshipsBlock.replace(/^[\s\.;]+/, '').trim();
-            relationshipsBlock = relationshipsBlock.replace(/[\s\.;]+$/, '').trim();
+            // Clean up leading/trailing orphaned periods or commas
+            relationshipsBlock = relationshipsBlock.replace(/^[\s\.,]+/, '').trim();
+            relationshipsBlock = relationshipsBlock.replace(/[\s\.,]+$/, '').trim();
             
             // If the block is empty now, replace with 'None mentioned.'
              if (relationshipsBlock === '' || relationshipsBlock === '.') {

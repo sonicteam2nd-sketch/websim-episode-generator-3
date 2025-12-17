@@ -18,11 +18,12 @@ import {
     renderInteractiveStory, 
     conversationHistory, // Import state references
     isCurrentSessionInteractive,
-    generationInProgress as interactiveGenerationInProgress, // Reference interactive lock
+    isGenerationInProgress, // Import the getter function
     getNarrativeContentFromHistory
 } from './interactiveHandler.js';
 
 let generationInProgress = false; // Internal lock for non-interactive mode
+const isInteractiveGenerationInProgress = isGenerationInProgress; // Rename imported getter for clarity in use
 
 /**
  * Sets up the event listener for the script generation button.
@@ -39,7 +40,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
   generateButton.addEventListener('click', async () => {
     
     // Check global lock first (using locks for both modes)
-    if (generationInProgress || interactiveGenerationInProgress()) return;
+    if (generationInProgress || isInteractiveGenerationInProgress()) return;
     
     // Lock the generation process for non-interactive mode (default assumption)
     generationInProgress = true; 

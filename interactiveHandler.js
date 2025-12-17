@@ -23,7 +23,7 @@ import { getStoryModeConfigs } from './modifierHandler.js'; // Added missing imp
 export { 
     getConversationHistory as conversationHistory, 
     isInteractiveSessionActive as isCurrentSessionInteractive, 
-    isGenerationInProgress as generationInProgress, 
+    isGenerationInProgress, // Export the getter function
     getNarrativeContentFromHistory, 
     initializeInteractiveSession, 
     renderInteractiveStory 
