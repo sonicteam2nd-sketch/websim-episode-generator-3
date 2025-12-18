@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const playableCharacters = getPlayableCharacters();
       const minChars = 2; // Minimum required characters
       // Increased max selection limit for randomization
-      const maxChars = Math.min(25, playableCharacters.length); 
+      const maxChars = Math.min(150, playableCharacters.length); // Increased limit significantly
       const targetCount = getRandomInt(minChars, maxChars);
       
       // 1. Deselect all first
