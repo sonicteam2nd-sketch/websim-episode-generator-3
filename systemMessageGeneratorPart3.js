@@ -11,6 +11,7 @@ import { getModifierInstructions } from './systemMessageGeneratorPart1.js';
  * @param {Set<string>} inanimateCharacters - Set of inanimate character names.
  * @param {Set<string>} allCapsCharacters - Set of characters that speak in ALL CAPS.
  * @param {string} userPrompt - The user's original prompt.
+ * @param {string} specificInclusion - Specific content to prioritize in the script.
  * @returns {string} The constructed system message.
  */
 export function generateSystemMessage(
@@ -22,6 +23,7 @@ export function generateSystemMessage(
   inanimateCharacters,
   allCapsCharacters,
   userPrompt,
+  specificInclusion,
   isInteractive = false, // NEW PARAMETER
   storyModeConfigs = {} // NEW PARAMETER for story mode configuration
 ) {
@@ -154,13 +156,17 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
       interactiveInstruction = `\n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**`;
   }
 
+  let specificInclusionInstruction = '';
+  if (specificInclusion && specificInclusion.trim().length > 0) {
+      specificInclusionInstruction = `\n\n**CRITICAL INCLUSION REQUIREMENT:** You MUST flawlessly integrate the following specific content/instruction into the script, ensuring it is a high-priority element in the narrative: \"${specificInclusion.trim()}\".`;
+  }
 
   // Determine final instruction based on mode
   const finalInstruction = isInteractive 
       ? "Begin the story now, responding STRICTLY with the required JSON structure:"
       : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
 
-  const finalSystemMessage = `${baseInstruction}
+  const finalSystemMessage = `${baseInstruction}${specificInclusionInstruction}
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   

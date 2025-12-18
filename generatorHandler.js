@@ -27,14 +27,15 @@ const isInteractiveGenerationInProgress = isGenerationInProgress; // Rename impo
 
 /**
  * Sets up the event listener for the script generation button.
- * @param {HTMLTextAreaElement} promptInput - The prompt textarea element.
+ * @param {HTMLTextAreaElement} promptInput - The main prompt textarea element.
+ * @param {HTMLTextAreaElement} specificInclusionInput - The specific inclusion textarea element.
  * @param {HTMLButtonElement} generateButton - The generate script button element.
  * @param {HTMLDivElement} outputDiv - The output div element.
  * @param {HTMLInputElement} lengthSlider - The length slider element.
  * @param {HTMLButtonElement} saveScriptButton - The save script button element.
  * @param {HTMLInputElement} manualLengthInput - The manual word count input element.
  */
-export function setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput) {
+export function setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput) {
   const loadingOverlay = document.getElementById('loading-overlay');
 
   generateButton.addEventListener('click', async () => {
@@ -50,6 +51,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     outputDiv.innerHTML = ''; // Clear existing output
 
     const prompt = promptInput.value;
+    const specificInclusion = specificInclusionInput.value; // NEW: Get specific inclusion instruction
     const selectedCharactersData = getSelectedCharactersWithDescriptions();
     const checkedCharacters = selectedCharactersData.map(char => char.name);
 
@@ -111,6 +113,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
     // 3. Initialize Interactive Session (if applicable)
     const interactiveSession = initializeInteractiveSession(
         prompt,
+        specificInclusion, // NEW
         checkedCharacters,
         selectedCharactersData,
         selectedModifiers,
@@ -147,6 +150,7 @@ export function setupGenerator(promptInput, generateButton, outputDiv, lengthSli
             inanimateCharacters,
             allCapsCharacters,
             prompt,
+            specificInclusion, // NEW
             false, 
             storyModeConfigs
         );

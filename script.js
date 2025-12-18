@@ -28,6 +28,7 @@ import { setupStoryModeToggle, isStoryModeEnabled } from './storyModeHandler.js'
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
+  const specificInclusionInput = document.getElementById('specific-inclusion-prompt'); // NEW
   const generateButton = document.getElementById('generate');
   const superRandomizerButton = document.getElementById('super-randomizer');
   const outputDiv = document.getElementById('output');
@@ -99,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupOtherProjects(); // Setup the new other projects menu
   setupStoryModeToggle(); // NEW CALL
 
-  setupGenerator(promptInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
+  setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
   setupSaveScript(outputDiv, saveScriptButton);
 
   // Add event listener to synchronize controls when slider moves

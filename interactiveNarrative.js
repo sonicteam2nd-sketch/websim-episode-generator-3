@@ -41,7 +41,7 @@ export function getNarrativeContentFromHistory() {
  * Initializes the interactive session state and generates the system message.
  * @returns {object} Session data or error object.
  */
-export function initializeInteractiveSession(prompt, checkedCharacters, selectedCharactersData, selectedModifiers, wordCountRange, werewolfCharacterName, inanimateCharacters, allCapsCharacters) {
+export function initializeInteractiveSession(prompt, specificInclusion, checkedCharacters, selectedCharactersData, selectedModifiers, wordCountRange, werewolfCharacterName, inanimateCharacters, allCapsCharacters) {
     
     const isInteractive = isStoryModeEnabled();
 
@@ -70,6 +70,7 @@ export function initializeInteractiveSession(prompt, checkedCharacters, selected
         inanimateCharacters,
         allCapsCharacters,
         prompt,
+        specificInclusion,
         true, // isInteractive = true
         storyModeConfigs
     );
