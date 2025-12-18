@@ -321,8 +321,31 @@ document.addEventListener('DOMContentLoaded', () => {
       // 5. Randomize Modifiers
       randomizeModifiers();
       
-      // Visual feedback and re-render of UI elements relying on local state
-      renderCharacters(); 
+      // 5. Randomize Modifiers
+      randomizeModifiers();
+      
+      // Visual feedback and ensure UI reflects new state without clearing selections
+      
+      // 1. Clear all search bars
+      document.querySelectorAll('.character-section .search-bar').forEach(searchBar => {
+          searchBar.value = '';
+      });
+      // 2. Ensure all sections are expanded
+      document.querySelectorAll('.character-section.collapsed').forEach(section => {
+          section.classList.remove('collapsed');
+      });
+
+      // 3. Manually reset visibility for all character containers (clearing previous search filters)
+      document.querySelectorAll('.character-section .character-list').forEach(list => {
+          list.querySelectorAll('.character-item-container').forEach(item => {
+              item.style.display = ''; // Make all items visible
+          });
+          // Also hide vault placeholder if characters might be visible (safe assumption after randomization)
+           const vaultPlaceholder = list.querySelector('.placeholder-text');
+           if (vaultPlaceholder) {
+               vaultPlaceholder.style.display = 'none';
+           }
+      });
       
       // Alert ensures the user knows the state is updated and gives feedback
       alert("Everything has been randomized! Check your selections, modifiers, and the Story Mode toggle.");
