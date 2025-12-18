@@ -38,6 +38,11 @@ export function validateConflicts(selectedModifiers) {
   const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE");
   const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!");
   const has19thCentury = selectedModifiers.includes("19th Century");
+  const hasRadioactiveShrimp = selectedModifiers.includes("Radioactive Shrimp From Walmart"); 
+  const has8CrazyNights = selectedModifiers.includes("8 Crazy Nights");
+  const hasKeepAStraightFace = selectedModifiers.includes("Keep A Straight Face");
+  const hasJovial = selectedModifiers.includes("Jovial"); 
+  const hasOpposite = selectedModifiers.includes("Opposite"); 
   
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
@@ -68,6 +73,24 @@ export function validateConflicts(selectedModifiers) {
   }
   if (hasGoopy && hasMutation) {
     return 'The "Goopy" and "Mutation" modifiers cannot be used together. Please deselect one of them.';
+  }
+  
+  // New Conflicts: Keep A Straight Face
+  if (hasKeepAStraightFace && hasJovial) {
+      return 'The "Keep A Straight Face" and "Jovial" modifiers conflict, as perpetual happiness prevents Gray from keeping a straight face, ending the world instantly. Please deselect one.';
+  }
+  if (hasKeepAStraightFace && hasOpposite) {
+       return 'The "Keep A Straight Face" and "Opposite" modifiers conflict, as personality inversion would likely make Gray happy, ending the world instantly. Please deselect one.';
+  }
+
+  // New Conflicts: Radioactive Shrimp
+  if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse)) {
+      return 'The "Radioactive Shrimp From Walmart" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE"). Please deselect one of them.';
+  }
+
+  // New Conflicts: 8 Crazy Nights
+  if (has8CrazyNights && (hasOldTimes || has19thCentury || hasPandemic || hasHomeStuck || hasWeGotGhostsInThisHouse)) {
+      return 'The "8 Crazy Nights" modifier conflicts with time/setting modifiers ("Old Times", "19th Century", "Pandemic", "Me When The Home Is Infact Stuck", "WE GOT GHOSTS IN THIS HOUSE"). Please deselect one of them.';
   }
 
   // Death Logic Conflicts

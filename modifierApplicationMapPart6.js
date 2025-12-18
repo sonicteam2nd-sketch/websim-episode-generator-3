@@ -26,6 +26,13 @@ export const modifierApplicationMapPart6 = {
     "Deserved Justice": (sm, cc, ic, csd) => applyDeservedJusticeModifier(sm, cc), // Add mapping for new modifier
     "K.A.T": (sm, cc, ic, csd) => applyKatModifier(sm, cc, ic),
     
+    // New Modifiers from Part 10
+    "Keep A Straight Face": (sm, cc, ic, csd) => applyKeepAStraightFaceModifier(sm, cc),
+    "Radioactive Shrimp From Walmart": (sm, cc, ic, csd) => applyRadioactiveShrimpModifier(sm),
+    "8 Crazy Nights": (sm, cc, ic, csd) => apply8CrazyNightsModifier(sm),
+    "Violet Justice": (sm, cc, ic, csd) => applyVioletJusticeModifier(sm, cc),
+    "It Sure Is High Up Here": (sm, cc, ic, csd) => applyItSureIsHighUpHereModifier(sm),
+    
     // X2 Modifiers for Part 10 effects
     "Are You Kidding Me?X2": (sm, cc, ic, csd, x2) => applyAreYouKiddingMeModifierX2(sm, x2),
     "Retirement HomeX2": (sm, cc, ic, csd, x2) => applyRetirementHomeModifierX2(sm, x2),

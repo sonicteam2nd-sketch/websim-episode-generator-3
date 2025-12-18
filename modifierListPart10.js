@@ -1,0 +1,28 @@
+export const modifiersPart10 = [
+  {
+    id: "modifier-straight-face",
+    name: "Keep A Straight Face",
+    description: "ONLY works if Gray is selected. If Gray ever smiles in the script, the world ends instantly and catastrophically.",
+  },
+  {
+    id: "modifier-radioactive-shrimp",
+    name: "Radioactive Shrimp From Walmart",
+    description: "The environment is infested with giant, glowing, highly aggressive radioactive shrimp that originated from a faulty shipment at Walmart. Characters must constantly avoid or fight them.",
+  },
+  {
+    id: "modifier-8-crazy-nights",
+    name: "8 Crazy Nights",
+    description: "The script takes place over 8 consecutive, increasingly chaotic nights leading up to a major holiday (e.g., Christmas/Hanukkah mashup), resulting in widespread holiday-themed pandemonium.",
+  },
+  {
+    id: "modifier-violet-justice",
+    name: "Violet Justice",
+    description: "ONLY works if Durple is selected. Durple WILL commit vigilantism at some point in the script. Whether his actions are ethical or not is up to the narrative.",
+  },
+  {
+    id: "modifier-high-up-here",
+    name: "It Sure Is High Up Here",
+    description: "The fifth scene of the script MUST take place entirely on the top observation deck of the Empire State Building for no explained reason.",
+  },
+];
+

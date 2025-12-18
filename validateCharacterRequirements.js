@@ -15,6 +15,7 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   const hasOWAKCXSelected = checkedCharacters.includes("OWAKCX");
   const hasMrTreeSelected = checkedCharacters.includes("Mr. Tree");
   const hasGraySelected = checkedCharacters.includes("Gray"); // Check for Gray
+  const hasDurpleSelected = checkedCharacters.includes("Durple"); // Check for Durple
 
   // Character requirement checks
   if (selectedModifiers.includes("Crazed Gunman") && !hasTunnerSelected) {
@@ -88,6 +89,14 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
          errorMsg = 'The "Deserved Justice" modifier requires "Gray", "Wenda", and "Tunner" to be selected.';
     }
     return errorMsg;
+  }
+  
+  // New Character Requirement Checks
+  if (selectedModifiers.includes("Keep A Straight Face") && !hasGraySelected) {
+    return 'The "Keep A Straight Face" modifier requires "Gray" to be selected. Please select Gray or uncheck the modifier.';
+  }
+  if (selectedModifiers.includes("Violet Justice") && !hasDurpleSelected) {
+    return 'The "Violet Justice" modifier requires "Durple" to be selected. Please select Durple or uncheck the modifier.';
   }
 
   // General requirement checks (like counts or combinations)

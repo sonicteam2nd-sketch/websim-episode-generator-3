@@ -82,3 +82,38 @@ export function applyKatModifier(selectedModifiers, checkedCharacters, inanimate
     return "";
 }
 
+export function applyKeepAStraightFaceModifier(selectedModifiers, checkedCharacters) {
+    if (selectedModifiers.includes("Keep A Straight Face") && checkedCharacters.includes("Gray")) {
+        return ` Gray must maintain his unhappy, straight-faced demeanor. If Gray ever smiles or displays clear joy in the script, the narrative MUST immediately stop, and the final scene must depict the instant, catastrophic, and permanent end of the world/universe due to his smile. Gray cannot be aware of this consequence.`;
+    }
+    return "";
+}
+
+export function applyRadioactiveShrimpModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Radioactive Shrimp From Walmart")) {
+        return " The environment is infested with giant, glowing, highly aggressive, and mutating radioactive shrimp that originated from a faulty shipment at Walmart. Characters must constantly avoid or fight them. These shrimp can spit acid or explode into green goo.";
+    }
+    return "";
+}
+
+export function apply8CrazyNightsModifier(selectedModifiers) {
+    if (selectedModifiers.includes("8 Crazy Nights")) {
+        return " The plot takes place over 8 consecutive nights leading up to Christmas. Each night should introduce a new, increasingly bizarre and chaotic holiday-themed disaster or element of pandemonium (e.g., sentient decorations, militarized snowmen, aggressive carolers, Santa going rogue).";
+    }
+    return "";
+}
+
+export function applyVioletJusticeModifier(selectedModifiers, checkedCharacters) {
+    if (selectedModifiers.includes("Violet Justice") && checkedCharacters.includes("Durple")) {
+        return " Durple WILL commit an act of vigilantism at some point in the script. His actions should be framed as delivering justice, but their ethical alignment (whether they are genuinely helpful or morally questionable/brutal) is up to the narrative to determine.";
+    }
+    return "";
+}
+
+export function applyItSureIsHighUpHereModifier(selectedModifiers) {
+    if (selectedModifiers.includes("It Sure Is High Up Here")) {
+        return " Scene 5 of the script MUST take place entirely on the top observation deck of the Empire State Building, without any explanation for why the characters are there or how they got there. The script must transition back to the plot naturally after this scene.";
+    }
+    return "";
+}
+
