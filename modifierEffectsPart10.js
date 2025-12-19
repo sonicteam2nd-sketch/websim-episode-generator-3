@@ -117,3 +117,10 @@ export function applyItSureIsHighUpHereModifier(selectedModifiers) {
     return "";
 }
 
+export function applySurvivalModeModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Survival Mode")) {
+        return " The script's setting is a grim, post-apocalyptic world infested with dangerous zombies. All characters must focus on survival, which includes managing extremely limited supplies of food and water, frequently looting abandoned buildings for resources, and engaging in combat or stealth to hunt down zombies for necessary resources or protection.";
+    }
+    return "";
+}
+

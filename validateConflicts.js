@@ -43,7 +43,8 @@ export function validateConflicts(selectedModifiers) {
   const hasKeepAStraightFace = selectedModifiers.includes("Keep A Straight Face");
   const hasJovial = selectedModifiers.includes("Jovial"); 
   const hasOpposite = selectedModifiers.includes("Opposite"); 
-  
+  const hasSurvivalMode = selectedModifiers.includes("Survival Mode"); // NEW
+
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
   // Story Mode Conflicts
@@ -84,14 +85,21 @@ export function validateConflicts(selectedModifiers) {
   }
 
   // New Conflicts: Radioactive Shrimp
-  if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse)) {
-      return 'The "Radioactive Shrimp From Walmart" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE"). Please deselect one of them.';
+  if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode)) {
+      return 'The "Radioactive Shrimp From Walmart" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Survival Mode"). Please deselect one of them.';
   }
 
   // New Conflicts: 8 Crazy Nights
-  if (has8CrazyNights && (hasOldTimes || has19thCentury || hasPandemic || hasHomeStuck || hasWeGotGhostsInThisHouse)) {
-      return 'The "8 Crazy Nights" modifier conflicts with time/setting modifiers ("Old Times", "19th Century", "Pandemic", "Me When The Home Is Infact Stuck", "WE GOT GHOSTS IN THIS HOUSE"). Please deselect one of them.';
+  if (has8CrazyNights && (hasOldTimes || has19thCentury || hasPandemic || hasHomeStuck || hasWeGotGhostsInThisHouse || hasSurvivalMode)) {
+      return 'The "8 Crazy Nights" modifier conflicts with time/setting modifiers ("Old Times", "19th Century", "Pandemic", "Me When The Home Is Infact Stuck", "WE GOT GHOSTS IN THIS HOUSE", "Survival Mode"). Please deselect one of them.';
   }
+  
+  // New Conflicts: Survival Mode
+  if (hasSurvivalMode && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava)) {
+      return 'The "Survival Mode" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Old Times", "Pandemic", "Me When The Home Is Infact Stuck", "The Floor is Lava"). Please deselect one of them.';
+  }
+
+  // Death Logic Conflicts
 
   // Death Logic Conflicts
   if (hasImmortalsCurse && hasMortuusVivus) {

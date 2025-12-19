@@ -37,6 +37,7 @@ export const modifierApplicationMapPart6 = {
     "8 Crazy Nights": (sm, cc, ic, csd) => apply8CrazyNightsModifier(sm),
     "Violet Justice": (sm, cc, ic, csd) => applyVioletJusticeModifier(sm, cc),
     "It Sure Is High Up Here": (sm, cc, ic, csd) => applyItSureIsHighUpHereModifier(sm),
+    "Survival Mode": (sm, cc, ic, csd) => applySurvivalModeModifier(sm),
     
     // X2 Modifiers for Part 10 effects
     "Are You Kidding Me?X2": (sm, cc, ic, csd, x2) => applyAreYouKiddingMeModifierX2(sm, x2),

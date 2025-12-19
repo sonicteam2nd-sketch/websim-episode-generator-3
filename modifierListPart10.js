@@ -24,5 +24,10 @@ export const modifiersPart10 = [
     name: "It Sure Is High Up Here",
     description: "The fifth scene of the script MUST take place entirely on the top observation deck of the Empire State Building for no explained reason.",
   },
+  {
+    id: "modifier-survival-mode",
+    name: "Survival Mode",
+    description: "The setting is a post-apocalyptic world where characters must survive with limited food and water, primarily by hunting down zombies and looting buildings.",
+  },
 ];
 
