@@ -22,7 +22,7 @@
 #modifiers-box,
 #other-projects-box {
   background-color: #f9f9f9;
-  padding: 30px;
+  padding: 45px 30px 30px 30px; /* Increased top padding for better clearance */
   border-radius: 15px;
   max-width: 90%;
   max-height: 90%;
@@ -107,7 +107,7 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
 #close-modifiers,
 #close-other-projects {
   position: absolute;
-  top: 25px;
+  top: 10px; /* Moved higher into the expanded padding area */
   right: 15px;
   background: none;
   border: none;
