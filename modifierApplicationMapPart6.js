@@ -7,6 +7,11 @@ import {
     applyWhatYouDeserveModifier,
     applyDeservedJusticeModifier, // Import new modifier effect
     applyKatModifier, // Import new modifier effect
+    applyKeepAStraightFaceModifier,
+    applyRadioactiveShrimpModifier,
+    apply8CrazyNightsModifier,
+    applyVioletJusticeModifier,
+    applyItSureIsHighUpHereModifier,
 } from './modifierEffectsPart10.js';
 
 import {
