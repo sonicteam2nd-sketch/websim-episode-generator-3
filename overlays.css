@@ -107,7 +107,7 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
 #close-modifiers,
 #close-other-projects {
   position: absolute;
-  top: 15px;
+  top: 25px;
   right: 15px;
   background: none;
   border: none;
