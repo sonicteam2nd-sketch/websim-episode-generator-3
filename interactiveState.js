@@ -7,6 +7,10 @@ export function getConversationHistory() {
     return conversationHistory;
 }
 
+export function clearConversationHistory() {
+    conversationHistory.length = 0;
+}
+
 export function setConversationHistory(history) {
     conversationHistory = history;
 }

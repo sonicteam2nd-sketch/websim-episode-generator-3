@@ -16,16 +16,16 @@ import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 import { 
     initializeInteractiveSession, 
     renderInteractiveStory, 
-    conversationHistory, // Import state references
     isCurrentSessionInteractive,
     setIsInteractiveSessionActive, // Import the setter for session status
     isGenerationInProgress, // Import the getter function
     setGenerationInProgress, // Import the setter function for error cleanup
-    getNarrativeContentFromHistory
+    getNarrativeContentFromHistory,
+    clearConversationHistory, // NEW IMPORT for state cleanup
+    getConversationHistory, // NEW IMPORT for history
+    pushToConversationHistory // NEW IMPORT for history modification
 } from './interactiveHandler.js';
 
-let generationInProgress = false; // Internal lock for non-interactive mode
-const isInteractiveGenerationInProgress = isGenerationInProgress; // Rename imported getter for clarity in use
 
 /**
  * Sets up the event listener for the script generation button.
@@ -42,11 +42,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
   generateButton.addEventListener('click', async () => {
     
-    // Check global lock first (using locks for both modes)
-    if (generationInProgress || isInteractiveGenerationInProgress()) return;
+    // Check global lock
+    if (isGenerationInProgress()) return;
     
-    // Lock the generation process for non-interactive mode (default assumption)
-    generationInProgress = true; 
+    // Lock the generation process
+    setGenerationInProgress(true);
     
     // Hide save button initially
     saveScriptButton.style.display = 'none';
@@ -137,16 +137,16 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
     let systemMessage;
 
     if (isInteractiveMode) {
-        // Interactive mode handles its own lock via interactiveState/handler
         messagesToSend = interactiveSession.initialMessages;
         systemMessage = interactiveSession.initialMessages[0].content; 
-        // We temporarily release the local lock here, as interactiveState will take over
-        generationInProgress = false; 
+        
     } else {
-        // Standard generation logic
-        // If we are starting a non-interactive session, ensure interactive mode flag is reset.
+        // Standard generation logic (Non-interactive)
+        
+        // CRITICAL: When starting a non-interactive session, clean up any lingering interactive state.
         if (isCurrentSessionInteractive()) {
             setIsInteractiveSessionActive(false);
+            clearConversationHistory(); // Clear history to prevent state corruption
         }
         
         systemMessage = generateSystemMessage(
@@ -200,32 +200,27 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       if (data) {
         if (isInteractiveMode) {
             // Add initial AI response to history
-            conversationHistory.push({ role: "assistant", content: data });
+            pushToConversationHistory({ role: "assistant", content: data });
 
             outputDiv.innerHTML = ''; 
             renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs); 
+            // Lock is released inside renderInteractiveStory on success.
         } else {
             // Standard script generation
             outputDiv.innerHTML = `<pre>${data}</pre>`;
             saveScriptButton.style.display = 'block';
+            setGenerationInProgress(false); // Release lock for static generation
         }
       } else {
-        outputDiv.textContent = 'Error generating script. Please try again.';
+        outputDiv.textContent = 'Error generating script (empty response). Please try again.';
+        setGenerationInProgress(false); // Release lock on failure
       }
     } catch (error) {
       console.error('Error:', error);
       outputDiv.textContent = 'An error occurred. Please try again.';
+      setGenerationInProgress(false); // Release lock on failure
     } finally {
         loadingOverlay.style.display = 'none';
-        // Release lock for non-interactive mode only
-        if (!isInteractiveMode) {
-           generationInProgress = false;
-        } else {
-           // Interactive mode failed during initial call. Release the interactive lock.
-           // If the generation succeeded, renderInteractiveStory handles the release.
-           // If it failed (or data was null), we must release it here to prevent blocking subsequent attempts.
-           setGenerationInProgress(false);
-        }
     }
   });
 }
