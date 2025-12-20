@@ -18,7 +18,9 @@ import {
     renderInteractiveStory, 
     conversationHistory, // Import state references
     isCurrentSessionInteractive,
+    setIsInteractiveSessionActive, // Import the setter for session status
     isGenerationInProgress, // Import the getter function
+    setGenerationInProgress, // Import the setter function for error cleanup
     getNarrativeContentFromHistory
 } from './interactiveHandler.js';
 
@@ -142,6 +144,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         generationInProgress = false; 
     } else {
         // Standard generation logic
+        // If we are starting a non-interactive session, ensure interactive mode flag is reset.
+        if (isCurrentSessionInteractive()) {
+            setIsInteractiveSessionActive(false);
+        }
+        
         systemMessage = generateSystemMessage(
             checkedCharacters,
             selectedCharactersData,
@@ -213,6 +220,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         // Release lock for non-interactive mode only
         if (!isInteractiveMode) {
            generationInProgress = false;
+        } else {
+           // Interactive mode failed during initial call. Release the interactive lock.
+           // If the generation succeeded, renderInteractiveStory handles the release.
+           // If it failed (or data was null), we must release it here to prevent blocking subsequent attempts.
+           setGenerationInProgress(false);
         }
     }
   });

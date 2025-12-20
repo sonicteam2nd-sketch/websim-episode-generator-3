@@ -4,7 +4,8 @@ import {
     popConversationHistory, 
     isGenerationInProgress, 
     setGenerationInProgress, 
-    isInteractiveSessionActive
+    isInteractiveSessionActive,
+    setIsInteractiveSessionActive
 } from './interactiveState.js';
 import { 
     getNarrativeContentFromHistory,
@@ -22,8 +23,10 @@ import { getStoryModeConfigs } from './modifierHandler.js'; // Added missing imp
 // Export necessary state references/getters for generatorHandler.js and setupSaveScript
 export { 
     getConversationHistory as conversationHistory, 
-    isInteractiveSessionActive as isCurrentSessionInteractive, 
-    isGenerationInProgress, // Export the getter function
+    isInteractiveSessionActive as isCurrentSessionInteractive,
+    setIsInteractiveSessionActive, // Export the setter function for session status
+    isGenerationInProgress, // Import the getter function
+    setGenerationInProgress, // Export the setter function for lock cleanup
     getNarrativeContentFromHistory, 
     initializeInteractiveSession, 
     renderInteractiveStory 
