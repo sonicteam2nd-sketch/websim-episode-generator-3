@@ -59,8 +59,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
     // Use the value from the manual input, ensuring it's clamped to bounds
     let targetWordCount = parseInt(manualLengthInput.value, 10);
 
-    const minWordCount = 50000;
-    const maxWordCount = 800000;
+    const minWordCount = 5000;
+    const maxWordCount = 25000;
     
     if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
         targetWordCount = minWordCount;
@@ -69,7 +69,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
     }
     
     // Calculate the range around the input target word count
-    const rangeDelta = 2000;
+    // Lowered delta to be proportional to the new max length.
+    const rangeDelta = 500;
     const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
     const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
     const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;

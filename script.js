@@ -49,8 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const manualLengthInput = document.getElementById('manual-length-input');
 
   // Constants for length calculation
-  const minWordCount = 50000;
-  const maxWordCount = 800000;
+  // Adjusted to a more realistic range for single LLM generation calls
+  const minWordCount = 5000;
+  const maxWordCount = 25000; 
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
 
