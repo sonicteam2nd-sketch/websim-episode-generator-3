@@ -12,6 +12,7 @@ import {
     apply8CrazyNightsModifier,
     applyVioletJusticeModifier,
     applyItSureIsHighUpHereModifier,
+    applySurvivalModeModifier,
 } from './modifierEffectsPart10.js';
 
 import {
