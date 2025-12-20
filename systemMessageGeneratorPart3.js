@@ -162,10 +162,12 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
   }
 
   // Determine final instruction based on mode
-  const finalInstruction = isInteractive 
-      ? "Begin the story now, responding STRICTLY with the required JSON structure:"
+  let finalInstruction = isInteractive 
+      ? `Start the story based on the prompt: "${userPrompt}". Respond STRICTLY with the required JSON structure:`
       : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
 
+  // If interactive, the prompt is now part of the system message, so we don't send it as a separate user message.
+  
   const finalSystemMessage = `${baseInstruction}${specificInclusionInstruction}
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
