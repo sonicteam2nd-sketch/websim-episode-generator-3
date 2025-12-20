@@ -86,9 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Initial display of word count based on manual input's default value
-  // Ensure the manual input value is respected for initialization (425000 by default in index.html)
+  // Ensure the manual input value is respected for initialization (27500 by default in index.html)
   let initialTargetWordCount = parseInt(manualLengthInput.value, 10);
   
+  // Sanity clamp the initial value
+  initialTargetWordCount = Math.min(maxWordCount, Math.max(minWordCount, initialTargetWordCount));
+
   // Ensure the slider is correctly positioned and display is updated
   lengthSlider.value = calculateSliderFromWordCount(initialTargetWordCount);
   updateWordCountDisplay(initialTargetWordCount);
