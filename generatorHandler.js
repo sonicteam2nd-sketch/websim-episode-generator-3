@@ -41,82 +41,84 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
   const loadingOverlay = document.getElementById('loading-overlay');
 
   generateButton.addEventListener('click', async () => {
-    
     // Check global lock
     if (isGenerationInProgress()) return;
-    
+
     // Lock the generation process
     setGenerationInProgress(true);
-    
-    // Hide save button initially
-    saveScriptButton.style.display = 'none';
-    outputDiv.innerHTML = ''; // Clear existing output
+    loadingOverlay.style.display = 'flex';
 
-    const prompt = promptInput.value;
-    const specificInclusion = specificInclusionInput.value; // NEW: Get specific inclusion instruction
-    const selectedCharactersData = getSelectedCharactersWithDescriptions();
-    const checkedCharacters = selectedCharactersData.map(char => char.name);
+    try {
+      // Hide save button initially
+      saveScriptButton.style.display = 'none';
+      outputDiv.innerHTML = ''; // Clear existing output
 
-    // 1. Determine Target Word Count Range
-    // Use the value from the manual input, ensuring it's clamped to bounds
-    let targetWordCount = parseInt(manualLengthInput.value, 10);
+      const prompt = promptInput.value;
+      const specificInclusion = specificInclusionInput.value; // NEW: Get specific inclusion instruction
 
-    const minWordCount = 5000;
-    const maxWordCount = 100000;
-    
-    if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
+      if (!prompt) {
+        outputDiv.textContent = 'Please enter a prompt.';
+        return;
+      }
+
+      const selectedCharactersData = getSelectedCharactersWithDescriptions();
+      const checkedCharacters = selectedCharactersData.map(char => char.name);
+
+      if (checkedCharacters.length < 2) {
+        outputDiv.textContent = 'Please select at least two or more characters.';
+        return;
+      }
+
+      // 1. Determine Target Word Count Range
+      let targetWordCount = parseInt(manualLengthInput.value, 10);
+      const minWordCount = 5000;
+      const maxWordCount = 100000;
+
+      if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
         targetWordCount = minWordCount;
-    } else if (targetWordCount > maxWordCount) {
+      } else if (targetWordCount > maxWordCount) {
         targetWordCount = maxWordCount;
-    }
-    
-    // Calculate the range around the input target word count
-    // Lowered delta to be proportional to the new max length.
-    const rangeDelta = 500;
-    const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
-    const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
-    const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
+      }
 
-    const selectedModifiers = getSelectedModifiers();
-    const storyModeConfigs = getStoryModeConfigs(); // Get new configs
+      const rangeDelta = 500;
+      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
+      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
+      const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
-    const validationError = validateModifiers(selectedModifiers, checkedCharacters);
-    if (validationError) {
-      outputDiv.textContent = validationError;
-      setGenerationInProgress(false); // Ensure lock is reset
-      return;
-    }
-    
-    // 2. Handle Werewolf Logic
-    let werewolfCharacterName = null;
-    const hasWereTrouble = selectedModifiers.includes("Were-trouble");
-    if (hasWereTrouble) {
-      const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+      const selectedModifiers = getSelectedModifiers();
+      const storyModeConfigs = getStoryModeConfigs();
 
-      const promptLower = prompt.toLowerCase();
-      // Try finding a character mentioned in the prompt first
-      for (const charName of nonImmuneSelectedCharacters) {
-        if (promptLower.includes(charName.toLowerCase())) {
-          werewolfCharacterName = charName;
-          break;
+      const validationError = validateModifiers(selectedModifiers, checkedCharacters);
+      if (validationError) {
+        outputDiv.textContent = validationError;
+        return;
+      }
+
+      // 2. Handle Werewolf Logic
+      let werewolfCharacterName = null;
+      const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+      if (hasWereTrouble) {
+        const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+        const promptLower = prompt.toLowerCase();
+        for (const charName of nonImmuneSelectedCharacters) {
+          if (promptLower.includes(charName.toLowerCase())) {
+            werewolfCharacterName = charName;
+            break;
+          }
+        }
+        if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
+          const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
+          werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
+        } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
+          outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf.';
+          return;
         }
       }
 
-      // If not found in prompt, select randomly
-      if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
-        const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
-        werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
-      } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
-        outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
-        setGenerationInProgress(false); // Ensure lock is reset
-        return;
-      }
-    }
-    
-    // 3. Initialize Interactive Session (if applicable)
-    const interactiveSession = initializeInteractiveSession(
+      // 3. Initialize Interactive Session (if applicable)
+      const interactiveSession = initializeInteractiveSession(
         prompt,
-        specificInclusion, // NEW
+        specificInclusion,
         checkedCharacters,
         selectedCharactersData,
         selectedModifiers,
@@ -124,103 +126,76 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         werewolfCharacterName,
         inanimateCharacters,
         allCapsCharacters
-    );
+      );
 
-    if (interactiveSession.error) {
-         outputDiv.textContent = interactiveSession.error;
-         setGenerationInProgress(false); // Safety lock release
-         return;
-    }
-    
-    let messagesToSend;
-    let isInteractiveMode = interactiveSession.isInteractive;
-    let systemMessage;
+      if (interactiveSession.error) {
+        outputDiv.textContent = interactiveSession.error;
+        return;
+      }
 
-    if (isInteractiveMode) {
+      let messagesToSend;
+      let isInteractiveMode = interactiveSession.isInteractive;
+      let systemMessage;
+
+      if (isInteractiveMode) {
         messagesToSend = interactiveSession.initialMessages;
-        systemMessage = interactiveSession.initialMessages[0].content; 
-        
-    } else {
-        // Standard generation logic (Non-interactive)
-        
-        // CRITICAL: When starting a non-interactive session, clean up any lingering interactive state.
+        systemMessage = interactiveSession.initialMessages[0].content;
+      } else {
         if (isCurrentSessionInteractive()) {
-            setIsInteractiveSessionActive(false);
-            clearConversationHistory(); // Clear history to prevent state corruption
+          setIsInteractiveSessionActive(false);
+          clearConversationHistory();
         }
-        
+
         systemMessage = generateSystemMessage(
-            checkedCharacters,
-            selectedCharactersData,
-            selectedModifiers,
-            wordCountRange,
-            werewolfCharacterName,
-            inanimateCharacters,
-            allCapsCharacters,
-            prompt,
-            specificInclusion, // NEW
-            false, 
-            storyModeConfigs
+          checkedCharacters,
+          selectedCharactersData,
+          selectedModifiers,
+          wordCountRange,
+          werewolfCharacterName,
+          inanimateCharacters,
+          allCapsCharacters,
+          prompt,
+          specificInclusion,
+          false,
+          storyModeConfigs
         );
-         messagesToSend = [{
-            role: "system",
-            content: systemMessage,
-          }, {
-            role: "user",
-            content: prompt,
-          }];
-         // Lock remains true, set at the start of the function
-    }
+        messagesToSend = [{
+          role: "system",
+          content: systemMessage,
+        }, {
+          role: "user",
+          content: prompt,
+        }];
+      }
 
-    if (!prompt) {
-      outputDiv.textContent = 'Please enter a prompt.';
-      setGenerationInProgress(false);
-      return;
-    }
+      // 4. API Call and Rendering
+      outputDiv.textContent = 'Generating...';
 
-    if (checkedCharacters.length < 2) {
-      outputDiv.textContent = 'Please select at least two or more characters.';
-      setGenerationInProgress(false);
-      return;
-    }
-
-    // 4. API Call and Rendering
-    outputDiv.textContent = 'Generating...'; 
-    loadingOverlay.style.display = 'flex';
-
-    try {
       const response = await websim.chat.completions.create({
         messages: messagesToSend,
-        json: isInteractiveMode, 
-      })
-      const data = response.content;
+        json: isInteractiveMode,
+      });
 
-      loadingOverlay.style.display = 'none';
+      const data = response.content;
 
       if (data) {
         if (isInteractiveMode) {
-            // Add initial AI response to history
-            pushToConversationHistory({ role: "assistant", content: data });
-
-            outputDiv.innerHTML = ''; 
-            renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs); 
-            // Lock is released inside renderInteractiveStory on success.
+          pushToConversationHistory({ role: "assistant", content: data });
+          outputDiv.innerHTML = '';
+          renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs);
         } else {
-            // Standard script generation
-            outputDiv.innerHTML = `<pre>${data}</pre>`;
-            saveScriptButton.style.display = 'block';
-            setGenerationInProgress(false); // Release lock for static generation
+          outputDiv.innerHTML = `<pre>${data}</pre>`;
+          saveScriptButton.style.display = 'block';
         }
       } else {
         outputDiv.textContent = 'Error generating script (empty response). Please try again.';
-        setGenerationInProgress(false); // Release lock on failure
       }
     } catch (error) {
       console.error('Error:', error);
-      outputDiv.textContent = 'An error occurred. Please try again.';
-      setGenerationInProgress(false); // Release lock on failure
+      outputDiv.textContent = 'An error occurred during generation. Please try again.';
     } finally {
-        loadingOverlay.style.display = 'none';
+      loadingOverlay.style.display = 'none';
+      setGenerationInProgress(false);
     }
   });
 }
@@ -234,7 +209,7 @@ export function setupSaveScript(outputDiv, saveScriptButton) {
   saveScriptButton.addEventListener('click', () => {
     let scriptContent;
     
-    if (isCurrentSessionInteractive && conversationHistory.length > 1) {
+    if (isCurrentSessionInteractive() && getConversationHistory().length > 1) {
         // If interactive mode was used and finished, reconstruct the clean script from history.
         scriptContent = getNarrativeContentFromHistory();
     } else {
