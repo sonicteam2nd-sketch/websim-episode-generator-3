@@ -83,7 +83,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
     const validationError = validateModifiers(selectedModifiers, checkedCharacters);
     if (validationError) {
       outputDiv.textContent = validationError;
-      generationInProgress = false; // Ensure lock is reset
+      setGenerationInProgress(false); // Ensure lock is reset
       return;
     }
     
@@ -108,7 +108,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
       } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
         outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf. Please select other characters or uncheck the modifier.';
-        generationInProgress = false; // Ensure lock is reset
+        setGenerationInProgress(false); // Ensure lock is reset
         return;
       }
     }
@@ -128,7 +128,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
     if (interactiveSession.error) {
          outputDiv.textContent = interactiveSession.error;
-         generationInProgress = false; // Safety lock release
+         setGenerationInProgress(false); // Safety lock release
          return;
     }
     
@@ -174,13 +174,13 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
     if (!prompt) {
       outputDiv.textContent = 'Please enter a prompt.';
-      generationInProgress = false;
+      setGenerationInProgress(false);
       return;
     }
 
     if (checkedCharacters.length < 2) {
       outputDiv.textContent = 'Please select at least two or more characters.';
-      generationInProgress = false;
+      setGenerationInProgress(false);
       return;
     }
 

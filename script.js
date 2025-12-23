@@ -96,16 +96,20 @@ document.addEventListener('DOMContentLoaded', () => {
   lengthSlider.value = calculateSliderFromWordCount(initialTargetWordCount);
   updateWordCountDisplay(initialTargetWordCount);
 
-  renderCharacters(); 
-  setupDarkMode();
-  setupInstructions();
-  setupVault();
-  setupModifiers(); // This will now dynamically load modifiers
-  setupOtherProjects(); // Setup the new other projects menu
-  setupStoryModeToggle(); // NEW CALL
+  try {
+    renderCharacters(); 
+    setupDarkMode();
+    setupInstructions();
+    setupVault();
+    setupModifiers(); // This will now dynamically load modifiers
+    setupOtherProjects(); // Setup the new other projects menu
+    setupStoryModeToggle(); // NEW CALL
 
-  setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
-  setupSaveScript(outputDiv, saveScriptButton);
+    setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
+    setupSaveScript(outputDiv, saveScriptButton);
+  } catch (e) {
+    console.error("Setup error:", e);
+  }
 
   // Add event listener to synchronize controls when slider moves
   lengthSlider.addEventListener('input', () => {
@@ -324,9 +328,6 @@ document.addEventListener('DOMContentLoaded', () => {
       // 4. Randomize Story Mode and Configs
       randomizeStoryMode();
 
-      // 5. Randomize Modifiers
-      randomizeModifiers();
-      
       // 5. Randomize Modifiers
       randomizeModifiers();
       
