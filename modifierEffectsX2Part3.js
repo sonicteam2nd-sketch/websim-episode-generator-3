@@ -54,3 +54,10 @@ export function applyRunningOutOfIdeasModifierX2(selectedModifiers, hasX2) {
     return "";
 }
 
+export function applyDefinitelyRunningOutOfIdeasModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("Yeah im definitely running out of ideas") && hasX2) {
+        return " The confetti popper is not just loud, but explosive, launching massive amounts of high-velocity confetti, glitter, and streamers that completely blind and bury the character, potentially causing minor injuries or significant environmental obstruction. The blast is deafening and accompanied by an absurdly loud, high-pitched air horn sound.";
+    }
+    return "";
+}
+

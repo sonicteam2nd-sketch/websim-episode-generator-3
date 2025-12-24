@@ -14,6 +14,7 @@ import {
     applyItSureIsHighUpHereModifier,
     applySurvivalModeModifier,
     applyRunningOutOfIdeasModifier,
+    applyDefinitelyRunningOutOfIdeasModifier,
 } from './modifierEffectsPart10.js';
 
 import {
@@ -21,6 +22,7 @@ import {
     applyRetirementHomeModifierX2,
     applyGourdfestModifierX2,
     applyHeyGuysItsMeCharlieModifierX2,
+    applyDefinitelyRunningOutOfIdeasModifierX2,
 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart6 = {
@@ -41,6 +43,7 @@ export const modifierApplicationMapPart6 = {
     "It Sure Is High Up Here": (sm, cc, ic, csd) => applyItSureIsHighUpHereModifier(sm),
     "Survival Mode": (sm, cc, ic, csd) => applySurvivalModeModifier(sm),
     "You can tell im running out of ideas": (sm, cc, ic, csd) => applyRunningOutOfIdeasModifier(sm),
+    "Yeah im definitely running out of ideas": (sm, cc, ic, csd) => applyDefinitelyRunningOutOfIdeasModifier(sm),
     
     // X2 Modifiers for Part 10 effects
     "Are You Kidding Me?X2": (sm, cc, ic, csd, x2) => applyAreYouKiddingMeModifierX2(sm, x2),
@@ -48,5 +51,6 @@ export const modifierApplicationMapPart6 = {
     "GourdfestX2": (sm, cc, ic, csd, x2) => applyGourdfestModifierX2(sm, x2),
     "Hey Guys Its Me CharlieX2": (sm, cc, ic, csd, x2) => applyHeyGuysItsMeCharlieModifierX2(sm, x2),
     "You can tell im running out of ideasX2": (sm, cc, ic, csd, x2) => applyRunningOutOfIdeasModifierX2(sm, x2),
+    "Yeah im definitely running out of ideasX2": (sm, cc, ic, csd, x2) => applyDefinitelyRunningOutOfIdeasModifierX2(sm, x2),
 };
 

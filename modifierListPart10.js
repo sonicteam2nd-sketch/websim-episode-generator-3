@@ -34,5 +34,10 @@ export const modifiersPart10 = [
     name: "You can tell im running out of ideas",
     description: "If a character does something bad AND gets caught, they are forced to eat an entire rotisserie chicken. Refusal leads to more chickens.",
   },
+  {
+    id: "modifier-definitely-running-out-of-ideas",
+    name: "Yeah im definitely running out of ideas",
+    description: "If a character does something good and is seen by others, they will have a confetti popper blast in their face.",
+  },
 ];
 

@@ -131,3 +131,10 @@ export function applyRunningOutOfIdeasModifier(selectedModifiers) {
     return "";
 }
 
+export function applyDefinitelyRunningOutOfIdeasModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Yeah im definitely running out of ideas")) {
+        return " If a character performs a 'good' or positive action (e.g., helping another character, sharing, being kind, solving a problem) and is observed by at least one other character, a loud confetti popper must immediately and unexpectedly blast directly in their face. This should be a recurring, jarring event that interrupts the moment with celebratory chaos.";
+    }
+    return "";
+}
+
