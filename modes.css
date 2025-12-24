@@ -40,12 +40,12 @@ body.upside-down-mode {
 
 /* Classic Mode Styles */
 body.classic-mode {
-    background: linear-gradient(135deg, #FF8C00, #FFA500) !important;
+    background: linear-gradient(135deg, #FFA726, #FFF3E0) !important;
     color: #1a1a1a;
 }
 
 body.dark-mode.classic-mode {
-    background: linear-gradient(135deg, #E67E00, #FF8C00) !important;
+    background: linear-gradient(135deg, #FB8C00, #FFE0B2) !important;
     color: #e0e0e0;
 }
 
