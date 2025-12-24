@@ -1,12 +1,101 @@
-<<<<<<< SEARCH
-  if (selectedModifiers.includes("Violet Justice") && !hasDurpleSelected) {
-    return 'The "Violet Justice" modifier requires "Durple" to be selected. Please select Durple or uncheck the modifier.';
-  }
+/**
+ * Validates that all selected modifiers have their required characters selected.
+ * @param {string[]} selectedModifiers - Names of selected modifiers.
+ * @param {string[]} checkedCharacters - Names of selected characters.
+ * @returns {string|null} Error message or null if valid.
+ */
+export function validateCharacterRequirements(selectedModifiers, checkedCharacters) {
+  const hasOrenSelected = checkedCharacters.includes("Oren");
+  const hasRaddySelected = checkedCharacters.includes("Raddy");
+  const hasClukrSelected = checkedCharacters.includes("Clukr");
+  const hasFunBotSelected = checkedCharacters.includes("Fun Bot");
+  const hasVineriaSelected = checkedCharacters.includes("Vineria");
+  const hasGraySelected = checkedCharacters.includes("Gray");
+  const hasBrudSelected = checkedCharacters.includes("Brud");
+  const hasGarnoldSelected = checkedCharacters.includes("Garnold");
+  const hasOWAKCXSelected = checkedCharacters.includes("OWAKCX");
+  const hasSkySelected = checkedCharacters.includes("Sky");
+  const hasDurpleSelected = checkedCharacters.includes("Durple");
+  const hasMrTreeSelected = checkedCharacters.includes("Mr. Tree");
+  const hasSimonSelected = checkedCharacters.includes("Simon");
+  const hasTunnerSelected = checkedCharacters.includes("Tunner");
+  const hasWendaSelected = checkedCharacters.includes("Wenda");
+  const hasPinkiSelected = checkedCharacters.includes("Pinki");
+  const hasJevinSelected = checkedCharacters.includes("Jevin");
+  const hasBlackSelected = checkedCharacters.includes("Black");
 
-  // General requirement checks (like counts or combinations)
-=======
+  // Base Requirements
+  if (selectedModifiers.includes("Crazed Gunman") && !hasTunnerSelected) {
+    return 'The "Crazed Gunman" modifier requires "Tunner" to be selected.';
+  }
+  if (selectedModifiers.includes("Soft Wenda") && !hasWendaSelected) {
+    return 'The "Soft Wenda" modifier requires "Wenda" to be selected.';
+  }
+  if (selectedModifiers.includes("Lazy Tunner") && !hasTunnerSelected) {
+    return 'The "Lazy Tunner" modifier requires "Tunner" to be selected.';
+  }
+  if (selectedModifiers.includes("Mortuus Vivus") && !hasJevinSelected) {
+    return 'The "Mortuus Vivus" modifier requires "Jevin" to be selected.';
+  }
+  if (selectedModifiers.includes("Oops") && !hasBrudSelected) {
+    return 'The "Oops" modifier requires "Brud" to be selected.';
+  }
+  if (selectedModifiers.includes("De-Slangified") && !hasOrenSelected) {
+    return 'The "De-Slangified" modifier requires "Oren" to be selected.';
+  }
+  if (selectedModifiers.includes("Rust Away") && !hasFunBotSelected) {
+    return 'The "Rust Away" modifier requires "Fun Bot" to be selected.';
+  }
+  if (selectedModifiers.includes("Radder") && !hasRaddySelected) {
+    return 'The "Radder" modifier requires "Raddy" to be selected.';
+  }
+  if (selectedModifiers.includes("Pinkiwave") && !hasPinkiSelected) {
+    return 'The "Pinkiwave" modifier requires "Pinki" to be selected.';
+  }
+  if (selectedModifiers.includes("One by one") && !hasWendaSelected) {
+    return 'The "One by one" modifier requires "Wenda" to be selected.';
+  }
+  if (selectedModifiers.includes("FURWAKCX") && !hasOWAKCXSelected) {
+    return 'The "FURWAKCX" modifier requires "OWAKCX" to be selected.';
+  }
+  if (selectedModifiers.includes("Silly Simon!") && !hasSimonSelected) {
+    return 'The "Silly Simon!" modifier requires "Simon" to be selected.';
+  }
+  if (selectedModifiers.includes("Bygone Golden Boy") && !hasGarnoldSelected) {
+    return 'The "Bygone Golden Boy" modifier requires "Garnold" to be selected.';
+  }
+  if (selectedModifiers.includes("Oren Voorhees") && !hasOrenSelected) {
+    return 'The "Oren Voorhees" modifier requires "Oren" to be selected.';
+  }
+  if (selectedModifiers.includes("Broken Up") && !(hasOrenSelected && hasPinkiSelected)) {
+    return 'The "Broken Up" modifier requires both "Oren" and "Pinki" to be selected.';
+  }
+  if (selectedModifiers.includes("DustTunner") && !(hasTunnerSelected && hasWendaSelected)) {
+    return 'The "DustTunner" modifier requires both "Tunner" and "Wenda" to be selected.';
+  }
+  if (selectedModifiers.includes("Episode Brud") && !hasBrudSelected) {
+    return 'The "Episode Brud" modifier requires "Brud" to be selected.';
+  }
+  if (selectedModifiers.includes("Haunted") && !hasBlackSelected) {
+    return 'The "Haunted" modifier requires "Black" to be selected.';
+  }
+  if (selectedModifiers.includes("Bad Failsons") && !(hasClukrSelected && hasGarnoldSelected)) {
+    return 'The "Bad Failsons" modifier requires both "Clukr" and "Garnold" to be selected.';
+  }
   if (selectedModifiers.includes("Violet Justice") && !hasDurpleSelected) {
-    return 'The "Violet Justice" modifier requires "Durple" to be selected. Please select Durple or uncheck the modifier.';
+    return 'The "Violet Justice" modifier requires "Durple" to be selected.';
+  }
+  if (selectedModifiers.includes("What You Deserve") && !(hasGraySelected && hasWendaSelected)) {
+    return 'The "What You Deserve" modifier requires both "Gray" and "Wenda" to be selected.';
+  }
+  if (selectedModifiers.includes("Deserved Justice") && !(selectedModifiers.includes("What You Deserve") && hasGraySelected && hasWendaSelected && hasTunnerSelected)) {
+    return 'The "Deserved Justice" modifier requires "What You Deserve", "Gray", "Wenda", and "Tunner" to be selected.';
+  }
+  if (selectedModifiers.includes("NOOOOOOOO") && !hasMrTreeSelected) {
+    return 'The "NOOOOOOOO" modifier requires "Mr. Tree" to be selected.';
+  }
+  if (selectedModifiers.includes("Keep A Straight Face") && !hasGraySelected) {
+    return 'The "Keep A Straight Face" modifier requires "Gray" to be selected.';
   }
 
   // Part 11 Character Requirements
@@ -65,4 +154,11 @@
     return 'The "Pinki\'s Pogo Curse" modifier requires "Pinki" to be selected.';
   }
   if (selectedModifiers.includes("Jevin's Unholy Bake-off") && !hasJevinSelected) {
-    return 'The "Jevin\'s Unholy Bake-off" modifier requires "Jevin" to be selected
+    return 'The "Jevin\'s Unholy Bake-off" modifier requires "Jevin" to be selected.';
+  }
+  if (selectedModifiers.includes("Black's Grandpa Mode") && !hasBlackSelected) {
+    return 'The "Black\'s Grandpa Mode" modifier requires "Black" to be selected.';
+  }
+
+  return null;
+}
