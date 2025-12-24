@@ -40,12 +40,12 @@ body.upside-down-mode {
 
 /* Classic Mode Styles */
 body.classic-mode {
-    background: radial-gradient(circle at center, #FFF3E0 0%, #FFB74D 100%) !important;
+    background: radial-gradient(circle at center, #FFE0B2 0%, #FFB74D 100%) !important;
     color: #1a1a1a;
 }
 
 body.dark-mode.classic-mode {
-    background: radial-gradient(circle at center, #FFE0B2 0%, #FB8C00 100%) !important;
+    background: radial-gradient(circle at center, #FFCC80 0%, #FB8C00 100%) !important;
     color: #e0e0e0;
 }
 
