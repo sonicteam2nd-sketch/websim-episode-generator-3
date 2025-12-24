@@ -39,5 +39,10 @@ export const modifiersPart10 = [
     name: "Yeah im definitely running out of ideas",
     description: "If a character does something good and is seen by others, they will have a confetti popper blast in their face.",
   },
+  {
+    id: "modifier-thats-no-candy",
+    name: "Thats No Candy",
+    description: "Near the end, it will be revealed that the entire episode was actually an anti-drug PSA.",
+  },
 ];
 

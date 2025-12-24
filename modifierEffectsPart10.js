@@ -138,3 +138,10 @@ export function applyDefinitelyRunningOutOfIdeasModifier(selectedModifiers) {
     return "";
 }
 
+export function applyThatsNoCandyModifier(selectedModifiers) {
+    if (selectedModifiers.includes("Thats No Candy")) {
+        return " Near the end of the script, it must be revealed that the entire episode and its events were actually an elaborate anti-drug public service announcement (PSA). This reveal should happen suddenly, with a character or narrator addressing the audience directly about the dangers of drugs, often in a stilted or overly serious tone characteristic of such PSAs.";
+    }
+    return "";
+}
+

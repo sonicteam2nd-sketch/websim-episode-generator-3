@@ -44,6 +44,7 @@ export const modifierApplicationMapPart6 = {
     "Survival Mode": (sm, cc, ic, csd) => applySurvivalModeModifier(sm),
     "You can tell im running out of ideas": (sm, cc, ic, csd) => applyRunningOutOfIdeasModifier(sm),
     "Yeah im definitely running out of ideas": (sm, cc, ic, csd) => applyDefinitelyRunningOutOfIdeasModifier(sm),
+    "Thats No Candy": (sm, cc, ic, csd) => applyThatsNoCandyModifier(sm),
     
     // X2 Modifiers for Part 10 effects
     "Are You Kidding Me?X2": (sm, cc, ic, csd, x2) => applyAreYouKiddingMeModifierX2(sm, x2),
