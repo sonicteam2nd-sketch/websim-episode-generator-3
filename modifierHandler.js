@@ -202,6 +202,8 @@ export function setupModifiers() {
     
     const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
 
+    let hiddenHopeElement = null;
+
     modifiers.forEach(modifier => {
       // Check if the modifier is the hidden one and if it's locked
       const isHiddenModifier = modifier.id === HIDDEN_HOPE_MODIFIER_ID;
@@ -242,9 +244,18 @@ export function setupModifiers() {
         modifierItem.appendChild(label);
         modifierItem.appendChild(description);
 
-        innerListContainer.appendChild(modifierItem); // Append to the inner list container
+        if (isHiddenModifier) {
+            hiddenHopeElement = modifierItem;
+        } else {
+            innerListContainer.appendChild(modifierItem); // Append to the inner list container
+        }
       }
     });
+
+    // Always append the hope modifier to the end of the general modifiers list if it's unlocked and matches search
+    if (hiddenHopeElement) {
+        innerListContainer.appendChild(hiddenHopeElement);
+    }
   }
 
   // Initial render
