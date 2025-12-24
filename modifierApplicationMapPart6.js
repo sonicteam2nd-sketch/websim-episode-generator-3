@@ -13,6 +13,7 @@ import {
     applyVioletJusticeModifier,
     applyItSureIsHighUpHereModifier,
     applySurvivalModeModifier,
+    applyRunningOutOfIdeasModifier,
 } from './modifierEffectsPart10.js';
 
 import {
@@ -39,11 +40,13 @@ export const modifierApplicationMapPart6 = {
     "Violet Justice": (sm, cc, ic, csd) => applyVioletJusticeModifier(sm, cc),
     "It Sure Is High Up Here": (sm, cc, ic, csd) => applyItSureIsHighUpHereModifier(sm),
     "Survival Mode": (sm, cc, ic, csd) => applySurvivalModeModifier(sm),
+    "You can tell im running out of ideas": (sm, cc, ic, csd) => applyRunningOutOfIdeasModifier(sm),
     
     // X2 Modifiers for Part 10 effects
     "Are You Kidding Me?X2": (sm, cc, ic, csd, x2) => applyAreYouKiddingMeModifierX2(sm, x2),
     "Retirement HomeX2": (sm, cc, ic, csd, x2) => applyRetirementHomeModifierX2(sm, x2),
     "GourdfestX2": (sm, cc, ic, csd, x2) => applyGourdfestModifierX2(sm, x2),
     "Hey Guys Its Me CharlieX2": (sm, cc, ic, csd, x2) => applyHeyGuysItsMeCharlieModifierX2(sm, x2),
+    "You can tell im running out of ideasX2": (sm, cc, ic, csd, x2) => applyRunningOutOfIdeasModifierX2(sm, x2),
 };
 

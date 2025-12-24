@@ -29,5 +29,10 @@ export const modifiersPart10 = [
     name: "Survival Mode",
     description: "The setting is a post-apocalyptic world where characters must survive with limited food and water, primarily by hunting down zombies and looting buildings.",
   },
+  {
+    id: "modifier-running-out-of-ideas",
+    name: "You can tell im running out of ideas",
+    description: "If a character does something bad AND gets caught, they are forced to eat an entire rotisserie chicken. Refusal leads to more chickens.",
+  },
 ];
 

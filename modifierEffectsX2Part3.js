@@ -47,3 +47,10 @@ export function applyHeyGuysItsMeCharlieModifierX2(selectedModifiers, hasX2) {
     return "";
 }
 
+export function applyRunningOutOfIdeasModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("You can tell im running out of ideas") && hasX2) {
+        return " The rotisserie chickens are not only numerous but also extremely spicy, radioactive, or still somehow clucking/moving, making the forced consumption even more agonizing, messy, and ridiculous for the punished character.";
+    }
+    return "";
+}
+

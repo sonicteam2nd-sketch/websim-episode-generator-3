@@ -124,3 +124,10 @@ export function applySurvivalModeModifier(selectedModifiers) {
     return "";
 }
 
+export function applyRunningOutOfIdeasModifier(selectedModifiers) {
+    if (selectedModifiers.includes("You can tell im running out of ideas")) {
+        return " If a character performs any 'bad' or negative action (e.g., lying, stealing, being rude) and is subsequently caught or confronted by another character, they MUST be immediately forced to eat an entire, greasy, piping-hot rotisserie chicken. If the character refuses or hesitates, more chickens are added to their requirement (e.g., 'Now you have to eat TWO!'). The scene cannot naturally progress until the character has consumed the required amount of chicken. This bizarre punishment should be treated as a standard, albeit weird, consequence within the world.";
+    }
+    return "";
+}
+
