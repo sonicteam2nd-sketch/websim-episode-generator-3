@@ -116,8 +116,8 @@ export function validateConflicts(selectedModifiers) {
   if (hasAwHuh && hasDustTunner) {
     return 'The "Aw- HUH?!?" and "DustTunner" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
   }
-  if (hasAwHuh && hasHiddenHope) {
-    return 'cannot.change.fate.remove.modifier("Aw- HUH?!?")';
+  if (hasHiddenHope && selectedModifiers.length > 1) {
+    return "turn.the.others.off";
   }
 
   // Narrator/Format Conflicts (For He Had Seen Everything)
