@@ -26,12 +26,16 @@ export function setupVault() {
         return 'Applied "Red Time"!';
     }},
     'changeitback': { type: 'effect', action: (body) => {
-        body.classList.remove('red-mode', 'upside-down-mode', 'rainbow-mode');
+        body.classList.remove('red-mode', 'upside-down-mode', 'rainbow-mode', 'classic-mode');
         return 'Changed background back!';
     }},
     'dinnerbone': { type: 'effect', action: (body) => {
         body.classList.add('upside-down-mode');
         return 'Flipped the site upside down!';
+    }},
+    'classic': { type: 'effect', action: (body) => {
+        body.classList.add('classic-mode');
+        return 'Applied "Classic Mode"!';
     }},
     'ilovedisco': { type: 'effect', action: (body) => {
         const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');

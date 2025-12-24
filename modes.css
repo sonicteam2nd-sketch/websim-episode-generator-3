@@ -38,6 +38,17 @@ body.upside-down-mode {
     transform: rotate(180deg);
 }
 
+/* Classic Mode Styles */
+body.classic-mode {
+    background: linear-gradient(135deg, #FF8C00, #FFA500) !important;
+    color: #1a1a1a;
+}
+
+body.dark-mode.classic-mode {
+    background: linear-gradient(135deg, #E67E00, #FF8C00) !important;
+    color: #e0e0e0;
+}
+
 /* RED MODE UI OVERHAUL */
 body.red-mode h1,
 body.red-mode #main-title {
