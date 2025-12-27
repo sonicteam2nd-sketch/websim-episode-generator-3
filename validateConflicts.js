@@ -43,7 +43,9 @@ export function validateConflicts(selectedModifiers) {
   const hasKeepAStraightFace = selectedModifiers.includes("Keep A Straight Face");
   const hasJovial = selectedModifiers.includes("Jovial"); 
   const hasOpposite = selectedModifiers.includes("Opposite"); 
-  const hasSurvivalMode = selectedModifiers.includes("Survival Mode"); // NEW
+  const hasSurvivalMode = selectedModifiers.includes("Survival Mode"); 
+  const hasWetConcreteRain = selectedModifiers.includes("Wet Concrete Rain");
+  const hasAwShucks = selectedModifiers.includes("Aw Shucks");
 
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
@@ -95,8 +97,18 @@ export function validateConflicts(selectedModifiers) {
   }
   
   // New Conflicts: Survival Mode
-  if (hasSurvivalMode && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava)) {
-      return 'The "Survival Mode" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Old Times", "Pandemic", "Me When The Home Is Infact Stuck", "The Floor is Lava"). Please deselect one of them.';
+  if (hasSurvivalMode && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava || hasWetConcreteRain)) {
+      return 'The "Survival Mode" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Old Times", "Pandemic", "Me When The Home Is Infact Stuck", "The Floor is Lava", "Wet Concrete Rain"). Please deselect one of them.';
+  }
+
+  // New Conflicts: Wet Concrete Rain
+  if (hasWetConcreteRain && (selectedModifiers.includes("White Coat") || selectedModifiers.includes("Weather Conduct"))) {
+    return 'The "Wet Concrete Rain" modifier conflicts with other weather modifiers ("White Coat", "Weather Conduct"). Please deselect one of them.';
+  }
+
+  // New Conflicts: Aw Shucks
+  if (hasAwShucks && hasJovial) {
+    return 'The "Aw Shucks" and "Jovial" modifiers cannot be used together as they conflict in tone and content. Please deselect one of them.';
   }
 
   // Death Logic Conflicts

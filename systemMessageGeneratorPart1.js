@@ -4,6 +4,7 @@ import { modifierApplicationMapPart3 } from './modifierApplicationMapPart3.js';
 import { modifierApplicationMapPart4 } from './modifierApplicationMapPart4.js';
 import { modifierApplicationMapPart5 } from './modifierApplicationMapPart5.js';
 import { modifierApplicationMapPart6 } from './modifierApplicationMapPart6.js'; // Import new map part
+import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 
@@ -15,6 +16,7 @@ const modifierApplicationMap = {
   ...modifierApplicationMapPart4,
   ...modifierApplicationMapPart5,
   ...modifierApplicationMapPart6, // Add new map part
+  ...modifierApplicationMapPart7,
 };
 
 export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {

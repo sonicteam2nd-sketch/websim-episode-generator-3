@@ -1,0 +1,32 @@
+export const modifiersPart12 = [
+  {
+    id: "modifier-showdown",
+    name: "Showdown",
+    description: "The final few scenes of the script MUST be a high-stakes, intense final fight or confrontation.",
+  },
+  {
+    id: "modifier-unhinged",
+    name: "Unhinged",
+    description: "All characters behave in an extremely erratic, unstable, and unpredictable manner throughout the script.",
+  },
+  {
+    id: "modifier-aw-shucks",
+    name: "Aw Shucks",
+    description: "One character has a room full of mangled bodies. If anyone else enters, that character will knock them out and attempt to butcher them with a powersaw to keep it secret.",
+  },
+  {
+    id: "modifier-punching-bag",
+    name: "Punching Bag",
+    description: "One random character will be the punching bag of the script, being treated horribly and suffering constant misfortune.",
+  },
+  {
+    id: "modifier-wet-concrete-rain",
+    name: "Wet Concrete Rain",
+    description: "Instead of water, the rain consists of heavy, falling wet concrete that rapidly hardens on everything it touches.",
+  },
+  {
+    id: "modifier-flashbang",
+    name: "Flashbang",
+    description: "Every time a character is physically hurt or injured, they (and nearby characters) are immediately hit by a bright, deafening flashbang effect.",
+  },
+];

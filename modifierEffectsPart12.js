@@ -1,0 +1,46 @@
+export function applyShowdownModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Showdown")) {
+    return " The final few scenes of the script MUST consist of an intense, high-stakes final fight or confrontation. This showdown should be the climax of the narrative, featuring dramatic action and clear resolution.";
+  }
+  return "";
+}
+
+export function applyUnhingedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Unhinged")) {
+    return " All characters are completely unhinged. Their actions and dialogue should be erratic, manic, and highly unpredictable. They should disregard typical social norms, logic, and safety, acting with a wild, unstable energy throughout the entire script.";
+  }
+  return "";
+}
+
+export function applyAwShucksModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+  if (selectedModifiers.includes("Aw Shucks")) {
+    const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientCharacters.length >= 2) {
+      const killer = sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
+      return ` A specific plot point must occur: ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately knock them out, tie them up, and attempt to butcher them with a handheld powersaw to keep the secret safe. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
+    }
+  }
+  return "";
+}
+
+export function applyPunchingBagModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("Punching Bag") && checkedCharacters.length > 0) {
+    const victim = checkedCharacters[Math.floor(Math.random() * checkedCharacters.length)];
+    return ` Throughout the script, ${victim} is the designated 'punching bag.' This character should be treated horribly by everyone else, suffer constant slapstick misfortune, be the target of relentless insults, and generally have the worst experience possible in every scene.`;
+  }
+  return "";
+}
+
+export function applyWetConcreteRainModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Wet Concrete Rain")) {
+    return " The weather in the setting is a heavy downpour of wet, liquid concrete instead of water. This concrete rapidly hardens on contact with characters and the environment, creating extreme weight, restricting movement, and causing structural damage as the script progresses.";
+  }
+  return "";
+}
+
+export function applyFlashbangModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Flashbang")) {
+    return " Every single time a character is physically hurt, injured, or struck, a bright, blinding white flash and a deafening 'BEEP' sound (a flashbang effect) occurs immediately. Describe the characters being temporarily blinded, disoriented, and deafened by these frequent, jarring events.";
+  }
+  return "";
+}

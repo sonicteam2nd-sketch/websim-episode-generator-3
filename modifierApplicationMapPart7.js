@@ -1,0 +1,17 @@
+import {
+  applyShowdownModifier,
+  applyUnhingedModifier,
+  applyAwShucksModifier,
+  applyPunchingBagModifier,
+  applyWetConcreteRainModifier,
+  applyFlashbangModifier
+} from './modifierEffectsPart12.js';
+
+export const modifierApplicationMapPart7 = {
+  "Showdown": (sm, cc, ic, csd) => applyShowdownModifier(sm),
+  "Unhinged": (sm, cc, ic, csd) => applyUnhingedModifier(sm),
+  "Aw Shucks": (sm, cc, ic, csd) => applyAwShucksModifier(sm, cc, ic),
+  "Punching Bag": (sm, cc, ic, csd) => applyPunchingBagModifier(sm, cc),
+  "Wet Concrete Rain": (sm, cc, ic, csd) => applyWetConcreteRainModifier(sm),
+  "Flashbang": (sm, cc, ic, csd) => applyFlashbangModifier(sm),
+};
