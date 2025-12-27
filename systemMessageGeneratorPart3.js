@@ -106,7 +106,9 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development.
+  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. You have creative freedom to introduce minor subplots or unexpected elements, but they must always serve the main narrative and enrich the character development. 
+
+Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them based on their defined personalities. Maintain consistent internal logic; if a fact is established early in the script, it should remain true throughout unless a specific event changes it.
 
 For non-interactive mode, adhere strictly to the format:
 1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
@@ -139,7 +141,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
       }
 
       // Override the standard output format with interactive requirements
-      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
+      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
 
       Your response MUST be ONLY a JSON object that strictly adheres to this JSON schema, and include no other text or explanation:
       {
