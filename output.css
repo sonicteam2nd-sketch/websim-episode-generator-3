@@ -1,3 +1,17 @@
+#scroll-note {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 8px;
+    font-style: italic;
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+}
+
+body.dark-mode #scroll-note {
+    color: #aaa;
+}
+
 #output-title {
     width: 90%;
     max-width: 700px;
