@@ -83,8 +83,8 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
     outputDiv.scrollTop = outputDiv.scrollHeight;
 
     const systemMessage = conversationHistory[0].content;
-    // Only send the last 10 messages of history (which includes the new user message) + system message
-    const historyToSend = conversationHistory.slice(-10);
+    // Only send the last 10 messages of history (EXCLUDING the system message at index 0 to avoid duplication)
+    const historyToSend = conversationHistory.slice(1).slice(-10);
 
     try {
         const response = await websim.chat.completions.create({

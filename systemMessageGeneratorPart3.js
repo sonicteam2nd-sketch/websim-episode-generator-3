@@ -120,7 +120,7 @@ For non-interactive mode, adhere strictly to the format:
 Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
 
   const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled } = storyModeConfigs;
-  const segmentLength = Math.round(parseInt(wordCountRange.split('-')[1]) / 5);
+  const segmentLength = 800; // Fixed length for AI reliability and token limits
 
   let interactiveInstruction = '';
   let playableCharInstruction = '';
@@ -165,7 +165,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
 
   // Determine final instruction based on mode
   let finalInstruction = isInteractive 
-      ? `Start the story based on the prompt: "${userPrompt}". Respond STRICTLY with the required JSON structure:`
+      ? `Respond STRICTLY with the required JSON structure to start the story based on the provided prompt:`
       : "Begin the story now. The output MUST be ONLY the raw script text, following the Standard Script Format Requirements:";
 
   // If interactive, the prompt is now part of the system message, so we don't send it as a separate user message.

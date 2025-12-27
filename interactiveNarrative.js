@@ -75,17 +75,16 @@ export function initializeInteractiveSession(prompt, specificInclusion, checkedC
         storyModeConfigs
     );
 
-    // Store initial system message in history
-    const history = [{ role: "system", content: systemMessage }];
+    // Store initial system and prompt in history to ensure continuity
+    const history = [
+        { role: "system", content: systemMessage },
+        { role: "user", content: prompt }
+    ];
     setConversationHistory(history);
 
-    // Since the user prompt is now integrated into the system message for the first call,
-    // we only send the system message to trigger the initial JSON generation.
     return {
         isInteractive: true,
-        initialMessages: [
-            { role: "system", content: systemMessage },
-        ],
+        initialMessages: history,
         storyModeConfigs: storyModeConfigs,
     };
 }
