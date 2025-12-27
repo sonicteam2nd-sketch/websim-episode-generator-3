@@ -17,7 +17,7 @@ export function applyAwShucksModifier(selectedModifiers, checkedCharacters, inan
     const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     if (sentientCharacters.length >= 2) {
       const killer = sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
-      return ` A specific plot point must occur: ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately knock them out, tie them up, and attempt to butcher them with a handheld powersaw to keep the secret safe. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
+      return ` A specific plot point must occur: ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately drag them inside, lock the door, knock them out, tie them up, and attempt to butcher them with a handheld powersaw within the room to keep the secret safe from any other uninvolved characters. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
     }
   }
   return "";
