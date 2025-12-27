@@ -38,15 +38,12 @@ import {
  * @param {HTMLInputElement} manualLengthInput - The manual word count input element.
  */
 export function setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput) {
-  const loadingOverlay = document.getElementById('loading-overlay');
-
   generateButton.addEventListener('click', async () => {
     // Check global lock
     if (isGenerationInProgress()) return;
 
     // Lock the generation process
     setGenerationInProgress(true);
-    loadingOverlay.style.display = 'flex';
 
     try {
       // Hide save button initially
@@ -194,7 +191,6 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       console.error('Error:', error);
       outputDiv.textContent = 'An error occurred during generation. Please try again.';
     } finally {
-      loadingOverlay.style.display = 'none';
       setGenerationInProgress(false);
     }
   });
