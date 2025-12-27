@@ -46,6 +46,7 @@ export function validateConflicts(selectedModifiers) {
   const hasSurvivalMode = selectedModifiers.includes("Survival Mode"); 
   const hasWetConcreteRain = selectedModifiers.includes("Wet Concrete Rain");
   const hasAwShucks = selectedModifiers.includes("Aw Shucks");
+  const hasInvisibleWorld = selectedModifiers.includes("The Invisible World");
 
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
@@ -135,6 +136,9 @@ export function validateConflicts(selectedModifiers) {
   // Narrator/Format Conflicts (For He Had Seen Everything)
   if (hasForHeHadSeenEverything && hasDramaticReading) {
       return 'The "For He Had Seen Everything" and "Dramatic Reading" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';
+  }
+  if (hasForHeHadSeenEverything && hasInvisibleWorld) {
+      return 'The "For He Had Seen Everything" and "The Invisible World" modifiers cannot be used together as they conflict in narrative perspective. Please deselect one of them.';
   }
   if (hasForHeHadSeenEverything && hasSchoolPlay) {
       return 'The "For He Had Seen Everything" and "School Play" modifiers cannot be used together as they conflict in narrative style. Please deselect one of them.';

@@ -44,3 +44,10 @@ export function applyFlashbangModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyInvisibleWorldModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("The Invisible World") && checkedCharacters.includes("OWAKCX")) {
+    return " The entire episode MUST be written from the perspective of OWAKCX. Crucially, every other character in the script is completely invisible and intangible to him. From OWAKCX's point of view, he witnesses objects floating and moving on their own (as other characters interact with them), hears disembodied voices, and encounters sounds with no visible source. OWAKCX is unaware that the others are present. The narrative should focus on his escalating fear, confusion, and the rapid deterioration of his mental health as he interprets these events as paranormal or a descent into madness, eventually reaching a state of full insanity by the end. The tone should be that of intense psychological torture.";
+  }
+  return "";
+}

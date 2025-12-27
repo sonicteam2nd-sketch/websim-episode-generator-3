@@ -159,6 +159,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("Black's Grandpa Mode") && !hasBlackSelected) {
     return 'The "Black\'s Grandpa Mode" modifier requires "Black" to be selected.';
   }
+  if (selectedModifiers.includes("The Invisible World") && !hasOWAKCXSelected) {
+    return 'The "The Invisible World" modifier requires "OWAKCX" to be selected.';
+  }
 
   return null;
 }

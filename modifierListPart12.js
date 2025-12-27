@@ -29,4 +29,9 @@ export const modifiersPart12 = [
     name: "Flashbang",
     description: "Every time a character is physically hurt or injured, they (and nearby characters) are immediately hit by a bright, deafening flashbang effect.",
   },
+  {
+    id: "modifier-invisible-world",
+    name: "The Invisible World",
+    description: "ONLY works if OWAKCX is selected. The episode follows his POV, where everyone else is invisible, appearing as floating objects and disembodied voices, causing his descent into insanity.",
+  },
 ];
