@@ -46,7 +46,7 @@ export function applyFreshCutModifier(selectedModifiers) {
 
 export function applyMortuusVivusModifier(selectedModifiers, checkedCharacters) {
   if (selectedModifiers.includes("Mortuus Vivus") && checkedCharacters.includes("Jevin")) {
-    return " Jevin possesses the ability to revive deceased characters using a satanic ritual. If a character dies in the script, Jevin can perform this ritual to bring them back to life. A revived character will remember the circumstances of their death, unless their death was instant (e.g., a shot to the head or an immediate explosion), in which case they will have no memory of the event. This ability should be integrated into the plot if a character dies and Jevin is present.";
+    return " Jevin possesses the ability to revive deceased characters using a satanic ritual. If a character dies in the script, Jevin can perform this ritual to bring them back to life. There are absolutely no drawbacks or downsides to this revival process; the character is returned to life perfectly healthy. A revived character will remember the circumstances of their death, unless their death was instant (e.g., a shot to the head or an immediate explosion), in which case they will have no memory of the event. This ability should be integrated into the plot if a character dies and Jevin is present.";
   }
   return "";
 }
