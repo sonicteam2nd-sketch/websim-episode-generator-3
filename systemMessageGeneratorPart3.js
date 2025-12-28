@@ -160,7 +160,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
 
   let specificInclusionInstruction = '';
   if (specificInclusion && specificInclusion.trim().length > 0) {
-      specificInclusionInstruction = `\n\n**CRITICAL INCLUSION REQUIREMENT:** You MUST flawlessly integrate the following specific content/instruction into the script, ensuring it is a high-priority element in the narrative: \"${specificInclusion.trim()}\".`;
+      specificInclusionInstruction = `\n\n**CRITICAL INCLUSION REQUIREMENT:** You MUST flawlessly integrate the following specific content/instruction into the script, ensuring it is a high-priority element in the narrative: \"${specificInclusion.trim()}\". IMPORTANT: Do NOT copy the phrasing of this requirement verbatim; instead, rephrase, expand, and adapt it to fit naturally into the script's dialogue and action descriptions while strictly retaining the core intent.`;
   }
 
   // Determine final instruction based on mode
