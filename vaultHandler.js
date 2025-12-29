@@ -65,7 +65,7 @@ export function setupVault() {
     'meetthedemoman': { type: 'character', ids: ["character112"], name: "Demoman" },
     'ketchup': { type: 'character', ids: ["character113"], name: "Sans" },
     'yummy': { type: 'character', ids: ["character114"], name: "Delicious Pie" },
-    'noregrets': { type: 'character', ids: ["character115"], name: "Postal Dude" },
+    'noregerts': { type: 'character', ids: ["character115"], name: "Postal Dude" },
     'bsoda': { type: 'character', ids: ["character116"], name: "Baldi" },
     'judgement': { type: 'character', ids: ultrakillCharacters.map(char => char.id), name: "Ultrakill", description: "Unlocks the entire Ultrakill cast (28 characters)." },
     'getfunky': { type: 'character', ids: ["character145"], name: "nyankobflol", description: "Unlocks nyankobflol." },
