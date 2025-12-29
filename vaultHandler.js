@@ -67,22 +67,22 @@ export function setupVault() {
     'yummy': { type: 'character', ids: ["character114"], name: "Delicious Pie" },
     'noregrets': { type: 'character', ids: ["character115"], name: "Postal Dude" },
     'bsoda': { type: 'character', ids: ["character116"], name: "Baldi" },
-    'judgement': { type: 'character', ids: ultrakillCharacters.map(char => char.id), name: "Ultrakill" },
-    'getfunky': { type: 'character', ids: ["character145"], name: "nyankobflol" },
-    'supersonic': { type: 'character', ids: [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id), name: "Sonic" },
-    'meettheteam': { type: 'character', ids: tf2Characters.map(char => char.id), name: "TF2" },
-    'misc': { type: 'character', ids: otherVaultCharacters.map(char => char.id), name: "Miscellaneous" },
-    'meettheheavy': { type: 'character', ids: ["character146"], name: "Heavy" },
-    'meetthemedic': { type: 'character', ids: ["character147"], name: "Medic" },
-    'jackiesbox': { type: 'character', ids: ["character267"], name: "The Mimic (FNAF)" },
-    'hoptothemoon': { type: 'character', ids: ["character268"], name: "Hoppy Hopscotch" },
-    'meltaway': { type: 'character', ids: ["character269"], name: "Melt" },
-    'purehatred': { type: 'character', ids: ["character270"], name: "1x1x1x1" },
-    'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap" }, 
-    'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time" }, 
-    'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users" }, // New Reddit Users code
-    'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer" }, // New Pursuer code
-    'ermactually': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase" }, // New Twitter character code
+    'judgement': { type: 'character', ids: ultrakillCharacters.map(char => char.id), name: "Ultrakill", description: "Unlocks the entire Ultrakill cast (28 characters)." },
+    'getfunky': { type: 'character', ids: ["character145"], name: "nyankobflol", description: "Unlocks nyankobflol." },
+    'supersonic': { type: 'character', ids: [...sonicCharactersPart1, ...sonicCharactersPart2].map(char => char.id), name: "Sonic", description: "Unlocks a massive collection of 119 characters from across the Sonic franchise." },
+    'meettheteam': { type: 'character', ids: tf2Characters.map(char => char.id), name: "TF2", description: "Unlocks all 9 Team Fortress 2 mercenaries." },
+    'misc': { type: 'character', ids: otherVaultCharacters.map(char => char.id), name: "Miscellaneous", description: "Unlocks various extra characters from the vault." },
+    'meettheheavy': { type: 'character', ids: ["character146"], name: "Heavy", description: "Unlocks the Heavy from TF2." },
+    'meetthemedic': { type: 'character', ids: ["character147"], name: "Medic", description: "Unlocks the Medic from TF2." },
+    'jackiesbox': { type: 'character', ids: ["character267"], name: "The Mimic (FNAF)", description: "Unlocks The Mimic." },
+    'hoptothemoon': { type: 'character', ids: ["character268"], name: "Hoppy Hopscotch", description: "Unlocks Hoppy Hopscotch." },
+    'meltaway': { type: 'character', ids: ["character269"], name: "Melt", description: "Unlocks Melt." },
+    'purehatred': { type: 'character', ids: ["character270"], name: "1x1x1x1", description: "Unlocks the 1x1x1x1 entity." },
+    'deepsleep': { type: 'character', ids: ["character273"], name: "Catnap", description: "Unlocks Catnap." }, 
+    'shadowsdietwice': { type: 'character', ids: ["character274"], name: "Two Time", description: "Unlocks Two Time." }, 
+    'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users", description: "Unlocks the 500 Reddit Users collective." },
+    'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer", description: "Unlocks the Pursuer." },
+    'ermactually': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase", description: "Unlocks a quarter of Twitter's userbase." },
   };
 
   // Render known codes
@@ -93,7 +93,7 @@ export function setupVault() {
       const p = document.createElement('p');
       let displayText = `<strong>${code}</strong>`;
       
-      if (codeInfo.type === 'effect' && codeInfo.description) {
+      if (codeInfo.description) {
         displayText += ` - <em>${codeInfo.description}</em>`;
       } else if (codeInfo.type === 'character' && codeInfo.name) {
         displayText += ` - <em>Unlocks ${codeInfo.name}</em>`;
