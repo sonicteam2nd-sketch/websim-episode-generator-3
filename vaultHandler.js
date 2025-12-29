@@ -18,30 +18,30 @@ export function setupVault() {
 
   // Map codes to character ID arrays for easier management
   const vaultCodes = {
-    'redtime': { type: 'effect', action: (body) => {
+    'redtime': { type: 'effect', description: 'Changes the background to a red gradient.', action: (body) => {
         body.classList.add('red-mode');
         if (body.classList.contains('dark-mode')) {
           body.classList.add('dark-mode'); // Re-add dark-mode if present to ensure proper layering
         }
         return 'Applied "Red Time"!';
     }},
-    'changeitback': { type: 'effect', action: (body) => {
+    'changeitback': { type: 'effect', description: 'Resets the background to its original state.', action: (body) => {
         body.classList.remove('red-mode', 'upside-down-mode', 'rainbow-mode', 'classic-mode');
         return 'Changed background back!';
     }},
-    'dinnerbone': { type: 'effect', action: (body) => {
+    'dinnerbone': { type: 'effect', description: 'Flips the entire website upside down.', action: (body) => {
         body.classList.add('upside-down-mode');
         return 'Flipped the site upside down!';
     }},
-    'idontwantthemanymore': { type: 'effect', action: (body) => {
+    'idontwantthemanymore': { type: 'effect', description: 'Locks all currently unlocked Vault characters.', action: (body) => {
         lockAllVaultCharacters();
         return 'All vault characters have been locked.';
     }},
-    'classic': { type: 'effect', action: (body) => {
+    'classic': { type: 'effect', description: 'Applies a classic-style orange gradient background.', action: (body) => {
         body.classList.add('classic-mode');
         return 'Applied "Classic Mode"!';
     }},
-    'ilovedisco': { type: 'effect', action: (body) => {
+    'ilovedisco': { type: 'effect', description: 'Activates an animated rainbow background (Epilepsy Warning).', action: (body) => {
         const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');
         if (confirmDisco) {
           body.classList.add('rainbow-mode');
@@ -89,8 +89,17 @@ export function setupVault() {
   function renderKnownCodes() {
     vaultCodesListDiv.innerHTML = ''; // Clear existing list
     Object.keys(vaultCodes).forEach(code => {
+      const codeInfo = vaultCodes[code];
       const p = document.createElement('p');
-      p.innerHTML = `<strong>${code}</strong>`;
+      let displayText = `<strong>${code}</strong>`;
+      
+      if (codeInfo.type === 'effect' && codeInfo.description) {
+        displayText += ` - <em>${codeInfo.description}</em>`;
+      } else if (codeInfo.type === 'character' && codeInfo.name) {
+        displayText += ` - <em>Unlocks ${codeInfo.name}</em>`;
+      }
+      
+      p.innerHTML = displayText;
       vaultCodesListDiv.appendChild(p);
     });
 
