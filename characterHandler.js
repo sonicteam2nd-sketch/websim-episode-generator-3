@@ -259,6 +259,13 @@ export function unlockVaultCharacter(characterId) {
     return false; // Indicate character was already unlocked
 }
 
+// Function to relock all vault characters
+export function lockAllVaultCharacters() {
+    unlockedVaultCharacterIds.clear();
+    localStorage.removeItem('unlockedVaultCharacters');
+    renderCharacters();
+}
+
 // Custom Character Functions
 export function addCustomCharacter(name, description) {
   if (!name || !description) {

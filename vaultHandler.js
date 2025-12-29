@@ -1,4 +1,4 @@
-import { unlockVaultCharacter } from './characterHandler.js';
+import { unlockVaultCharacter, lockAllVaultCharacters } from './characterHandler.js';
 import { sonicCharactersPart1 } from './vaultCharacters/sonic-characters-part1.js';
 import { sonicCharactersPart2 } from './vaultCharacters/sonic-characters-part2.js';
 import { ultrakillCharacters } from './vaultCharacters/ultrakill-characters.js';
@@ -32,6 +32,10 @@ export function setupVault() {
     'dinnerbone': { type: 'effect', action: (body) => {
         body.classList.add('upside-down-mode');
         return 'Flipped the site upside down!';
+    }},
+    'idontwantthemanymore': { type: 'effect', action: (body) => {
+        lockAllVaultCharacters();
+        return 'All vault characters have been locked.';
     }},
     'classic': { type: 'effect', action: (body) => {
         body.classList.add('classic-mode');
