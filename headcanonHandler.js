@@ -1,4 +1,4 @@
-import { allCharacters, getPlayableCharacters } from './characterHandler.js';
+import { allCharacters, getPlayableCharacters, unlockedVaultCharacterIds } from './characterHandler.js';
 
 let headcanons = JSON.parse(localStorage.getItem('charHeadcanons') || '[]');
 
@@ -23,6 +23,13 @@ export function setupHeadcanons() {
         }
 
         headcanons.forEach((hc, index) => {
+            // Find character data to check if it's a locked vault character
+            const charData = allCharacters.find(c => c.name === hc.characterName);
+            const isLockedVault = charData && charData.isVault && !unlockedVaultCharacterIds.has(charData.id);
+            
+            // Skip rendering if the character is a locked vault character
+            if (isLockedVault) return;
+
             const item = document.createElement('div');
             item.className = 'headcanon-item';
             item.innerHTML = `
@@ -49,8 +56,9 @@ export function setupHeadcanons() {
         const currentSelection = headcanonCharSelect.value;
         headcanonCharSelect.innerHTML = '<option value="">-- Select Character --</option>';
         
-        // Use all available characters (main + vault + custom etc)
-        const sortedChars = [...allCharacters].sort((a, b) => a.name.localeCompare(b.name));
+        // Use all available characters, filtering out locked vault characters to prevent spoilers
+        const filteredChars = allCharacters.filter(char => !char.isVault || unlockedVaultCharacterIds.has(char.id));
+        const sortedChars = filteredChars.sort((a, b) => a.name.localeCompare(b.name));
         
         sortedChars.forEach(char => {
             const option = document.createElement('option');
