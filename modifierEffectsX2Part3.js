@@ -41,7 +41,7 @@ export function applyGourdfestModifierX2(selectedModifiers, hasX2) {
 }
 
 export function applyHeyGuysItsMeCharlieModifierX2(selectedModifiers, hasX2) {
-    if (selectedModifiers.includes("Hey Guys Its Me Charlie") && hasX2) {
+    if (selectedModifiers.includes("Yo Guys Its Me Charlie") && hasX2) {
         return " When a character dies, they explode into a fine, choking cloud of dust/sand immediately. The dust is intensely irritating, causes temporary blindness and coughing fits in nearby characters, and is difficult to clean, leaving a persistent residue of the deceased in the environment.";
     }
     return "";

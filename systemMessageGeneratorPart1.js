@@ -41,7 +41,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Episode Brud", "Were-trouble", "How Unfortunate", "Bad Failsons",
         // Death/Subplot Overrides/Format Overrides (Expanded for robustness):
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
-        "Grave Mistake", "Hey Guys Its Me Charlie", "K.A.T", "What You Deserve", 
+        "Grave Mistake", "Yo Guys Its Me Charlie", "K.A.T", "What You Deserve", 
         "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse",
     ]);
 

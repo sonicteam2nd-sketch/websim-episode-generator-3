@@ -16,7 +16,7 @@ export const modifiersPart9 = [
   },
   {
     id: "modifier-charlie",
-    name: "Hey Guys Its Me Charlie",
+    name: "Yo Guys Its Me Charlie",
     description: "Anyone who dies will turn to dust/sand shortly after death.",
   },
   {
