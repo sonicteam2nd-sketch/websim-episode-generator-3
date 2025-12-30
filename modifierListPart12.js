@@ -34,4 +34,9 @@ export const modifiersPart12 = [
     name: "The Invisible World",
     description: "ONLY works if OWAKCX is selected. The episode follows his POV, where everyone else is invisible, appearing as floating objects and disembodied voices, causing his descent into insanity.",
   },
+  {
+    id: "modifier-job",
+    name: "J*b",
+    description: "Every character is deathly terrified of anything and any word related to jobs and employment.",
+  },
 ];
