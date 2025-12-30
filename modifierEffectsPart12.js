@@ -54,7 +54,7 @@ export function applyInvisibleWorldModifier(selectedModifiers, checkedCharacters
 
 export function applyJobModifier(selectedModifiers) {
   if (selectedModifiers.includes("J*b")) {
-    return " Every character possesses a profound, paralyzing phobia of anything related to jobs, employment, or labor. If they hear words like 'work', 'career', 'boss', 'application', or 'salary', or if they encounter objects associated with employment like resumes, business suits, or offices, they will immediately react with extreme, irrational terror. This often manifests as them crawling into a fetal position, weeping, and trembling out of pure fear. This debilitating terror should be a recurring reaction whenever the topic of employment arises.";
+    return " Every character possesses a profound, paralyzing phobia of anything related to jobs, employment, or labor. ABSOLUTELY ANY mention of these topics—including words like 'work', 'career', 'boss', 'application', or 'salary', or the sight of objects like resumes, business suits, or offices—MUST immediately trigger a reaction of extreme, irrational terror. THERE ARE NO EXCEPTIONS. This always manifests as them crawling into a fetal position, weeping, and trembling out of pure fear. This debilitating terror is a mandatory and consistent reaction whenever the topic of employment is even slightly hinted at.";
   }
   return "";
 }
