@@ -76,6 +76,11 @@ body.dark-mode button:hover {
   font-size: 20px;
 }
 
+#headcanon-button {
+  right: 310px;
+  font-size: 20px;
+}
+
 
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,

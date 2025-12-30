@@ -1,5 +1,6 @@
 import { allCharacters } from './characterHandler.js';
 import { getModifierInstructions } from './systemMessageGeneratorPart1.js';
+import { getHeadcanonsForCharacters } from './headcanonHandler.js';
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -28,6 +29,7 @@ export function generateSystemMessage(
   storyModeConfigs = {} // NEW PARAMETER for story mode configuration
 ) {
   const modifierInstructions = getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters);
+  const headcanonInstructions = getHeadcanonsForCharacters(checkedCharacters);
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
@@ -187,7 +189,7 @@ IMPORTANT: It is STRICTLY FORBIDDEN to copy the phrasing of this requirement ver
   Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}${playableCharInstruction}${interactiveInstruction}
+  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${playableCharInstruction}${interactiveInstruction}
   
   ${finalInstruction}`;
 

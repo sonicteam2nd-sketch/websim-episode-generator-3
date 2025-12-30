@@ -82,7 +82,8 @@
       "./interactiveNarrative.js": "/interactiveNarrative.js",
       "./interactiveDeathHandler.js": "/interactiveDeathHandler.js",
       "./interactiveRenderer.js": "/interactiveRenderer.js",
-      "./interactiveHandler.js": "/interactiveHandler.js"
+      "./interactiveHandler.js": "/interactiveHandler.js",
+      "./headcanonHandler.js": "/headcanonHandler.js"
     }
   }
   </script>
@@ -90,6 +91,7 @@
 <body>
   <h1 id="main-title">Sprunki Episode Generator</h1>
   <div id="modifiers-button">🛠️</div>
+  <div id="headcanon-button">💭</div>
   <div id="vault-button">🔑</div> 
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
@@ -254,6 +256,24 @@
       <ul id="other-projects-list">
         <!-- Project links will be dynamically loaded here -->
       </ul>
+    </div>
+  </div>
+
+  <div id="headcanon-overlay">
+    <div id="headcanon-box">
+      <button id="close-headcanon">&times;</button>
+      <h2>Headcanons</h2>
+      <p>Add custom lore or personality traits for specific characters:</p>
+      <div class="headcanon-input-group">
+        <select id="headcanon-char-select">
+          <option value="">-- Select Character --</option>
+        </select>
+        <textarea id="headcanon-text-input" placeholder="Enter headcanon (e.g., 'Secretly loves opera', 'Afraid of butterflies')"></textarea>
+        <button id="add-headcanon">Add Headcanon</button>
+      </div>
+      <div id="headcanon-list">
+        <!-- Headcanons will be dynamically loaded here -->
+      </div>
     </div>
   </div>
 

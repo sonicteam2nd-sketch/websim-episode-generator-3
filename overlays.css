@@ -3,7 +3,8 @@
 #instructions-overlay,
 #vault-overlay,
 #modifiers-overlay,
-#other-projects-overlay {
+#other-projects-overlay,
+#headcanon-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -20,7 +21,8 @@
 #instructions-box,
 #vault-box,
 #modifiers-box,
-#other-projects-box {
+#other-projects-box,
+#headcanon-box {
   background-color: #f9f9f9;
   padding: 45px 30px 30px 30px; /* Increased top padding for better clearance */
   border-radius: 15px;
@@ -42,7 +44,8 @@ body.upside-down-mode #other-projects-box {
 body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
 body.dark-mode #modifiers-box,
-body.dark-mode #other-projects-box {
+body.dark-mode #other-projects-box,
+body.dark-mode #headcanon-box {
   background-color: #1a1a1a;
   color: #e0e0e0;
   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.6);
@@ -51,7 +54,8 @@ body.dark-mode #other-projects-box {
 #instructions-box h2,
 #vault-box h2,
 #modifiers-box h2,
-#other-projects-box h2 {
+#other-projects-box h2,
+#headcanon-box h2 {
   margin-top: 0;
   color: #4CAF50;
   border-bottom: 2px solid #4CAF50;
@@ -70,7 +74,8 @@ body.dark-mode #other-projects-box {
 body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
 body.dark-mode #modifiers-box h2,
-body.dark-mode #other-projects-box h2 {
+body.dark-mode #other-projects-box h2,
+body.dark-mode #headcanon-box h2 {
   color: #81C784;
   border-color: #81C784;
 }
@@ -105,7 +110,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
 #close-instructions,
 #close-vault,
 #close-modifiers,
-#close-other-projects {
+#close-other-projects,
+#close-headcanon {
   position: absolute;
   top: 10px; /* Moved higher into the expanded padding area */
   right: 15px;
@@ -119,7 +125,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
  body.dark-mode #close-instructions,
  body.dark-mode #close-vault,
  body.dark-mode #close-modifiers,
- body.dark-mode #close-other-projects {
+ body.dark-mode #close-other-projects,
+ body.dark-mode #close-headcanon {
    color: #aaa;
 }
 
@@ -270,4 +277,85 @@ body.dark-mode .modifier-item label {
 
 body.dark-mode .modifier-description {
     color: #a0a0a0;
+}
+
+/* Headcanon Specific Styles */
+#headcanon-box {
+    width: 500px;
+}
+
+.headcanon-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+body.dark-mode .headcanon-input-group {
+    border-color: #444;
+}
+
+#headcanon-char-select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+body.dark-mode #headcanon-char-select {
+    background: #2b2b3a;
+    color: #eee;
+    border-color: #555;
+}
+
+#headcanon-text-input {
+    height: 60px;
+    margin-bottom: 0;
+}
+
+#headcanon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.headcanon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+body.dark-mode .headcanon-item {
+    background: #222;
+}
+
+.hc-char-name {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+body.dark-mode .hc-char-name {
+    color: #81C784;
+}
+
+.headcanon-content {
+    flex-grow: 1;
+    font-size: 0.9em;
+}
+
+.remove-hc {
+    background: #d32f2f !important;
+    padding: 2px 8px !important;
+    font-size: 14px !important;
+    min-width: auto !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
 }

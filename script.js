@@ -22,6 +22,7 @@ import {
 } from './modifierHandler.js';
 import { setupGenerator, setupSaveScript } from './generatorHandler.js';
 import { setupOtherProjects } from './otherProjectsHandler.js'; // Import the new handler
+import { setupHeadcanons } from './headcanonHandler.js';
 import { modifiers } from './modifierList.js';
 import { loadStoryModeConfig, saveStoryModeConfig } from './modifierHandler.js';
 import { setupStoryModeToggle, isStoryModeEnabled } from './storyModeHandler.js'; // NEW IMPORT
@@ -103,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupVault();
     setupModifiers(); // This will now dynamically load modifiers
     setupOtherProjects(); // Setup the new other projects menu
+    setupHeadcanons();
     setupStoryModeToggle(); // NEW CALL
 
     setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
