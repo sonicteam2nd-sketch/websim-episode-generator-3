@@ -5,7 +5,8 @@ import {
   applyPunchingBagModifier,
   applyWetConcreteRainModifier,
   applyFlashbangModifier,
-  applyInvisibleWorldModifier
+  applyInvisibleWorldModifier,
+  applyJobModifier
 } from './modifierEffectsPart12.js';
 
 export const modifierApplicationMapPart7 = {
