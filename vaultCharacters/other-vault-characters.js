@@ -119,4 +119,16 @@ export const otherVaultCharacters = [
     description: "A highly sensitive, intensely irritable entity that takes 99% of opinions too seriously, often spiraling into furious arguments over minor disagreements. They are overly obsessed with 'shipping' and queer relationships (yaoi/yuri) to the point of being unbearable and frequently attempt to shoehorn these obsessions into unrelated conversations. They use a multitude of pronouns (e.g., they/them, xe/xem, fae/faer, star/stars, all pronouns).",
     section: "vault",
   },
+  {
+    id: "character278",
+    name: "c00lkid",
+    description: "A ten-year-old child who inexplicably possesses the physical build of a full-grown adult. He is under the innocent delusion that he is playing a game of tag with everyone he meets; however, his 'tags' are actually bone-shattering strikes to the neck. He remains completely unaware of the damage he causes, believing his victims are simply taking a nap. (he/him)",
+    section: "vault",
+  },
+  {
+    id: "character279",
+    name: "007n7",
+    description: "An ex-hacker who has left his life of cybercrime behind to seek redemption. He is haunted by his past and spends his time trying to atone for his digital sins. He is also the adoptive father of c00lkid, though he lives in constant distress as the boy's dangerous 'games' have spiraled completely out of his control. (he/him)",
+    section: "vault",
+  },
 ];
