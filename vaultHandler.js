@@ -83,7 +83,7 @@ export function setupVault() {
     'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users", description: "Unlocks the 500 Reddit Users collective." },
     'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer", description: "Unlocks the Pursuer." },
     'ermactually': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase", description: "Unlocks a quarter of Twitter's userbase." },
-    'toocoolforu': { type: 'character', ids: ["character278", "character279"], name: "the Hacker & the Kid", description: "Unlocks c00lkid and 007n7." },
+    'toocoolforu': { type: 'character', ids: ["character278", "character279"], name: "the Hacker & the Kid", description: "Unlocks c00lkidd and 007n7." },
   };
 
   // Render known codes
