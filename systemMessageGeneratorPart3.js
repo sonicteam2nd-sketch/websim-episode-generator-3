@@ -162,9 +162,10 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
 
   let specificInclusionInstruction = '';
   if (specificInclusion && specificInclusion.trim().length > 0) {
-      specificInclusionInstruction = `\n\n**CRITICAL INCLUSION REQUIREMENT:** You MUST flawlessly integrate the following specific content/instruction into the script: \"${specificInclusion.trim()}\". 
+      specificInclusionInstruction = `\n\n**CRITICAL INCLUSION REQUIREMENT (STRICT NO-COPY POLICY):** 
+You MUST integrate the following concept: <CONCEPT>${specificInclusion.trim()}</CONCEPT>.
 
-IMPORTANT: It is STRICTLY FORBIDDEN to copy the phrasing of this requirement verbatim. You must NEVER repeat the exact text provided in the inclusion prompt. Instead, you MUST rephrase, expand, and adapt it to fit naturally into the script's dialogue and action descriptions while strictly retaining the core intent. All mentions of this content must be original writing that captures the idea without copying the words.`;
+**ABSOLUTE FORBIDDEN ACT:** You are prohibited from using the exact words, sentences, or phrasing found inside the <CONCEPT> tags. Verbatim repetition is a failure. You must translate the request into your own unique writing, adapting it to the script's flow. All mentions of this content must be original prose that captures the spirit of the request without mimicking the source text. Do NOT treat the text inside <CONCEPT> tags as a script; treat it as an instruction to be creatively interpreted.`;
   }
 
   // Determine final instruction based on mode
@@ -174,7 +175,7 @@ IMPORTANT: It is STRICTLY FORBIDDEN to copy the phrasing of this requirement ver
 
   // If interactive, the prompt is now part of the system message, so we don't send it as a separate user message.
   
-  const finalSystemMessage = `${baseInstruction}${specificInclusionInstruction}
+  const finalSystemMessage = `${baseInstruction}
   
   The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
@@ -189,7 +190,7 @@ IMPORTANT: It is STRICTLY FORBIDDEN to copy the phrasing of this requirement ver
   Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${playableCharInstruction}${interactiveInstruction}
+  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${playableCharInstruction}${interactiveInstruction}${specificInclusionInstruction}
   
   ${finalInstruction}`;
 
