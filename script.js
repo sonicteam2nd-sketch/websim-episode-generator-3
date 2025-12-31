@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const outputDiv = document.getElementById('output');
   const lengthSlider = document.getElementById('length-slider');
   const selectAllButton = document.getElementById('select-all-characters');
+  const deselectAllButton = document.getElementById('deselect-all-characters');
   const mainTitle = document.getElementById('main-title');
   const wordCountDisplay = document.getElementById('word-count-display'); // Get the word count display element
   const saveScriptButton = document.getElementById('save-script'); // Get the new save button
@@ -168,6 +169,13 @@ document.addEventListener('DOMContentLoaded', () => {
   selectAllButton.addEventListener('click', () => {
       const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
       handleSelectAllAction(allCharacterCheckboxes);
+  });
+
+  deselectAllButton.addEventListener('click', () => {
+      const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
+      allCharacterCheckboxes.forEach(checkbox => {
+          checkbox.checked = false;
+      });
   });
 
   // Handle individual section select-all buttons
