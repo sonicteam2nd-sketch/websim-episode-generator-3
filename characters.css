@@ -37,6 +37,34 @@ body.dark-mode .character-section h2 {
     border-color: #444;
 }
 
+.select-all-section {
+    padding: 4px 10px;
+    font-size: 13px !important;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.select-all-section:hover {
+    background-color: #43A047;
+    transform: scale(1.05);
+}
+
+body.dark-mode .select-all-section {
+    background-color: #81C784;
+    color: #1a1a1a;
+}
+
+body.dark-mode .select-all-section:hover {
+    background-color: #66BB6A;
+}
+
 .character-section h2:after {
   content: '−'; /* Changed to unicode minus sign */
   font-size: 20px;

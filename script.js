@@ -145,14 +145,13 @@ document.addEventListener('DOMContentLoaded', () => {
       updateWordCountDisplay(clampedValue);
   });
 
-  selectAllButton.addEventListener('click', () => {
-      const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
-      allCharacterCheckboxes.forEach(checkbox => {
+  const handleSelectAllAction = (checkboxes) => {
+      checkboxes.forEach(checkbox => {
           const characterContainer = checkbox.closest('.character-item-container');
           const characterId = checkbox.id; 
 
           const isVault = characterContainer.dataset.isVault === 'true';
-          const isCustom = characterContainer.dataset.isCustom === 'true'; // Check if custom character
+          const isCustom = characterContainer.dataset.isCustom === 'true';
           const isUnlocked = unlockedVaultCharacterIds.has(characterId);
 
           if (characterContainer.style.display !== 'none' && (!isVault || (isVault && isUnlocked))) {
@@ -160,9 +159,26 @@ document.addEventListener('DOMContentLoaded', () => {
           } else if (isVault && !isUnlocked) {
               checkbox.checked = false;
           }
-          // Custom characters are always "unlocked" and selectable if displayed
           if (isCustom && characterContainer.style.display !== 'none') {
               checkbox.checked = true;
+          }
+      });
+  };
+
+  selectAllButton.addEventListener('click', () => {
+      const allCharacterCheckboxes = document.querySelectorAll('input[name="character"]');
+      handleSelectAllAction(allCharacterCheckboxes);
+  });
+
+  // Handle individual section select-all buttons
+  document.querySelectorAll('.select-all-section').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent the section from collapsing
+          const sectionId = btn.dataset.section;
+          const sectionElement = document.getElementById(sectionId);
+          if (sectionElement) {
+              const sectionCheckboxes = sectionElement.querySelectorAll('input[name="character"]');
+              handleSelectAllAction(sectionCheckboxes);
           }
       });
   });
