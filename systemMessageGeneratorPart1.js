@@ -7,6 +7,7 @@ import { modifierApplicationMapPart6 } from './modifierApplicationMapPart6.js'; 
 import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
+import { validateConflicts } from './validateConflicts.js';
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
@@ -58,9 +59,21 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     if (hasSoSoUnfortunate) countToPick += 5;
 
     for (let i = 0; i < countToPick; i++) {
-      if (availablePool.length > 0) {
-        const randomIndex = Math.floor(Math.random() * availablePool.length);
-        const randomlyActivatedModifier = availablePool.splice(randomIndex, 1)[0];
+      // Re-filter the available pool to ensure the candidate doesn't conflict with current selections
+      const validPool = availablePool.filter(candidate => {
+        // Create a test list including existing manual + already picked random mods
+        const testList = [...tempSelectedModifiers, candidate];
+        return validateConflicts(testList) === null;
+      });
+
+      if (validPool.length > 0) {
+        const randomIndex = Math.floor(Math.random() * validPool.length);
+        const randomlyActivatedModifier = validPool[randomIndex];
+        
+        // Remove the chosen one from the availablePool to prevent duplicates in So, So Unfortunate
+        const poolIndex = availablePool.indexOf(randomlyActivatedModifier);
+        if (poolIndex > -1) availablePool.splice(poolIndex, 1);
+
         tempSelectedModifiers.push(randomlyActivatedModifier);
         tempSelectedModifiers.push(`RANDOM_MODIFIER_${randomlyActivatedModifier}`);
       }
