@@ -51,11 +51,14 @@ export function applyMortuusVivusModifier(selectedModifiers, checkedCharacters) 
   return "";
 }
 
-export function applyOopsModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+export function applyOopsModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Oops") && checkedCharacters.includes("Brud")) {
     const charactersToKill = checkedCharacters.filter(name => name !== "Brud" && !inanimateCharacters.has(name));
     if (charactersToKill.length > 0) {
-      const targetCharacter = charactersToKill[Math.floor(Math.random() * charactersToKill.length)];
+      const manualTarget = modifierTargets['oops'];
+      const targetCharacter = (manualTarget && charactersToKill.includes(manualTarget)) 
+          ? manualTarget 
+          : charactersToKill[Math.floor(Math.random() * charactersToKill.length)];
       return ` In the middle of the script, Brud will accidentally cause the death of another character, specifically ${targetCharacter}. Describe this accidental death in detail.`;
     } else {
       return ` The 'Oops' modifier is selected, but no other suitable character besides Brud can be killed. This effect will be ignored.`;

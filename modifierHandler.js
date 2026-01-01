@@ -5,6 +5,7 @@ import { allCharacters, inanimateCharacters, getSelectedCharactersWithDescriptio
 const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
 const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
 const STORY_MODE_CONFIG_KEY = 'storyModeConfigs';
+const MODIFIER_TARGETS_KEY = 'modifierTargets';
 
 // Load initial configuration from local storage
 export function loadStoryModeConfig() {
@@ -20,6 +21,15 @@ export function loadStoryModeConfig() {
 
 export function saveStoryModeConfig(config) {
     localStorage.setItem(STORY_MODE_CONFIG_KEY, JSON.stringify(config));
+}
+
+export function loadModifierTargets() {
+    const stored = localStorage.getItem(MODIFIER_TARGETS_KEY);
+    return stored ? JSON.parse(stored) : {};
+}
+
+export function saveModifierTargets(targets) {
+    localStorage.setItem(MODIFIER_TARGETS_KEY, JSON.stringify(targets));
 }
 
 function getPlayableCharacters() {
@@ -158,6 +168,82 @@ function renderStoryModeConfigs(modifiersListDiv, configs) {
     });
 }
 
+function renderModifierTargetConfigs(modifiersListDiv) {
+    const targets = loadModifierTargets();
+    const playableCharacters = getPlayableCharacters();
+    
+    const targetSection = document.createElement('div');
+    targetSection.classList.add('modifier-config-section');
+    targetSection.innerHTML = `
+        <h3>Modifier Target Assignments</h3>
+        <p style="font-size: 0.9em; margin-bottom: 15px; color: #777;">Assign specific characters to be the "targets" or "protagonists" of specific modifiers. If left at "Random", the AI will choose automatically.</p>
+        <div id="modifier-targets-container" style="display: flex; flex-direction: column; gap: 12px;">
+        </div>
+    `;
+    
+    const container = targetSection.querySelector('#modifier-targets-container');
+    
+    const targetableModifiers = [
+        { id: 'were-trouble', name: 'Were-trouble', label: 'Who becomes the werewolf?' },
+        { id: 'punching-bag', name: 'Punching Bag', label: 'Who is the victim?' },
+        { id: 'aw-shucks', name: 'Aw Shucks', label: 'Who is the killer?' },
+        { id: 'tyranny', name: 'Tyranny', label: 'Who is the tyrant?' },
+        { id: 'last-man-standing-killer', name: 'Last Man Standing', label: 'Who is the killer?' },
+        { id: 'last-man-standing-survivor', name: 'Last Man Standing', label: 'Who is the lone survivor?' },
+        { id: 'hitlist', name: 'Hitlist', label: 'Who is the sole survivor?' },
+        { id: 'oops', name: 'Oops', label: 'Who gets accidentally killed?' },
+        { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' }
+    ];
+
+    targetableModifiers.forEach(m => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.flexDirection = 'column';
+        row.style.gap = '4px';
+        
+        const label = document.createElement('label');
+        label.style.fontSize = '0.85em';
+        label.style.fontWeight = 'bold';
+        label.textContent = `${m.name}: ${m.label}`;
+        
+        const select = document.createElement('select');
+        select.style.padding = '6px';
+        select.style.borderRadius = '6px';
+        select.style.fontSize = '0.9em';
+        select.style.backgroundColor = document.body.classList.contains('dark-mode') ? '#3a3a4c' : '#fff';
+        select.style.color = document.body.classList.contains('dark-mode') ? '#eee' : '#333';
+        select.style.border = '1px solid #ccc';
+        
+        const defaultOption = document.createElement('option');
+        defaultOption.value = "";
+        defaultOption.textContent = "🎲 Random Selection";
+        select.appendChild(defaultOption);
+        
+        playableCharacters.forEach(char => {
+            const opt = document.createElement('option');
+            opt.value = char.name;
+            opt.textContent = char.name;
+            if (targets[m.id] === char.name) opt.selected = true;
+            select.appendChild(opt);
+        });
+        
+        select.addEventListener('change', () => {
+            const currentTargets = loadModifierTargets();
+            if (select.value === "") {
+                delete currentTargets[m.id];
+            } else {
+                currentTargets[m.id] = select.value;
+            }
+            saveModifierTargets(currentTargets);
+        });
+        
+        row.appendChild(label);
+        row.appendChild(select);
+        container.appendChild(row);
+    });
+
+    modifiersListDiv.appendChild(targetSection);
+}
 
 export function setupModifiers() {
   const modifiersButton = document.getElementById('modifiers-button');
@@ -177,6 +263,7 @@ export function setupModifiers() {
     // Render story mode configs first if no search term is active
     if (searchTerm === '') {
          renderStoryModeConfigs(modifiersListDiv, storyModeConfigs);
+         renderModifierTargetConfigs(modifiersListDiv);
     }
     
     // --- Start: General Modifiers Subsection ---

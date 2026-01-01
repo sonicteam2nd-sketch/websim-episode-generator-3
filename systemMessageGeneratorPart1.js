@@ -8,6 +8,7 @@ import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 import { validateConflicts } from './validateConflicts.js';
+import { loadModifierTargets } from './modifierHandler.js';
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
@@ -83,7 +84,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
   const finalSelectedModifiers = tempSelectedModifiers;
   // --- End of How Unfortunate Logic ---
   
-  
+  const modifierTargets = loadModifierTargets();
   let modifierInstructions = "";
 
   const hasX2 = finalSelectedModifiers.includes("x2");
@@ -93,8 +94,12 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     modifierInstructions += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
   }
   if (finalSelectedModifiers.includes("Were-trouble")) {
-    if (werewolfCharacterName) {
-      modifierInstructions += ` One of the selected characters, specifically ${werewolfCharacterName}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
+    // Check for manual target first
+    const manualWerewolf = modifierTargets['were-trouble'];
+    const finalWerewolf = (manualWerewolf && checkedCharacters.includes(manualWerewolf)) ? manualWerewolf : werewolfCharacterName;
+
+    if (finalWerewolf) {
+      modifierInstructions += ` One of the selected characters, specifically ${finalWerewolf}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
     } else {
       modifierInstructions += ` The 'Were-trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
     }
@@ -143,9 +148,9 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     // Prioritize X2 version if available and selected
     if (hasX2Version) {
       // Note: We use the existing logic for the Coconut Mall! name structure since the key is built correctly.
-      instruction = modifierApplicationMap[`${baseModifierName}X2`](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2);
+      instruction = modifierApplicationMap[`${baseModifierName}X2`](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2, modifierTargets);
     } else if (hasBaseModifier && modifierApplicationMap[baseModifierName]) {
-      instruction = modifierApplicationMap[baseModifierName](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+      instruction = modifierApplicationMap[baseModifierName](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, modifierTargets);
     }
 
     if (instruction) {
