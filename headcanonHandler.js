@@ -1,6 +1,7 @@
 import { allCharacters, getPlayableCharacters, unlockedVaultCharacterIds } from './characterHandler.js';
 
 let headcanons = JSON.parse(localStorage.getItem('charHeadcanons') || '[]');
+let headcanonsEnabled = localStorage.getItem('headcanonsEnabled') !== 'false'; // Default to true
 
 export function setupHeadcanons() {
     const headcanonButton = document.getElementById('headcanon-button');
@@ -10,9 +11,14 @@ export function setupHeadcanons() {
     const headcanonCharSelect = document.getElementById('headcanon-char-select');
     const headcanonTextInput = document.getElementById('headcanon-text-input');
     const addHeadcanonButton = document.getElementById('add-headcanon');
+    const enableToggle = document.getElementById('enable-headcanons-toggle');
 
     function saveHeadcanons() {
         localStorage.setItem('charHeadcanons', JSON.stringify(headcanons));
+    }
+
+    function saveEnabledState() {
+        localStorage.setItem('headcanonsEnabled', headcanonsEnabled);
     }
 
     function renderHeadcanons() {
@@ -73,7 +79,13 @@ export function setupHeadcanons() {
     headcanonButton.addEventListener('click', () => {
         populateCharacterDropdown();
         renderHeadcanons();
+        enableToggle.checked = headcanonsEnabled;
         headcanonOverlay.style.display = 'flex';
+    });
+
+    enableToggle.addEventListener('change', () => {
+        headcanonsEnabled = enableToggle.checked;
+        saveEnabledState();
     });
 
     closeHeadcanonButton.addEventListener('click', () => {
@@ -101,6 +113,8 @@ export function setupHeadcanons() {
 }
 
 export function getHeadcanonsForCharacters(characterNames) {
+    if (!headcanonsEnabled) return "";
+    
     // Returns a string describing headcanons only for characters that are actually in the current selection
     const relevantHeadcanons = headcanons.filter(hc => characterNames.includes(hc.characterName));
     if (relevantHeadcanons.length === 0) return "";

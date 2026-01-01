@@ -284,6 +284,20 @@ body.dark-mode .modifier-description {
     width: 500px;
 }
 
+.headcanon-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+}
+
+body.dark-mode .headcanon-toggle-container {
+    border-color: #444;
+}
+
 .headcanon-input-group {
     display: flex;
     flex-direction: column;
