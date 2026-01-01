@@ -1,0 +1,258 @@
+import { modifiers } from './modifierList.js';
+import { getPlayableCharacters } from './characterHandler.js';
+import { 
+    loadStoryModeConfig, 
+    saveStoryModeConfig, 
+    loadModifierTargets, 
+    saveModifierTargets,
+    HIDDEN_HOPE_UNLOCK_KEY,
+    HIDDEN_HOPE_MODIFIER_ID
+} from './modifierConfig.js';
+
+/**
+ * Renders the story mode configuration section.
+ */
+export function renderStoryModeConfigs(container, configs) {
+    const configSection = document.createElement('div');
+    configSection.classList.add('modifier-config-section');
+    configSection.innerHTML = `
+        <h3>Story Mode Configs</h3>
+        <p style="font-size: 0.9em; margin-bottom: 10px; color: #777;">Note: These settings only apply when Story Mode (Interactive) is enabled on the main page.</p>
+        <div id="playable-character-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-playable-char-toggle">
+            <label for="config-playable-char-toggle">Specific Playable Character</label>
+        </div>
+        <div id="playable-character-dropdown-container" style="margin-left: 30px; margin-bottom: 15px; display: none; width: calc(100% - 30px);">
+             <p style="font-size: 0.9em; margin-bottom: 5px;">Select Character (Must be Active in Main List):</p>
+             <select id="config-playable-char-select" style="padding: 8px; border-radius: 6px; width: 100%; box-sizing: border-box; background-color: #fff; border: 1px solid #ccc; color: #333;">
+                 <option value="">-- None Selected --</option>
+             </select>
+        </div>
+        <div id="number-of-choices-config" style="margin-top: 15px; margin-bottom: 15px;">
+            <p style="font-size: 0.9em; margin-bottom: 5px;">Number Of Choices: <span id="choice-count-display">${configs.numberOfChoices}</span></p>
+            <input type="range" id="config-choice-count-slider" min="2" max="6" value="${configs.numberOfChoices}" style="width: 100%;">
+        </div>
+        <div id="custom-choice-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-custom-choice-toggle">
+            <label for="config-custom-choice-toggle">Enable Custom Choice</label>
+            <span class="modifier-description">Adds an extra option allowing you to type your own action or dialogue.</span>
+        </div>
+    `;
+    container.appendChild(configSection);
+
+    const selectBox = configSection.querySelector('#config-playable-char-select');
+    if (document.body.classList.contains('dark-mode')) {
+        selectBox.style.backgroundColor = '#3a3a4c';
+        selectBox.style.borderColor = '#555';
+        selectBox.style.color = '#eee';
+    }
+
+    const playableCharToggle = configSection.querySelector('#config-playable-char-toggle');
+    const playableCharContainer = configSection.querySelector('#playable-character-dropdown-container');
+    const playableCharSelect = configSection.querySelector('#config-playable-char-select');
+    const choiceCountSlider = configSection.querySelector('#config-choice-count-slider');
+    const choiceCountDisplay = configSection.querySelector('#choice-count-display');
+    const customChoiceToggle = configSection.querySelector('#config-custom-choice-toggle');
+
+    const playableCharacters = getPlayableCharacters();
+    playableCharacters.forEach(char => {
+        const option = document.createElement('option');
+        option.value = char.name;
+        option.textContent = char.name;
+        playableCharSelect.appendChild(option);
+    });
+
+    playableCharToggle.checked = configs.playableCharacterEnabled;
+    playableCharSelect.value = configs.playableCharacterName || '';
+    customChoiceToggle.checked = configs.customChoiceEnabled;
+
+    if (configs.playableCharacterEnabled) {
+        playableCharContainer.style.display = 'block';
+    }
+
+    const updateConfig = () => saveStoryModeConfig(configs);
+
+    playableCharToggle.addEventListener('change', () => {
+        configs.playableCharacterEnabled = playableCharToggle.checked;
+        playableCharContainer.style.display = playableCharToggle.checked ? 'block' : 'none';
+        if (playableCharToggle.checked && !configs.playableCharacterName && playableCharacters.length > 0) {
+            configs.playableCharacterName = playableCharSelect.value || playableCharacters[0].name;
+            playableCharSelect.value = configs.playableCharacterName;
+        }
+        updateConfig();
+    });
+
+    playableCharSelect.addEventListener('change', () => {
+        configs.playableCharacterName = playableCharSelect.value || null;
+        if (configs.playableCharacterName) {
+             configs.playableCharacterEnabled = true;
+             playableCharToggle.checked = true;
+             playableCharContainer.style.display = 'block';
+        } else {
+            configs.playableCharacterEnabled = false;
+            playableCharToggle.checked = false;
+            playableCharContainer.style.display = 'none';
+        }
+        updateConfig();
+    });
+
+    choiceCountSlider.addEventListener('input', () => {
+        configs.numberOfChoices = parseInt(choiceCountSlider.value, 10);
+        choiceCountDisplay.textContent = configs.numberOfChoices;
+        updateConfig();
+    });
+
+    customChoiceToggle.addEventListener('change', () => {
+        configs.customChoiceEnabled = customChoiceToggle.checked;
+        updateConfig();
+    });
+}
+
+/**
+ * Renders the modifier target assignments section.
+ */
+export function renderModifierTargetConfigs(container) {
+    const targets = loadModifierTargets();
+    const playableCharacters = getPlayableCharacters();
+    
+    const targetSection = document.createElement('div');
+    targetSection.classList.add('modifier-config-section');
+    targetSection.innerHTML = `
+        <h3>Modifier Target Assignments</h3>
+        <p style="font-size: 0.9em; margin-bottom: 15px; color: #777;">Assign specific characters to specific roles.</p>
+        <div id="modifier-targets-container" style="display: flex; flex-direction: column; gap: 12px;">
+        </div>
+    `;
+    
+    const targetsContainer = targetSection.querySelector('#modifier-targets-container');
+    const targetableModifiers = [
+        { id: 'were-trouble', name: 'Were-trouble', label: 'Who becomes the werewolf?' },
+        { id: 'punching-bag', name: 'Punching Bag', label: 'Who is the victim?' },
+        { id: 'aw-shucks', name: 'Aw Shucks', label: 'Who is the killer?' },
+        { id: 'tyranny', name: 'Tyranny', label: 'Who is the tyrant?' },
+        { id: 'last-man-standing-killer', name: 'Last Man Standing', label: 'Who is the killer?' },
+        { id: 'last-man-standing-survivor', name: 'Last Man Standing', label: 'Who is the lone survivor?' },
+        { id: 'hitlist', name: 'Hitlist', label: 'Who is the sole survivor?' },
+        { id: 'oops', name: 'Oops', label: 'Who gets accidentally killed?' },
+        { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' }
+    ];
+
+    targetableModifiers.forEach(m => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.flexDirection = 'column';
+        row.style.gap = '4px';
+        
+        const label = document.createElement('label');
+        label.style.fontSize = '0.85em';
+        label.style.fontWeight = 'bold';
+        label.textContent = `${m.name}: ${m.label}`;
+        
+        const select = document.createElement('select');
+        select.style.padding = '6px';
+        select.style.borderRadius = '6px';
+        select.style.fontSize = '0.9em';
+        select.style.backgroundColor = document.body.classList.contains('dark-mode') ? '#3a3a4c' : '#fff';
+        select.style.color = document.body.classList.contains('dark-mode') ? '#eee' : '#333';
+        select.style.border = '1px solid #ccc';
+        
+        const defaultOption = document.createElement('option');
+        defaultOption.value = "";
+        defaultOption.textContent = "🎲 Random Selection";
+        select.appendChild(defaultOption);
+        
+        playableCharacters.forEach(char => {
+            const opt = document.createElement('option');
+            opt.value = char.name;
+            opt.textContent = char.name;
+            if (targets[m.id] === char.name) opt.selected = true;
+            select.appendChild(opt);
+        });
+        
+        select.addEventListener('change', () => {
+            const currentTargets = loadModifierTargets();
+            if (select.value === "") {
+                delete currentTargets[m.id];
+            } else {
+                currentTargets[m.id] = select.value;
+            }
+            saveModifierTargets(currentTargets);
+        });
+        
+        row.appendChild(label);
+        row.appendChild(select);
+        targetsContainer.appendChild(row);
+    });
+
+    container.appendChild(targetSection);
+}
+
+/**
+ * Renders the full list of modifiers based on search term.
+ */
+export function renderModifiers(container, searchTerm = '') {
+    container.innerHTML = '';
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
+    
+    if (searchTerm === '') {
+        renderStoryModeConfigs(container, loadStoryModeConfig());
+        renderModifierTargetConfigs(container);
+    }
+    
+    const generalModifiersSection = document.createElement('div');
+    generalModifiersSection.classList.add('modifier-config-section');
+    if (searchTerm === '') {
+        generalModifiersSection.innerHTML = `
+            <h3>General Modifiers</h3>
+            <p style="font-size: 0.9em; margin-bottom: 5px; color: #777;">Enable these to shift the script's tone.</p>
+        `;
+    }
+    
+    const innerListContainer = document.createElement('div');
+    innerListContainer.id = 'general-modifiers-list-inner';
+    innerListContainer.style.display = 'flex';
+    innerListContainer.style.flexDirection = 'column';
+    innerListContainer.style.gap = '10px';
+    generalModifiersSection.appendChild(innerListContainer);
+    container.appendChild(generalModifiersSection);
+    
+    const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
+    let hiddenHopeElement = null;
+
+    modifiers.forEach(modifier => {
+        if (modifier.id === HIDDEN_HOPE_MODIFIER_ID && !isHiddenHopeUnlocked) return;
+        
+        if (modifier.name.toLowerCase().includes(lowerCaseSearchTerm) || modifier.description.toLowerCase().includes(lowerCaseSearchTerm)) {
+            const modifierItem = document.createElement('div');
+            modifierItem.classList.add('modifier-item');
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = modifier.id;
+            checkbox.name = 'modifier';
+            checkbox.value = modifier.name;
+            checkbox.checked = localStorage.getItem(modifier.id) === 'true';
+            checkbox.addEventListener('change', () => localStorage.setItem(modifier.id, checkbox.checked));
+
+            const label = document.createElement('label');
+            label.setAttribute('for', modifier.id);
+            label.textContent = modifier.name;
+
+            const description = document.createElement('span');
+            description.classList.add('modifier-description');
+            description.textContent = modifier.description;
+
+            modifierItem.appendChild(checkbox);
+            modifierItem.appendChild(label);
+            modifierItem.appendChild(description);
+
+            if (modifier.id === HIDDEN_HOPE_MODIFIER_ID) {
+                hiddenHopeElement = modifierItem;
+            } else {
+                innerListContainer.appendChild(modifierItem);
+            }
+        }
+    });
+
+    if (hiddenHopeElement) innerListContainer.appendChild(hiddenHopeElement);
+}

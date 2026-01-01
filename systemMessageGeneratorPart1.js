@@ -8,7 +8,7 @@ import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
 
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 import { validateConflicts } from './validateConflicts.js';
-import { loadModifierTargets } from './modifierHandler.js';
+import { loadModifierTargets } from './modifierConfig.js';
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
