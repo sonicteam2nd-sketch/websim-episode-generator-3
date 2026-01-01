@@ -146,7 +146,7 @@ const characters = [
   {
     id: "character45",
     name: "Blank Polos",
-    description: "7 identical gray colored characters. Each of them always has a blank face. They all have neutral personalities and usually don't engage in any energy-wasting activities. (they/them)",
+    description: "7 identical gray colored characters (that are definitely NOT robots). Each of them always has a blank face and they exclusively communicate through high-pitched squeaking. They all have neutral personalities and usually don't engage in any energy-wasting activities. (they/them)",
     section: "other",
   },
   {
