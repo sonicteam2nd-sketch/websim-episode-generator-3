@@ -8,6 +8,7 @@ export function setupOtherProjects() {
     { name: "Smiling Critters Episode Generator", url: "https://websim.com/@RabieBubFan/smiling-critters-episode-generator" },
     { name: "Ship Story Generator", url: "https://websim.com/@RabieBubFan/ship-story-generator" },
     { name: "Abgerny Episode Generator", url: "https://websim.com/@RabieBubFan/abger" },
+    { name: "One Night Throw Hands", url: "https://websim.com/@RabieBubFan/one-night-throw-hands" },
   ];
 
   function renderProjects() {
