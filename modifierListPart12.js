@@ -39,4 +39,9 @@ export const modifiersPart12 = [
     name: "J*b",
     description: "Every character is deathly terrified of anything and any word related to jobs and employment.",
   },
+  {
+    id: "modifier-so-so-unfortunate",
+    name: "So, So Unfortunate",
+    description: "Exactly like 'How Unfortunate', but it randomly activates 5 extra modifiers instead of just 1.",
+  },
 ];

@@ -47,6 +47,8 @@ export function validateConflicts(selectedModifiers) {
   const hasWetConcreteRain = selectedModifiers.includes("Wet Concrete Rain");
   const hasAwShucks = selectedModifiers.includes("Aw Shucks");
   const hasInvisibleWorld = selectedModifiers.includes("The Invisible World");
+  const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
+  const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
@@ -128,6 +130,9 @@ export function validateConflicts(selectedModifiers) {
   }
   if (hasAwHuh && hasDustTunner) {
     return 'The "Aw- HUH?!?" and "DustTunner" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
+  }
+  if (hasHowUnfortunate && hasSoSoUnfortunate) {
+    return 'The "How Unfortunate" and "So, So Unfortunate" modifiers cannot be used together. Please choose only one level of misfortune.';
   }
   if (hasHiddenHope && selectedModifiers.length > 1) {
     return "turn.the.others.off";

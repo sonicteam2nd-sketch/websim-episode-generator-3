@@ -94,16 +94,16 @@ export function applyMarketCrashModifier(selectedModifiers) {
 }
 
 export function applyHowUnfortunateModifier(selectedModifiers) {
-  if (selectedModifiers.includes("How Unfortunate")) {
+  const isHowActive = selectedModifiers.includes("How Unfortunate");
+  const isSoActive = selectedModifiers.includes("So, So Unfortunate");
+  
+  if (isHowActive || isSoActive) {
+    const randomMarkers = selectedModifiers.filter(mod => mod.startsWith('RANDOM_MODIFIER_'));
     
-    // Look for the special marker injected by getModifierInstructions
-    const randomModifierMarker = selectedModifiers.find(mod => mod.startsWith('RANDOM_MODIFIER_'));
-    
-    if (randomModifierMarker) {
-        const actualName = randomModifierMarker.replace('RANDOM_MODIFIER_', '');
-        // We ensure the system message includes the instruction to apply the random modifier's effect.
-        // The actual effect instruction is generated elsewhere in getModifierInstructions' loop.
-        return ` The modifier "How Unfortunate" is active! This has randomly enabled the modifier: "${actualName}". The effects of "${actualName}" MUST be applied to the script.`;
+    if (randomMarkers.length > 0) {
+        const actualNames = randomMarkers.map(m => `"${m.replace('RANDOM_MODIFIER_', '')}"`);
+        const title = isSoActive ? "So, So Unfortunate" : "How Unfortunate";
+        return ` The modifier "${title}" is active! This has randomly enabled the following modifiers: ${actualNames.join(', ')}. The effects of these modifiers MUST be applied to the script.`;
     }
   }
   return "";

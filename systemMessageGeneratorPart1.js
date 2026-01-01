@@ -24,28 +24,27 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
   // --- Start of How Unfortunate Logic ---
   let tempSelectedModifiers = [...selectedModifiers];
   
-  if (tempSelectedModifiers.includes("How Unfortunate")) {
+  const hasHowUnfortunate = tempSelectedModifiers.includes("How Unfortunate");
+  const hasSoSoUnfortunate = tempSelectedModifiers.includes("So, So Unfortunate");
+
+  if (hasHowUnfortunate || hasSoSoUnfortunate) {
     const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
-    // Access localStorage directly as this runs in the browser environment
     const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
     
-    // Define modifiers to exclude from the random pool
     const excludedIds = new Set(tempSelectedModifiers);
     excludedIds.add('x2'); 
     
-    // Character-specific or Meta modifiers that shouldn't be randomly activated to avoid validation/logic errors
     const excludedForRandom = new Set([
         "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
         "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
         "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
-        "Episode Brud", "Were-trouble", "How Unfortunate", "Bad Failsons",
-        // Death/Subplot Overrides/Format Overrides (Expanded for robustness):
+        "Episode Brud", "Were-trouble", "How Unfortunate", "So, So Unfortunate", "Bad Failsons",
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
         "Grave Mistake", "Yo Guys Its Me Charlie", "K.A.T", "What You Deserve", 
         "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse",
     ]);
 
-    let availableModifiers = modifiers
+    let availablePool = modifiers
         .filter(mod => {
             const isSelected = excludedIds.has(mod.name);
             const isExcluded = excludedForRandom.has(mod.name);
@@ -54,15 +53,17 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         })
         .map(mod => mod.name);
 
-    if (availableModifiers.length > 0) {
-      const randomIndex = Math.floor(Math.random() * availableModifiers.length);
-      const randomlyActivatedModifier = availableModifiers[randomIndex];
-      
-      // Inject the random modifier into the temporary list for instruction generation
-      tempSelectedModifiers.push(randomlyActivatedModifier);
-      
-      // Use a special marker in the list to identify it later when applying the How Unfortunate instruction
-      tempSelectedModifiers.push(`RANDOM_MODIFIER_${randomlyActivatedModifier}`);
+    let countToPick = 0;
+    if (hasHowUnfortunate) countToPick += 1;
+    if (hasSoSoUnfortunate) countToPick += 5;
+
+    for (let i = 0; i < countToPick; i++) {
+      if (availablePool.length > 0) {
+        const randomIndex = Math.floor(Math.random() * availablePool.length);
+        const randomlyActivatedModifier = availablePool.splice(randomIndex, 1)[0];
+        tempSelectedModifiers.push(randomlyActivatedModifier);
+        tempSelectedModifiers.push(`RANDOM_MODIFIER_${randomlyActivatedModifier}`);
+      }
     }
   }
   
