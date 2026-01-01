@@ -189,40 +189,53 @@
   <div id="instructions-overlay">
     <div id="instructions-box">
       <button id="close-instructions">&times;</button>
-      <h2>Instructions</h2>
-      <p>Welcome to the Sprunki Episode Generator!</p>
+      <h2>How to Use</h2>
+      <p>Welcome to the <strong>Sprunki Episode Generator</strong>! Follow these steps to create your unique scripts.</p>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">1. Set Up Your Script</h3>
       <ul>
-        <li>Enter a prompt in the text area describing the episode you want to generate.</li>
-        <li>Select at least two or more characters from the lists below who you want to be in the episode. Use the search bars to find characters easily.
-          <ul>
-            <li><b>Characters:</b> The original Sprunki characters.</li>
-            <li><b>Miscellaneous Characters:</b> Characters that are either extras to the original Sprunki or from various Sprunki fan content.</li>
-            <li><b>RabieBubFan's Characters:</b> Original characters created by the generator's creator.</li>
-            <li><b>KATS:</b> Characters from the KATS mod.</li>
-            <li><b>Vault Characters:</b> Unlockable characters accessible via secret codes.</li>
-            <li><b>Custom Characters:</b> Characters you create yourself.</li>
-          </ul>
-        </li>
-        <li><strong>Story Mode (Interactive):</strong> If enabled via the checkbox above, the generated script will become an interactive story divided into parts. After each segment, you will receive choices that fundamentally affect the ongoing plot, allowing you to guide the narrative's direction.</li>
-        <li>Use the slider to adjust the desired length of the episode script (Short to Long).</li>
-        <li>Click the "Generate Episode Script" button.</li>
-        <li>The generated script will appear in the output box below.</li>
-        <li>Click the "🛠️" (Modifiers) button to open the Modifiers menu and apply various effects to your script. The Modifiers menu now includes two subsections:
-          <ul>
-            <li><b>General Modifiers:</b> These can drastically change the tone, style, and content of the generated script, adding unique twists like gore, musical numbers, or personality inversions. Be sure to check the description of each modifier for its specific effect and any character requirements!</li>
-            <li><b>Story Mode Configs:</b> These fine-tune the Interactive Story Mode experience (only effective if Story Mode is enabled):
-                <ul>
-                    <li><b>Specific Playable Character:</b> Toggle this on to select one active (and sentient) character you wish to "play as." When enabled, your choices dictate this character's actions and dialogue exclusively. If the selected character is not active in the main list, player control will be temporarily disabled for that run.</li>
-                    <li><b>Number Of Choices:</b> Use the slider to set how many distinct options (2 to 6) are presented to you after each segment of the interactive story.</li>
-                    <li><b>Enable Custom Choice:</b> Toggle this on to add a textbox allowing you to input your own custom action or dialogue, alongside the standard choices provided by the AI. This lets you guide the story in an unpredictable way.</li>
-                </ul>
-            </li>
-          </ul>
-        </li>
-        <li>Click the "🔑" (Vault) button to open the Vault and unlock special characters with secret codes.</li>
-        <li>In the "Custom Characters" section, you can create and manage your own characters by providing a name and description.</li>
+        <li><strong>Main Prompt:</strong> Describe the scenario or plot you want (e.g., "The group goes to a haunted carnival").</li>
+        <li><strong>Specific Inclusion:</strong> Use this to ensure certain details appear (e.g., "Make sure someone finds a mysterious gold coin") without the AI just copying your text.</li>
+        <li><strong>Length & Word Count:</strong> Use the slider or type a manual number to set the target length (5,000 to 100,000 words). <em>Note: Longer scripts take more time to process!</em></li>
+        <li><strong>Super Randomizer:</strong> Feeling adventurous? Click this button to instantly randomize your prompt, characters, modes, and modifiers!</li>
       </ul>
-      <p>Have fun creating your own Sprunki episodes!</p>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">2. Character Selection</h3>
+      <p>You must select at least <strong>two</strong> characters to begin.</p>
+      <ul>
+        <li><strong>Sections:</strong> Explore "Main", "Miscellaneous", "RabieBubFan's OC's", and the "KATS" sections.</li>
+        <li><strong>Custom Characters:</strong> Scroll to the bottom to create your own characters with unique descriptions. You can select and remove them later if needed.</li>
+        <li><strong>Vault Characters:</strong> These are hidden! Unlock them using codes in the Vault (🔑) menu.</li>
+        <li><strong>Search & Select All:</strong> Use the search bar in any section to find specific characters, or use the section's "Select All" button to grab everyone at once.</li>
+      </ul>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Interactive Story Mode</h3>
+      <ul>
+        <li><strong>Story Mode Toggle:</strong> Enable this to play through an interactive narrative where you guide the plot via multiple-choice segments.</li>
+        <li><strong>Story Mode Configs (🛠️):</strong> Fine-tune your experience in the Modifiers menu:
+          <ul>
+            <li><strong>Specific Playable Character:</strong> Control a single character exclusively. Your choices will reflect their specific actions and dialogue.</li>
+            <li><strong>Number of Choices:</strong> Adjust the slider to get between 2 and 6 options per segment.</li>
+            <li><strong>Custom Choice:</strong> Enable this to add a text field allowing you to type in your own unique actions!</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers & Lore (🛠️ & 💭)</h3>
+      <ul>
+        <li><strong>General Modifiers (🛠️):</strong> Drastically change the script's tone with effects like "Gorefest", "Musical", or "Genderbender".</li>
+        <li><strong>x2 Intensifier:</strong> Turn this on to ramp up the intensity of all other active general modifiers!</li>
+        <li><strong>Headcanons (💭):</strong> Use the Headcanon menu to add custom lore for specific characters. The AI will strictly follow these custom traits.</li>
+      </ul>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>
+      <ul>
+        <li>Click <strong>Generate Episode Script</strong> to start the AI generation.</li>
+        <li>Once finished, read your script in the output box.</li>
+        <li>Click <strong>Save Script (.txt)</strong> to download your work to your device!</li>
+      </ul>
+      
+      <p style="text-align: center; margin-top: 20px; font-weight: bold; color: #4CAF50;">Have fun and get funky!</p>
     </div>
   </div>
 
