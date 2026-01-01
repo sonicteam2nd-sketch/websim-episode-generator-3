@@ -98,6 +98,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     return 'The "Keep A Straight Face" modifier requires "Gray" to be selected.';
   }
 
+  // Requirement for Violence Modifiers
+  const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined"];
+  if (selectedModifiers.includes("Last Man Standing") && !selectedModifiers.some(mod => violenceModifiers.includes(mod))) {
+    return 'The "Last Man Standing" modifier requires a violence modifier to be active (e.g., Gorefest, BLOODSHED, Brutal AI).';
+  }
+
   // Part 11 Character Requirements
   if (selectedModifiers.includes("Oren's Big Break") && !hasOrenSelected) {
     return 'The "Oren\'s Big Break" modifier requires "Oren" to be selected.';

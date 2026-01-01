@@ -44,4 +44,9 @@ export const modifiersPart12 = [
     name: "So, So Unfortunate",
     description: "Exactly like 'How Unfortunate', but it randomly activates 5 extra modifiers instead of just 1.",
   },
+  {
+    id: "modifier-last-man-standing",
+    name: "Last Man Standing",
+    description: "One character will kill everyone, leaving one other character as the last one standing to be hunted. Outcome is AI-decided. (Requires a violence modifier)",
+  },
 ];

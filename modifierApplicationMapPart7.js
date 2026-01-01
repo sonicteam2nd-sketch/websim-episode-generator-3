@@ -18,4 +18,5 @@ export const modifierApplicationMapPart7 = {
   "Flashbang": (sm, cc, ic, csd) => applyFlashbangModifier(sm),
   "The Invisible World": (sm, cc, ic, csd) => applyInvisibleWorldModifier(sm, cc),
   "J*b": (sm, cc, ic, csd) => applyJobModifier(sm),
+  "Last Man Standing": (sm, cc, ic, csd) => applyLastManStandingModifier(sm, cc, ic),
 };

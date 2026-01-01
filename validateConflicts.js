@@ -47,6 +47,7 @@ export function validateConflicts(selectedModifiers) {
   const hasWetConcreteRain = selectedModifiers.includes("Wet Concrete Rain");
   const hasAwShucks = selectedModifiers.includes("Aw Shucks");
   const hasInvisibleWorld = selectedModifiers.includes("The Invisible World");
+  const hasLastManStanding = selectedModifiers.includes("Last Man Standing");
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
@@ -113,6 +114,12 @@ export function validateConflicts(selectedModifiers) {
   if (hasAwShucks && hasJovial) {
     return 'The "Aw Shucks" and "Jovial" modifiers cannot be used together as they conflict in tone and content. Please deselect one of them.';
   }
+  if (hasLastManStanding && hasJovial) {
+    return 'The "Last Man Standing" and "Jovial" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasLastManStanding && (hasOneByOne || selectedModifiers.includes("Hitlist"))) {
+    return 'The "Last Man Standing" modifier conflicts with other "kill everyone" modifiers ("One by one", "Hitlist"). Please choose only one.';
+  }
 
   // Death Logic Conflicts
 
@@ -127,6 +134,9 @@ export function validateConflicts(selectedModifiers) {
   // Loop/Death Overrides Conflicts
   if (hasAwHuh && hasOneByOne) {
     return 'The "Aw- HUH?!?" and "One by one" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
+  }
+  if (hasAwHuh && hasLastManStanding) {
+    return 'The "Aw- HUH?!?" and "Last Man Standing" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
   }
   if (hasAwHuh && hasDustTunner) {
     return 'The "Aw- HUH?!?" and "DustTunner" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';

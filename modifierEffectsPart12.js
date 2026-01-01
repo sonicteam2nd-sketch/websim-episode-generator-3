@@ -58,3 +58,18 @@ export function applyJobModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyLastManStandingModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+  if (selectedModifiers.includes("Last Man Standing")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 2) {
+      const killer = sentient[Math.floor(Math.random() * sentient.length)];
+      const remaining = sentient.filter(n => n !== killer);
+      const survivor = remaining[Math.floor(Math.random() * remaining.length)];
+      return ` A deadly scenario is in play: ${killer} will eventually snap and systematically eliminate all other characters except for ${survivor}. Once only they remain, ${killer} will relentlessly hunt ${survivor} throughout the rest of the script. The narrative should focus on this tense, high-stakes game of cat and mouse. ${survivor} must desperately try to escape or find a way to stop ${killer}. Whether ${survivor} manages to survive or meets a gruesome end at the hands of ${killer} is entirely up to the AI to determine as the story unfolds.`;
+    } else {
+      return ` The "Last Man Standing" modifier requires at least two sentient characters. This effect will be ignored.`;
+    }
+  }
+  return "";
+}
