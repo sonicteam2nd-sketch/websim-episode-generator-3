@@ -12,20 +12,26 @@ export function applyUnhingedModifier(selectedModifiers) {
   return "";
 }
 
-export function applyAwShucksModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+export function applyAwShucksModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Aw Shucks")) {
     const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     if (sentientCharacters.length >= 2) {
-      const killer = sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
+      const manualTarget = modifierTargets['aw-shucks'];
+      const killer = (manualTarget && sentientCharacters.includes(manualTarget))
+          ? manualTarget
+          : sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
       return ` A specific plot point must occur: ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately drag them inside, lock the door, knock them out, and tie them up. The attempt to butcher them with a handheld powersaw within the room must only start AFTER the victim awakens, ensuring they are conscious for the act, all while ${killer} tries to keep the secret safe from any other uninvolved characters. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
     }
   }
   return "";
 }
 
-export function applyPunchingBagModifier(selectedModifiers, checkedCharacters) {
+export function applyPunchingBagModifier(selectedModifiers, checkedCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Punching Bag") && checkedCharacters.length > 0) {
-    const victim = checkedCharacters[Math.floor(Math.random() * checkedCharacters.length)];
+    const manualTarget = modifierTargets['punching-bag'];
+    const victim = (manualTarget && checkedCharacters.includes(manualTarget))
+        ? manualTarget
+        : checkedCharacters[Math.floor(Math.random() * checkedCharacters.length)];
     return ` Throughout the script, ${victim} is the designated 'punching bag.' This character should be treated horribly by everyone else, suffer constant slapstick misfortune, be the target of relentless insults, and generally have the worst experience possible in every scene.`;
   }
   return "";
@@ -59,13 +65,21 @@ export function applyJobModifier(selectedModifiers) {
   return "";
 }
 
-export function applyLastManStandingModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+export function applyLastManStandingModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Last Man Standing")) {
     const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     if (sentient.length >= 2) {
-      const killer = sentient[Math.floor(Math.random() * sentient.length)];
+      const manualKiller = modifierTargets['last-man-standing-killer'];
+      const killer = (manualKiller && sentient.includes(manualKiller))
+          ? manualKiller
+          : sentient[Math.floor(Math.random() * sentient.length)];
+      
       const remaining = sentient.filter(n => n !== killer);
-      const survivor = remaining[Math.floor(Math.random() * remaining.length)];
+      const manualSurvivor = modifierTargets['last-man-standing-survivor'];
+      const survivor = (manualSurvivor && remaining.includes(manualSurvivor))
+          ? manualSurvivor
+          : remaining[Math.floor(Math.random() * remaining.length)];
+          
       return ` A deadly scenario is in play: ${killer} will eventually snap and systematically eliminate all other characters except for ${survivor}. Once only they remain, ${killer} will relentlessly hunt ${survivor} throughout the rest of the script. The narrative should focus on this tense, high-stakes game of cat and mouse. ${survivor} must desperately try to escape or find a way to stop ${killer}. Whether ${survivor} manages to survive or meets a gruesome end at the hands of ${killer} is entirely up to the AI to determine as the story unfolds.`;
     } else {
       return ` The "Last Man Standing" modifier requires at least two sentient characters. This effect will be ignored.`;

@@ -31,11 +31,11 @@ export const modifierApplicationMapPart2 = {
   // Modifiers from Part 5
   "Bored Smashing": (sm, cc, ic, csd) => applyBoredSmashingModifier(sm),
   "CHICKEN JOCKEY!": (sm, cc, ic, csd) => applyChickenJockeyModifier(sm), 
-  "Silly Simon!": (sm, cc, ic, csd) => applySillySimonModifier(sm, cc),
+  "Silly Simon!": (sm, cc, ic, csd, mt) => applySillySimonModifier(sm, cc, mt),
   "That Part": (sm, cc, ic, csd) => applyThatPartModifier(sm),
   "The Spring Experience": (sm, cc, ic, csd) => applySpringExperienceModifier(sm, cc, ic),
   "Love Is In The Air? Wrong!": (sm, cc, ic, csd) => applyLoveIsWrongModifier(sm),
-  "Tyranny": (sm, cc, ic, csd) => applyTyrannyModifier(sm, cc, ic),
+  "Tyranny": (sm, cc, ic, csd, mt) => applyTyrannyModifier(sm, cc, ic, mt),
   "19th Century": (sm, cc, ic, csd) => apply19thCenturyModifier(sm),
 
   // Modifiers from Part 6
@@ -43,7 +43,7 @@ export const modifierApplicationMapPart2 = {
   "Pandemic": (sm, cc, ic, csd) => applyPandemicModifier(sm),
   "Me When The Home Is Infact Stuck": (sm, cc, ic, csd) => applyHomeStuckModifier(sm),
   "Bygone Golden Boy": (sm, cc, ic, csd) => applyBygoneGoldenBoyModifier(sm, cc),
-  "Hitlist": (sm, cc, ic, csd) => applyHitlistModifier(sm, cc, ic),
+  "Hitlist": (sm, cc, ic, csd, mt) => applyHitlistModifier(sm, cc, ic, mt),
   "Oren Voorhees": (sm, cc, ic, csd) => applyOrenVoorheesModifier(sm, cc),
   "Hijacked": (sm, cc, ic, csd) => applyHijackedModifier(sm),
   "Flesheater": (sm, cc, ic, csd) => applyFlesheaterModifier(sm),

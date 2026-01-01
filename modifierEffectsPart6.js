@@ -33,13 +33,23 @@ export function applyBygoneGoldenBoyModifier(selectedModifiers, checkedCharacter
   return "";
 }
 
-export function applyHitlistModifier(selectedModifiers, checkedCharacters, inanimateCharacters) {
+export function applyHitlistModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Hitlist")) {
     const sentientCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     if (sentientCharacters.length >= 2) {
+      const manualSurvivor = modifierTargets['hitlist'];
       const charactersToDie = [...sentientCharacters];
-      const survivorIndex = Math.floor(Math.random() * charactersToDie.length);
-      const survivor = charactersToDie.splice(survivorIndex, 1)[0];
+      
+      let survivor;
+      if (manualSurvivor && sentientCharacters.includes(manualSurvivor)) {
+          survivor = manualSurvivor;
+          const index = charactersToDie.indexOf(survivor);
+          if (index > -1) charactersToDie.splice(index, 1);
+      } else {
+          const survivorIndex = Math.floor(Math.random() * charactersToDie.length);
+          survivor = charactersToDie.splice(survivorIndex, 1)[0];
+      }
+      
       const victims = charactersToDie.join(', ');
       return ` An offscreen sniper is present. This sniper will systematically and without fail eliminate all selected sentient characters except for one. The survivor will be ${survivor}. The other characters (${victims}) will be killed throughout the script in brutal and graphic ways by this unseen sniper, leading to a grim and suspenseful narrative where only ${survivor} remains at the end. The sniper's actions are precise and unavoidable, leaving no hope for the victims.`;
     } else {
