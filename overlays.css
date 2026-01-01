@@ -344,11 +344,27 @@ body.dark-mode #headcanon-char-select {
     padding: 10px;
     background: #f5f5f5;
     border-radius: 8px;
-    gap: 10px;
+    gap: 12px;
+    transition: opacity 0.3s ease;
+}
+
+.headcanon-item.disabled {
+    opacity: 0.6;
+}
+
+.headcanon-item.disabled .headcanon-content {
+    text-decoration: line-through;
 }
 
 body.dark-mode .headcanon-item {
     background: #222;
+}
+
+.toggle-hc {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    cursor: pointer;
 }
 
 .hc-char-name {

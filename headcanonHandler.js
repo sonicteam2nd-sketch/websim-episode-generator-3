@@ -36,15 +36,29 @@ export function setupHeadcanons() {
             // Skip rendering if the character is a locked vault character
             if (isLockedVault) return;
 
+            const isEnabled = hc.enabled !== false;
             const item = document.createElement('div');
             item.className = 'headcanon-item';
+            if (!isEnabled) item.classList.add('disabled');
+
             item.innerHTML = `
+                <input type="checkbox" class="toggle-hc" data-index="${index}" ${isEnabled ? 'checked' : ''}>
                 <div class="headcanon-content">
                     <span class="hc-char-name">${hc.characterName}</span>: ${hc.text}
                 </div>
                 <button class="remove-hc" data-index="${index}">&times;</button>
             `;
             headcanonListDiv.appendChild(item);
+        });
+
+        // Add toggle listeners
+        headcanonListDiv.querySelectorAll('.toggle-hc').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const index = parseInt(checkbox.dataset.index, 10);
+                headcanons[index].enabled = checkbox.checked;
+                saveHeadcanons();
+                renderHeadcanons();
+            });
         });
 
         // Add delete listeners
@@ -105,7 +119,7 @@ export function setupHeadcanons() {
             return;
         }
 
-        headcanons.push({ characterName: charName, text: text });
+        headcanons.push({ characterName: charName, text: text, enabled: true });
         saveHeadcanons();
         renderHeadcanons();
         headcanonTextInput.value = '';
@@ -115,8 +129,8 @@ export function setupHeadcanons() {
 export function getHeadcanonsForCharacters(characterNames) {
     if (!headcanonsEnabled) return "";
     
-    // Returns a string describing headcanons only for characters that are actually in the current selection
-    const relevantHeadcanons = headcanons.filter(hc => characterNames.includes(hc.characterName));
+    // Returns a string describing headcanons only for characters that are actually in the current selection and are enabled
+    const relevantHeadcanons = headcanons.filter(hc => characterNames.includes(hc.characterName) && hc.enabled !== false);
     if (relevantHeadcanons.length === 0) return "";
 
     let instruction = "\n\n**CHARACTER HEADCANONS (The following custom traits/lore MUST be strictly respected for these specific characters):**\n";
