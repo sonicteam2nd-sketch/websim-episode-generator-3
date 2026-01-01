@@ -210,22 +210,36 @@
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Interactive Story Mode</h3>
+      <p>Interactive Mode transforms the generator into a "Choose Your Own Adventure" game. The AI generates segments (approx. 800 words), pausing to let you decide the path.</p>
       <ul>
-        <li><strong>Story Mode Toggle:</strong> Enable this to play through an interactive narrative where you guide the plot via multiple-choice segments.</li>
-        <li><strong>Story Mode Configs (🛠️):</strong> Fine-tune your experience in the Modifiers menu:
+        <li><strong>Dynamic Narratives:</strong> Every choice is saved in the conversation history, allowing the AI to remember past events and consequences.</li>
+        <li><strong>Death & Persistence:</strong> If a character dies during a segment, they are permanently removed from the "Required Characters" list for the rest of the run (unless a revival modifier is active).</li>
+        <li><strong>Configurable Gameplay (🛠️):</strong> Found at the top of the Modifiers menu:
           <ul>
-            <li><strong>Specific Playable Character:</strong> Control a single character exclusively. Your choices will reflect their specific actions and dialogue.</li>
-            <li><strong>Number of Choices:</strong> Adjust the slider to get between 2 and 6 options per segment.</li>
-            <li><strong>Custom Choice:</strong> Enable this to add a text field allowing you to type in your own unique actions!</li>
+            <li><strong>Player Control:</strong> If "Specific Playable Character" is on, the AI will tailor all choices to that character's perspective. They must be active in your main character selection to work.</li>
+            <li><strong>Custom Input:</strong> "Enable Custom Choice" adds a text box. Use this to type *exactly* what you want to happen next, overriding the AI's suggestions.</li>
+            <li><strong>Conflicts:</strong> Note that certain "format" modifiers (like <em>Old Times</em> or <em>Narrator Mode</em>) are disabled in Story Mode to ensure technical stability.</li>
           </ul>
         </li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers & Lore (🛠️ & 💭)</h3>
+      <p>Modifiers and Headcanons provide the "logic" the AI must follow when building your world.</p>
       <ul>
-        <li><strong>General Modifiers (🛠️):</strong> Drastically change the script's tone with effects like "Gorefest", "Musical", or "Genderbender".</li>
-        <li><strong>x2 Intensifier:</strong> Turn this on to ramp up the intensity of all other active general modifiers!</li>
-        <li><strong>Headcanons (💭):</strong> Use the Headcanon menu to add custom lore for specific characters. The AI will strictly follow these custom traits.</li>
+        <li><strong>The Modifier Engine (🛠️):</strong> 
+          <ul>
+            <li><strong>Search & Filter:</strong> Use the search bar in the Modifiers menu to find specific effects. Most modifiers have unique logic (e.g., <em>How2Basic</em> triggers on the word "egg").</li>
+            <li><strong>x2 Intensifier:</strong> This "Meta-Modifier" only boosts <em>General</em> effects. It will not affect character-specific OCs like <em>Lazy Tunner</em> but will make things like <em>Gorefest</em> or <em>Musical</em> significantly more extreme.</li>
+            <li><strong>How Unfortunate:</strong> A wildcard that randomly activates one extra modifier you haven't picked. It's high-risk and unpredictable!</li>
+            <li><strong>The Secret Modifier:</strong> Keep an eye out for "▇▇▇▇▇▇▇▇". It is only visible once unlocked via a specific secret in the UI.</li>
+          </ul>
+        </li>
+        <li><strong>Custom Lore (💭):</strong> 
+          <ul>
+            <li><strong>Strict Adherence:</strong> Headcanons act as "Hard Rules." If you say a character "hates the color blue," the AI is prohibited from having them wear or like blue.</li>
+            <li><strong>Persistence:</strong> Your Headcanons are saved to your browser's local storage, so they stay active even if you refresh the page.</li>
+          </ul>
+        </li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>

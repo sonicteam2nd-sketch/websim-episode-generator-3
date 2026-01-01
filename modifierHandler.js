@@ -187,7 +187,8 @@ export function setupModifiers() {
         // Only show header and description if not actively searching
         generalModifiersSection.innerHTML = `
             <h3>General Modifiers</h3>
-            <p style="font-size: 0.9em; margin-bottom: 10px; color: #777;">Toggles for effects that alter the script's content, tone, or style. Toggle 'x2' to intensify other modifiers.</p>
+            <p style="font-size: 0.9em; margin-bottom: 5px; color: #777;">Enable these to drastically shift the script's tone, setting, or logic. You can combine multiple modifiers for chaotic results.</p>
+            <p style="font-size: 0.85em; margin-bottom: 15px; color: #999; font-style: italic;">Tip: Modifiers labeled with "X2" are special intensifiers that only activate if the main "x2" modifier is also enabled.</p>
         `;
     }
     
