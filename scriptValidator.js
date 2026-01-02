@@ -1,0 +1,37 @@
+/**
+ * Uses a second AI pass to verify the quality, completeness, and formatting of the generated script.
+ * @param {string} script - The raw script generated in the first pass.
+ * @param {string[]} characters - List of required characters.
+ * @param {string[]} modifiers - List of active modifiers.
+ * @returns {Promise<string>} The verified and potentially polished script.
+ */
+export async function verifyAndRefineScript(script, characters, modifiers) {
+  try {
+    const completion = await websim.chat.completions.create({
+      messages: [
+        {
+          role: "system",
+          content: `You are a Script Quality Supervisor. Your task is to review the provided script and ensure it meets high standards:
+1. **Completeness:** Does the story have a beginning, middle, and end? Does it conclude with "END."?
+2. **Formatting:** Is it in the correct "CHARACTER NAME: Dialogue" format? Are scene headings used correctly?
+3. **Character Integrity:** Are all required characters (${characters.join(', ')}) present and acting according to their descriptions?
+4. **Modifier Adherence:** Are the requested modifiers (${modifiers.join(', ')}) correctly applied and influential?
+5. **No Truncation:** Ensure the script wasn't cut off mid-sentence.
+
+If the script is already excellent, return it exactly as it is. 
+If it is incomplete or has formatting errors, fix it and complete the story. 
+Respond ONLY with the final, polished raw script text. No commentary.`
+        },
+        {
+          role: "user",
+          content: script
+        }
+      ]
+    });
+
+    return completion.content || script;
+  } catch (error) {
+    console.error("Script verification failed:", error);
+    return script; // Fallback to original if verification fails
+  }
+}

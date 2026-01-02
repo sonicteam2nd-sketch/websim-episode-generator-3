@@ -12,6 +12,7 @@ import { isStoryModeEnabled } from './storyModeHandler.js';
 
 // New import for system message generation
 import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
+import { verifyAndRefineScript } from './scriptValidator.js';
 // Import interactive logic from the new file
 import { 
     initializeInteractiveSession, 
@@ -181,7 +182,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           outputDiv.innerHTML = '';
           renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs);
         } else {
-          outputDiv.innerHTML = `<pre>${data}</pre>`;
+          // Perform verification pass for non-interactive scripts
+          outputDiv.textContent = 'Verifying script quality...';
+          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers);
+          
+          outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
           saveScriptButton.style.display = 'block';
         }
       } else {
