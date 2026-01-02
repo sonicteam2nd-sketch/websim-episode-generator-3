@@ -9,6 +9,7 @@ import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
 import { modifiers } from './modifierList.js'; // Import the full modifier list
 import { validateConflicts } from './validateConflicts.js';
 import { loadModifierTargets } from './modifierConfig.js';
+import { applySynergies } from './modifierSynergies.js';
 
 // Consolidate modifier application logic into a single object for clarity
 const modifierApplicationMap = {
@@ -105,17 +106,19 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     }
   }
 
-  // --- Start: Combined Gore/Bloodshed Check ---
+  // --- Start: Synergy Logic ---
+  const synergyInstructions = applySynergies(finalSelectedModifiers, checkedCharacters);
+  modifierInstructions += synergyInstructions;
+
   const hasGorefest = finalSelectedModifiers.includes("Gorefest");
   const hasBloodshed = finalSelectedModifiers.includes("BLOODSHED");
   let suppressGoreAndBloodshed = false;
 
   if (hasGorefest && hasBloodshed) {
-    // Generate instruction for combined effect
     modifierInstructions += modifierApplicationMap["BloodshedGorefestCombined"](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
     suppressGoreAndBloodshed = true;
   }
-  // --- End: Combined Gore/Bloodshed Check ---
+  // --- End: Synergy Logic ---
 
   // Iterate through all possible base modifiers (by extracting base names from the map keys)
   const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
