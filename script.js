@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Constants for length calculation
   // Adjusted to a more realistic range for single LLM generation calls
   const minWordCount = 5000;
-  const maxWordCount = 100000; 
+  const maxWordCount = 500000; 
   const sliderMax = 100;
   const range = maxWordCount - minWordCount;
 

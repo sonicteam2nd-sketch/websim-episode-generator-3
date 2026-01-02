@@ -70,7 +70,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       // 1. Determine Target Word Count Range
       let targetWordCount = parseInt(manualLengthInput.value, 10);
       const minWordCount = 5000;
-      const maxWordCount = 100000;
+      const maxWordCount = 500000;
 
       if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
         targetWordCount = minWordCount;
