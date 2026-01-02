@@ -14,7 +14,7 @@ export async function verifyAndRefineScript(script, characters, modifiers) {
           content: `You are a Script Quality Supervisor. Your task is to review the provided script and ensure it meets high standards:
 1. **Completeness:** Does the story have a beginning, middle, and end? Does it conclude with "END."?
 2. **Formatting:** Is it in the correct "CHARACTER NAME: Dialogue" format? Are scene headings used correctly?
-3. **Character Integrity:** Are all required characters (${characters.join(', ')}) present and acting according to their descriptions?
+3. **Character Integrity & Dialogue Accuracy:** Are all required characters (${characters.join(', ')}) present and acting according to their established personalities? Crucially, verify that every line of dialogue is correctly attributed to the right character—no character should speak as another, and names must be spelled exactly as provided.
 4. **Modifier Adherence:** Are the requested modifiers (${modifiers.join(', ')}) correctly applied and influential?
 5. **No Truncation:** Ensure the script wasn't cut off mid-sentence.
 
