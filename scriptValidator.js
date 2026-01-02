@@ -17,6 +17,7 @@ export async function verifyAndRefineScript(script, characters, modifiers) {
 3. **Character Integrity & Dialogue Accuracy:** Are all required characters (${characters.join(', ')}) present and acting according to their established personalities? Crucially, verify that every line of dialogue is correctly attributed to the right character—no character should speak as another, and names must be spelled exactly as provided.
 4. **Modifier Adherence:** Are the requested modifiers (${modifiers.join(', ')}) correctly applied and influential?
 5. **No Truncation:** Ensure the script wasn't cut off mid-sentence.
+6. **Grammar & Coherence:** Ensure every line of dialogue and narration makes sense, flows logically, and is grammatically correct. Fix any typos or awkward phrasing.
 
 If the script is already excellent, return it exactly as it is. 
 If it is incomplete or has formatting errors, fix it and complete the story. 
