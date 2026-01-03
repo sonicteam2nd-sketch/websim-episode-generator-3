@@ -101,9 +101,9 @@ export function applyHowUnfortunateModifier(selectedModifiers) {
     const randomMarkers = selectedModifiers.filter(mod => mod.startsWith('RANDOM_MODIFIER_'));
     
     if (randomMarkers.length > 0) {
-        const actualNames = randomMarkers.map(m => `"${m.replace('RANDOM_MODIFIER_', '')}"`);
-        const title = isSoActive ? "So, So Unfortunate" : "How Unfortunate";
-        return ` The modifier "${title}" is active! This has randomly enabled the following modifiers: ${actualNames.join(', ')}. The effects of these modifiers MUST be applied to the script.`;
+        // We no longer list the names bluntly to avoid the AI printing them in the output.
+        // The specific instructions for these modifiers are already appended to the system message by the main loop.
+        return ` Unexpected chaos! Additional random narrative constraints and themes have been enabled. You MUST incorporate all the extra instructions provided below into the plot and style of the script.`;
     }
   }
   return "";

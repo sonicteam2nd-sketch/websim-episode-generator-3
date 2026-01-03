@@ -112,6 +112,8 @@ export function generateSystemMessage(
 
 **CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or specific inclusions literally or "dryly." Treat them as creative catalysts. You have full creative freedom to expand upon these ideas, add unique flavor, introduce minor subplots, and craft unexpected narrative twists. Avoid verbatim copying of the user's input; instead, transform their ideas into a fully realized, cinematic script with original dialogue and vivid descriptions that align with the characters' established personalities.
 
+**FORBIDDEN CONTENT:** Do NOT mention the names of the modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical") as literal text, headers, or meta-commentary within the script's dialogue, narration, or scene headings. These are stylistic and plot-based instructions for your internal logic, not labels to be printed in the output.
+
 Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. Maintain consistent internal logic; if a fact is established early in the script, it should remain true throughout unless a specific event changes it.
 
 For non-interactive mode, adhere strictly to the format:

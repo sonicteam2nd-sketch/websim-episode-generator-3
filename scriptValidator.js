@@ -18,6 +18,7 @@ export async function verifyAndRefineScript(script, characters, modifiers) {
 4. **Modifier Adherence:** Are the requested modifiers (${modifiers.join(', ')}) correctly applied and influential?
 5. **No Truncation:** Ensure the script wasn't cut off mid-sentence.
 6. **Grammar & Coherence:** Ensure every line of dialogue and narration makes sense, flows logically, and is grammatically correct. Fix any typos or awkward phrasing.
+7. **Modifier Name Stripping:** ABSOLUTELY REMOVE any literal mentions of modifier names (like "Gorefest:", "BLOODSHED:", or "[How Unfortunate Active]") if the first pass accidentally included them as headers or labels. The script should be seamless and immersive.
 
 If the script is already excellent, return it exactly as it is. 
 If it is incomplete or has formatting errors, fix it and complete the story. 
