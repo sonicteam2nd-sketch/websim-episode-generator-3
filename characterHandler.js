@@ -108,6 +108,10 @@ function createCharacterRow(character) {
 }
 
 export function renderCharacters() {
+  // Save the currently selected character names to restore them after re-rendering
+  const checkedCheckboxes = document.querySelectorAll('input[name="character"]:checked');
+  const checkedNames = new Set(Array.from(checkedCheckboxes).map(cb => cb.value));
+
   const characterList = document.getElementById('character-list');
   const characterListOther = document.getElementById('character-list-other');
   const characterListKats = document.getElementById('character-list-kats');
@@ -132,6 +136,13 @@ export function renderCharacters() {
     // Only render characters that are not vault characters, or are unlocked vault characters
     if (!character.isVault || unlockedVaultCharacterIds.has(character.id)) {
       const characterElement = createCharacterRow(character);
+      
+      // Restore checked state if the character was previously selected
+      const checkbox = characterElement.querySelector('input[type="checkbox"]');
+      if (checkedNames.has(character.name)) {
+        checkbox.checked = true;
+      }
+
       if (character.section === 'main') {
         characterList.appendChild(characterElement);
       } else if (character.section === 'other') {
