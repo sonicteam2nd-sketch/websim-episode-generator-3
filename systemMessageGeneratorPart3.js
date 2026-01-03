@@ -108,7 +108,9 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. 
+  const seriesTone = selectedModifiers.length > 0 ? "bizarre comedy/horror" : "bizarre comedy";
+
+  let baseInstruction = `You are an expert script writer for a ${seriesTone} episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. 
 
 **CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or specific inclusions literally or "dryly." Treat them as creative catalysts. You have full creative freedom to expand upon these ideas, add unique flavor, introduce minor subplots, and craft unexpected narrative twists. Avoid verbatim copying of the user's input; instead, transform their ideas into a fully realized, cinematic script with original dialogue and vivid descriptions that align with the characters' established personalities.
 
@@ -145,7 +147,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
       }
 
       // Override the standard output format with interactive requirements
-      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. 
+      baseInstruction = `You are an expert interactive story generator for a ${seriesTone} episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. 
 
 **CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or choices literally or "dryly." Treat them as creative catalysts. Expand upon the user's input with original prose, unique character reactions, and rich descriptions. Do not just mirror the user's words; evolve them into a compelling narrative segment.
 
