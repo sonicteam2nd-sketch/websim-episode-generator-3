@@ -49,4 +49,9 @@ export const modifiersPart12 = [
     name: "Last Man Standing",
     description: "One character will kill everyone, leaving one other character as the last one standing to be hunted. Outcome is AI-decided. (Requires a violence modifier)",
   },
+  {
+    id: "modifier-hard-insides",
+    name: "Hard Insides",
+    description: "Requires Gorefest or BLOODSHED. Forcefully replaces everyone's blood with liquid concrete and other gore stuff with hardened concrete.",
+  },
 ];

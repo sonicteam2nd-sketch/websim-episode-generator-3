@@ -87,3 +87,10 @@ export function applyLastManStandingModifier(selectedModifiers, checkedCharacter
   }
   return "";
 }
+
+export function applyHardInsidesModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Hard Insides")) {
+    return " Every character's internal biology is fundamentally altered: their blood is replaced with thick, grey liquid concrete, and their internal organs and flesh are composed of hardened concrete. Any injury or gore described must reflect this, with characters leaking wet cement instead of blood and possessing rigid, stone-like interiors.";
+  }
+  return "";
+}

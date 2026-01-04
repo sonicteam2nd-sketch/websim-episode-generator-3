@@ -20,4 +20,5 @@ export const modifierApplicationMapPart7 = {
   "The Invisible World": (sm, cc, ic, csd) => applyInvisibleWorldModifier(sm, cc),
   "J*b": (sm, cc, ic, csd) => applyJobModifier(sm),
   "Last Man Standing": (sm, cc, ic, csd, mt) => applyLastManStandingModifier(sm, cc, ic, mt),
+  "Hard Insides": (sm, cc, ic, csd) => applyHardInsidesModifier(sm),
 };
