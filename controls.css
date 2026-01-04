@@ -58,27 +58,27 @@ body.dark-mode button:hover {
 }
 
 #dark-mode-toggle {
-    right: 90px;
+    right: 75px;
     font-size: 20px;
 }
 
 #vault-button {
-    right: 145px;
+    right: 130px;
     font-size: 20px;
 }
 
 #modifiers-button {
-    right: 200px;
+    right: 185px;
     font-size: 20px;
 }
 
 #other-projects-button {
-  right: 255px; /* Adjust position */
+  right: 240px;
   font-size: 20px;
 }
 
 #headcanon-button {
-  right: 310px;
+  right: 295px;
   font-size: 20px;
 }
 
