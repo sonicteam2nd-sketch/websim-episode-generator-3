@@ -52,6 +52,11 @@ export const modifiersPart12 = [
   {
     id: "modifier-hard-insides",
     name: "Hard Insides",
-    description: "Requires Gorefest or BLOODSHED. Forcefully replaces everyone's blood with liquid concrete and other gore stuff with hardened concrete.",
+    description: "Requires Gorefest, BLOODSHED, or Casual Gore. Forcefully replaces everyone's blood with liquid concrete and other gore stuff with hardened concrete.",
+  },
+  {
+    id: "modifier-casual-gore",
+    name: "Casual Gore",
+    description: "Enhances existing scenes of death or attacks with detailed gore, but does not force unrelated violence or gore into the rest of the script.",
   },
 ];

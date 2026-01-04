@@ -169,8 +169,8 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     return 'The "The Invisible World" modifier requires "OWAKCX" to be selected.';
   }
 
-  if (selectedModifiers.includes("Hard Insides") && !(selectedModifiers.includes("Gorefest") || selectedModifiers.includes("BLOODSHED") || selectedModifiers.includes("BloodshedGorefestCombined"))) {
-    return 'The "Hard Insides" modifier requires "Gorefest" or "BLOODSHED" to be selected.';
+  if (selectedModifiers.includes("Hard Insides") && !(selectedModifiers.includes("Gorefest") || selectedModifiers.includes("BLOODSHED") || selectedModifiers.includes("BloodshedGorefestCombined") || selectedModifiers.includes("Casual Gore"))) {
+    return 'The "Hard Insides" modifier requires "Gorefest", "BLOODSHED", or "Casual Gore" to be selected.';
   }
 
   return null;

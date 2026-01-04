@@ -94,3 +94,10 @@ export function applyHardInsidesModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyCasualGoreModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Casual Gore")) {
+    return " The script should incorporate 'Casual Gore': you are NOT required to force violence or gore into every scene. However, whenever the plot naturally involves a character's death, an attack, or a significant injury, you MUST describe those specific moments with the high level of graphic, visceral detail found in 'Gorefest'. The gore should be a natural, albeit intense, consequence of the existing narrative conflict.";
+  }
+  return "";
+}

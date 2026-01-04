@@ -48,6 +48,9 @@ export function validateConflicts(selectedModifiers) {
   const hasAwShucks = selectedModifiers.includes("Aw Shucks");
   const hasInvisibleWorld = selectedModifiers.includes("The Invisible World");
   const hasLastManStanding = selectedModifiers.includes("Last Man Standing");
+  const hasCasualGore = selectedModifiers.includes("Casual Gore");
+  const hasGorefest = selectedModifiers.includes("Gorefest");
+  const hasBloodshed = selectedModifiers.includes("BLOODSHED");
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
@@ -119,6 +122,11 @@ export function validateConflicts(selectedModifiers) {
   }
   if (hasLastManStanding && (hasOneByOne || selectedModifiers.includes("Hitlist"))) {
     return 'The "Last Man Standing" modifier conflicts with other "kill everyone" modifiers ("One by one", "Hitlist"). Please choose only one.';
+  }
+
+  // Gore Intensity Conflicts
+  if (hasCasualGore && (hasGorefest || hasBloodshed)) {
+    return 'The "Casual Gore" modifier cannot be used with "Gorefest" or "BLOODSHED" as they represent conflicting levels of gore intensity. Please choose only one.';
   }
 
   // Death Logic Conflicts
