@@ -184,7 +184,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
-          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers);
+          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, specificInclusion);
           
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
           saveScriptButton.style.display = 'block';
