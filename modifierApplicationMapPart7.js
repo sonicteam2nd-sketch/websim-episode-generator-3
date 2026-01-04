@@ -23,4 +23,5 @@ export const modifierApplicationMapPart7 = {
   "Last Man Standing": (sm, cc, ic, csd, mt) => applyLastManStandingModifier(sm, cc, ic, mt),
   "Hard Insides": (sm, cc, ic, csd) => applyHardInsidesModifier(sm),
   "Casual Gore": (sm, cc, ic, csd) => applyCasualGoreModifier(sm),
+  "Times Ticking": (sm, cc, ic, csd) => applyTimesTickingModifier(sm, cc, ic),
 };

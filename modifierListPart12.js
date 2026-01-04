@@ -59,4 +59,9 @@ export const modifiersPart12 = [
     name: "Casual Gore",
     description: "Enhances existing scenes of death or attacks with detailed gore, but does not force unrelated violence or gore into the rest of the script.",
   },
+  {
+    id: "modifier-times-ticking",
+    name: "Times Ticking",
+    description: "Every mention of time triggers a 'BONG'. Every 3 bongs, the sky goes dark and a character rots alive before everything resets.",
+  },
 ];

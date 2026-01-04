@@ -49,6 +49,7 @@ export function validateConflicts(selectedModifiers) {
   const hasInvisibleWorld = selectedModifiers.includes("The Invisible World");
   const hasLastManStanding = selectedModifiers.includes("Last Man Standing");
   const hasCasualGore = selectedModifiers.includes("Casual Gore");
+  const hasTimesTicking = selectedModifiers.includes("Times Ticking");
   const hasGorefest = selectedModifiers.includes("Gorefest");
   const hasBloodshed = selectedModifiers.includes("BLOODSHED");
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
@@ -154,6 +155,10 @@ export function validateConflicts(selectedModifiers) {
   }
   if (hasHiddenHope && selectedModifiers.length > 1) {
     return "turn.the.others.off";
+  }
+
+  if (hasTimesTicking && (selectedModifiers.includes("▇▇▇▇▇▇▇▇") || selectedModifiers.includes("Mr. Sun's Day Off"))) {
+    return 'The "Times Ticking" modifier conflicts with other modifiers that manipulate sky lighting and rot mechanics (e.g., "▇▇▇▇▇▇▇▇", "Mr. Sun\'s Day Off"). Please deselect one.';
   }
 
   // Narrator/Format Conflicts (For He Had Seen Everything)
