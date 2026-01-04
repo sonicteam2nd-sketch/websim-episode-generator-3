@@ -7,7 +7,8 @@ import {
   applyFlashbangModifier,
   applyInvisibleWorldModifier,
   applyJobModifier,
-  applyLastManStandingModifier
+  applyLastManStandingModifier,
+  applyHardInsidesModifier
 } from './modifierEffectsPart12.js';
 
 export const modifierApplicationMapPart7 = {

@@ -46,6 +46,7 @@ import {
     applyRetirementHomeModifierX2,
     applyGourdfestModifierX2,
     applyHeyGuysItsMeCharlieModifierX2,
+    applyRunningOutOfIdeasModifierX2,
     applyDefinitelyRunningOutOfIdeasModifierX2,
 } from './modifierEffectsX2Part3.js';
 
