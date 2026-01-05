@@ -69,4 +69,9 @@ export const modifiersPart12 = [
     name: "Experimental Mode",
     description: "The AI is encouraged to get extremely experimental with storytelling, formatting, and perspective, pushing the boundaries of a standard script.",
   },
+  {
+    id: "modifier-defined",
+    name: "Defined",
+    description: "Every time a character uses a word with 4 or more syllables, they must immediately pause and provide a completely incorrect and overly confident definition for it.",
+  },
 ];

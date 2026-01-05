@@ -118,3 +118,10 @@ export function applyExperimentalModeModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyDefinedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Defined")) {
+    return " Intellectual rigor! Every time a character uses a word with 4 or more syllables (e.g., 'unfortunate', 'experimental', 'catastrophic'), they MUST immediately stop talking and provide a short, completely incorrect, and absurdly confident definition of that word before continuing their sentence. They should act like they are teaching the other characters something valuable.";
+  }
+  return "";
+}

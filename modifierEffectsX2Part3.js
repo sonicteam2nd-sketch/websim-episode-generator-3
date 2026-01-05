@@ -75,3 +75,17 @@ export function applyExperimentalModeModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyCasualGoreModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Casual Gore") && hasX2) {
+    return " The 'Casual Gore' is intensified to an uncomfortable degree. While gore is still only applied to 'natural' plot events, the descriptions of those events must now be excruciatingly slow and clinical, describing the sound of every snapping bone, the precise trajectory of every blood droplet, and the microscopic tearing of tissue. It transforms a standard attack into a minute-long anatomical horror study.";
+  }
+  return "";
+}
+
+export function applyDefinedModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Defined") && hasX2) {
+    return " The definition requirement is expanded. Characters must now provide incorrect definitions for ANY word they use that has 3 or more syllables. Furthermore, after giving the incorrect definition, all other characters present must aggressively agree with the false definition and use the word incorrectly in the very next sentence to show their 'intellectual superiority'.";
+  }
+  return "";
+}
+

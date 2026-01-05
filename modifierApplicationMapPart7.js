@@ -29,8 +29,11 @@ export const modifierApplicationMapPart7 = {
   "Last Man Standing": (sm, cc, ic, csd, mt) => applyLastManStandingModifier(sm, cc, ic, mt),
   "Hard Insides": (sm, cc, ic, csd) => applyHardInsidesModifier(sm),
   "Casual Gore": (sm, cc, ic, csd) => applyCasualGoreModifier(sm),
+  "Casual GoreX2": (sm, cc, ic, csd, x2) => applyCasualGoreModifierX2(sm, x2),
   "Times Ticking": (sm, cc, ic, csd) => applyTimesTickingModifier(sm, cc, ic),
   "Times TickingX2": (sm, cc, ic, csd, x2) => applyTimesTickingModifierX2(sm, x2),
   "Experimental Mode": (sm, cc, ic, csd) => applyExperimentalModeModifier(sm),
   "Experimental ModeX2": (sm, cc, ic, csd, x2) => applyExperimentalModeModifierX2(sm, x2),
+  "Defined": (sm, cc, ic, csd) => applyDefinedModifier(sm),
+  "DefinedX2": (sm, cc, ic, csd, x2) => applyDefinedModifierX2(sm, x2),
 };
