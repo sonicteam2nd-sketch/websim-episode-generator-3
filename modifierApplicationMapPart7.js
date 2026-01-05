@@ -13,6 +13,10 @@ import {
   applyTimesTickingModifier
 } from './modifierEffectsPart12.js';
 
+import {
+  applyTimesTickingModifierX2
+} from './modifierEffectsX2Part3.js';
+
 export const modifierApplicationMapPart7 = {
   "Showdown": (sm, cc, ic, csd) => applyShowdownModifier(sm),
   "Unhinged": (sm, cc, ic, csd) => applyUnhingedModifier(sm),
@@ -26,4 +30,5 @@ export const modifierApplicationMapPart7 = {
   "Hard Insides": (sm, cc, ic, csd) => applyHardInsidesModifier(sm),
   "Casual Gore": (sm, cc, ic, csd) => applyCasualGoreModifier(sm),
   "Times Ticking": (sm, cc, ic, csd) => applyTimesTickingModifier(sm, cc, ic),
+  "Times TickingX2": (sm, cc, ic, csd, x2) => applyTimesTickingModifierX2(sm, x2),
 };

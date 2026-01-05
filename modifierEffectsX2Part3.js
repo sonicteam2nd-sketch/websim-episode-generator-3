@@ -61,3 +61,10 @@ export function applyDefinitelyRunningOutOfIdeasModifierX2(selectedModifiers, ha
     return "";
 }
 
+export function applyTimesTickingModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Times Ticking") && hasX2) {
+    return " The temporal curse is amplified! In the 'Times Ticking' sequence, instead of just one character, MULTIPLE random sentient characters (at least three, or everyone present if fewer than three) will simultaneously suffer the horrific rotting process. The darkness is deeper, and the 'BONG' sounds are deafeningly loud and overlapping, creating a scene of mass agony and decay for several characters at once.";
+  }
+  return "";
+}
+
