@@ -8,7 +8,9 @@ import {
   applyInvisibleWorldModifier,
   applyJobModifier,
   applyLastManStandingModifier,
-  applyHardInsidesModifier
+  applyHardInsidesModifier,
+  applyCasualGoreModifier,
+  applyTimesTickingModifier
 } from './modifierEffectsPart12.js';
 
 export const modifierApplicationMapPart7 = {
