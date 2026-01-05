@@ -143,7 +143,9 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
       }
       
       if (playableCharacterEnabled && playableCharacterName) {
-           playableCharInstruction = `\n\n**PLAYER CONTROL ACTIVE:** The user is controlling **${playableCharacterName}**. When it is ${playableCharacterName}'s turn to speak or act, or when a major decision directly affects them, the choices you provide MUST represent ${playableCharacterName}'s potential actions/dialogue. In the next story segment, immediately reflect the user's previous choice as ${playableCharacterName}'s action or speech. All other characters continue to be controlled by you.`;
+           playableCharInstruction = `\n\n**PLAYER CONTROL ACTIVE:** The user is controlling **${playableCharacterName}**. When it is ${playableCharacterName}'s turn to speak or act, or when a major decision directly affects them, the choices you provide MUST represent ${playableCharacterName}'s potential actions/dialogue. In the next story segment, immediately reflect the user's previous choice as ${playableCharacterName}'s action or speech. All other characters continue to be controlled by you. 
+           
+**GAME OVER CONDITION:** If the playable character (**${playableCharacterName}**) dies or is killed during a segment, you MUST immediately end the story by setting "is_finished" to true and providing no further choices.`;
       }
 
       // Override the standard output format with interactive requirements

@@ -10,11 +10,13 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
     let choices;
     let isFinished;
 
+    let deadCharacters = [];
     try {
         const jsonResponse = JSON.parse(data.trim());
         storyPart = jsonResponse.story_part;
         choices = jsonResponse.choices;
         isFinished = jsonResponse.is_finished;
+        deadCharacters = jsonResponse.dead_characters || [];
     } catch (e) {
         console.error("Failed to parse interactive JSON response:", e, data);
         outputDiv.innerHTML += `<p><strong>[GENERATION ERROR: Failed to parse interactive story segment. Please try re-generating.]</strong></p>`;
