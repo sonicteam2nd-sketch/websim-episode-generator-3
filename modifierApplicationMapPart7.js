@@ -31,4 +31,6 @@ export const modifierApplicationMapPart7 = {
   "Casual Gore": (sm, cc, ic, csd) => applyCasualGoreModifier(sm),
   "Times Ticking": (sm, cc, ic, csd) => applyTimesTickingModifier(sm, cc, ic),
   "Times TickingX2": (sm, cc, ic, csd, x2) => applyTimesTickingModifierX2(sm, x2),
+  "Experimental Mode": (sm, cc, ic, csd) => applyExperimentalModeModifier(sm),
+  "Experimental ModeX2": (sm, cc, ic, csd, x2) => applyExperimentalModeModifierX2(sm, x2),
 };

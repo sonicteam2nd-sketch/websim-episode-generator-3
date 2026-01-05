@@ -111,3 +111,10 @@ export function applyTimesTickingModifier(selectedModifiers, checkedCharacters, 
   }
   return "";
 }
+
+export function applyExperimentalModeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Experimental Mode")) {
+    return " The AI is encouraged to deviate significantly from traditional script-writing norms. This includes using non-linear timelines, abstract descriptions, sudden shifts in perspective, and experimental formatting (such as incorporating poems, lists, or fragmented thoughts within the script). The narrative structure should be unconventional, avant-garde, and highly unpredictable, pushing the boundaries of the medium.";
+  }
+  return "";
+}

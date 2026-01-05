@@ -55,6 +55,7 @@ export function validateConflicts(selectedModifiers) {
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
+  const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
   // Story Mode Conflicts
@@ -69,6 +70,7 @@ export function validateConflicts(selectedModifiers) {
           { check: hasBehindTheScenes, name: '"Behind The Scenes"' },
           { check: selectedModifiers.includes("Straight to the point"), name: '"Straight to the point"' },
           { check: hasDeadSilence, name: '"Dead Silence"' },
+          { check: hasExperimentalMode, name: '"Experimental Mode"' },
       ];
 
       for (const conflict of interactiveConflicts) {

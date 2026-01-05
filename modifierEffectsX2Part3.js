@@ -68,3 +68,10 @@ export function applyTimesTickingModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyExperimentalModeModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Experimental Mode") && hasX2) {
+    return " The experimentation is pushed to its absolute limits. The script should become a surreal, abstract, and potentially incoherent piece of performance art. Reality, character identity, and the flow of time are completely fluid and unstable. The formatting must be wildly inconsistent and jarring, utilizing any and all textual forms to convey a sense of pure, unchecked creative chaos that challenges the very concept of a 'script'.";
+  }
+  return "";
+}
+

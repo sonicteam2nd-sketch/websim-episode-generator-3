@@ -64,4 +64,9 @@ export const modifiersPart12 = [
     name: "Times Ticking",
     description: "Every mention of time or a 'clock' triggers a 'BONG'. Every 3 bongs, the sky goes dark and a character rots alive, leaving permanent consequences.",
   },
+  {
+    id: "modifier-experimental-mode",
+    name: "Experimental Mode",
+    description: "The AI is encouraged to get extremely experimental with storytelling, formatting, and perspective, pushing the boundaries of a standard script.",
+  },
 ];
