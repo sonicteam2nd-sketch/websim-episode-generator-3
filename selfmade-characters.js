@@ -170,7 +170,7 @@ const characters = [
   {
     id: "character329",
     name: "The ADHD Warlock",
-    description: "An erratic and malevolent magic-user who serves as the dark counterpart to The Autism Wizard. He possesses the chaotic ability to bestow a hyper-active, uncontrollable strain of ADHD upon others, which he views as a delightful curse of distraction and mayhem. He is constantly moving, shifting focus midway through spells, and finds great joy in the confusion his 'gifts' cause. (he/him)",
+    description: "An erratic and malevolent magic-user who serves as the dark counterpart to The Autism Wizard. They possess the chaotic ability to bestow a hyper-active, uncontrollable strain of ADHD upon others, which they view as a delightful curse of distraction and mayhem. They are constantly moving, shifting focus midway through spells, and find great joy in the confusion their 'gifts' cause. (they/them)",
     section: "selfmade",
   },
 ];
