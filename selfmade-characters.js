@@ -167,6 +167,12 @@ const characters = [
     description: "Clukr's brother and Afidie's father. He is a laid-back guy who works as a skilled welder and genuinely enjoys his profession. (he/him)",
     section: "selfmade",
   },
+  {
+    id: "character329",
+    name: "The ADHD Warlock",
+    description: "An erratic and malevolent magic-user who serves as the dark counterpart to The Autism Wizard. He possesses the chaotic ability to bestow a hyper-active, uncontrollable strain of ADHD upon others, which he views as a delightful curse of distraction and mayhem. He is constantly moving, shifting focus midway through spells, and finds great joy in the confusion his 'gifts' cause. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
