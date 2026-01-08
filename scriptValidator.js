@@ -8,7 +8,7 @@
 export async function verifyAndRefineScript(script, characters, modifiers, specificInclusion = "") {
   let specificInclusionCheck = "";
   if (specificInclusion && specificInclusion.trim() !== "") {
-    specificInclusionCheck = `\n8. **Specific Inclusion Check:** The user requested the following specific content: "${specificInclusion.trim()}". Verify that this content is integrated naturally into the narrative and that the AI did NOT copy the text verbatim, but instead interpreted it creatively. If it's missing or copied verbatim, rewrite the relevant sections to integrate it properly.`;
+    specificInclusionCheck = `\n9. **Specific Inclusion Check:** The user requested the following specific content: "${specificInclusion.trim()}". Verify that this content is integrated naturally into the narrative and that the AI did NOT copy the text verbatim, but instead interpreted it creatively. If it's missing or copied verbatim, rewrite the relevant sections to integrate it properly.`;
   }
 
   try {
@@ -19,11 +19,12 @@ export async function verifyAndRefineScript(script, characters, modifiers, speci
           content: `You are a Script Quality Supervisor. Your task is to review the provided script and ensure it meets high standards:
 1. **Completeness:** Does the story have a beginning, middle, and end? Does it conclude with "END."?
 2. **Formatting:** Is it in the correct "CHARACTER NAME: Dialogue" format? Are scene headings used correctly?
-3. **Character Integrity & Dialogue Accuracy:** Are all required characters (${characters.join(', ')}) present and acting according to their established personalities? Crucially, verify that every line of dialogue is correctly attributed to the right character—no character should speak as another, and names must be spelled exactly as provided.
+3. **Character Integrity & Dialogue Accuracy:** Are all required characters (${characters.join(', ')}) present and acting according to their established personalities? Crucially, verify that every line of dialogue is correctly attributed to the right character—no character should speak as another.
 4. **Modifier Adherence:** Are the requested modifiers (${modifiers.join(', ')}) correctly applied and influential?
 5. **No Truncation:** Ensure the script wasn't cut off mid-sentence.
 6. **Grammar & Coherence:** Ensure every line of dialogue and narration makes sense, flows logically, and is grammatically correct. Fix any typos or awkward phrasing.
-7. **Modifier Name Stripping:** ABSOLUTELY REMOVE any literal mentions of modifier names (like "Gorefest:", "BLOODSHED:", or "[How Unfortunate Active]") if the first pass accidentally included them as headers or labels. The script should be seamless and immersive.${specificInclusionCheck}
+7. **Modifier Name Stripping:** ABSOLUTELY REMOVE any literal mentions of modifier names (like "Gorefest:", "BLOODSHED:", or "[How Unfortunate Active]") if the first pass accidentally included them as headers or labels. The script should be seamless and immersive.
+8. **Correct Character Names:** You must verify that every single character name used in the script (dialogue, scene headings, and narration) is spelled EXACTLY as provided in the required list (${characters.join(', ')}). A character name typo is **Unacceptable and ruins the script**. If you detect any misspelling, you must correct it to the provided spelling immediately.${specificInclusionCheck}
 
 If the script is already excellent, return it exactly as it is. 
 If it is incomplete or has formatting errors, fix it and complete the story. 
