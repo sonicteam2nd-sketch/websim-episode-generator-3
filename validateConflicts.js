@@ -56,6 +56,7 @@ export function validateConflicts(selectedModifiers) {
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
   const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
+  const hasLessChaotic = selectedModifiers.includes("Less chaotic");
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
   // Story Mode Conflicts
@@ -161,6 +162,28 @@ export function validateConflicts(selectedModifiers) {
 
   if (hasTimesTicking && (selectedModifiers.includes("▇▇▇▇▇▇▇▇") || selectedModifiers.includes("Mr. Sun's Day Off"))) {
     return 'The "Times Ticking" modifier conflicts with other modifiers that manipulate sky lighting and rot mechanics (e.g., "▇▇▇▇▇▇▇▇", "Mr. Sun\'s Day Off"). Please deselect one.';
+  }
+
+  // Less Chaotic Conflicts
+  if (hasLessChaotic) {
+    const chaosConflicts = [
+        { check: hasUnhinged, name: '"Unhinged"' },
+        { check: hasExperimentalMode, name: '"Experimental Mode"' },
+        { check: selectedModifiers.includes("Bizarre"), name: '"Bizarre"' },
+        { check: hasBadAI, name: '"Bad AI"' },
+        { check: selectedModifiers.includes("Fresh servings of SLOP"), name: '"Fresh servings of SLOP"' },
+        { check: selectedModifiers.includes("How2Basic Treatment"), name: '"How2Basic Treatment"' },
+        { check: selectedModifiers.includes("Bored Smashing"), name: '"Bored Smashing"' },
+        { check: selectedModifiers.includes("Hijacked"), name: '"Hijacked"' },
+        { check: selectedModifiers.includes("What"), name: '"What"' },
+        { check: selectedModifiers.includes("Remember The Time That..."), name: '"Remember The Time That..."' },
+    ];
+
+    for (const conflict of chaosConflicts) {
+        if (conflict.check) {
+            return `The "Less chaotic" modifier cannot be used with ${conflict.name} as they represent opposing narrative styles. Please deselect one.`;
+        }
+    }
   }
 
   // Narrator/Format Conflicts (For He Had Seen Everything)

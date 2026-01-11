@@ -125,3 +125,10 @@ export function applyDefinedModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyLessChaoticModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Less chaotic")) {
+    return " The AI must strictly avoid introducing random, unrealistic, or uncalled-for chaotic events that do not serve the logical progression of the plot. Ensure every event has a clear cause and effect within the established world, focusing on a more grounded narrative and avoiding 'random' humor or nonsensical interruptions.";
+  }
+  return "";
+}

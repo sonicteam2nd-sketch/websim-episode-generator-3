@@ -74,4 +74,9 @@ export const modifiersPart12 = [
     name: "Defined",
     description: "Every time a character uses a word with 4 or more syllables, they must immediately pause and provide a completely incorrect and overly confident definition for it.",
   },
+  {
+    id: "modifier-less-chaotic",
+    name: "Less chaotic",
+    description: "The AI will avoid random, unrealistic, or uncalled-for chaotic events, focusing on a more grounded and logical narrative progression.",
+  },
 ];

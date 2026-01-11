@@ -36,4 +36,5 @@ export const modifierApplicationMapPart7 = {
   "Experimental ModeX2": (sm, cc, ic, csd, x2) => applyExperimentalModeModifierX2(sm, x2),
   "Defined": (sm, cc, ic, csd) => applyDefinedModifier(sm),
   "DefinedX2": (sm, cc, ic, csd, x2) => applyDefinedModifierX2(sm, x2),
+  "Less chaotic": (sm, cc, ic, csd) => applyLessChaoticModifier(sm),
 };
