@@ -57,6 +57,7 @@ export function validateConflicts(selectedModifiers) {
 
   const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
   const hasLessChaotic = selectedModifiers.includes("Less chaotic");
+  const hasUnhinged = selectedModifiers.includes("Unhinged");
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
   // Story Mode Conflicts

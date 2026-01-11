@@ -10,11 +10,17 @@ import {
   applyLastManStandingModifier,
   applyHardInsidesModifier,
   applyCasualGoreModifier,
-  applyTimesTickingModifier
+  applyTimesTickingModifier,
+  applyExperimentalModeModifier,
+  applyDefinedModifier,
+  applyLessChaoticModifier
 } from './modifierEffectsPart12.js';
 
 import {
-  applyTimesTickingModifierX2
+  applyTimesTickingModifierX2,
+  applyCasualGoreModifierX2,
+  applyExperimentalModeModifierX2,
+  applyDefinedModifierX2
 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart7 = {
