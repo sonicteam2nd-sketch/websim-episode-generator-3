@@ -39,7 +39,7 @@ export {
 /**
  * Handles a user selection in the interactive story.
  */
-export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider) {
+export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider, model = "gpt-4o") {
     if (isGenerationInProgress()) return;
     setGenerationInProgress(true);
 
@@ -90,6 +90,7 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
         const response = await websim.chat.completions.create({
             messages: [{ role: "system", content: systemMessage }, ...historyToSend],
             json: true,
+            model: model
         });
 
         // 4. Success: Clean up and render next part
@@ -118,7 +119,7 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
         updateSystemMessageForDeaths(deceasedNames, outputDiv);
 
         const currentConfigs = getStoryModeConfigs();
-        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, currentConfigs);
+        renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, currentConfigs, model);
     } catch (error) {
         console.error('Error continuing interactive story:', error);
 
@@ -173,7 +174,7 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
             outputDiv.querySelectorAll('.interactive-choices, .retry-container, .user-choice-display').forEach(el => el.remove());
 
             // Re-enable generation lock and attempt the last choice again
-            handleChoice(choiceText, outputDiv, saveButton, lengthSlider);
+            handleChoice(choiceText, outputDiv, saveButton, lengthSlider, model);
         });
 
         retryContainer.appendChild(retryButton);

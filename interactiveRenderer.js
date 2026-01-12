@@ -5,7 +5,7 @@ import { getStoryModeConfigs } from './modifierHandler.js';
 /**
  * Handles rendering the story part and setting up choice buttons.
  */
-export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, storyModeConfigs) {
+export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider, storyModeConfigs, model = "gpt-4o") {
     let storyPart;
     let choices;
     let isFinished;
@@ -54,7 +54,7 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
         button.dataset.choiceId = choice.choice_id;
 
         // Use the imported handleChoice function
-        button.addEventListener('click', () => handleChoice(choice.text, outputDiv, saveButton, lengthSlider));
+        button.addEventListener('click', () => handleChoice(choice.text, outputDiv, saveButton, lengthSlider, model));
         choicesDiv.appendChild(button);
     });
 
@@ -98,7 +98,7 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
             if (customText) {
                 // Prepend custom marker for the AI system message
                 const choiceMarker = `My Custom Choice is: \"${customText}\"`;
-                handleChoice(choiceMarker, outputDiv, saveButton, lengthSlider);
+                handleChoice(choiceMarker, outputDiv, saveButton, lengthSlider, model);
             } else {
                 alert("Please enter a custom choice.");
             }

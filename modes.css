@@ -218,3 +218,16 @@ body.red-mode.dark-mode textarea:focus {
     border-color: #FFEE58;
     box-shadow: 0 4px 12px rgba(255, 238, 88, 0.5);
 }
+
+/* Red Mode Model Select */
+body.red-mode #model-select {
+    background-color: #333333;
+    color: #FFEB3B;
+    border-color: #FFEB3B;
+}
+
+body.red-mode.dark-mode #model-select {
+    background-color: #1A1A1A;
+    color: #FFEE58;
+    border-color: #FFEE58;
+}

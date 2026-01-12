@@ -109,6 +109,15 @@
         <input type="checkbox" id="story-mode-checkbox">
         <label for="story-mode-checkbox">Story Mode (Interactive)</label>
     </div>
+    <div id="model-selection-container" class="mode-toggle">
+      <label for="model-select">AI Model:</label>
+      <select id="model-select">
+        <option value="gpt-4o-mini">Fast (Lower Quality)</option>
+        <option value="gpt-4o" selected>Regular (Balanced)</option>
+        <option value="claude-3-5-sonnet-20240620">Slow (Higher Quality)</option>
+        <option value="o1-preview">Very Slow (Best Quality)</option>
+      </select>
+    </div>
   </div>
 
   <div id="length-controls-container">

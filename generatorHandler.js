@@ -169,9 +169,13 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       // 4. API Call and Rendering
       outputDiv.textContent = 'Generating...';
 
+      const modelSelect = document.getElementById('model-select');
+      const selectedModel = modelSelect ? modelSelect.value : 'gpt-4o';
+
       const response = await websim.chat.completions.create({
         messages: messagesToSend,
         json: isInteractiveMode,
+        model: selectedModel
       });
 
       const data = response.content;
@@ -180,7 +184,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         if (isInteractiveMode) {
           pushToConversationHistory({ role: "assistant", content: data });
           outputDiv.innerHTML = '';
-          renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs);
+          renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
