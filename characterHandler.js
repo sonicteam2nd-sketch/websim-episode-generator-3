@@ -107,156 +107,117 @@ function createCharacterRow(character) {
   return container;
 }
 
+const SECTION_CONFIG = [
+  { id: 'characters', title: 'Characters', section: 'main' },
+  { id: 'characters-from-other-mods', title: 'Miscellaneous Characters', section: 'other' },
+  { id: 'characters-selfmade', title: "RabieBubFan's Characters", section: 'selfmade' },
+  { id: 'characters-kats', title: 'KATS', section: 'KATS' },
+  { id: 'characters-vault', title: 'Vault Characters', section: 'vault', isVault: true },
+  { id: 'characters-custom', title: 'Custom Characters', section: 'custom', isCustom: true }
+];
+
+function createSectionContainer(config) {
+  const section = document.createElement('div');
+  section.className = 'character-section';
+  section.id = config.id;
+  
+  const h2 = document.createElement('h2');
+  h2.textContent = config.title;
+  
+  const search = document.createElement('input');
+  search.type = 'text';
+  search.className = 'search-bar';
+  search.placeholder = `Search ${config.title.toLowerCase()}...`;
+  
+  const selectAll = document.createElement('button');
+  selectAll.className = 'select-all-section';
+  selectAll.dataset.section = config.id;
+  selectAll.textContent = 'Select All';
+  
+  const list = document.createElement('div');
+  list.className = 'character-list';
+  list.id = `list-${config.id}`;
+
+  section.appendChild(h2);
+  section.appendChild(search);
+  section.appendChild(selectAll);
+
+  if (config.isCustom) {
+    const inputGroup = document.createElement('div');
+    inputGroup.className = 'custom-character-input';
+    inputGroup.innerHTML = `
+      <input type="text" id="custom-character-name" placeholder="Character Name">
+      <textarea id="custom-character-description" placeholder="Character Description..."></textarea>
+      <button id="add-custom-character">Add Custom Character</button>
+      <button id="remove-selected-custom-characters">Remove Selected Custom Characters</button>
+    `;
+    section.appendChild(inputGroup);
+  }
+
+  section.appendChild(list);
+  return section;
+}
+
 export function renderCharacters() {
-  // Save the currently selected character names to restore them after re-rendering
+  const container = document.getElementById('character-sections-container');
+  if (!container.children.length) {
+    SECTION_CONFIG.forEach(conf => container.appendChild(createSectionContainer(conf)));
+  }
+
   const checkedCheckboxes = document.querySelectorAll('input[name="character"]:checked');
   const checkedNames = new Set(Array.from(checkedCheckboxes).map(cb => cb.value));
 
-  const characterList = document.getElementById('character-list');
-  const characterListOther = document.getElementById('character-list-other');
-  const characterListKats = document.getElementById('character-list-kats');
-  const characterListSelfmade = document.getElementById('character-list-selfmade'); // Get the selfmade list element
-  const characterListVault = document.getElementById('character-list-vault'); // Get the vault list element
-  const characterListCustom = document.getElementById('character-list-custom'); // Get the custom list element
-
-  const searchBars = document.querySelectorAll('.search-bar');
-
-  // Clear existing lists
-  characterList.innerHTML = '';
-  characterListOther.innerHTML = '';
-  characterListKats.innerHTML = '';
-  characterListSelfmade.innerHTML = ''; // Clear selfmade list
-  characterListVault.innerHTML = ''; // Clear vault list to re-render unlocked ones
-  characterListCustom.innerHTML = ''; // Clear custom list
+  const listMap = {};
+  SECTION_CONFIG.forEach(conf => {
+    const el = document.getElementById(`list-${conf.id}`);
+    el.innerHTML = '';
+    listMap[conf.section] = el;
+  });
 
   let vaultCharactersRendered = false;
-  let customCharactersRendered = false;
 
   allCharactersData.forEach(character => {
-    // Only render characters that are not vault characters, or are unlocked vault characters
     if (!character.isVault || unlockedVaultCharacterIds.has(character.id)) {
-      const characterElement = createCharacterRow(character);
-      
-      // Restore checked state if the character was previously selected
-      const checkbox = characterElement.querySelector('input[type="checkbox"]');
-      if (checkedNames.has(character.name)) {
-        checkbox.checked = true;
-      }
+      const element = createCharacterRow(character);
+      const checkbox = element.querySelector('input[type="checkbox"]');
+      if (checkedNames.has(character.name)) checkbox.checked = true;
 
-      if (character.section === 'main') {
-        characterList.appendChild(characterElement);
-      } else if (character.section === 'other') {
-        characterListOther.appendChild(characterElement);
-      } else if (character.section === 'selfmade') { // Render selfmade characters
-        characterListSelfmade.appendChild(characterElement);
-      } else if (character.section === 'KATS') {
-        characterListKats.appendChild(characterElement);
-      } else if (character.section === 'vault' && character.isVault && unlockedVaultCharacterIds.has(character.id)) {
-         characterListVault.appendChild(characterElement);
-         vaultCharactersRendered = true; // Mark that at least one vault character was rendered
-      } else if (character.section === 'custom') { // Render custom characters
-        characterListCustom.appendChild(characterElement);
-        customCharactersRendered = true;
-      }
+      const targetList = listMap[character.section];
+      if (targetList) targetList.appendChild(element);
+      if (character.section === 'vault') vaultCharactersRendered = true;
     }
   });
 
-   // Manage the placeholder text in the vault section
-   const vaultPlaceholder = characterListVault.querySelector('.placeholder-text');
-   if (vaultCharactersRendered) {
-       if (vaultPlaceholder) vaultPlaceholder.style.display = 'none';
-       // If placeholder doesn't exist but characters are rendered, do nothing.
-   } else {
-       // If no vault characters are unlocked and rendered, add the placeholder if it's not there
-       if (!vaultPlaceholder) {
-           const placeholderElement = document.createElement('p');
-           placeholderElement.classList.add('placeholder-text');
-           // Updated placeholder text
-           placeholderElement.textContent = 'When you type in certain Vault Codes, you will get new characters to use in your script!';
-           characterListVault.appendChild(placeholderElement);
-       } else {
-            // Updated placeholder text if element already exists
-            vaultPlaceholder.textContent = 'When you type in certain Vault Codes, you will get new characters to use in your script!';
-            vaultPlaceholder.style.display = ''; // Ensure placeholder is visible if no vault characters rendered
-       }
-   }
+  // Handle Vault Placeholder
+  const vaultList = document.getElementById('list-characters-vault');
+  if (!vaultCharactersRendered) {
+    const p = document.createElement('p');
+    p.className = 'placeholder-text';
+    p.textContent = 'Enter Vault Codes to unlock new characters!';
+    vaultList.appendChild(p);
+  }
 
-   // Manage placeholder text for custom characters (if needed, currently no explicit placeholder, but good to keep in mind)
-   if (!customCharactersRendered && characterListCustom.children.length === 0) {
-        // You could add a placeholder here if you wanted, e.g.:
-        // const placeholderElement = document.createElement('p');
-        // placeholderElement.classList.add('placeholder-text');
-        // placeholderElement.textContent = 'No custom characters added yet. Use the input fields above to create one!';
-        // characterListCustom.appendChild(placeholderElement);
-   }
-
-
-  // Re-attach or ensure listeners are attached to headers for collapsing
+  // Event Listeners for new elements
   document.querySelectorAll('.character-section h2').forEach(header => {
-      // Remove existing listener if any, before adding a new one
-      const oldListener = header._collapseListener; // Use a custom property to store listener
-       if (oldListener) {
-           header.removeEventListener('click', oldListener);
-       }
-       const newListener = () => {
-            header.parentNode.classList.toggle('collapsed');
-       };
-       header.addEventListener('click', newListener);
-       header._collapseListener = newListener; // Store the new listener
-
-       // Initialize the section as expanded by default (remove 'collapsed' class if present)
-       // You can change this to `header.parentNode.classList.add('collapsed');`
-       // if you want them to start minimized.
-       header.parentNode.classList.remove('collapsed'); // Ensure it starts expanded
+    if (!header._hasListener) {
+      header.addEventListener('click', () => header.parentNode.classList.toggle('collapsed'));
+      header._hasListener = true;
+    }
   });
 
-
-  searchBars.forEach(searchBar => {
-       // Remove existing listener if any
-       const oldListener = searchBar._searchListener;
-       if (oldListener) {
-           searchBar.removeEventListener('input', oldListener);
-       }
-
-       const newListener = () => {
-            const searchTerm = searchBar.value.toLowerCase();
-            // For custom characters, the structure is slightly different, it's next-next-sibling (div.custom-character-input then div.character-list)
-            const targetListDiv = searchBar.closest('.character-section').querySelector('.character-list');
-
-            const characterItems = targetListDiv.querySelectorAll('.character-item-container');
-            const vaultPlaceholderText = targetListDiv.querySelector('.placeholder-text'); // Get placeholder specifically for vault
-
-            let anyMatch = false;
-            characterItems.forEach(item => {
-                const characterName = item.querySelector('label').textContent.toLowerCase();
-                if (characterName.includes(searchTerm)) {
-                    item.style.display = '';
-                    anyMatch = true; // Found at least one match
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-             // Hide/show placeholder text for the vault section based on search *and* whether characters were rendered
-             if (searchBar.closest('#characters-vault')) {
-                 if (vaultPlaceholderText) {
-                     // If searching (searchTerm is not empty), hide the placeholder always.
-                     // If not searching (searchTerm is empty) AND no characters were initially rendered, show placeholder.
-                     if (searchTerm.length > 0) {
-                         vaultPlaceholderText.style.display = 'none'; // Hide placeholder while searching
-                     } else {
-                         if (!vaultCharactersRendered) { // Only show if no vault characters were rendered at all
-                            vaultPlaceholderText.style.display = '';
-                         } else {
-                             vaultPlaceholderText.style.display = 'none'; // Hide if characters *were* rendered
-                         }
-                     }
-                 }
-             }
-       };
-       searchBar.addEventListener('input', newListener);
-       searchBar._searchListener = newListener; // Store the new listener
-    });
+  document.querySelectorAll('.search-bar').forEach(searchBar => {
+    if (!searchBar._hasListener) {
+      searchBar.addEventListener('input', () => {
+        const term = searchBar.value.toLowerCase();
+        const list = searchBar.closest('.character-section').querySelector('.character-list');
+        list.querySelectorAll('.character-item-container').forEach(item => {
+          const name = item.querySelector('label').textContent.toLowerCase();
+          item.style.display = name.includes(term) ? '' : 'none';
+        });
+      });
+      searchBar._hasListener = true;
+    }
+  });
 }
 
 // New function to unlock a vault character

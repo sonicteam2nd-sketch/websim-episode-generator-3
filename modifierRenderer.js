@@ -41,7 +41,7 @@ export function renderStoryModeConfigs(container, configs) {
     container.appendChild(configSection);
 
     const selectBox = configSection.querySelector('#config-playable-char-select');
-    if (document.body.classList.contains('dark-mode')) {
+    if (selectBox && document.body.classList.contains('dark-mode')) {
         selectBox.style.backgroundColor = '#3a3a4c';
         selectBox.style.borderColor = '#555';
         selectBox.style.color = '#eee';
