@@ -41,12 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const saveScriptButton = document.getElementById('save-script'); // Get the new save button
   const loadingOverlay = document.getElementById('loading-overlay'); // Get the loading overlay element
 
-  // Custom character elements
-  const customCharacterNameInput = document.getElementById('custom-character-name');
-  const customCharacterDescriptionInput = document.getElementById('custom-character-description');
-  const addCustomCharacterButton = document.getElementById('add-custom-character');
-  const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
-  
   // NEW: Manual length input
   const manualLengthInput = document.getElementById('manual-length-input');
 
@@ -103,12 +97,36 @@ document.addEventListener('DOMContentLoaded', () => {
     setupDarkMode();
     setupInstructions();
     setupVault();
-    setupModifiers(); // This will now dynamically load modifiers
-    setupOtherProjects(); // Setup the new other projects menu
+    setupModifiers(); 
+    setupOtherProjects();
     setupHeadcanons();
-    setupStoryModeToggle(); // NEW CALL
+    setupStoryModeToggle();
 
-    setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput); // Pass new input to generator handler
+    // Query elements created by renderCharacters()
+    const customCharacterNameInput = document.getElementById('custom-character-name');
+    const customCharacterDescriptionInput = document.getElementById('custom-character-description');
+    const addCustomCharacterButton = document.getElementById('add-custom-character');
+    const removeSelectedCustomCharactersButton = document.getElementById('remove-selected-custom-characters');
+
+    // Add listeners only if elements exist
+    if (addCustomCharacterButton && customCharacterNameInput && customCharacterDescriptionInput) {
+        addCustomCharacterButton.addEventListener('click', () => {
+            const name = customCharacterNameInput.value.trim();
+            const description = customCharacterDescriptionInput.value.trim();
+            if (addCustomCharacter(name, description)) {
+                customCharacterNameInput.value = '';
+                customCharacterDescriptionInput.value = '';
+            }
+        });
+    }
+
+    if (removeSelectedCustomCharactersButton) {
+        removeSelectedCustomCharactersButton.addEventListener('click', () => {
+            removeSelectedCustomCharacters();
+        });
+    }
+
+    setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput);
     setupSaveScript(outputDiv, saveScriptButton);
   } catch (e) {
     console.error("Setup error:", e);
@@ -193,19 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
 
-  // Custom Character Event Listeners
-  addCustomCharacterButton.addEventListener('click', () => {
-    const name = customCharacterNameInput.value.trim();
-    const description = customCharacterDescriptionInput.value.trim();
-    if (addCustomCharacter(name, description)) {
-      customCharacterNameInput.value = '';
-      customCharacterDescriptionInput.value = '';
-    }
-  });
 
-  removeSelectedCustomCharactersButton.addEventListener('click', () => {
-    removeSelectedCustomCharacters();
-  });
 
   // ===================================
   // Super Randomizer Logic
@@ -311,9 +317,11 @@ document.addEventListener('DOMContentLoaded', () => {
           // a) Playable Character Toggle (50% chance to enable)
           configs.playableCharacterEnabled = Math.random() < 0.5;
           
-          if (configs.playableCharacterEnabled && playableCharacters.length > 0) {
-              configs.playableCharacterName = getRandomElement(playableCharacters).name;
+          const randomChar = getRandomElement(playableCharacters);
+          if (configs.playableCharacterEnabled && randomChar) {
+              configs.playableCharacterName = randomChar.name;
           } else {
+              configs.playableCharacterEnabled = false;
               configs.playableCharacterName = null;
           }
           
