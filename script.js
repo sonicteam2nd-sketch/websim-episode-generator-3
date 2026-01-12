@@ -149,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleSelectAllAction = (checkboxes) => {
       checkboxes.forEach(checkbox => {
           const characterContainer = checkbox.closest('.character-item-container');
+          if (!characterContainer) return;
+
           const characterId = checkbox.id; 
 
           const isVault = characterContainer.dataset.isVault === 'true';

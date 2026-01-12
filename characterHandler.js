@@ -267,7 +267,7 @@ export function addCustomCharacter(name, description) {
 }
 
 export function removeSelectedCustomCharacters() {
-  const checkboxes = document.querySelectorAll('#character-list-custom input[type="checkbox"]:checked');
+  const checkboxes = document.querySelectorAll('#list-characters-custom input[type="checkbox"]:checked');
   if (checkboxes.length === 0) {
     alert('No custom characters selected for removal.');
     return;
