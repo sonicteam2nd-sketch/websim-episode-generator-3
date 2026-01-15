@@ -134,7 +134,10 @@ export function renderModifierTargetConfigs(container) {
         { id: 'last-man-standing-survivor', name: 'Last Man Standing', label: 'Who is the lone survivor?' },
         { id: 'hitlist', name: 'Hitlist', label: 'Who is the sole survivor?' },
         { id: 'oops', name: 'Oops', label: 'Who gets accidentally killed?' },
-        { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' }
+        { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' },
+        { id: 'lovesick-subject', name: 'Lovesick', label: 'Who is the lovesick one?' },
+        { id: 'lovesick-object', name: 'Lovesick', label: 'Who are they obsessed with?' },
+        { id: 'remember-me', name: 'Remember Me', label: 'Who gets crushed by the bell?' }
     ];
 
     targetableModifiers.forEach(m => {
