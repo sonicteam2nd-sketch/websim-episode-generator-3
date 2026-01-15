@@ -36,7 +36,7 @@ export const modifiersPart4 = [
   },
   {
     id: "modifier-one-by-one",
-    name: "One by one",
+    name: "One By One",
     description: "ONLY works if Wenda is selected. Wenda will kill every other selected character, one by one, in no particular order. She cannot be defeated or stopped.",
   },
   {

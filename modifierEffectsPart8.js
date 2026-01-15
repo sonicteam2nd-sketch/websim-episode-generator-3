@@ -1,5 +1,5 @@
 export function applyTheFloorIsLavaModifier(selectedModifiers) {
-    if (selectedModifiers.includes("The Floor is Lava")) {
+    if (selectedModifiers.includes("The Floor Is Lava")) {
         return " The floor of the environment is literally composed of molten lava. Characters MUST constantly find ways to move across elevated surfaces, furniture, or use ingenious methods to avoid touching the ground, which results in instant, gruesome death. This creates intense environmental tension.";
     }
     return "";

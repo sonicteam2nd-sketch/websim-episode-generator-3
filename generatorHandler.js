@@ -94,7 +94,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
       // 2. Handle Werewolf Logic
       let werewolfCharacterName = null;
-      const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+      const hasWereTrouble = selectedModifiers.includes("Were-Trouble");
       if (hasWereTrouble) {
         const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
         const promptLower = prompt.toLowerCase();

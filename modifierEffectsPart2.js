@@ -6,7 +6,7 @@ export function applyRustAwayModifier(selectedModifiers, checkedCharacters) {
   }
   
   export function applyHeartbreakModifier(selectedModifiers) {
-    if (selectedModifiers.includes("Heartbreak (literally)")) {
+    if (selectedModifiers.includes("Heartbreak (Literally)")) {
       return " If any character becomes very upset (e.g., sad, angry, frustrated), they will immediately suffer a fatal heart attack and die on the spot. This death should be sudden and directly caused by their intense emotional state.";
     }
     return "";
@@ -83,12 +83,12 @@ export function applyRustAwayModifier(selectedModifiers, checkedCharacters) {
   }
 
   export function applyOneByOneModifier(selectedModifiers, checkedCharacters) {
-    if (selectedModifiers.includes("One by one") && checkedCharacters.includes("Wenda")) {
+    if (selectedModifiers.includes("One By One") && checkedCharacters.includes("Wenda")) {
       const otherCharacters = checkedCharacters.filter(name => name !== "Wenda");
       if (otherCharacters.length > 0) {
         return ` Wenda will systematically kill every other selected character one by one. The order of killings is not predetermined. Wenda cannot be defeated or stopped by any means; she is an unstoppable force in this script. Ensure the deaths are impactful and her unstoppable nature is clear.`;
       } else {
-        return ` The 'One by one' modifier is selected, but Wenda is the only character or there are no other suitable characters to kill. This effect will be ignored.`;
+        return ` The 'One By One' modifier is selected, but Wenda is the only character or there are no other suitable characters to kill. This effect will be ignored.`;
       }
     }
     return "";

@@ -51,12 +51,12 @@ export const modifierApplicationMapPart1 = {
   "Adam Sandler Movie": (sm, cc, ic, csd) => applyAdamSandlerModifier(sm),
   "Bad AI": (sm, cc, ic, csd) => applyBadAIModifier(sm),
   "Gray World": (sm, cc, ic, csd) => applyGrayWorldModifier(sm, csd),
-  "Straight to the point": (sm, cc, ic, csd) => applyStraightToThePointModifier(sm),
+  "Straight To The Point": (sm, cc, ic, csd) => applyStraightToThePointModifier(sm),
   "Old Times": (sm, cc, ic, csd) => applyOldTimesModifier(sm),
 
   // ModifierEffectsPart2
   "Rust Away": (sm, cc, ic, csd) => applyRustAwayModifier(sm, cc),
-  "Heartbreak (literally)": (sm, cc, ic, csd) => applyHeartbreakModifier(sm),
+  "Heartbreak (Literally)": (sm, cc, ic, csd) => applyHeartbreakModifier(sm),
   "Average Fanstory": (sm, cc, ic, csd) => applyAverageFanstoryModifier(sm),
   "Radder": (sm, cc, ic, csd) => applyRadderModifier(sm),
   "Immortals Curse": (sm, cc, ic, csd) => applyImmortalsCurseModifier(sm),
@@ -67,7 +67,7 @@ export const modifierApplicationMapPart1 = {
   "Behind The Scenes": (sm, cc, ic, csd) => applyBehindTheScenesModifier(sm),
   "Grossout": (sm, cc, ic, csd) => applyGrossoutModifier(sm),
   "Kings Chariot": (sm, cc, ic, csd) => applyKingsChariotModifier(sm),
-  "One by one": (sm, cc, ic, csd) => applyOneByOneModifier(sm, cc),
+  "One By One": (sm, cc, ic, csd) => applyOneByOneModifier(sm, cc),
   "Deaths Greeting": (sm, cc, ic, csd) => applyDeathsGreetingModifier(sm),
   
   // X2 Modifiers for Part 1 & 2 effects (from Part 3)
@@ -88,7 +88,7 @@ export const modifierApplicationMapPart1 = {
   "Gray WorldX2": (sm, cc, ic, csd, x2) => applyGrayWorldModifierX2(sm, x2),
   "Old TimesX2": (sm, cc, ic, csd, x2) => applyOldTimesModifierX2(sm, x2),
   "Rust AwayX2": (sm, cc, ic, csd, x2) => applyRustAwayModifierX2(sm, x2),
-  "Heartbreak (literally)X2": (sm, cc, ic, csd, x2) => applyHeartbreakModifierX2(sm, x2),
+  "Heartbreak (Literally)X2": (sm, cc, ic, csd, x2) => applyHeartbreakModifierX2(sm, x2),
   "Average FanstoryX2": (sm, cc, ic, csd, x2) => applyAverageFanstoryModifierX2(sm, x2),
   "Immortals CurseX2": (sm, cc, ic, csd, x2) => applyImmortalsCurseModifierX2(sm, x2),
   "You Just Got Coconut Mall'd!X2": (sm, cc, ic, csd, x2) => applyCoconutMalldModifierX2(sm, x2), 

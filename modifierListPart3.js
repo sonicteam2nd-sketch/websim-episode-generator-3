@@ -21,7 +21,7 @@ export const modifiersPart3 = [
   },
   {
     id: "modifier-straight-to-the-point",
-    name: "Straight to the point",
+    name: "Straight To The Point",
     description: "Removes any subplots from the script, focusing solely on the main narrative without diversions.",
   },
   {
@@ -36,7 +36,7 @@ export const modifiersPart3 = [
   },
   {
     id: "modifier-heartbreak",
-    name: "Heartbreak (literally)",
+    name: "Heartbreak (Literally)",
     description: "If any character becomes very upset (e.g., sad, angry, frustrated), they will immediately suffer a fatal heart attack and die on the spot.",
   },
   {

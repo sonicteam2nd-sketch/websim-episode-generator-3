@@ -14,7 +14,7 @@ import {
 
 export const modifierApplicationMapPart4 = {
     // Modifiers from Part 8
-    "The Floor is Lava": (sm, cc, ic, csd) => applyTheFloorIsLavaModifier(sm),
+    "The Floor Is Lava": (sm, cc, ic, csd) => applyTheFloorIsLavaModifier(sm),
     "Dramatic Reading": (sm, cc, ic, csd) => applyDramaticReadingModifier(sm),
     "Pixelated": (sm, cc, ic, csd) => applyPixelatedModifier(sm),
     "Sudden Anime Transformation": (sm, cc, ic, csd) => applySuddenAnimeTransformationModifier(sm),
@@ -28,7 +28,7 @@ export const modifierApplicationMapPart4 = {
     "WE GOT GHOSTS IN THIS HOUSE": (sm, cc, ic, csd) => applyWeGotGhostsInThisHouseModifier(sm),
     
     // X2 Modifiers for Part 8 effects
-    "The Floor is LavaX2": (sm, cc, ic, csd, x2) => applyTheFloorIsLavaModifierX2(sm, x2),
+    "The Floor Is LavaX2": (sm, cc, ic, csd, x2) => applyTheFloorIsLavaModifierX2(sm, x2),
     "Dramatic ReadingX2": (sm, cc, ic, csd, x2) => applyDramaticReadingModifierX2(sm, x2),
     "PixelatedX2": (sm, cc, ic, csd, x2) => applyPixelatedModifierX2(sm, x2),
 };

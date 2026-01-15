@@ -1,7 +1,7 @@
 export const modifiersPart8 = [
   {
     id: "modifier-floor-is-lava",
-    name: "The Floor is Lava",
+    name: "The Floor Is Lava",
     description: "The floor is literally lava. Characters must constantly stay off the ground, creating environmental tension and limiting movement.",
   },
   {

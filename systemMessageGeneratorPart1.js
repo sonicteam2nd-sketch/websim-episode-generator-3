@@ -94,7 +94,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
   if (finalSelectedModifiers.includes("Crazed Gunman") && checkedCharacters.includes("Tunner")) {
     modifierInstructions += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
   }
-  if (finalSelectedModifiers.includes("Were-trouble")) {
+  if (finalSelectedModifiers.includes("Were-Trouble")) {
     // Check for manual target first
     const manualWerewolf = modifierTargets['were-trouble'];
     const finalWerewolf = (manualWerewolf && checkedCharacters.includes(manualWerewolf)) ? manualWerewolf : werewolfCharacterName;
@@ -102,7 +102,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     if (finalWerewolf) {
       modifierInstructions += ` One of the selected characters, specifically ${finalWerewolf}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
     } else {
-      modifierInstructions += ` The 'Were-trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
+      modifierInstructions += ` The 'Were-Trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
     }
   }
 

@@ -46,7 +46,7 @@ export const modifiersPart7 = [
   },
   {
     id: "modifier-mysterious-pit",
-    name: "Mysterious pit in the middle of town",
+    name: "Mysterious Pit In The Middle Of Town",
     description: "A massive, inexplicable pit appears in the main setting. It emits strange, unsettling noises and possesses a weak gravitational pull, occasionally drawing objects or characters toward its dark depths, adding environmental mystery and peril.",
   },
   {
@@ -61,7 +61,7 @@ export const modifiersPart7 = [
   },
   {
     id: "modifier-slop",
-    name: "Fresh servings of SLOP",
+    name: "Fresh Servings Of SLOP",
     description: "Styles the script like a chaotic, low-effort 'kids content farm' video (e.g., highly repetitive scenes, excessive sound effects, simple colors, strange character crossovers, loud and over-the-top energy).",
   },
   {
@@ -81,7 +81,7 @@ export const modifiersPart7 = [
   },
   {
     id: "modifier-neck-is-red",
-    name: "Neck is Red",
+    name: "Neck Is Red",
     description: "All selected characters are replaced with versions of themselves who are extremely proud blue-collar workers (tradesmen, factory workers, laborers) with simple, hardworking attitudes.",
   },
   {

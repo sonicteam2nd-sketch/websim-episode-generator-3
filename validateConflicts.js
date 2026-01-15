@@ -16,7 +16,7 @@ export function validateConflicts(selectedModifiers) {
   const hasMutation = selectedModifiers.includes("Mutation");
   const hasMortuusVivus = selectedModifiers.includes("Mortuus Vivus");
   const hasImmortalsCurse = selectedModifiers.includes("Immortals Curse");
-  const hasOneByOne = selectedModifiers.includes("One by one");
+  const hasOneByOne = selectedModifiers.includes("One By One");
   const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
   const hasDustTunner = selectedModifiers.includes("DustTunner");
   const hasHiddenHope = selectedModifiers.includes("▇▇▇▇▇▇▇▇");
@@ -33,7 +33,7 @@ export function validateConflicts(selectedModifiers) {
   const hasDeadSilence = selectedModifiers.includes("Dead Silence");
   const hasBrutalAI = selectedModifiers.includes("Brutal AI");
   const hasRuthlessAI = selectedModifiers.includes("Ruthless AI");
-  const hasTheFloorIsLava = selectedModifiers.includes("The Floor is Lava");
+  const hasTheFloorIsLava = selectedModifiers.includes("The Floor Is Lava");
   const hasInception = selectedModifiers.includes("Inception");
   const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE");
   const hasCoconutMall = selectedModifiers.includes("You Just Got Coconut Mall'd!");
@@ -58,7 +58,7 @@ export function validateConflicts(selectedModifiers) {
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
 
   const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
-  const hasLessChaotic = selectedModifiers.includes("Less chaotic");
+  const hasLessChaotic = selectedModifiers.includes("Less Chaotic");
   const hasUnhinged = selectedModifiers.includes("Unhinged");
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
@@ -143,12 +143,12 @@ export function validateConflicts(selectedModifiers) {
     return 'The "Immortals Curse" and "Mortuus Vivus" modifiers cannot be used together. Please deselect one of them.';
   }
   if (hasOneByOne && hasSoftWenda) {
-    return 'The "One by one" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
+    return 'The "One By One" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
   }
 
   // Loop/Death Overrides Conflicts
   if (hasAwHuh && hasOneByOne) {
-    return 'The "Aw- HUH?!?" and "One by one" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
+    return 'The "Aw- HUH?!?" and "One By One" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
   }
   if (hasAwHuh && hasLastManStanding) {
     return 'The "Aw- HUH?!?" and "Last Man Standing" modifiers cannot be used together, as the former breaks the premise of the latter. Please deselect one of them.';
@@ -214,7 +214,7 @@ export function validateConflicts(selectedModifiers) {
       return 'The "For He Had Seen Everything" and "Me When The Home Is Infact Stuck" modifiers cannot be used together as they conflict in narrative structure. Please deselect one of them.';
   }
   if (hasForHeHadSeenEverything && hasTheFloorIsLava) {
-      return 'The "For He Had Seen Everything" and "The Floor is Lava" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
+      return 'The "For He Had Seen Everything" and "The Floor Is Lava" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
   }
   if (hasForHeHadSeenEverything && hasInception) {
       return 'The "For He Had Seen Everything" and "Inception" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
@@ -256,7 +256,7 @@ export function validateConflicts(selectedModifiers) {
       { check: hasHelluva, name: '"Helluva"' },
       { check: hasCoconutMall, name: '"You Just Got Coconut Mall\'d!""' },
       { check: has19thCentury, name: '"19th Century"' },
-      { check: hasTheFloorIsLava, name: '"The Floor is Lava"' },
+      { check: hasTheFloorIsLava, name: '"The Floor Is Lava"' },
       { check: hasInception, name: '"Inception"' },
       { check: hasOurStory, name: '"Our Story"' },
   ];

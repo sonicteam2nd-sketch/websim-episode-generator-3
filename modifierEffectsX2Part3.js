@@ -1,5 +1,5 @@
 export function applyTheFloorIsLavaModifierX2(selectedModifiers, hasX2) {
-    if (selectedModifiers.includes("The Floor is Lava") && hasX2) {
+    if (selectedModifiers.includes("The Floor Is Lava") && hasX2) {
         return " The floor is not just lava, but the lava rises rapidly, consuming lower surfaces. Characters must move with extreme speed and precision, and the surfaces they stand on quickly degrade or collapse, forcing non-stop, desperate movement and impossible acrobatics. The heat is scorching and causes minor burns if characters stay still for too long.";
     }
     return "";

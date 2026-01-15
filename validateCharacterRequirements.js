@@ -52,8 +52,8 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("Pinkiwave") && !hasPinkiSelected) {
     return 'The "Pinkiwave" modifier requires "Pinki" to be selected.';
   }
-  if (selectedModifiers.includes("One by one") && !hasWendaSelected) {
-    return 'The "One by one" modifier requires "Wenda" to be selected.';
+  if (selectedModifiers.includes("One By One") && !hasWendaSelected) {
+    return 'The "One By One" modifier requires "Wenda" to be selected.';
   }
   if (selectedModifiers.includes("FURWAKCX") && !hasOWAKCXSelected) {
     return 'The "FURWAKCX" modifier requires "OWAKCX" to be selected.';

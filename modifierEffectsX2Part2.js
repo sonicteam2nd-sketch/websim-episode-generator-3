@@ -20,7 +20,7 @@ export function applyChickenJockeyModifierX2(selectedModifiers, hasX2) {
 }
 
 export function applyFreshServingsOfSlopModifierX2(selectedModifiers, hasX2) {
-  if (selectedModifiers.includes("Fresh servings of SLOP") && hasX2) {
+  if (selectedModifiers.includes("Fresh Servings Of SLOP") && hasX2) {
     return " The 'kids content farm' style is intensified to the point of being overwhelming and potentially headache-inducing. The script must feature constant, overlapping shouting, non-stop distracting sound effects, visual descriptions involving flashing lights and extreme saturation, and plot holes so severe they destroy any semblance of continuity. Focus on endless, grating repetition and juvenile chaos.";
   }
   return "";
@@ -48,7 +48,7 @@ export function applyWhiteCoatModifierX2(selectedModifiers, hasX2) {
 }
 
 export function applyNeckIsRedModifierX2(selectedModifiers, hasX2) {
-  if (selectedModifiers.includes("Neck is Red") && hasX2) {
+  if (selectedModifiers.includes("Neck Is Red") && hasX2) {
     return " All characters are hyper-intense blue-collar workers. They are extremely proud, stubborn, and aggressive about their trades, constantly arguing about work quality and refusing to use any modern technology or sophisticated language. Their dialogue should be dominated by trade jargon, loud complaints, and a mutual distrust of anything 'white collar.'";
   }
   return "";

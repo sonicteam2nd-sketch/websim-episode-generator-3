@@ -80,7 +80,7 @@ export function applyOurStoryModifier(selectedModifiers) {
 }
 
 export function applyMysteriousPitModifier(selectedModifiers) {
-  if (selectedModifiers.includes("Mysterious pit in the middle of town")) {
+  if (selectedModifiers.includes("Mysterious Pit In The Middle Of Town")) {
     return " A massive, inexplicable pit appears in the main setting. This pit emits strange, unsettling, and sometimes psychic noises. It possesses a weak, unpredictable gravitational pull, occasionally drawing objects or characters toward its dark, unseen depths. Integrate this environmental hazard and mystery throughout the narrative.";
   }
   return "";
@@ -110,7 +110,7 @@ export function applyHowUnfortunateModifier(selectedModifiers) {
 }
 
 export function applyFreshServingsOfSlopModifier(selectedModifiers) {
-  if (selectedModifiers.includes("Fresh servings of SLOP")) {
+  if (selectedModifiers.includes("Fresh Servings Of SLOP")) {
     return " The entire script must be styled like a chaotic, repetitive, and low-effort 'kids content farm' video. This includes: extremely high, chaotic energy; repetitive scenes or actions; over-the-top, screaming, or hyperactive dialogue; frequent, simple, and disruptive sound effects (e.g., 'BOING!', 'SPLAT!', 'YAY!'); use of bright, garish colors in descriptions; and nonsensical plot progression common in this type of content. Keep the tone loud, manic, and simplistic.";
   }
   return "";
@@ -138,7 +138,7 @@ export function applyWhiteCoatModifier(selectedModifiers) {
 }
 
 export function applyNeckIsRedModifier(selectedModifiers) {
-  if (selectedModifiers.includes("Neck is Red")) {
+  if (selectedModifiers.includes("Neck Is Red")) {
     return " All selected characters are replaced with versions of themselves who are extremely proud, simple, and hardworking blue-collar workers (e.g., plumbers, factory line operators, mechanics, truckers, miners). Their dialogue should reflect practical concerns, a straightforward attitude, and perhaps some working-class slang. Their primary goal revolves around their job or labor.";
   }
   return "";

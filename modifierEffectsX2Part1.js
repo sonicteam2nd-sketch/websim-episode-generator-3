@@ -118,7 +118,7 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
   }
   
   export function applyHeartbreakModifierX2(selectedModifiers, hasX2) {
-    if (selectedModifiers.includes("Heartbreak (literally)") && hasX2) {
+    if (selectedModifiers.includes("Heartbreak (Literally)") && hasX2) {
       return " The heart attack is immediate, agonizing, and grotesquely detailed, perhaps with visible physical distress before death. The emotional trigger is minimal, causing even slight frustration or sadness to be fatal, leading to a highly unstable and dangerous environment for all characters.";
     }
     return "";

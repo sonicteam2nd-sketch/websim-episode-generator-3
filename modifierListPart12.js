@@ -76,7 +76,7 @@ export const modifiersPart12 = [
   },
   {
     id: "modifier-less-chaotic",
-    name: "Less chaotic",
+    name: "Less Chaotic",
     description: "The AI will avoid random, unrealistic, or uncalled-for chaotic events, focusing on a more grounded and logical narrative progression.",
   },
   {

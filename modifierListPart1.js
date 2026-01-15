@@ -36,7 +36,7 @@ export const modifiersPart1 = [
   },
   {
     id: "modifier-weretrouble",
-    name: "Were-trouble",
+    name: "Were-Trouble",
     description: "One random selected character becomes a werewolf, transforming at night. They have a bite mark during the day and can infect others by biting them.",
   },
   {

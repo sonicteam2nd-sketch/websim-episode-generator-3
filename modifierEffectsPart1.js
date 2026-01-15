@@ -153,7 +153,7 @@ export function applyGrayWorldModifier(selectedModifiers, selectedCharactersData
 }
 
 export function applyStraightToThePointModifier(selectedModifiers) {
-  if (selectedModifiers.includes("Straight to the point")) {
+  if (selectedModifiers.includes("Straight To The Point")) {
     return " Ensure the script contains absolutely no subplots or diversions. The narrative should proceed directly from the beginning to the end, focusing exclusively on the core prompt and its resolution without any additional side stories or character arcs.";
   }
   return "";
