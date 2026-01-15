@@ -43,4 +43,9 @@ export const modifierApplicationMapPart7 = {
   "Defined": (sm, cc, ic, csd) => applyDefinedModifier(sm),
   "DefinedX2": (sm, cc, ic, csd, x2) => applyDefinedModifierX2(sm, x2),
   "Less chaotic": (sm, cc, ic, csd) => applyLessChaoticModifier(sm),
+  "Lovesick": (sm, cc, ic, csd, mt) => applyLovesickModifier(sm, cc, ic, mt),
+  "A Week In Sprunkville": (sm, cc, ic, csd) => applyWeekInSprunkvilleModifier(sm),
+  "Two Weeks In Sprunkville": (sm, cc, ic, csd) => applyTwoWeeksInSprunkvilleModifier(sm),
+  "TwoFaced": (sm, cc, ic, csd) => applyTwoFacedModifier(sm),
+  "Shocking Batter": (sm, cc, ic, csd) => applyShockingBatterModifier(sm),
 };
