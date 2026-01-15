@@ -97,6 +97,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("Keep A Straight Face") && !hasGraySelected) {
     return 'The "Keep A Straight Face" modifier requires "Gray" to be selected.';
   }
+  if (selectedModifiers.includes("ParanOren") && !hasOrenSelected) {
+    return 'The "ParanOren" modifier requires "Oren" to be selected.';
+  }
 
   // Requirement for Violence Modifiers
   const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined"];

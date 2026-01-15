@@ -13,7 +13,8 @@ import {
   applyTimesTickingModifier,
   applyExperimentalModeModifier,
   applyDefinedModifier,
-  applyLessChaoticModifier
+  applyLessChaoticModifier,
+  applyParanOrenModifier
 } from './modifierEffectsPart12.js';
 
 import {
@@ -49,4 +50,5 @@ export const modifierApplicationMapPart7 = {
   "TwoFaced": (sm, cc, ic, csd) => applyTwoFacedModifier(sm),
   "Shocking Batter": (sm, cc, ic, csd) => applyShockingBatterModifier(sm),
   "Remember Me": (sm, cc, ic, csd, mt) => applyRememberMeModifier(sm, cc, ic, mt),
+  "ParanOren": (sm, cc, ic, csd) => applyParanOrenModifier(sm, cc),
 };

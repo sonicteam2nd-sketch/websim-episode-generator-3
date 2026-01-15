@@ -189,3 +189,10 @@ export function applyRememberMeModifier(selectedModifiers, checkedCharacters, in
   }
   return "";
 }
+
+export function applyParanOrenModifier(selectedModifiers, checkedCharacters) {
+  if (selectedModifiers.includes("ParanOren") && checkedCharacters.includes("Oren")) {
+    return " Oren, and ONLY Oren, is being continuously stalked and pursued by an untalking green figure only he is able to see. Any other character cannot see this figure. While this figure is excruciatingly slow, if it were to even slightly touch Oren, he will immediately have a seizure. The figure hates direct eye contact, and will speed up a bit if Oren were to stare at it for too long.";
+  }
+  return "";
+}

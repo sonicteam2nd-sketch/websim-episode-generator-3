@@ -109,4 +109,9 @@ export const modifiersPart12 = [
     name: "Remember Me",
     description: "At some point later in the script, a character will be suddenly crushed by a giant bell with no buildup.",
   },
+  {
+    id: "modifier-paranoren",
+    name: "ParanOren",
+    description: "ONLY works if Oren is selected. Oren is stalked by a slow, green figure only he can see. If it touches him, he has a seizure. Staring at it makes it faster.",
+  },
 ];
