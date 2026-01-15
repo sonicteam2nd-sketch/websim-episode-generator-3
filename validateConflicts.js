@@ -72,7 +72,7 @@ export function validateConflicts(selectedModifiers) {
           { check: hasOldTimes, name: '"Old Times"' },
           { check: hasSchoolPlay, name: '"School Play"' },
           { check: hasBehindTheScenes, name: '"Behind The Scenes"' },
-          { check: selectedModifiers.includes("Straight to the point"), name: '"Straight to the point"' },
+          { check: selectedModifiers.includes("Straight To The Point"), name: '"Straight To The Point"' },
           { check: hasDeadSilence, name: '"Dead Silence"' },
           { check: hasExperimentalMode, name: '"Experimental Mode"' },
       ];

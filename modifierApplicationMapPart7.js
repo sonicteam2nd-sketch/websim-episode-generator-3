@@ -14,6 +14,12 @@ import {
   applyExperimentalModeModifier,
   applyDefinedModifier,
   applyLessChaoticModifier,
+  applyLovesickModifier,
+  applyWeekInSprunkvilleModifier,
+  applyTwoWeeksInSprunkvilleModifier,
+  applyTwoFacedModifier,
+  applyShockingBatterModifier,
+  applyRememberMeModifier,
   applyParanOrenModifier
 } from './modifierEffectsPart12.js';
 
