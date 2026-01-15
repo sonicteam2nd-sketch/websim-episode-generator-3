@@ -79,29 +79,4 @@ export const modifiersPart12 = [
     name: "Less chaotic",
     description: "The AI will avoid random, unrealistic, or uncalled-for chaotic events, focusing on a more grounded and logical narrative progression.",
   },
-  {
-    id: "modifier-lovesick",
-    name: "Lovesick",
-    description: "One character becomes intensely, obsessively infatuated with another, to the point of physical illness and desperate, erratic behavior.",
-  },
-  {
-    id: "modifier-week-in-sprunkville",
-    name: "A Week In Sprunkville",
-    description: "The script structure follows a full work week, with distinct scenes for Monday, Tuesday, Wednesday, Thursday, and Friday.",
-  },
-  {
-    id: "modifier-two-weeks-in-sprunkville",
-    name: "Two Weeks In Sprunkville",
-    description: "The script covers 14 consecutive days, including weekends, significantly expanding the timeline of the story.",
-  },
-  {
-    id: "modifier-two-faced",
-    name: "TwoFaced",
-    description: "Characters are indecisive: they must flip a coin before every action. If it lands on tails, they are prohibited from acting.",
-  },
-  {
-    id: "modifier-shocking-batter",
-    name: "Shocking Batter",
-    description: "Every single character is armed with a high-voltage stun baton/stunstick and is encouraged to use it frequently.",
-  },
 ];
