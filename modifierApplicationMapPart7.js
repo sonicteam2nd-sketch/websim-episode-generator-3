@@ -20,7 +20,8 @@ import {
   applyTwoFacedModifier,
   applyShockingBatterModifier,
   applyRememberMeModifier,
-  applyParanOrenModifier
+  applyParanOrenModifier,
+  applyBackAt87Modifier
 } from './modifierEffectsPart12.js';
 
 import {
