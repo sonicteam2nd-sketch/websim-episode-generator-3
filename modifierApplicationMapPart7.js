@@ -57,4 +57,5 @@ export const modifierApplicationMapPart7 = {
   "Shocking Batter": (sm, cc, ic, csd) => applyShockingBatterModifier(sm),
   "Remember Me": (sm, cc, ic, csd, mt) => applyRememberMeModifier(sm, cc, ic, mt),
   "ParanOren": (sm, cc, ic, csd) => applyParanOrenModifier(sm, cc),
+  "Back at '87": (sm, cc, ic, csd, mt) => applyBackAt87Modifier(sm, cc, ic, mt),
 };

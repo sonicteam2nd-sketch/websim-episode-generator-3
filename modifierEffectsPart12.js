@@ -196,3 +196,15 @@ export function applyParanOrenModifier(selectedModifiers, checkedCharacters) {
   }
   return "";
 }
+
+export function applyBackAt87Modifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Back at '87")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length > 0) {
+      const manualTarget = modifierTargets['back-87'];
+      const victim = (manualTarget && sentient.includes(manualTarget)) ? manualTarget : sentient[Math.floor(Math.random() * sentient.length)];
+      return ` A shocking and gruesome event must occur: ${victim} will be violently bitten directly on their frontal lobe. This injury is not fatal but causes immediate and permanent brain damage. For the entire remainder of the script, ${victim}'s speech patterns, intelligence, and behavior must be drastically and tragically altered to reflect this severe neurological trauma.`;
+    }
+  }
+  return "";
+}

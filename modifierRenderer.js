@@ -137,7 +137,8 @@ export function renderModifierTargetConfigs(container) {
         { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' },
         { id: 'lovesick-subject', name: 'Lovesick', label: 'Who is the lovesick one?' },
         { id: 'lovesick-object', name: 'Lovesick', label: 'Who are they obsessed with?' },
-        { id: 'remember-me', name: 'Remember Me', label: 'Who gets crushed by the bell?' }
+        { id: 'remember-me', name: 'Remember Me', label: 'Who gets crushed by the bell?' },
+        { id: 'back-87', name: "Back at '87", label: 'Who gets bitten?' }
     ];
 
     targetableModifiers.forEach(m => {

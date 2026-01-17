@@ -114,4 +114,9 @@ export const modifiersPart12 = [
     name: "ParanOren",
     description: "ONLY works if Oren is selected. Oren is stalked by a slow, green figure only he can see. If it touches him, he has a seizure. Staring at it makes it faster.",
   },
+  {
+    id: "modifier-back-87",
+    name: "Back at '87",
+    description: "A character will get gruesomely bitten on their frontal lobe and will suffer permanent brain damage for the rest of the script.",
+  },
 ];
