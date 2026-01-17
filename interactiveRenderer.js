@@ -39,7 +39,7 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
     if (isFinished) {
         outputDiv.innerHTML += `<p><strong>--- END OF INTERACTIVE STORY ---</strong></p>`;
         setGenerationInProgress(false);
-        saveButton.style.display = 'block';
+        saveButton.disabled = false;
         return;
     }
 

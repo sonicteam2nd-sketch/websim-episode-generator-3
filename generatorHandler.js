@@ -47,8 +47,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
     setGenerationInProgress(true);
 
     try {
-      // Hide save button initially
-      saveScriptButton.style.display = 'none';
+      // Disable action buttons initially
+      saveScriptButton.disabled = true;
+      const toggleOriginalButton = document.getElementById('toggle-original-script');
+      if (toggleOriginalButton) toggleOriginalButton.disabled = true;
+      
       outputDiv.innerHTML = ''; // Clear existing output
 
       const prompt = promptInput.value;
@@ -185,7 +188,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         if (isInteractiveMode) {
           pushToConversationHistory({ role: "assistant", content: data });
           outputDiv.innerHTML = '';
-          toggleOriginalButton.style.display = 'none';
+          // Toggle button remains disabled in story mode as it doesn't apply
           renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
         } else {
           // Perform verification pass for non-interactive scripts
@@ -194,10 +197,10 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           
           let showingOriginal = false;
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
-          saveScriptButton.style.display = 'block';
+          saveScriptButton.disabled = false;
           
           if (toggleOriginalButton) {
-            toggleOriginalButton.style.display = 'block';
+            toggleOriginalButton.disabled = false;
             toggleOriginalButton.textContent = 'Show Pre-Review Script';
             
             // Clean up old listener if exists
