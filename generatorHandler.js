@@ -179,19 +179,44 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       });
 
       const data = response.content;
+      const toggleOriginalButton = document.getElementById('toggle-original-script');
 
       if (data) {
         if (isInteractiveMode) {
           pushToConversationHistory({ role: "assistant", content: data });
           outputDiv.innerHTML = '';
+          toggleOriginalButton.style.display = 'none';
           renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
           const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, specificInclusion);
           
+          let showingOriginal = false;
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
           saveScriptButton.style.display = 'block';
+          
+          if (toggleOriginalButton) {
+            toggleOriginalButton.style.display = 'block';
+            toggleOriginalButton.textContent = 'Show Pre-Review Script';
+            
+            // Clean up old listener if exists
+            const newButton = toggleOriginalButton.cloneNode(true);
+            toggleOriginalButton.parentNode.replaceChild(newButton, toggleOriginalButton);
+            
+            newButton.addEventListener('click', () => {
+              showingOriginal = !showingOriginal;
+              if (showingOriginal) {
+                outputDiv.innerHTML = `<pre>${data}</pre>`;
+                newButton.textContent = 'Show Verified Script';
+                newButton.style.backgroundColor = '#4CAF50';
+              } else {
+                outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
+                newButton.textContent = 'Show Pre-Review Script';
+                newButton.style.backgroundColor = '#795548';
+              }
+            });
+          }
         }
       } else {
         outputDiv.textContent = 'Error generating script (empty response). Please try again.';
