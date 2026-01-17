@@ -182,7 +182,6 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       });
 
       const data = response.content;
-      const toggleOriginalButton = document.getElementById('toggle-original-script');
 
       if (data) {
         if (isInteractiveMode) {
