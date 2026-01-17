@@ -79,8 +79,17 @@ export function applyLastManStandingModifier(selectedModifiers, checkedCharacter
       const survivor = (manualSurvivor && remaining.includes(manualSurvivor))
           ? manualSurvivor
           : remaining[Math.floor(Math.random() * remaining.length)];
+      
+      const manualOutcome = modifierTargets['last-man-standing-outcome'];
+      let outcomeInstruction = `Whether ${survivor} manages to survive or meets a gruesome end at the hands of ${killer} is entirely up to the AI to determine as the story unfolds.`;
+      
+      if (manualOutcome === 'Survivor Wins') {
+          outcomeInstruction = `In the final confrontation, ${survivor} MUST manage to survive and either kill or incapacitate ${killer}, becoming the sole victor.`;
+      } else if (manualOutcome === 'Killer Wins') {
+          outcomeInstruction = `In the final confrontation, ${killer} MUST successfully hunt down and kill ${survivor}, becoming the absolute last one standing amidst the carnage.`;
+      }
           
-      return ` A deadly scenario is in play: ${killer} will eventually snap and systematically eliminate all other characters except for ${survivor}. Once only they remain, ${killer} will relentlessly hunt ${survivor} throughout the rest of the script. The narrative should focus on this tense, high-stakes game of cat and mouse. ${survivor} must desperately try to escape or find a way to stop ${killer}. Whether ${survivor} manages to survive or meets a gruesome end at the hands of ${killer} is entirely up to the AI to determine as the story unfolds.`;
+      return ` A deadly scenario is in play: ${killer} will eventually snap and systematically eliminate all other characters except for ${survivor}. Once only they remain, ${killer} will relentlessly hunt ${survivor} throughout the rest of the script. The narrative should focus on this tense, high-stakes game of cat and mouse. ${survivor} must desperately try to escape or find a way to stop ${killer}. ${outcomeInstruction}`;
     } else {
       return ` The "Last Man Standing" modifier requires at least two sentient characters. This effect will be ignored.`;
     }

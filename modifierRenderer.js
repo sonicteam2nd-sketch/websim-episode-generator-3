@@ -118,8 +118,8 @@ export function renderModifierTargetConfigs(container) {
     const targetSection = document.createElement('div');
     targetSection.classList.add('modifier-config-section');
     targetSection.innerHTML = `
-        <h3>Modifier Target Assignments</h3>
-        <p style="font-size: 0.9em; margin-bottom: 15px; color: #777;">Assign specific characters to specific roles.</p>
+        <h3>Modifier Overrides</h3>
+        <p style="font-size: 0.9em; margin-bottom: 15px; color: #777;">Assign specific characters or outcomes to specific roles.</p>
         <div id="modifier-targets-container" style="display: flex; flex-direction: column; gap: 12px;">
         </div>
     `;
@@ -132,6 +132,7 @@ export function renderModifierTargetConfigs(container) {
         { id: 'tyranny', name: 'Tyranny', label: 'Who is the tyrant?' },
         { id: 'last-man-standing-killer', name: 'Last Man Standing', label: 'Who is the killer?' },
         { id: 'last-man-standing-survivor', name: 'Last Man Standing', label: 'Who is the lone survivor?' },
+        { id: 'last-man-standing-outcome', name: 'Last Man Standing', label: 'What is the outcome?', options: ['Survivor Wins', 'Killer Wins'] },
         { id: 'hitlist', name: 'Hitlist', label: 'Who is the sole survivor?' },
         { id: 'oops', name: 'Oops', label: 'Who gets accidentally killed?' },
         { id: 'silly-simon', name: 'Silly Simon!', label: 'Who gets eaten?' },
@@ -165,13 +166,23 @@ export function renderModifierTargetConfigs(container) {
         defaultOption.textContent = "🎲 Random Selection";
         select.appendChild(defaultOption);
         
-        playableCharacters.forEach(char => {
-            const opt = document.createElement('option');
-            opt.value = char.name;
-            opt.textContent = char.name;
-            if (targets[m.id] === char.name) opt.selected = true;
-            select.appendChild(opt);
-        });
+        if (m.options) {
+            m.options.forEach(optVal => {
+                const opt = document.createElement('option');
+                opt.value = optVal;
+                opt.textContent = optVal;
+                if (targets[m.id] === optVal) opt.selected = true;
+                select.appendChild(opt);
+            });
+        } else {
+            playableCharacters.forEach(char => {
+                const opt = document.createElement('option');
+                opt.value = char.name;
+                opt.textContent = char.name;
+                if (targets[m.id] === char.name) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
         
         select.addEventListener('change', () => {
             const currentTargets = loadModifierTargets();

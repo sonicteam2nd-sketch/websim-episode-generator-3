@@ -47,7 +47,7 @@ export const modifiersPart12 = [
   {
     id: "modifier-last-man-standing",
     name: "Last Man Standing",
-    description: "One character will kill everyone, leaving one other character as the last one standing to be hunted. Outcome is AI-decided. (Requires a violence modifier)",
+    description: "One character will kill everyone, leaving one other character as the last one standing to be hunted. Outcome can be overridden in the 🛠️ menu. (Requires a violence modifier)",
   },
   {
     id: "modifier-hard-insides",
