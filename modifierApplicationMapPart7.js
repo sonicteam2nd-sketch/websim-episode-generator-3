@@ -25,7 +25,8 @@ import {
   applyRememberMeModifier,
   applyParanOrenModifier,
   applyBackAt87Modifier,
-  applySummerCarModifier
+  applySummerCarModifier,
+  applySpreadModifier
 } from './modifierEffectsPart13.js';
 
 import {
