@@ -10,6 +10,9 @@ import {
   applyLastManStandingModifier,
   applyHardInsidesModifier,
   applyCasualGoreModifier,
+} from './modifierEffectsPart12.js';
+
+import {
   applyTimesTickingModifier,
   applyExperimentalModeModifier,
   applyDefinedModifier,
@@ -21,8 +24,9 @@ import {
   applyShockingBatterModifier,
   applyRememberMeModifier,
   applyParanOrenModifier,
-  applyBackAt87Modifier
-} from './modifierEffectsPart12.js';
+  applyBackAt87Modifier,
+  applySummerCarModifier
+} from './modifierEffectsPart13.js';
 
 import {
   applyTimesTickingModifierX2,
