@@ -59,4 +59,5 @@ export const modifierApplicationMapPart7 = {
   "Remember Me": (sm, cc, ic, csd, mt) => applyRememberMeModifier(sm, cc, ic, mt),
   "ParanOren": (sm, cc, ic, csd) => applyParanOrenModifier(sm, cc),
   "Back at '87": (sm, cc, ic, csd, mt) => applyBackAt87Modifier(sm, cc, ic, mt),
+  "Summer Car": (sm, cc, ic, csd) => applySummerCarModifier(sm),
 };

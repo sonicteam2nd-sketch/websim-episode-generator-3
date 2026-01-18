@@ -217,3 +217,10 @@ export function applyBackAt87Modifier(selectedModifiers, checkedCharacters, inan
   }
   return "";
 }
+
+export function applySummerCarModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Summer Car")) {
+    return " A 'My Summer Car' style death system is in effect: every single time a character dies or is killed, you MUST immediately insert a stylized 'NEWSPAPER' break in the script. This newspaper section must contain: 1. A few random, humorous, or bizarre advertisements for local services or products. 2. A headline describing the death. 3. A detailed visual description of a photograph showing the aftermath or the moment of death. 4. Beneath the photo description, the text: '[CHARACTER NAME] HAS DIED TO [CAUSE OF DEATH]'. This newspaper section should be clearly delimited from the rest of the scene.";
+  }
+  return "";
+}

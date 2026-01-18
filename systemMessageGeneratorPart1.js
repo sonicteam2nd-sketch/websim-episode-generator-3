@@ -44,7 +44,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Episode Brud", "Were-trouble", "How Unfortunate", "So, So Unfortunate", "Bad Failsons",
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
         "Grave Mistake", "Yo Guys Its Me Charlie", "K.A.T", "What You Deserve", 
-        "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse", "Casual Gore", "Times Ticking", "Experimental Mode",
+        "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse", "Casual Gore", "Times Ticking", "Experimental Mode", "Summer Car",
     ]);
 
     let availablePool = modifiers

@@ -119,4 +119,9 @@ export const modifiersPart12 = [
     name: "Back at '87",
     description: "A character will get gruesomely bitten on their frontal lobe and will suffer permanent brain damage for the rest of the script.",
   },
+  {
+    id: "modifier-summer-car",
+    name: "Summer Car",
+    description: "Every character death triggers a newspaper-style popup in the script with random ads, a photo description of the demise, and a caption: '(Character) has died to (Cause)'.",
+  },
 ];
