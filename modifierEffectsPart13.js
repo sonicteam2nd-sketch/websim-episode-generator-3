@@ -111,3 +111,20 @@ export function applySummerCarModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applySpreadModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("SPREAD")) {
+    const sentientChars = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    const manualTarget = modifierTargets['spread-victim'];
+    const firstVictim = (manualTarget && sentientChars.includes(manualTarget)) 
+        ? manualTarget 
+        : (sentientChars.length > 0 ? sentientChars[Math.floor(Math.random() * sentientChars.length)] : "A character");
+
+    return ` The "SPREAD" event must occur precisely as follows:
+1. **At the 25% (Quarter) point:** A giant, weird-looking tree manifests out of nowhere in the center of town. Characters MUST notice and comment on its sudden, inexplicable appearance, though it remains inert for now.
+2. **At the 50% (Halfway) point:** ${firstVictim} begins to undergo a horrific and agonizing transformation, their skin and limbs slowly turning into solid wood. Shortly after, a few other random characters suffer the same wooden fate.
+3. **The Escape:** Realizing the tree's radius is the source of the "spread," the remaining survivors MUST make the difficult decision to abandon their wooden friends and flee the town. This abandonment should be depicted as traumatic.
+4. **Conclusion:** Once safely outside the town's limits, the survivors must resume the original plot from where it was interrupted, though they are now visibly traumatized and saddened by the loss of their companions. The wooden characters are permanently removed from the story.`;
+  }
+  return "";
+}

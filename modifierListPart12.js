@@ -124,4 +124,9 @@ export const modifiersPart12 = [
     name: "Summer Car",
     description: "Every character death triggers a newspaper-style popup in the script with random ads, a photo description of the demise, and a caption: '(Character) has died to (Cause)'.",
   },
+  {
+    id: "modifier-spread",
+    name: "SPREAD",
+    description: "A mysterious tree appears. Halfway through, characters painfully turn into wood, forcing the survivors to flee the town and abandon them.",
+  },
 ];

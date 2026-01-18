@@ -56,6 +56,7 @@ export function validateConflicts(selectedModifiers) {
   const hasBloodshed = selectedModifiers.includes("BLOODSHED");
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
+  const hasSpread = selectedModifiers.includes("SPREAD");
 
   const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
   const hasLessChaotic = selectedModifiers.includes("Less Chaotic");
@@ -267,6 +268,11 @@ export function validateConflicts(selectedModifiers) {
               return `The "WE GOT GHOSTS IN THIS HOUSE" and ${conflict.name} modifiers conflict in setting/structure. Please deselect one of them.`;
           }
       }
+  }
+
+  // SPREAD Conflicts
+  if (hasSpread && (hasGoopy || hasCoconutMall || hasWeGotGhostsInThisHouse)) {
+    return 'The "SPREAD" modifier involves leaving the town, which conflicts with modifiers that lock the setting to a laboratory, a mall, or a haunted house. Please deselect one.';
   }
 
   // X2 Validation
