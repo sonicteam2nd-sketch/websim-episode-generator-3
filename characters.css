@@ -10,7 +10,7 @@
 .character-section {
   width: 90%;
   max-width: 700px;
-  margin: 30px auto 0; /* Centered horizontally */
+  margin-top: 30px;
   padding: 25px;
   border: none;
   border-radius: 12px;
@@ -175,7 +175,7 @@ body.dark-mode .custom-character-input {
 
 #custom-character-name,
 #custom-character-description {
-  width: calc(100% - 20px); /* Account for padding */
+  width: 100%;
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 6px;
