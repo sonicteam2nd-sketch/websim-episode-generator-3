@@ -251,15 +251,22 @@ body.dark-mode #modifier-search-bar {
 
 .modifier-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap; /* Allow description to wrap */
 }
 
 .modifier-item label {
+  flex: 1;
   margin-left: 10px;
   font-weight: 600;
   margin-right: 8px; /* Add some space between label and description */
   color: #333;
+  cursor: pointer;
+}
+
+.modifier-item input[type="checkbox"] {
+  margin-top: 3px; /* Better alignment for multi-line labels */
+  flex-shrink: 0;
 }
 
 body.dark-mode .modifier-item label {
