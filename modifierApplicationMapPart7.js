@@ -26,7 +26,8 @@ import {
   applyParanOrenModifier,
   applyBackAt87Modifier,
   applySummerCarModifier,
-  applySpreadModifier
+  applySpreadModifier,
+  applyYandereTunnerModifier
 } from './modifierEffectsPart13.js';
 
 import {
