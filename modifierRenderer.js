@@ -141,7 +141,8 @@ export function renderModifierTargetConfigs(container) {
         { id: 'lovesick-object', name: 'Lovesick', label: 'Who are they obsessed with?' },
         { id: 'remember-me', name: 'Remember Me', label: 'Who gets crushed by the bell?' },
         { id: 'back-87', name: "Back at '87", label: 'Who gets bitten?' },
-        { id: 'spread-victim', name: 'SPREAD', label: 'Who is the first wooden victim?' }
+        { id: 'spread-victim', name: 'SPREAD', label: 'Who is the first wooden victim?' },
+        { id: 'yandere-target', name: 'Yandere Tunner', label: 'Who is the object of obsession?' }
     ];
 
     targetableModifiers.forEach(m => {

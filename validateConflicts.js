@@ -61,6 +61,7 @@ export function validateConflicts(selectedModifiers) {
   const hasExperimentalMode = selectedModifiers.includes("Experimental Mode");
   const hasLessChaotic = selectedModifiers.includes("Less Chaotic");
   const hasUnhinged = selectedModifiers.includes("Unhinged");
+  const hasYandereTunner = selectedModifiers.includes("Yandere Tunner");
   const isInteractive = isStoryModeEnabled(); // Check interactive status
 
   // Story Mode Conflicts
@@ -145,6 +146,12 @@ export function validateConflicts(selectedModifiers) {
   }
   if (hasOneByOne && hasSoftWenda) {
     return 'The "One By One" and "Soft Wenda" modifiers cannot be used together. Please deselect one of them.';
+  }
+  if (hasYandereTunner && selectedModifiers.includes("Lazy Tunner")) {
+    return 'The "Yandere Tunner" and "Lazy Tunner" modifiers conflict, as Tunner cannot be both terrifyingly active and lazy. Please deselect one.';
+  }
+  if (hasYandereTunner && selectedModifiers.includes("Crazed Gunman")) {
+    return 'The "Yandere Tunner" and "Crazed Gunman" modifiers conflict, as yandere obsession requires a focused target rather than random shooting. Please deselect one.';
   }
 
   // Loop/Death Overrides Conflicts

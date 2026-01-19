@@ -66,4 +66,5 @@ export const modifierApplicationMapPart7 = {
   "Back at '87": (sm, cc, ic, csd, mt) => applyBackAt87Modifier(sm, cc, ic, mt),
   "Summer Car": (sm, cc, ic, csd) => applySummerCarModifier(sm),
   "SPREAD": (sm, cc, ic, csd, mt) => applySpreadModifier(sm, cc, ic, mt),
+  "Yandere Tunner": (sm, cc, ic, csd, mt) => applyYandereTunnerModifier(sm, cc, mt),
 };

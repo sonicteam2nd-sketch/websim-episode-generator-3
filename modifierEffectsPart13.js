@@ -128,3 +128,13 @@ export function applySpreadModifier(selectedModifiers, checkedCharacters, inanim
   }
   return "";
 }
+
+export function applyYandereTunnerModifier(selectedModifiers, checkedCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Yandere Tunner") && checkedCharacters.includes("Tunner") && checkedCharacters.includes("Simon")) {
+    const manualTarget = modifierTargets['yandere-target'];
+    const target = (manualTarget && checkedCharacters.includes(manualTarget)) ? manualTarget : "Simon";
+
+    return ` Tunner's personality is COMPLETELY DISREGARDED. He is now a terrifyingly obsessive "Yandere" character specifically focused on ${target}. Tunner stalks ${target} from the shadows, collects items ${target} has touched, and displays extreme, violent jealousy toward anyone who interacts with ${target}. He will go to any length—including kidnapping, threats, or murder—to ensure ${target} stays by his side forever and that no one else can have him. ${target} should feel increasingly unsettled or endangered by Tunner's suffocating and unhinged attention.`;
+  }
+  return "";
+}

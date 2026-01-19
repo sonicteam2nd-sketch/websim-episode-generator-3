@@ -129,4 +129,9 @@ export const modifiersPart12 = [
     name: "SPREAD",
     description: "A mysterious tree appears. Halfway through, characters painfully turn into wood, forcing the survivors to flee the town and abandon them.",
   },
+  {
+    id: "modifier-yandere-tunner",
+    name: "Yandere Tunner",
+    description: "ONLY works if Tunner AND Simon are selected. Tunner becomes terrifyingly obsessive over Simon, stalking him and acting violently towards anyone who gets close.",
+  },
 ];

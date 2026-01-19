@@ -100,6 +100,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("ParanOren") && !hasOrenSelected) {
     return 'The "ParanOren" modifier requires "Oren" to be selected.';
   }
+  if (selectedModifiers.includes("Yandere Tunner") && !(hasTunnerSelected && hasSimonSelected)) {
+    return 'The "Yandere Tunner" modifier requires both "Tunner" and "Simon" to be selected.';
+  }
 
   // Requirement for Violence Modifiers
   const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined"];
