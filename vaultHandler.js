@@ -111,7 +111,7 @@ export function setupVault() {
         const hintP = document.createElement('p');
         // Hint text: "fifty times. dark toggle."
         hintP.textContent = "Hint: Fifty clicks on the 🌙 toggle."; 
-        hintP.style.marginTop = '10000px'; // Massive margin to force far scrolling
+        hintP.style.marginTop = '50px'; 
         hintP.style.fontSize = '0.8em';
         hintP.style.fontStyle = 'normal';
         hintP.style.opacity = '0.5';

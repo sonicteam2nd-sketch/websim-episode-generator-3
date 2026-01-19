@@ -169,7 +169,7 @@ body.dark-mode #vault-codes-section {
 }
 
 #vault-codes-section.collapsed {
-    max-height: 30px; /* Small height when collapsed, enough for the title */
+    max-height: 45px; /* Increased height to prevent title clipping */
 }
 
 #vault-codes-section:not(.collapsed) {
