@@ -27,7 +27,8 @@ import {
   applyBackAt87Modifier,
   applySummerCarModifier,
   applySpreadModifier,
-  applyYandereTunnerModifier
+  applyYandereTunnerModifier,
+  applyYeahThatsMeModifier
 } from './modifierEffectsPart13.js';
 
 import {
@@ -68,4 +69,5 @@ export const modifierApplicationMapPart7 = {
   "Summer Car": (sm, cc, ic, csd) => applySummerCarModifier(sm),
   "SPREAD": (sm, cc, ic, csd, mt) => applySpreadModifier(sm, cc, ic, mt),
   "Yandere Tunner": (sm, cc, ic, csd, mt) => applyYandereTunnerModifier(sm, cc, mt),
+  "Yeah, thats me.": (sm, cc, ic, csd, mt) => applyYeahThatsMeModifier(sm, cc, ic, mt),
 };

@@ -137,3 +137,22 @@ export function applyYandereTunnerModifier(selectedModifiers, checkedCharacters)
   }
   return "";
 }
+
+export function applyYeahThatsMeModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Yeah, thats me.")) {
+    const sentientChars = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientChars.length > 0) {
+      const manualTarget = modifierTargets['yeah-thats-me'];
+      const narrator = (manualTarget && sentientChars.includes(manualTarget)) 
+          ? manualTarget 
+          : sentientChars[Math.floor(Math.random() * sentientChars.length)];
+
+      return ` The script MUST follow a specific non-linear opening structure:
+1. **The Hook:** Start immediately with an "INT. ??? - ???" scene showing an extremely chaotic, dangerous, or absurd situation already at its peak, involving ${narrator}.
+2. **The Freeze:** At the height of the tension, the action must 'freeze'. ${narrator} then narrates directly to the audience: "Yep, that's me. You're probably wondering how I got in this situation. Well, here's how it started."
+3. **The Reset:** The script then transitions to "INT. [ACTUAL START LOCATION] - [ACTUAL START TIME]" and continues the story normally.
+4. **The Payoff:** The exact chaotic scene depicted in the opening MUST occur again, naturally and with full buildup, much later in the script (near the very end), providing context for the cold open.`;
+    }
+  }
+  return "";
+}

@@ -54,6 +54,7 @@ export function validateConflicts(selectedModifiers) {
   const hasTwoWeeksInSprunkville = selectedModifiers.includes("Two Weeks In Sprunkville");
   const hasGorefest = selectedModifiers.includes("Gorefest");
   const hasBloodshed = selectedModifiers.includes("BLOODSHED");
+  const hasYeahThatsMe = selectedModifiers.includes("Yeah, thats me.");
   const hasHowUnfortunate = selectedModifiers.includes("How Unfortunate");
   const hasSoSoUnfortunate = selectedModifiers.includes("So, So Unfortunate");
   const hasSpread = selectedModifiers.includes("SPREAD");
@@ -280,6 +281,10 @@ export function validateConflicts(selectedModifiers) {
   // SPREAD Conflicts
   if (hasSpread && (hasGoopy || hasCoconutMall || hasWeGotGhostsInThisHouse)) {
     return 'The "SPREAD" modifier involves leaving the town, which conflicts with modifiers that lock the setting to a laboratory, a mall, or a haunted house. Please deselect one.';
+  }
+
+  if (hasYeahThatsMe && (selectedModifiers.includes("Good Morning") || hasWeekInSprunkville || hasTwoWeeksInSprunkville || has8CrazyNights || selectedModifiers.includes("Hidden Hope"))) {
+      return 'The "Yeah, thats me." modifier conflicts with other modifiers that strictly control the script\'s opening or chronological structure (e.g., "Good Morning", week-based timelines). Please deselect one.';
   }
 
   // X2 Validation
