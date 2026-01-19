@@ -127,6 +127,7 @@ export function renderModifierTargetConfigs(container) {
     const targetsContainer = targetSection.querySelector('#modifier-targets-container');
     const targetableModifiers = [
         { id: 'were-trouble', name: 'Were-Trouble', label: 'Who becomes the werewolf?' },
+        { id: 'intestine-bombs', name: 'Intestine Bombs', label: 'Who explodes?' },
         { id: 'punching-bag', name: 'Punching Bag', label: 'Who is the victim?' },
         { id: 'aw-shucks', name: 'Aw Shucks', label: 'Who is the killer?' },
         { id: 'tyranny', name: 'Tyranny', label: 'Who is the tyrant?' },

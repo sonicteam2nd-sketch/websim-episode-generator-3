@@ -30,9 +30,13 @@ export function applyGoopyModifier(selectedModifiers) {
   return "";
 }
 
-export function applyIntestineBombsModifier(selectedModifiers) {
+export function applyIntestineBombsModifier(selectedModifiers, checkedCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Intestine Bombs")) {
-    return " Randomly and without apparent cause, ONE selected character should spontaneously explode into a highly graphic and gory mess. This should be a sudden, unexpected event with no build-up, and its effects on other characters should be depicted. This will only happen once per script.";
+    const manualTarget = modifierTargets['intestine-bombs'];
+    const target = (manualTarget && checkedCharacters.includes(manualTarget)) 
+        ? manualTarget 
+        : "ONE random character";
+    return ` Randomly and without apparent cause, ${target} should spontaneously explode into a highly graphic and gory mess. This should be a sudden, unexpected event with no build-up, and its effects on other characters should be depicted. This will only happen once per script.`;
   }
   return "";
 }

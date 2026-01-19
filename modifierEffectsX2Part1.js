@@ -26,9 +26,13 @@ export function applyGorefestModifierX2(selectedModifiers, hasX2) {
     return "";
   }
   
-  export function applyIntestineBombsModifierX2(selectedModifiers, hasX2) {
+  export function applyIntestineBombsModifierX2(selectedModifiers, hasX2, checkedCharacters, modifierTargets = {}) {
     if (selectedModifiers.includes("Intestine Bombs") && hasX2) {
-      return " The single explosion is deafening, leaving behind repulsive, unrecognizable remains and coating the environment in gore. The character's death is particularly violent and impactful.";
+      const manualTarget = modifierTargets['intestine-bombs'];
+      const target = (manualTarget && checkedCharacters.includes(manualTarget)) 
+          ? manualTarget 
+          : "ONE random character";
+      return ` Randomly and without apparent cause, ${target} will spontaneously explode. The single explosion is deafening, leaving behind repulsive, unrecognizable remains and coating the entire environment in excessive gore. The character's death is particularly violent, agonizingly detailed, and impactful.`;
     }
     return "";
   }
