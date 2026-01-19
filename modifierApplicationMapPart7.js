@@ -28,14 +28,16 @@ import {
   applySummerCarModifier,
   applySpreadModifier,
   applyYandereTunnerModifier,
-  applyYeahThatsMeModifier
+  applyYeahThatsMeModifier,
+  applySkinningModifier
 } from './modifierEffectsPart13.js';
 
 import {
   applyTimesTickingModifierX2,
   applyCasualGoreModifierX2,
   applyExperimentalModeModifierX2,
-  applyDefinedModifierX2
+  applyDefinedModifierX2,
+  applySkinningModifierX2
 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart7 = {
@@ -70,4 +72,6 @@ export const modifierApplicationMapPart7 = {
   "SPREAD": (sm, cc, ic, csd, mt) => applySpreadModifier(sm, cc, ic, mt),
   "Yandere Tunner": (sm, cc, ic, csd, mt) => applyYandereTunnerModifier(sm, cc, mt),
   "Yeah, thats me.": (sm, cc, ic, csd, mt) => applyYeahThatsMeModifier(sm, cc, ic, mt),
+  "The Skinning": (sm, cc, ic, csd, mt) => applySkinningModifier(sm, cc, ic, mt),
+  "The SkinningX2": (sm, cc, ic, csd, x2) => applySkinningModifierX2(sm, x2),
 };

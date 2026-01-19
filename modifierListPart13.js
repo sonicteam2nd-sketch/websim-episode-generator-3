@@ -4,4 +4,9 @@ export const modifiersPart13 = [
     name: "Yeah, thats me.",
     description: "The script starts with a chaotic peak, freezes, and a character narrates the classic 'Yep, thats me...' line before the story resets to the beginning. The chaotic scene occurs much later.",
   },
+  {
+    id: "modifier-skinning",
+    name: "The Skinning",
+    description: "At the 75% point of the script, a character's skin is magically removed. They remain alive and must spend the rest of the script in this raw, agonizing state.",
+  },
 ];

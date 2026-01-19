@@ -89,3 +89,10 @@ export function applyDefinedModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applySkinningModifierX2(selectedModifiers, hasX2) {
+    if (selectedModifiers.includes("The Skinning") && hasX2) {
+        return " The Skinning is amplified! Instead of just one character, EVERY sentient character present at the 75% mark has their skin magically stripped away simultaneously. The environment becomes a literal bloodbath, and the survivors must attempt to finish the plot while all are in a state of terminal, raw agony.";
+    }
+    return "";
+}
+

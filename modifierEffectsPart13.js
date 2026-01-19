@@ -138,6 +138,21 @@ export function applyYandereTunnerModifier(selectedModifiers, checkedCharacters)
   return "";
 }
 
+export function applySkinningModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("The Skinning")) {
+    const sentientChars = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentientChars.length > 0) {
+      const manualTarget = modifierTargets['skinning-victim'];
+      const victim = (manualTarget && sentientChars.includes(manualTarget)) 
+          ? manualTarget 
+          : sentientChars[Math.floor(Math.random() * sentientChars.length)];
+
+      return ` Precisely at the 75% point (the three-quarter mark) of the script, a horrific event must occur: ${victim}'s skin is suddenly and magically removed in its entirety. This process is instantaneous and extremely graphic. ${victim} MUST remain alive and conscious, forced to spend the entire remainder of the script in this raw, skinless, and agonizing state. Other characters should react with appropriate horror, and ${victim}'s dialogue and actions should reflect their intense physical suffering.`;
+    }
+  }
+  return "";
+}
+
 export function applyYeahThatsMeModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
   if (selectedModifiers.includes("Yeah, thats me.")) {
     const sentientChars = checkedCharacters.filter(name => !inanimateCharacters.has(name));
