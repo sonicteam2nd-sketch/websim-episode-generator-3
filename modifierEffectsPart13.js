@@ -171,3 +171,20 @@ export function applyYeahThatsMeModifier(selectedModifiers, checkedCharacters, i
   }
   return "";
 }
+
+export function applyAfterAllWastedYearsModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("After All Of The Wasted Years")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 2) {
+      const manualSubject = modifierTargets['wasted-years-subject'];
+      const subject = (manualSubject && sentient.includes(manualSubject)) ? manualSubject : sentient[Math.floor(Math.random() * sentient.length)];
+      
+      const remaining = sentient.filter(n => n !== subject);
+      const manualObject = modifierTargets['wasted-years-object'];
+      const object = (manualObject && remaining.includes(manualObject)) ? manualObject : remaining[Math.floor(Math.random() * remaining.length)];
+
+      return ` A tragic fixation is present: ${subject} has a horrific, permanent burn scar that has completely blinded and destroyed their left eye. Driven by a sense of loss or perceived betrayal from "wasted years," ${subject} is now dangerously obsessed with ${object}. This is not a romantic infatuation, but a dark, unrelenting fixation. ${subject} will stalk ${object}, watch them from the shadows, and constantly remind them of a shared past or an old debt that ${object} might not even fully understand or remember. ${subject}'s presence should be unsettling and their behavior erratic yet focused entirely on ${object}.`;
+    }
+  }
+  return "";
+}

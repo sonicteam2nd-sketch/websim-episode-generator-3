@@ -9,4 +9,9 @@ export const modifiersPart13 = [
     name: "The Skinning",
     description: "At the 75% point of the script, a character's skin is magically removed. They remain alive and must spend the rest of the script in this raw, agonizing state.",
   },
+  {
+    id: "modifier-after-all-wasted-years",
+    name: "After All Of The Wasted Years",
+    description: "One character will have their left eye burnt and become obsessed with another character.",
+  },
 ];

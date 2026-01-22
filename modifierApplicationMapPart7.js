@@ -29,7 +29,8 @@ import {
   applySpreadModifier,
   applyYandereTunnerModifier,
   applyYeahThatsMeModifier,
-  applySkinningModifier
+  applySkinningModifier,
+  applyAfterAllWastedYearsModifier
 } from './modifierEffectsPart13.js';
 
 import {
@@ -74,4 +75,5 @@ export const modifierApplicationMapPart7 = {
   "Yeah, thats me.": (sm, cc, ic, csd, mt) => applyYeahThatsMeModifier(sm, cc, ic, mt),
   "The Skinning": (sm, cc, ic, csd, mt) => applySkinningModifier(sm, cc, ic, mt),
   "The SkinningX2": (sm, cc, ic, csd, x2) => applySkinningModifierX2(sm, x2),
+  "After All Of The Wasted Years": (sm, cc, ic, csd, mt) => applyAfterAllWastedYearsModifier(sm, cc, ic, mt),
 };
