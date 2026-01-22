@@ -19,4 +19,9 @@ export const modifiersPart13 = [
     name: "CUPCAKES HD",
     description: "One character invites another to bake cupcakes, only to knock them out and brutally harvest them with a chainsaw while acting perfectly innocent. The victim is baked into cupcakes and sold.",
   },
+  {
+    id: "modifier-ugh",
+    name: "Ugh",
+    description: "Styles the script like an edgy early-2000s Newgrounds flash animation, complete with crude humor and choppy animation descriptions.",
+  },
 ];

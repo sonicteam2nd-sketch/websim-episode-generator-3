@@ -210,3 +210,10 @@ export function applyCupcakesHDModifier(selectedModifiers, checkedCharacters, in
   }
   return "";
 }
+
+export function applyUghModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Ugh")) {
+    return " Style the entire script like an edgy early-2000s Newgrounds flash animation. This involves: crude, irreverent humor; sudden bursts of hyper-violence; character movements described as 'choppy,' 'stiff,' or 'tweened'; and sound effects explicitly described as low-bitrate digital files (e.g., [SQUISH.WAV], [TANK_EXPLOSION.MP3]). The tone should be cynical and fast-paced, occasionally incorporating classic Flash culture tropes like the Newgrounds Tank, simplistic gradient backgrounds, or a 'Loading' screen gag. Characters should act with a specific brand of early-web 'randomness' and occasional fourth-wall-breaking cynicism.";
+  }
+  return "";
+}

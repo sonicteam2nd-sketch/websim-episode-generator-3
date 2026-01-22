@@ -78,4 +78,5 @@ export const modifierApplicationMapPart7 = {
   "The SkinningX2": (sm, cc, ic, csd, x2) => applySkinningModifierX2(sm, x2),
   "After All Of The Wasted Years": (sm, cc, ic, csd, mt) => applyAfterAllOfTheWastedYearsModifier(sm, cc, ic, mt),
   "CUPCAKES HD": (sm, cc, ic, csd, mt) => applyCupcakesHDModifier(sm, cc, ic, mt),
+  "Ugh": (sm, cc, ic, csd) => applyUghModifier(sm),
 };
