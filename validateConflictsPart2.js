@@ -22,6 +22,7 @@ export function validateConflictsPart2(selectedModifiers) {
   const hasAwShucks = selectedModifiers.includes("Aw Shucks");
   const hasLastManStanding = selectedModifiers.includes("Last Man Standing");
   const hasWastedYears = selectedModifiers.includes("After All Of The Wasted Years");
+  const hasLovesick = selectedModifiers.includes("Lovesick");
 
   // Environmental Conflicts
   if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode)) {
@@ -67,8 +68,8 @@ export function validateConflictsPart2(selectedModifiers) {
     return 'The "Last Man Standing" modifier conflicts with other "kill everyone" modifiers ("One by one", "Hitlist"). Please choose only one.';
   }
 
-  if (hasWastedYears && (selectedModifiers.includes("Lovesick") || selectedModifiers.includes("Yandere Tunner"))) {
-    return 'The "After All Of The Wasted Years" modifier conflicts with other obsession-based modifiers ("Lovesick", "Yandere Tunner"). Please choose only one.';
+  if (hasWastedYears && hasLovesick) {
+    return 'The "After All Of The Wasted Years" and "Lovesick" modifiers conflict in narrative focus. Please choose only one obsession modifier.';
   }
 
   return null;

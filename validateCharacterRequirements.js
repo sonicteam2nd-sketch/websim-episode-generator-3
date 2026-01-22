@@ -103,10 +103,11 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   if (selectedModifiers.includes("Yandere Tunner") && !(hasTunnerSelected && hasSimonSelected)) {
     return 'The "Yandere Tunner" modifier requires both "Tunner" and "Simon" to be selected.';
   }
-
-  const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
-  if (selectedModifiers.includes("After All Of The Wasted Years") && sentientCount < 2) {
-    return 'The "After All Of The Wasted Years" modifier requires at least two sentient characters to be selected.';
+  if (selectedModifiers.includes("After All Of The Wasted Years")) {
+      const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+      if (sentientCount < 2) {
+          return 'The "After All Of The Wasted Years" modifier requires at least two sentient characters to be selected.';
+      }
   }
 
   // Requirement for Violence Modifiers

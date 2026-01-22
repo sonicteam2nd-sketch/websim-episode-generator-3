@@ -144,8 +144,8 @@ export function renderModifierTargetConfigs(container) {
         { id: 'spread-victim', name: 'SPREAD', label: 'Who is the first wooden victim?' },
         { id: 'yeah-thats-me', name: 'Yeah, thats me.', label: 'Who is the narrator?' },
         { id: 'skinning-victim', name: 'The Skinning', label: 'Who gets skinned?' },
-        { id: 'wasted-years-subject', name: 'After All Of The Wasted Years', label: 'Who is obsessed?' },
-        { id: 'wasted-years-object', name: 'After All Of The Wasted Years', label: 'Who are they obsessed with?' }
+        { id: 'wasted-years-subject', name: 'After All Of The Wasted Years', label: 'Who is obsessed (burnt eye)?' },
+        { id: 'wasted-years-object', name: 'After All Of The Wasted Years', label: 'Who is the target of obsession?' }
     ];
 
     targetableModifiers.forEach(m => {
