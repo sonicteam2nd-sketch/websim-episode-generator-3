@@ -30,7 +30,8 @@ import {
   applyYandereTunnerModifier,
   applyYeahThatsMeModifier,
   applySkinningModifier,
-  applyAfterAllOfTheWastedYearsModifier
+  applyAfterAllOfTheWastedYearsModifier,
+  applyCupcakesHDModifier
 } from './modifierEffectsPart13.js';
 
 import {
