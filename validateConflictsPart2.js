@@ -72,5 +72,9 @@ export function validateConflictsPart2(selectedModifiers) {
     return 'The "After All Of The Wasted Years" and "Lovesick" modifiers conflict in narrative focus. Please choose only one obsession modifier.';
   }
 
+  if (selectedModifiers.includes("CUPCAKES HD") && selectedModifiers.includes("What You Deserve")) {
+    return 'The "CUPCAKES HD" and "What You Deserve" modifiers conflict as they both involve turning characters into food products. Please choose only one.';
+  }
+
   return null;
 }

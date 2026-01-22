@@ -110,6 +110,13 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
       }
   }
 
+  if (selectedModifiers.includes("CUPCAKES HD")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 2) {
+        return 'The "CUPCAKES HD" modifier requires at least two sentient characters to be selected.';
+    }
+  }
+
   // Requirement for Violence Modifiers
   const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined"];
   if (selectedModifiers.includes("Last Man Standing") && !selectedModifiers.some(mod => violenceModifiers.includes(mod))) {

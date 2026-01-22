@@ -17,6 +17,6 @@ export const modifiersPart13 = [
   {
     id: "modifier-cupcakes-hd",
     name: "CUPCAKES HD",
-    description: "A random character invites another to bake cupcakes, only to knock them out and graphically harvest them with a chainsaw while acting perfectly innocent.",
+    description: "One character invites another to bake cupcakes, only to knock them out and brutally harvest them with a chainsaw while acting perfectly innocent. The victim is baked into cupcakes and sold.",
   },
 ];
