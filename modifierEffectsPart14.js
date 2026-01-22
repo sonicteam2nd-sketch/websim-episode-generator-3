@@ -129,3 +129,10 @@ export function applyUghModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyPropertyOfWilliamModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Property Of William")) {
+    return " The entire script MUST be written in the style of a classic William Shakespeare play. This requires: 1. **Early Modern English:** Use archaic pronouns and verbs (e.g., 'thee', 'thou', 'art', 'hath', 'doth', 'behold'). 2. **Poetic Prose:** Dialogue should be dramatic, using elaborate metaphors, rhythmic patterns (like iambic pentameter where possible), and flowery descriptions. 3. **Theatrical Structure:** Use theatrical scene numbering and stage directions (e.g., [Enter OREN and PINKI], [Exeunt], [Alarum], [Aside]). 4. **Soliloquies:** Characters should occasionally speak their internal thoughts directly to the audience in long, dramatic monologues. Transform the mundane prompt into a grand tragedy or a high-spirited comedy of errors, maintaining a dignified yet theatrical tone throughout.";
+  }
+  return "";
+}

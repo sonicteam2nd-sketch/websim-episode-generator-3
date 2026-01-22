@@ -13,6 +13,7 @@ export function validateConflictsPart3(selectedModifiers) {
   const hasTheFloorIsLava = selectedModifiers.includes("The Floor Is Lava");
   const hasInception = selectedModifiers.includes("Inception");
   const hasUgh = selectedModifiers.includes("Ugh");
+  const hasWilliam = selectedModifiers.includes("Property Of William");
   const hasWeGotGhostsInThisHouse = selectedModifiers.includes("WE GOT GHOSTS IN THIS HOUSE");
   const hasOldTimes = selectedModifiers.includes("Old Times");
   const hasBehindTheScenes = selectedModifiers.includes("Behind The Scenes");
@@ -37,6 +38,7 @@ export function validateConflictsPart3(selectedModifiers) {
       if (hasTheFloorIsLava) return 'The "For He Had Seen Everything" and "The Floor Is Lava" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
       if (hasInception) return 'The "For He Had Seen Everything" and "Inception" modifiers cannot be used together as they conflict in core structure. Please deselect one of them.';
       if (hasUgh) return 'The "For He Had Seen Everything" and "Ugh" modifiers cannot be used together due to conflicting narrative formats. Please deselect one of them.';
+      if (hasWilliam) return 'The "For He Had Seen Everything" and "Property Of William" modifiers cannot be used together due to conflicting narrative formats. Please deselect one of them.';
       if (hasWeGotGhostsInThisHouse) return 'The "For He Had Seen Everything" and "WE GOT GHOSTS IN THIS HOUSE" modifiers conflict in narrative structure. Please deselect one of them.';
   }
 
@@ -68,6 +70,20 @@ export function validateConflictsPart3(selectedModifiers) {
     ];
     for (const conflict of ughConflicts) {
         if (conflict.check) return `The "Ugh" and ${conflict.name} modifiers cannot be used together as they use incompatible visual/narrative styles.`;
+    }
+  }
+
+  if (hasWilliam) {
+    const williamConflicts = [
+        { check: hasOldTimes, name: '"Old Times"' },
+        { check: hasSchoolPlay, name: '"School Play"' },
+        { check: hasOurStory, name: '"Our Story"' },
+        { check: hasHomeStuck, name: '"Me When The Home Is Infact Stuck"' },
+        { check: hasDramaticReading, name: '"Dramatic Reading"' },
+        { check: hasUgh, name: '"Ugh"' },
+    ];
+    for (const conflict of williamConflicts) {
+        if (conflict.check) return `The "Property Of William" and ${conflict.name} modifiers cannot be used together as they use incompatible theatrical/narrative styles.`;
     }
   }
 

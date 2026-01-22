@@ -24,4 +24,9 @@ export const modifiersPart13 = [
     name: "Ugh",
     description: "Styles the script like an edgy early-2000s Newgrounds flash animation, complete with crude humor and choppy animation descriptions.",
   },
+  {
+    id: "modifier-property-of-william",
+    name: "Property Of William",
+    description: "Styles the script like a Shakespearean play, complete with Early Modern English, dramatic soliloquies, and theatrical stage directions.",
+  },
 ];

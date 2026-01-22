@@ -34,6 +34,7 @@ export function validateConflictsPart1(selectedModifiers) {
           { check: selectedModifiers.includes("Straight To The Point"), name: '"Straight To The Point"' },
           { check: selectedModifiers.includes("Dead Silence"), name: '"Dead Silence"' },
           { check: selectedModifiers.includes("Experimental Mode"), name: '"Experimental Mode"' },
+          { check: selectedModifiers.includes("Property Of William"), name: '"Property Of William"' },
       ];
 
       for (const conflict of interactiveConflicts) {

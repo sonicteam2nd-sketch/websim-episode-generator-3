@@ -83,4 +83,5 @@ export const modifierApplicationMapPart7 = {
   "After All Of The Wasted Years": (sm, cc, ic, csd, mt) => applyAfterAllOfTheWastedYearsModifier(sm, cc, ic, mt),
   "CUPCAKES HD": (sm, cc, ic, csd, mt) => applyCupcakesHDModifier(sm, cc, ic, mt),
   "Ugh": (sm, cc, ic, csd) => applyUghModifier(sm),
+  "Property Of William": (sm, cc, ic, csd) => applyPropertyOfWilliamModifier(sm),
 };
