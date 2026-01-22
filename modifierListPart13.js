@@ -14,4 +14,9 @@ export const modifiersPart13 = [
     name: "After All Of The Wasted Years",
     description: "One character will have their left eye burnt and will be intensely obsessed with another character.",
   },
+  {
+    id: "modifier-cupcakes-hd",
+    name: "CUPCAKES HD",
+    description: "A random character invites another to bake cupcakes, only to knock them out and graphically harvest them with a chainsaw while acting perfectly innocent.",
+  },
 ];
