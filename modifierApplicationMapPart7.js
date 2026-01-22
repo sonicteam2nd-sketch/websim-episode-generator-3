@@ -23,6 +23,9 @@ import {
   applyTwoFacedModifier,
   applyShockingBatterModifier,
   applyRememberMeModifier,
+} from './modifierEffectsPart13.js';
+
+import {
   applyParanOrenModifier,
   applyBackAt87Modifier,
   applySummerCarModifier,
@@ -31,8 +34,9 @@ import {
   applyYeahThatsMeModifier,
   applySkinningModifier,
   applyAfterAllOfTheWastedYearsModifier,
-  applyCupcakesHDModifier
-} from './modifierEffectsPart13.js';
+  applyCupcakesHDModifier,
+  applyUghModifier
+} from './modifierEffectsPart14.js';
 
 import {
   applyTimesTickingModifierX2,
