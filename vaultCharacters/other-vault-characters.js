@@ -131,4 +131,10 @@ export const otherVaultCharacters = [
     description: "An ex-hacker who has left his life of cybercrime behind to seek redemption. He is haunted by his past and spends his time trying to atone for his digital sins. He is also the adoptive father of c00lkidd, though he lives in constant distress as the boy's dangerous 'games' have spiraled completely out of his control. (he/him)",
     section: "vault",
   },
+  {
+    id: "character281",
+    name: "Simon Smoke",
+    description: "A self-absorbed dragon who carries himself with an inflated sense of importance. While he frequently treats those around him with disdain and arrogance, he is secretly desperate for validation and social status, constantly trying to find ways to boost his popularity despite his abrasive personality. (he/him)",
+    section: "vault",
+  },
 ];
