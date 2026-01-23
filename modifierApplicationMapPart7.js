@@ -85,4 +85,5 @@ export const modifierApplicationMapPart7 = {
   "CUPCAKES HD": (sm, cc, ic, csd, mt) => applyCupcakesHDModifier(sm, cc, ic, mt),
   "Ugh": (sm, cc, ic, csd) => applyUghModifier(sm),
   "Property Of William": (sm, cc, ic, csd) => applyPropertyOfWilliamModifier(sm),
+  "Five Nights": (sm, cc, ic, csd, mt) => applyFiveNightsModifier(sm, cc, ic, mt),
 };

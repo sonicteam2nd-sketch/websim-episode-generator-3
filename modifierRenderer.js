@@ -147,7 +147,13 @@ export function renderModifierTargetConfigs(container) {
         { id: 'wasted-years-subject', name: 'After All Of The Wasted Years', label: 'Who is obsessed (burnt eye)?' },
         { id: 'wasted-years-object', name: 'After All Of The Wasted Years', label: 'Who is the target of obsession?' },
         { id: 'cupcakes-hd-baker', name: 'CUPCAKES HD', label: 'Who is the "Innocent" Baker?' },
-        { id: 'cupcakes-hd-victim', name: 'CUPCAKES HD', label: 'Who is the Victim?' }
+        { id: 'cupcakes-hd-victim', name: 'CUPCAKES HD', label: 'Who is the Victim?' },
+        { id: 'five-nights-guard', name: 'Five Nights', label: 'Who is the Night Guard?' },
+        { id: 'five-nights-phone', name: 'Five Nights', label: 'Who is the Phone Guy?' },
+        { id: 'five-nights-animatronic1', name: 'Five Nights', label: 'Animatronic 1' },
+        { id: 'five-nights-animatronic2', name: 'Five Nights', label: 'Animatronic 2' },
+        { id: 'five-nights-animatronic3', name: 'Five Nights', label: 'Animatronic 3' },
+        { id: 'five-nights-animatronic4', name: 'Five Nights', label: 'Animatronic 4' }
     ];
 
     targetableModifiers.forEach(m => {

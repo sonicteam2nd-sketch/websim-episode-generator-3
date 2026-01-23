@@ -192,5 +192,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     return 'The "Hard Insides" modifier requires "Gorefest", "BLOODSHED", or "Casual Gore" to be selected.';
   }
 
+  if (selectedModifiers.includes("Five Nights")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 6) {
+      return 'The "Five Nights" modifier requires at least six sentient characters to be selected (1 Guard, 1 Phone Guy, and 4 Animatronics).';
+    }
+  }
+
   return null;
 }

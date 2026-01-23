@@ -136,3 +136,40 @@ export function applyPropertyOfWilliamModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyFiveNightsModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Five Nights")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 6) {
+      // Helper to pick a target or random
+      const getRole = (targetKey, pool) => {
+        const manual = modifierTargets[targetKey];
+        if (manual && pool.includes(manual)) {
+          return manual;
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      };
+
+      const guard = getRole('five-nights-guard', sentient);
+      let remaining = sentient.filter(n => n !== guard);
+      
+      const phoneGuy = getRole('five-nights-phone', remaining);
+      remaining = remaining.filter(n => n !== phoneGuy);
+
+      const animatronics = [];
+      for (let i = 1; i <= 4; i++) {
+        const char = getRole(`five-nights-animatronic${i}`, remaining);
+        animatronics.push(char);
+        remaining = remaining.filter(n => n !== char);
+      }
+
+      return ` The script is now a Five Nights at Freddy's (FNAF) survival horror story:
+1. **The Setting:** A dark, creepy, and dilapidated family pizzeria at midnight.
+2. **The Night Guard:** ${guard} is the night security guard, trapped in the office. They must manage limited power, check security cameras, and close blast doors to survive.
+3. **The Phone Guy:** ${phoneGuy} provides cryptic, unsettling advice and exposition via recorded phone calls or a flickering monitor at the start of scenes.
+4. **The Animatronics:** ${animatronics.join(', ')} are the hostile animatronics. They behave like possessed machines, twitching, making mechanical screeches, and slowly closing in on ${guard}'s office.
+5. **The Atmosphere:** Focus on suspense, jump-scares, flickering lights, and the mechanical, uncanny nature of the animatronic characters. The goal for ${guard} is to survive until 6:00 AM.`;
+    }
+  }
+  return "";
+}

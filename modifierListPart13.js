@@ -29,4 +29,9 @@ export const modifiersPart13 = [
     name: "Property Of William",
     description: "Styles the script like a Shakespearean play, complete with Early Modern English, dramatic soliloquies, and theatrical stage directions.",
   },
+  {
+    id: "modifier-five-nights",
+    name: "Five Nights",
+    description: "Styles the script like Five Nights at Freddy's. Selects 4 characters as animatronics, 1 as the night guard, and 1 as the phone guy.",
+  },
 ];
