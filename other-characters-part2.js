@@ -203,6 +203,12 @@ const characters = [
     description: "A volatile content creator known online as 'NeesterHere'. Nathan is a profoundly unhinged individual with absolutely no filter, often uttering deeply inappropriate or problematic remarks that are the opposite of family-friendly. His behavior is entirely unpredictable, frequently derailing conversations with jarring, nonsensical questions that reveal a tenuous connection to reality. (he/him)",
     section: "other",
   },
+  {
+    id: "character282",
+    name: "Incredible Guy",
+    description: "A man whose existence revolves around his hobby of beatboxing. He rarely uses spoken language, communicating almost entirely through rhythmic vocal percussion. He is surprisingly respectful, however; should someone tell him to be quiet, he will immediately cease his performance without complaint. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
