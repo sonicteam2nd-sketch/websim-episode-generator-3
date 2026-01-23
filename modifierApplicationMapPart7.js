@@ -36,7 +36,8 @@ import {
   applyAfterAllOfTheWastedYearsModifier,
   applyCupcakesHDModifier,
   applyUghModifier,
-  applyPropertyOfWilliamModifier
+  applyPropertyOfWilliamModifier,
+  applyFiveNightsModifier
 } from './modifierEffectsPart14.js';
 
 import {
