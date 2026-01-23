@@ -167,7 +167,9 @@ export function applyFiveNightsModifier(selectedModifiers, checkedCharacters, in
 1. **The Setting:** A dark, creepy, and dilapidated family pizzeria at midnight.
 2. **The Night Guard:** ${guard} is the night security guard, trapped in the office. They must manage limited power, check security cameras, and close blast doors to survive.
 3. **The Phone Guy:** ${phoneGuy} provides cryptic, unsettling advice and exposition via recorded phone calls or a flickering monitor at the start of scenes.
-4. **The Animatronics:** ${animatronics.join(', ')} are the hostile animatronics. They behave like possessed machines, twitching, making mechanical screeches, and slowly closing in on ${guard}'s office.
+4. **The Animatronics:** 
+    - ${animatronics[0]}, ${animatronics[1]}, and ${animatronics[2]} are the standard hostile animatronics. They twitch, make mechanical screeches, and slowly close in on ${guard}'s office from various directions.
+    - ${animatronics[3]} behaves specifically like Foxy from the first game: they stay hidden behind a curtain in a 'Pirate Cove' area. They are reclusive and only sprint down the hallway at blinding speeds if ${guard} checks (or fails to check) their camera at the wrong frequency. If they reach the door, they will bang on it loudly, significantly draining the office's limited power.
 5. **The Atmosphere:** Focus on suspense, jump-scares, flickering lights, and the mechanical, uncanny nature of the animatronic characters. The goal for ${guard} is to survive until 6:00 AM.`;
     }
   }
