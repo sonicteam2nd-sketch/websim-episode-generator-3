@@ -1,6 +1,5 @@
 import mainCharacters from 'mainCharacters';
 import otherCharacters from 'otherCharacters'; // Use consolidated file
-import katsCharacters from 'katsCharacters';
 import { sonicCharactersPart1 } from 'vaultCharacters/sonicCharactersPart1';
 import { sonicCharactersPart2 } from 'vaultCharacters/sonicCharactersPart2';
 import { ultrakillCharacters } from 'vaultCharacters/ultrakillCharacters';
@@ -40,7 +39,6 @@ export const inanimateCharacters = new Set([
 
 // List of characters whose descriptions indicate they speak in ALL CAPS
 export const allCapsCharacters = new Set([
-    "ACID",
     "OWAKCX",
     "Draker",
 ]);
@@ -53,7 +51,6 @@ function populateCharacterData() {
         ...mainCharacters,
         ...otherCharacters, // Use consolidated characters
         ...selfmadeCharacters,
-        ...katsCharacters,
         ...sonicCharactersPart1.map(char => ({...char, isVault: true})),
         ...sonicCharactersPart2.map(char => ({...char, isVault: true})),
         ...ultrakillCharacters.map(char => ({...char, isVault: true})),
@@ -111,7 +108,6 @@ const SECTION_CONFIG = [
   { id: 'characters', title: 'Characters', section: 'main' },
   { id: 'characters-from-other-mods', title: 'Miscellaneous Characters', section: 'other' },
   { id: 'characters-selfmade', title: "RabieBubFan's Characters", section: 'selfmade' },
-  { id: 'characters-kats', title: 'KATS', section: 'KATS' },
   { id: 'characters-vault', title: 'Vault Characters', section: 'vault', isVault: true },
   { id: 'characters-custom', title: 'Custom Characters', section: 'custom', isCustom: true }
 ];

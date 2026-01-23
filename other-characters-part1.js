@@ -1,53 +1,5 @@
 const characters = [
   {
-    id: "character21",
-    name: "ACID",
-    description: "A wild and overly excited character that moves all the time and ALWAYS speaks in all caps. Has a crush on Tox (although tries to hide it) and hates BROKER with a burning passion. He also knows Sulfur pretty well. (he/him)",
-    section: "other",
-  },
-  {
-    id: "character22",
-    name: "Tox",
-    description: "A Non-Binary toxic cat character who is just a silly little fella all the time. They aren't aware that ACID has a crush on them. Tox also wants to be friends with BROKER, even though he knows that he dislikes them. Sometimes, Tox acts like an actual cat. (they/them)",
-    section: "other",
-  },
-  {
-    id: "character23",
-    name: "Sulfur",
-    description: "A bipolar character who has frequent mood swings between being chill and laid-back to being extremely energetic and hyperreactive. (he/him)",
-    section: "other",
-  },
-  {
-    id: "character24",
-    name: "BROKER",
-    description: "a character who wears a clock on his head in order to hide a broken horn. He is known to dislike almost everyone, especially ACID, Tox, and Sulfur, for no apparent reason. Despite this, he is pretty cheerful. (he/him)",
-    section: "other",
-  },
-  {
-    id: "character25",
-    name: "Thysto",
-    description: "A character who has a positive relationship with everyone (except for BROKER, who he hates), although he is easily irritable. (he/him)",
-    section: "other",
-  },
-  {
-    id: "character26",
-    name: "Peppie",
-    description: "An anthropomorphic can of Pepsi that resembles a cat. She acts like an actual cat sometimes, but tries to hide it. She doesn't like being pet and strongly hates Coka. (she/her)",
-    section: "other",
-  },
-  {
-    id: "character27",
-    name: "Coka",
-    description: "An anthropomorphic can of Coca-Cola that resembles a rabbit. He is a cheerful fella and really likes being pet. He also gets nervous around Peppie. (he/him)",
-    section: "other",
-  },
-  {
-    id: "character28",
-    name: "Animus",
-    description: "A crazy character who LOVES to play the electric guitar. He is mostly seen with a wide grin on his face and wide eyes. He should not be trusted around animals, as he might try to use his guitar to \"pet\" them. (he/him)",
-    section: "other",
-  },
-  {
     id: "character29",
     name: "Metronome",
     description: "A wise character who was diagnosed with \"old\", making him a lot older. He enjoys puppets and making documentations. (he/him)",

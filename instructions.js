@@ -21,7 +21,7 @@ export function setupInstructions() {
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">2. Character Selection</h3>
       <p>You must select at least <strong>two</strong> characters to begin.</p>
       <ul>
-        <li><strong>Sections:</strong> Explore "Main", "Miscellaneous", "RabieBubFan's OC's", and "KATS".</li>
+        <li><strong>Sections:</strong> Explore "Main", "Miscellaneous", and "RabieBubFan's OC's".</li>
         <li><strong>Custom Characters:</strong> Create your own characters with unique descriptions at the bottom.</li>
         <li><strong>Vault Characters:</strong> Unlock hidden characters using secret codes in the Vault (🔑).</li>
       </ul>

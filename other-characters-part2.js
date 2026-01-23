@@ -35,12 +35,7 @@ const characters = [
     description: "A shadowy figure with visible pupils and teeth that ALWAYS hangs from the ceiling, upside down. It is a very recently made clone of an unknown man. It constantly describes how imperfect it is. (it/its)",
     section: "other",
   },
-  {
-    id: "character52",
-    name: "Fichi",
-    description: "A rather timid and strange character who speaks very few words, often just uttering small phrases or single words. He has unnervingly wide eyes that make him appear aggressive, though he is typically harmless. While he possesses the ability to shapeshift, he rarely uses it because it causes him immense pain. (he/him)",
-    section: "other",
-  },
+
   {
     id: "character53",
     name: "Geo",

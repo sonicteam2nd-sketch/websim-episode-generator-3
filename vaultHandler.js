@@ -50,8 +50,6 @@ export function setupVault() {
           return 'Rainbow mode not activated.';
         }
     }},
-    'landwoman': { type: 'character', ids: ["character100"], name: "Landwoman" },
-    'crashout': { type: 'character', ids: ["character101"], name: "Crashout" },
     'riseandshine': { type: 'character', ids: ["character102"], name: "Gordon Freeman" },
     'supermarvinlogan': { type: 'character', ids: ["character103"], name: "Brooklyn Guy" },
     'questionmark': { type: 'character', ids: ["character104"], name: "Quie" },
