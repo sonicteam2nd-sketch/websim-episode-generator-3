@@ -209,6 +209,12 @@ const characters = [
     description: "A man whose existence revolves around his hobby of beatboxing. He rarely uses spoken language, communicating almost entirely through rhythmic vocal percussion. He is surprisingly respectful, however; should someone tell him to be quiet, he will immediately cease his performance without complaint. (he/him)",
     section: "other",
   },
+  {
+    id: "character283",
+    name: "Matty \"Stampeedy\"",
+    description: "A man whose poor financial history led him to take on shady jobs, culminating in a betrayal of the Mustard Crime Syndicate. After a decade of psychological conditioning in the 'Stampede Room'—where he was forced to watch low-budget CGI stampedes and cartoon loops—he emerged with permanent paranoid delusions, constantly seeing a rush of phantom characters and animals sprinting across his vision. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
