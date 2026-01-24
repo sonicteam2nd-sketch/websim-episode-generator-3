@@ -173,6 +173,12 @@ const characters = [
     description: "An erratic and malevolent magic-user who serves as the dark counterpart to The Autism Wizard. They possess the chaotic ability to bestow a hyper-active, uncontrollable strain of ADHD upon others, which they view as a delightful curse of distraction and mayhem. They are constantly moving, shifting focus midway through spells, and find great joy in the confusion their 'gifts' cause. (they/them)",
     section: "selfmade",
   },
+  {
+    id: "character330",
+    name: "Reggie",
+    description: "A ruthless vigilante clad in full-body military gear and a gas mask that muffles her voice into an unintelligible rasp. Driven by the belief that fear is the ultimate teacher, she enforces order through any means necessary, often brandishing an electric handsaw to intimidate the others. Should her threats be taken lightly, she is known to deliver a painful gash to a victim's wrist to ensure her message is heard. (she/her)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
