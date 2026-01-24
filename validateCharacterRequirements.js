@@ -1,3 +1,5 @@
+import { inanimateCharacters } from './characterHandler.js';
+
 /**
  * Validates that all selected modifiers have their required characters selected.
  * @param {string[]} selectedModifiers - Names of selected modifiers.
