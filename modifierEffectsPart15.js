@@ -7,7 +7,7 @@ export function applySMG4Modifier(selectedModifiers) {
 
 export function applyKindaHomelessModifier(selectedModifiers) {
   if (selectedModifiers.includes("Kinda Homeless")) {
-    return " Every single time a character describes or mentions something absolutely terrible happening (e.g., a tragedy, a death, a lost item), their voice MUST suffer a horrid, high-pitched crack mid-sentence. Immediately after the voice crack, at least one nearby character must be described as closing their eyes and shaking as they desperately try to hold in their laughter to avoid appearing disrespectful. Another character MUST then notice this and sternly call them out, saying something like 'Hey! Stop laughing, that's incredibly disrespectful!'";
+    return " Every single time a character describes or mentions something absolutely terrible happening (e.g., a tragedy, a death, a lost item), their voice MUST suffer a horrid, high-pitched crack mid-sentence. Immediately after the voice crack, at least one nearby character must be described as closing their eyes, having a slight grin, and shaking as they desperately try to hold in their laughter to avoid appearing disrespectful. Another character MUST then notice this and sternly call them out, saying something like 'Hey! Stop laughing, that's incredibly disrespectful!'";
   }
   return "";
 }
