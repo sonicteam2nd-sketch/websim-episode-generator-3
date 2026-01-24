@@ -19,4 +19,9 @@ export const modifiersPart14 = [
     name: "Thats Pretty Solid",
     description: "Incorporates a stealth section into the script, featuring cardboard boxes, '!' alerts, and tactical espionage-style narration.",
   },
+  {
+    id: "modifier-men-we-dont-know",
+    name: "Men, We don't know what we did!",
+    description: "Every time a Male character tells a Female character that they'll 'see them later', she bursts into tears and jumps out of a window, leaving him confused.",
+  },
 ];

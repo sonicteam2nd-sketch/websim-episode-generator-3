@@ -2,7 +2,8 @@ import {
   applySMG4Modifier,
   applyKindaHomelessModifier,
   applyImSorryWhatModifier,
-  applyPrettySolidModifier
+  applyPrettySolidModifier,
+  applyMenWeDontKnowModifier
 } from './modifierEffectsPart15.js';
 
 export const modifierApplicationMapPart8 = {
@@ -10,4 +11,5 @@ export const modifierApplicationMapPart8 = {
   "Kinda Homeless": (sm, cc, ic, csd) => applyKindaHomelessModifier(sm),
   "Im sorry WHAT?": (sm, cc, ic, csd) => applyImSorryWhatModifier(sm),
   "Thats Pretty Solid": (sm, cc, ic, csd) => applyPrettySolidModifier(sm),
+  "Men, We don't know what we did!": (sm, cc, ic, csd) => applyMenWeDontKnowModifier(sm),
 };

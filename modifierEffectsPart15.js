@@ -25,3 +25,10 @@ export function applyPrettySolidModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyMenWeDontKnowModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Men, We don't know what we did!")) {
+    return " Every single time a Male character tells a Female character that they will 'see them there' or 'see them later' (or any variation of saying goodbye with the intent of meeting again), the female character must unexpectedly and suddenly burst into hysterical tears. Immediately after, she must quickly run away and jump out of the nearest window. The male character should be depicted as being extremely confused and bewildered by this sudden reaction. This sequence should be jarring and repetitive if the situation arises multiple times.";
+  }
+  return "";
+}
