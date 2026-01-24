@@ -37,7 +37,8 @@ import {
   applyCupcakesHDModifier,
   applyUghModifier,
   applyPropertyOfWilliamModifier,
-  applyFiveNightsModifier
+  applyFiveNightsModifier,
+  applyBoiledFraudModifier
 } from './modifierEffectsPart14.js';
 
 import {
@@ -87,4 +88,5 @@ export const modifierApplicationMapPart7 = {
   "Ugh": (sm, cc, ic, csd) => applyUghModifier(sm),
   "Property Of William": (sm, cc, ic, csd) => applyPropertyOfWilliamModifier(sm),
   "Five Nights": (sm, cc, ic, csd, mt) => applyFiveNightsModifier(sm, cc, ic, mt),
+  "Boiled Fraud": (sm, cc, ic, csd, mt) => applyBoiledFraudModifier(sm, cc, ic, mt),
 };

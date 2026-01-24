@@ -34,4 +34,9 @@ export const modifiersPart13 = [
     name: "Five Nights",
     description: "Styles the script like Five Nights at Freddy's. Selects 4 characters as animatronics, 1 as the night guard, and 1 as the phone guy.",
   },
+  {
+    id: "modifier-boiled-fraud",
+    name: "Boiled Fraud",
+    description: "Much later into the script, it is revealed that one character was a lobster in a costume the whole time. The others then boil them alive.",
+  },
 ];

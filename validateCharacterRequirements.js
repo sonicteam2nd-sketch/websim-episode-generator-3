@@ -199,5 +199,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     }
   }
 
+  if (selectedModifiers.includes("Boiled Fraud")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 2) {
+      return 'The "Boiled Fraud" modifier requires at least two sentient characters (one to be the lobster and one to boil it).';
+    }
+  }
+
   return null;
 }

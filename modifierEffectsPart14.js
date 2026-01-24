@@ -175,3 +175,18 @@ export function applyFiveNightsModifier(selectedModifiers, checkedCharacters, in
   }
   return "";
 }
+
+export function applyBoiledFraudModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Boiled Fraud")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 2) {
+      const manualTarget = modifierTargets['boiled-fraud'];
+      const fraud = (manualTarget && sentient.includes(manualTarget)) 
+          ? manualTarget 
+          : sentient[Math.floor(Math.random() * sentient.length)];
+      
+      return ` A shocking revelation occurs much later in the script: ${fraud} is suddenly unmasked or revealed to be nothing more than a regular, non-sentient lobster wearing a highly convincing costume. Prior to this moment, there MUST be absolutely no hints, clues, or strange behaviors suggesting ${fraud} is anything other than their normal self. Immediately following the reveal, the other characters must react with swift, collective resolve by bringing out a large pot of water, bringing it to a boil, and promptly boiling the lobster alive. Once the "fraud" has been dealt with, the characters must resume the original plot and tone as if the event was a necessary but minor distraction.`;
+    }
+  }
+  return "";
+}

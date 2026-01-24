@@ -153,7 +153,8 @@ export function renderModifierTargetConfigs(container) {
         { id: 'five-nights-animatronic1', name: 'Five Nights', label: 'Animatronic 1' },
         { id: 'five-nights-animatronic2', name: 'Five Nights', label: 'Animatronic 2' },
         { id: 'five-nights-animatronic3', name: 'Five Nights', label: 'Animatronic 3' },
-        { id: 'five-nights-animatronic4', name: 'Five Nights', label: 'Animatronic 4' }
+        { id: 'five-nights-animatronic4', name: 'Five Nights', label: 'Animatronic 4' },
+        { id: 'boiled-fraud', name: 'Boiled Fraud', label: 'Who is the lobster?' }
     ];
 
     targetableModifiers.forEach(m => {
