@@ -1,0 +1,22 @@
+export const modifiersPart14 = [
+  {
+    id: "modifier-smg4",
+    name: "SMG4 Type Stuff",
+    description: "Styles the script like a classic SMG4 GMod animation, featuring surreal slapstick, ragdoll physics descriptions, distorted facial expressions, and fast-paced internet humor.",
+  },
+  {
+    id: "modifier-kinda-homeless",
+    name: "Kinda Homeless",
+    description: "When a character describes something terrible, they suffer a horrid voice crack. Nearby characters must silently hold in laughter, only to be called out for their disrespect by someone else.",
+  },
+  {
+    id: "modifier-im-sorry-what",
+    name: "Im sorry WHAT?",
+    description: "Whenever a character yaps for too long, a nearby tree will literally uproot itself and leave the scene out of pure boredom.",
+  },
+  {
+    id: "modifier-pretty-solid",
+    name: "Thats Pretty Solid",
+    description: "Incorporates a stealth section into the script, featuring cardboard boxes, '!' alerts, and tactical espionage-style narration.",
+  },
+];

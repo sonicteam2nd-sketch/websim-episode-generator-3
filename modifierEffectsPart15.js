@@ -1,0 +1,27 @@
+export function applySMG4Modifier(selectedModifiers) {
+  if (selectedModifiers.includes("SMG4 Type Stuff")) {
+    return " Style the script like a classic GMod animation (specifically SMG4 style). Narrate actions as if characters are ragdolls with stiff or glitchy movements. Include descriptions of exaggerated, distorted facial expressions, random internet memes or sound effects (e.g., [OOF], [PINGAS], [SCREAMING]), and high-speed, chaotic slapstick comedy. Characters should behave with a certain level of 'stupid' charm and unpredictability.";
+  }
+  return "";
+}
+
+export function applyKindaHomelessModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Kinda Homeless")) {
+    return " Every single time a character describes or mentions something absolutely terrible happening (e.g., a tragedy, a death, a lost item), their voice MUST suffer a horrid, high-pitched crack mid-sentence. Immediately after the voice crack, at least one nearby character must be described as closing their eyes and shaking as they desperately try to hold in their laughter to avoid appearing disrespectful. Another character MUST then notice this and sternly call them out, saying something like 'Hey! Stop laughing, that's incredibly disrespectful!'";
+  }
+  return "";
+}
+
+export function applyImSorryWhatModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Im sorry WHAT?")) {
+    return " Whenever a character speaks for more than three sentences in a single dialogue block (yapping), the narration must state that a nearby tree (if outdoors) or a potted plant (if indoors) becomes so unbearably bored that it literally pulls its roots out of the ground and walks out of the scene in disgust. This event should be treated as a physical manifestation of how boring the character's speech is.";
+  }
+  return "";
+}
+
+export function applyPrettySolidModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Thats Pretty Solid")) {
+    return " One major scene in the script MUST be a dedicated stealth section inspired by Metal Gear Solid. During this scene, the characters must sneak past guards or obstacles. Use specific tropes: characters hiding under cardboard boxes, guards having 'vision cones,' and the use of the '!' sound effect/icon appearing over a guard's head if spotted. The tone of this specific scene should shift to be overly tactical and dramatic, with characters whispering into 'Codecs' or earpieces.";
+  }
+  return "";
+}
