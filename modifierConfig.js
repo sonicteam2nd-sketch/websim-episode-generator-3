@@ -5,6 +5,21 @@ export const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
 export const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
 const STORY_MODE_CONFIG_KEY = 'storyModeConfigs';
 const MODIFIER_TARGETS_KEY = 'modifierTargets';
+const TRUE_CHAOS_KEY = 'trueChaosActive';
+
+/**
+ * Checks if True Chaos mode is active.
+ */
+export function isTrueChaosActive() {
+    return localStorage.getItem(TRUE_CHAOS_KEY) === 'true';
+}
+
+/**
+ * Sets the active state of True Chaos mode.
+ */
+export function setTrueChaosActive(active) {
+    localStorage.setItem(TRUE_CHAOS_KEY, active);
+}
 
 /**
  * Loads story mode configuration from local storage.

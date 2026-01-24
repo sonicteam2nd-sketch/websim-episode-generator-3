@@ -1,5 +1,6 @@
 import { validateCharacterRequirements } from './validateCharacterRequirements.js';
 import { validateConflicts } from './validateConflicts.js';
+import { isTrueChaosActive } from './modifierConfig.js';
 
 /**
  * Validates selected modifiers and returns an error message if any conflicts or requirements are met.
@@ -15,9 +16,12 @@ export function validateModifiers(selectedModifiers, checkedCharacters) {
   }
 
   // 2. Validate conflicts between modifiers and meta-checks (like x2)
-  const conflictError = validateConflicts(selectedModifiers);
-  if (conflictError) {
-    return conflictError;
+  // Skip if True Chaos is enabled
+  if (!isTrueChaosActive()) {
+      const conflictError = validateConflicts(selectedModifiers);
+      if (conflictError) {
+        return conflictError;
+      }
   }
 
   return null; // No validation errors

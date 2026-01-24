@@ -5,9 +5,38 @@ import {
     saveStoryModeConfig, 
     loadModifierTargets, 
     saveModifierTargets,
+    isTrueChaosActive,
+    setTrueChaosActive,
     HIDDEN_HOPE_UNLOCK_KEY,
     HIDDEN_HOPE_MODIFIER_ID
 } from './modifierConfig.js';
+
+/**
+ * Renders the meta configuration section (True Chaos, etc).
+ */
+export function renderMetaConfigs(container) {
+    const metaSection = document.createElement('div');
+    metaSection.classList.add('modifier-config-section');
+    metaSection.innerHTML = `
+        <h3>Global Settings</h3>
+        <div id="true-chaos-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-true-chaos-toggle">
+            <label for="config-true-chaos-toggle" style="color: #e91e63; font-weight: 900;">TRUE CHAOS</label>
+            <span class="modifier-description">Bypasses all modifier conflict checks. Allows you to enable everything at once, regardless of logic or safety.</span>
+        </div>
+    `;
+    container.appendChild(metaSection);
+
+    const trueChaosToggle = metaSection.querySelector('#config-true-chaos-toggle');
+    trueChaosToggle.checked = isTrueChaosActive();
+
+    trueChaosToggle.addEventListener('change', () => {
+        setTrueChaosActive(trueChaosToggle.checked);
+        if (trueChaosToggle.checked) {
+            console.log("True Chaos initialized. God help us all.");
+        }
+    });
+}
 
 /**
  * Renders the story mode configuration section.
@@ -225,6 +254,7 @@ export function renderModifiers(container, searchTerm = '') {
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
     
     if (searchTerm === '') {
+        renderMetaConfigs(container);
         renderStoryModeConfigs(container, loadStoryModeConfig());
         renderModifierTargetConfigs(container);
     }
