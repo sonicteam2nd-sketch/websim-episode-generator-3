@@ -47,6 +47,8 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
         "Grave Mistake", "Yo Guys Its Me Charlie", "K.A.T", "What You Deserve", 
         "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse", "Casual Gore", "Times Ticking", "Experimental Mode", "Summer Car",
+        "After All Of The Wasted Years", "CUPCAKES HD", "Five Nights", "Boiled Fraud",
+        "SMG4 Type Stuff", "Kinda Homeless", "Im sorry WHAT?", "Thats Pretty Solid"
     ]);
 
     let availablePool = modifiers
