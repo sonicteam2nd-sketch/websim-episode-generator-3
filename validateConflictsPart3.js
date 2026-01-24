@@ -96,7 +96,7 @@ export function validateConflictsPart3(selectedModifiers) {
           { check: hasOldTimes, name: '"Old Times"' },
           { check: hasSchoolPlay, name: '"School Play"' },
           { check: selectedModifiers.includes("Helluva"), name: '"Helluva"' },
-          { check: selectedModifiers.includes("You Just Got Coconut Mall'd!"), name: '"You Just Got Coconut Mall\'d!""' },
+          { check: selectedModifiers.includes("You Just Got Coconut Mall'd!"), name: '"You Just Got Coconut Mall\'d!"' },
           { check: selectedModifiers.includes("19th Century"), name: '"19th Century"' },
           { check: hasTheFloorIsLava, name: '"The Floor Is Lava"' },
           { check: hasInception, name: '"Inception"' },
