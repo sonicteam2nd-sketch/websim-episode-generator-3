@@ -48,7 +48,7 @@ export function applyItCantBeThatBadModifier(selectedModifiers) {
 }
 
 export function applyHelloHelloStopModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
-  if (selectedModifiers.includes("hello hello: stop.")) {
+  if (selectedModifiers.includes("stop.")) {
     const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
     const manualTarget = modifierTargets['hello-hello-stop'];
     const interrupter = (manualTarget && sentient.includes(manualTarget)) 

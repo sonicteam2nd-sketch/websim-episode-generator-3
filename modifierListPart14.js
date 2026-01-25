@@ -36,7 +36,7 @@ export const modifiersPart14 = [
   },
   {
     id: "modifier-hello-hello-stop",
-    name: "hello hello: stop.",
+    name: "stop.",
     description: "At a random point, a character will abruptly appear and interrupt whatever is currently happening, completely derailing the current scene for a moment.",
   },
 ];
