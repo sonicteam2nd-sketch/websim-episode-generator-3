@@ -114,7 +114,7 @@ body.dark-mode .unselect-all-section:hover {
 .character-section.collapsed .character-list,
 .character-section.collapsed .search-bar,
 .character-section.collapsed .placeholder-text,
-.character-section.collapsed .select-all-section {
+.character-section.collapsed .section-buttons-container {
   display: none;
 }
 
