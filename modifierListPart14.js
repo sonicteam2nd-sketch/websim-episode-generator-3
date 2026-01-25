@@ -32,7 +32,7 @@ export const modifiersPart14 = [
   {
     id: "modifier-cant-be-that-bad",
     name: "It Can't Be That Bad",
-    description: "Every time a character eats something burnt, the scene cuts to them in an ambulance. They don't return until the very end.",
+    description: "Every time a character eats something burnt, rotten, or undercooked, the scene cuts to them in an ambulance. They don't return until the very end.",
   },
   {
     id: "modifier-hello-hello-stop",
