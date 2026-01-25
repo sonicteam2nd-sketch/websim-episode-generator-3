@@ -125,10 +125,21 @@ function createSectionContainer(config) {
   search.className = 'search-bar';
   search.placeholder = `Search ${config.title.toLowerCase()}...`;
   
+  const buttonContainer = document.createElement('div');
+  buttonContainer.className = 'section-buttons-container';
+
   const selectAll = document.createElement('button');
   selectAll.className = 'select-all-section';
   selectAll.dataset.section = config.id;
   selectAll.textContent = 'Select All';
+
+  const unselectAll = document.createElement('button');
+  unselectAll.className = 'unselect-all-section';
+  unselectAll.dataset.section = config.id;
+  unselectAll.textContent = 'Unselect All';
+
+  buttonContainer.appendChild(selectAll);
+  buttonContainer.appendChild(unselectAll);
   
   const list = document.createElement('div');
   list.className = 'character-list';
@@ -136,7 +147,7 @@ function createSectionContainer(config) {
 
   section.appendChild(h2);
   section.appendChild(search);
-  section.appendChild(selectAll);
+  section.appendChild(buttonContainer);
 
   if (config.isCustom) {
     const inputGroup = document.createElement('div');

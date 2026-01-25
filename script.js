@@ -211,6 +211,21 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
 
+  // Handle individual section unselect-all buttons
+  document.querySelectorAll('.unselect-all-section').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent the section from collapsing
+          const sectionId = btn.dataset.section;
+          const sectionElement = document.getElementById(sectionId);
+          if (sectionElement) {
+              const sectionCheckboxes = sectionElement.querySelectorAll('input[name="character"]');
+              sectionCheckboxes.forEach(checkbox => {
+                  checkbox.checked = false;
+              });
+          }
+      });
+  });
+
 
 
   // ===================================

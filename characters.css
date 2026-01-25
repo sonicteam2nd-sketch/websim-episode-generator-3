@@ -44,25 +44,43 @@ body.dark-mode .character-section h2 {
     border-color: #444;
 }
 
-.select-all-section {
-    padding: 6px 12px;
+.section-buttons-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.select-all-section, .unselect-all-section {
+    flex: 1;
+    padding: 6px 12px !important;
     font-size: 14px !important;
-    background-color: #4CAF50;
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 500;
-    margin-bottom: 15px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     transition: background-color 0.2s, transform 0.1s;
-    width: 100%; /* Make it consistent with other inputs inside the section */
     box-sizing: border-box;
+}
+
+.select-all-section {
+    background-color: #4CAF50;
+}
+
+.unselect-all-section {
+    background-color: #f44336;
 }
 
 .select-all-section:hover {
     background-color: #43A047;
-    transform: scale(1.05);
+    transform: scale(1.02);
+}
+
+.unselect-all-section:hover {
+    background-color: #d32f2f;
+    transform: scale(1.02);
 }
 
 body.dark-mode .select-all-section {
@@ -70,8 +88,17 @@ body.dark-mode .select-all-section {
     color: #1a1a1a;
 }
 
+body.dark-mode .unselect-all-section {
+    background-color: #ef9a9a;
+    color: #1a1a1a;
+}
+
 body.dark-mode .select-all-section:hover {
     background-color: #66BB6A;
+}
+
+body.dark-mode .unselect-all-section:hover {
+    background-color: #e57373;
 }
 
 .character-section h2:after {
