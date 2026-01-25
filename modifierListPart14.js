@@ -29,4 +29,9 @@ export const modifiersPart14 = [
     name: "SHREDDER",
     description: "Transforms the script into a literal meat grinder. Extreme, non-stop, and industrial-scale brutality is present in every scene.",
   },
+  {
+    id: "modifier-cant-be-that-bad",
+    name: "It Can't Be That Bad",
+    description: "Every time a character eats something burnt, the scene cuts to them in an ambulance. They don't return until the very end.",
+  },
 ];

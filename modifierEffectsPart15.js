@@ -39,3 +39,10 @@ export function applyShredderModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyItCantBeThatBadModifier(selectedModifiers) {
+  if (selectedModifiers.includes("It Can't Be That Bad")) {
+    return " Every time a character eats or tastes something that is burnt, charred, or overcooked, the scene must immediately and jarringly jump-cut to a description of that character being lifted into an ambulance on a stretcher by paramedics. Following this event, that specific character is removed from the narrative and is prohibited from reappearing or being mentioned as active until the very final scene of the script. This effect must trigger consistently every time a character consumes burnt food.";
+  }
+  return "";
+}
