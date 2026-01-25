@@ -210,6 +210,54 @@ const characters = [
     description: "A man whose poor financial history led him to take on shady jobs, culminating in a betrayal of the Mustard Crime Syndicate. After a decade of psychological conditioning in the 'Stampede Room'—where he was forced to watch low-budget CGI stampedes and cartoon loops—he emerged with permanent paranoid delusions, constantly seeing a rush of phantom characters and animals sprinting across his vision. (he/him)",
     section: "other",
   },
+  {
+    id: "character284",
+    name: "Axo",
+    description: "A character who can breathe underwater and likes video games (like, a lot). He is overall a very nice guy. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character285",
+    name: "Mike",
+    description: "A character not from this world (origin: 821verse). He holds his own little friend group and has anger issues, though he manages them well. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character286",
+    name: "Dale",
+    description: "A very joyful character. Most people confuse his sleeves for part of his scarf. One of his eyes can see significantly better than the other. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character287",
+    name: "Sonehog",
+    description: "SONEHOG. He unfortunately fell off a bed at birth and now has permanent brain damage. He is good friends with Jeffery. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character288",
+    name: "Oceania",
+    description: "A character who emerged from the sea one day and joined the group. She doesn't like fire at all and is friends with Axo. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character289",
+    name: "N/A",
+    description: "A friend of Mike who has a part-time job helping out Clukr and Garnold. He can perfectly recreate complex sound effects with only his voice. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character290",
+    name: "Victor",
+    description: "A character who can pull anything out of his hat. He secretly likes Wenda but prefers to keep it a secret, and is hiding something very dark. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character291",
+    name: "Jeffery",
+    description: "A sentient computer mouse who is highly allergic to water. He wears a bowtie for emotional support. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
