@@ -17,7 +17,7 @@ export const modifiersPart6 = [
   {
     id: "modifier-flesheater",
     name: "Flesheater",
-    description: "Introduces a swarm of flesh-eating organisms that gruesomely consume characters alive. This is a biological horror, not a spreading zombie infection.",
+    description: "Introduces a flesh-eating parasite that gruesomely consumes characters, leading to visible decay and agonizing death. Infection spreads easily.",
   },
   {
     id: "modifier-nausea",

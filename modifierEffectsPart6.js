@@ -75,7 +75,7 @@ export function applyHijackedModifier(selectedModifiers) {
 
 export function applyFlesheaterModifier(selectedModifiers) {
   if (selectedModifiers.includes("Flesheater")) {
-    return ` A swarm of microscopic, flesh-eating organisms is present in the environment. These organisms target characters individually, slowly and gruesomely liquefying or consuming their flesh while they are still alive, leading to visible skeletal exposure and agonizing death. This is a purely biological consumption of tissue by an external force; it is NOT a disease or zombie-like infection that spreads between people. The horror comes from the relentless, physical eating of the characters' bodies by the swarm. Describe the visceral details of the flesh being consumed in vivid detail.`;
+    return ` A flesh-eating parasite is present in the script's story. This parasite will latch onto characters, slowly and gruesomely consuming their flesh while they remain alive, leading to visible tissue loss and agonizing physical suffering. Crucially, this is NOT a zombie-like infection; the parasite simply consumes its host, and characters do NOT reanimate or display any zombie-like behaviors at any point. The focus is on the biological horror of the consumption itself. Describe the progression and its horrific effects in vivid detail. The parasite is highly resilient and difficult to eradicate.`;
   }
   return "";
 }
