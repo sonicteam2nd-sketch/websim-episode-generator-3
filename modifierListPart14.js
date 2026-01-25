@@ -34,4 +34,9 @@ export const modifiersPart14 = [
     name: "It Can't Be That Bad",
     description: "Every time a character eats something burnt, the scene cuts to them in an ambulance. They don't return until the very end.",
   },
+  {
+    id: "modifier-hello-hello-stop",
+    name: "hello hello: stop.",
+    description: "At a random point, a character will abruptly appear and interrupt whatever is currently happening, completely derailing the current scene for a moment.",
+  },
 ];

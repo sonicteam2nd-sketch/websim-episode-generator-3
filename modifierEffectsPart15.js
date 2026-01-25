@@ -46,3 +46,16 @@ export function applyItCantBeThatBadModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyHelloHelloStopModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("hello hello: stop.")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    const manualTarget = modifierTargets['hello-hello-stop'];
+    const interrupter = (manualTarget && sentient.includes(manualTarget)) 
+        ? manualTarget 
+        : (sentient.length > 0 ? sentient[Math.floor(Math.random() * sentient.length)] : "A character");
+
+    return ` At one completely random and unpredictable point in the script, ${interrupter} MUST abruptly enter the scene (even if they weren't previously present or were in a different location) and loudly interrupt whatever is currently happening. Their interruption should be sudden and momentarily derail the flow of the current action or conversation. After the interruption, the scene can either attempt to resume or be permanently changed by the intrusion.`;
+  }
+  return "";
+}

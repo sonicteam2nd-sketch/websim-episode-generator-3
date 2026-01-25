@@ -5,7 +5,8 @@ import {
   applyPrettySolidModifier,
   applyMenWeDontKnowModifier,
   applyShredderModifier,
-  applyItCantBeThatBadModifier
+  applyItCantBeThatBadModifier,
+  applyHelloHelloStopModifier
 } from './modifierEffectsPart15.js';
 
 import { applyShredderModifierX2 } from './modifierEffectsX2Part3.js';
@@ -19,4 +20,5 @@ export const modifierApplicationMapPart8 = {
   "SHREDDER": (sm, cc, ic, csd) => applyShredderModifier(sm),
   "SHREDDERX2": (sm, cc, ic, csd, x2) => applyShredderModifierX2(sm, x2),
   "It Can't Be That Bad": (sm, cc, ic, csd) => applyItCantBeThatBadModifier(sm),
+  "hello hello: stop.": (sm, cc, ic, csd, mt) => applyHelloHelloStopModifier(sm, cc, ic, csd, mt),
 };
