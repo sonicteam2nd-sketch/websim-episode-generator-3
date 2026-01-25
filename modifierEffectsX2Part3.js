@@ -96,3 +96,10 @@ export function applySkinningModifierX2(selectedModifiers, hasX2) {
     return "";
 }
 
+export function applyShredderModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("SHREDDER") && hasX2) {
+    return " The meat grinder effect is intensified to an apocalyptic scale. The environment is not just dangerous; it is actively and rapidly liquefying characters. Scenes must describe the deafening roar of industrial blades, the spray of high-pressure viscera, and the complete absence of physical safety. Injuries are no longer just brutal; they are total, mechanical obliteration occurring non-stop until the script concludes.";
+  }
+  return "";
+}
+

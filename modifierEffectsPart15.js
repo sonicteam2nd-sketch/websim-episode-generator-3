@@ -32,3 +32,10 @@ export function applyMenWeDontKnowModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyShredderModifier(selectedModifiers) {
+  if (selectedModifiers.includes("SHREDDER")) {
+    return " The entire script is now a relentless, high-intensity 'meat grinder'. Brutality and industrial-scale violence MUST be present in every single scene. Characters are frequently subjected to mechanical, grinding, and crushing injuries as if the environment itself is a giant machine designed to shred flesh. Do not hold back on the graphic, mechanical details of this constant, messy, and loud carnage.";
+  }
+  return "";
+}

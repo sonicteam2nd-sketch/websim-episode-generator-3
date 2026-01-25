@@ -3,8 +3,11 @@ import {
   applyKindaHomelessModifier,
   applyImSorryWhatModifier,
   applyPrettySolidModifier,
-  applyMenWeDontKnowModifier
+  applyMenWeDontKnowModifier,
+  applyShredderModifier
 } from './modifierEffectsPart15.js';
+
+import { applyShredderModifierX2 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart8 = {
   "SMG4 Type Stuff": (sm, cc, ic, csd) => applySMG4Modifier(sm),
@@ -12,4 +15,6 @@ export const modifierApplicationMapPart8 = {
   "Im sorry WHAT?": (sm, cc, ic, csd) => applyImSorryWhatModifier(sm),
   "Thats Pretty Solid": (sm, cc, ic, csd) => applyPrettySolidModifier(sm),
   "Men, We don't know what we did!": (sm, cc, ic, csd) => applyMenWeDontKnowModifier(sm),
+  "SHREDDER": (sm, cc, ic, csd) => applyShredderModifier(sm),
+  "SHREDDERX2": (sm, cc, ic, csd, x2) => applyShredderModifierX2(sm, x2),
 };

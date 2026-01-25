@@ -60,8 +60,11 @@ export function validateConflictsPart1(selectedModifiers) {
   }
 
   // Gore Intensity Conflicts
-  if (hasCasualGore && (hasGorefest || hasBloodshed)) {
-    return 'The "Casual Gore" modifier cannot be used with "Gorefest" or "BLOODSHED" as they represent conflicting levels of gore intensity. Please choose only one.';
+  const majorGoreModifiers = ["Gorefest", "BLOODSHED", "SHREDDER"];
+  const hasMajorGore = selectedModifiers.some(mod => majorGoreModifiers.includes(mod));
+  
+  if (hasCasualGore && hasMajorGore) {
+    return 'The "Casual Gore" modifier cannot be used with other high-intensity gore modifiers ("Gorefest", "BLOODSHED", "SHREDDER"). Please choose only one.';
   }
 
   // Death Logic Conflicts
