@@ -22,7 +22,7 @@ export const modifiersPart14 = [
   {
     id: "modifier-men-we-dont-know",
     name: "Men, We don't know what we did!",
-    description: "Every time a Male character tells a Female character that they'll 'see them later', she bursts into tears and jumps out of a window, leaving him confused.",
+    description: "Every time a Male character tells a Female character that they'll 'see them later', she bursts into tears and jumps through an intact window, leaving him confused.",
   },
   {
     id: "modifier-shredder",
