@@ -142,6 +142,7 @@ export function validateConflictsPart3(selectedModifiers) {
         { check: selectedModifiers.includes("Kinda Homeless"), name: '"Kinda Homeless"' },
         { check: selectedModifiers.includes("Im sorry WHAT?"), name: '"Im sorry WHAT?"' },
         { check: selectedModifiers.includes("stop."), name: '"stop."' },
+        { check: selectedModifiers.includes("Wheres WALLdo"), name: '"Wheres WALLdo"' },
     ];
     for (const conflict of chaosConflicts) {
         if (conflict.check) return `The "Less chaotic" modifier cannot be used with ${conflict.name} as they represent opposing narrative styles. Please deselect one.`;

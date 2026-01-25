@@ -59,3 +59,10 @@ export function applyHelloHelloStopModifier(selectedModifiers, checkedCharacters
   }
   return "";
 }
+
+export function applyWheresWalldoModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Wheres WALLdo")) {
+    return " Architectural instability! Every time a character makes physical contact with a wall (leaning, touching, walking into, or hitting it), that wall must instantly and completely crumple into a pile of fine dust. This effect occurs regardless of the amount of force used. Characters should react with confusion or alarm to the constant destruction of indoor environments.";
+  }
+  return "";
+}

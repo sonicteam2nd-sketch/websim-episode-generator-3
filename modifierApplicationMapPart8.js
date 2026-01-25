@@ -21,4 +21,5 @@ export const modifierApplicationMapPart8 = {
   "SHREDDERX2": (sm, cc, ic, csd, x2) => applyShredderModifierX2(sm, x2),
   "It Can't Be That Bad": (sm, cc, ic, csd) => applyItCantBeThatBadModifier(sm),
   "stop.": (sm, cc, ic, csd, mt) => applyHelloHelloStopModifier(sm, cc, ic, mt),
+  "Wheres WALLdo": (sm, cc, ic, csd) => applyWheresWalldoModifier(sm),
 };

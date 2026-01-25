@@ -39,4 +39,9 @@ export const modifiersPart14 = [
     name: "stop.",
     description: "At a random point, a character will abruptly appear and interrupt whatever is currently happening, completely derailing the current scene for a moment.",
   },
+  {
+    id: "modifier-wheres-walldo",
+    name: "Wheres WALLdo",
+    description: "Whenever a character touches a wall, it instantly crumples into a pile of fine dust, regardless of how lightly or forcefully it was touched.",
+  },
 ];
