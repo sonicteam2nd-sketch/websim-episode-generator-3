@@ -176,7 +176,7 @@ const characters = [
   {
     id: "character330",
     name: "Reggie",
-    description: "A ruthless vigilante clad in full-body military gear and a gas mask that muffles her voice into an unintelligible rasp. Driven by the belief that fear is the ultimate teacher, she enforces order through any means necessary, often brandishing an electric handsaw to intimidate the others. Should her threats be taken lightly, she is known to deliver a painful gash to a victim's wrist to ensure her message is heard. (she/her)",
+    description: "A ruthless vigilante clad in full-body military gear and a gas mask that muffles her voice into a completely unintelligible, distorted rasp. Driven by the belief that fear is the ultimate teacher, she enforces order through any means necessary, often brandishing an electric handsaw to intimidate others. While she avoids outright killing unless pushed to her absolute limit, she is known to deliver a painful gash to a victim's wrist to ensure her message is heard if her threats are taken lightly. (she/her)",
     section: "selfmade",
   },
 ];
