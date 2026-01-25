@@ -102,6 +102,11 @@ export function generateSystemMessage(
     }
   }
 
+  // Special Relationship Overrides
+  if (checkedCharacters.includes("Tunner") && checkedCharacters.includes("Reggie")) {
+    selectedCharacterRelationships += "Tunner is deathly afraid of Reggie and will avoid her at all costs. ";
+  }
+
   const selectedAllCapsCharacters = checkedCharacters.filter(name => allCapsCharacters.has(name));
   let allCapsInstruction = "";
   if (selectedAllCapsCharacters.length > 0) {
