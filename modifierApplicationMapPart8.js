@@ -7,7 +7,8 @@ import {
   applyShredderModifier,
   applyItCantBeThatBadModifier,
   applyHelloHelloStopModifier,
-  applyDontTurnLeftModifier
+  applyDontTurnLeftModifier,
+  applyWheresWalldoModifier
 } from './modifierEffectsPart15.js';
 
 import { applyShredderModifierX2 } from './modifierEffectsX2Part3.js';
