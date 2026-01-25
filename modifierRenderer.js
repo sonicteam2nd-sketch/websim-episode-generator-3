@@ -12,6 +12,18 @@ import {
 } from './modifierConfig.js';
 
 /**
+ * Helper to make a section collapsible
+ */
+function makeCollapsible(section) {
+    const header = section.querySelector('h3');
+    if (header) {
+        header.addEventListener('click', () => {
+            section.classList.toggle('collapsed');
+        });
+    }
+}
+
+/**
  * Renders the meta configuration section (True Chaos, etc).
  */
 export function renderMetaConfigs(container) {
@@ -26,6 +38,7 @@ export function renderMetaConfigs(container) {
         </div>
     `;
     container.appendChild(metaSection);
+    makeCollapsible(metaSection);
 
     const trueChaosToggle = metaSection.querySelector('#config-true-chaos-toggle');
     trueChaosToggle.checked = isTrueChaosActive();
@@ -68,6 +81,7 @@ export function renderStoryModeConfigs(container, configs) {
         </div>
     `;
     container.appendChild(configSection);
+    makeCollapsible(configSection);
 
     const selectBox = configSection.querySelector('#config-playable-char-select');
     if (selectBox && document.body.classList.contains('dark-mode')) {
@@ -244,6 +258,7 @@ export function renderModifierTargetConfigs(container) {
     });
 
     container.appendChild(targetSection);
+    makeCollapsible(targetSection);
 }
 
 /**
@@ -266,6 +281,7 @@ export function renderModifiers(container, searchTerm = '') {
             <h3>General Modifiers</h3>
             <p style="font-size: 0.9em; margin-bottom: 5px; color: #777;">Enable these to shift the script's tone.</p>
         `;
+        makeCollapsible(generalModifiersSection);
     }
     
     const innerListContainer = document.createElement('div');
