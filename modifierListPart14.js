@@ -44,4 +44,9 @@ export const modifiersPart14 = [
     name: "Wheres WALLdo",
     description: "Whenever a character touches a wall, it instantly crumples into a pile of fine dust, regardless of how lightly or forcefully it was touched.",
   },
+  {
+    id: "modifier-dont-turn-left",
+    name: "Don't Turn Left At The Crossroads.",
+    description: "A mysterious voice warns characters at the start. Disobeying and turning left leads to distorted, haunted, or hostile areas.",
+  },
 ];

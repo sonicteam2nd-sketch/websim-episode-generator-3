@@ -60,6 +60,13 @@ export function applyHelloHelloStopModifier(selectedModifiers, checkedCharacters
   return "";
 }
 
+export function applyDontTurnLeftModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Don't Turn Left At The Crossroads.")) {
+    return " The script MUST begin with every sentient character hearing a mysterious, disembodied voice whisper: 'Don't turn left at the crossroads.' This voice is only heard once and never again. Later in the script, characters MUST encounter a crossroads. If any character ends up disobeying the warning and turns left, the area they enter must immediately become distorted, haunted, or overtly hostile, filled with environmental or supernatural threats.";
+  }
+  return "";
+}
+
 export function applyWheresWalldoModifier(selectedModifiers) {
   if (selectedModifiers.includes("Wheres WALLdo")) {
     return " Architectural instability! Every time a character makes physical contact with a wall (leaning, touching, walking into, or hitting it), that wall must instantly and completely crumple into a pile of fine dust. This effect occurs regardless of the amount of force used. Characters should react with confusion or alarm to the constant destruction of indoor environments.";

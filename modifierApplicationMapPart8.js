@@ -6,7 +6,8 @@ import {
   applyMenWeDontKnowModifier,
   applyShredderModifier,
   applyItCantBeThatBadModifier,
-  applyHelloHelloStopModifier
+  applyHelloHelloStopModifier,
+  applyDontTurnLeftModifier
 } from './modifierEffectsPart15.js';
 
 import { applyShredderModifierX2 } from './modifierEffectsX2Part3.js';
@@ -22,4 +23,5 @@ export const modifierApplicationMapPart8 = {
   "It Can't Be That Bad": (sm, cc, ic, csd) => applyItCantBeThatBadModifier(sm),
   "stop.": (sm, cc, ic, csd, mt) => applyHelloHelloStopModifier(sm, cc, ic, mt),
   "Wheres WALLdo": (sm, cc, ic, csd) => applyWheresWalldoModifier(sm),
+  "Don't Turn Left At The Crossroads.": (sm, cc, ic, csd) => applyDontTurnLeftModifier(sm),
 };
