@@ -199,7 +199,9 @@ export function renderModifierTargetConfigs(container) {
         { id: 'five-nights-animatronic4', name: 'Five Nights', label: 'Animatronic 4' },
         { id: 'boiled-fraud', name: 'Boiled Fraud', label: 'Who is the lobster?' },
         { id: 'hello-hello-stop', name: 'stop.', label: 'Who is the interrupter?' },
-        { id: 'have-you-not-heard', name: 'Have You Not Heard', label: 'Who loves the Bird?' }
+        { id: 'have-you-not-heard', name: 'Have You Not Heard', label: 'Who loves the Bird?' },
+        { id: 'superxaggerate-char1', name: 'Superxaggerate', label: 'Who is the exaggerator?' },
+        { id: 'superxaggerate-char2', name: 'Superxaggerate', label: 'Who is the witness?' }
     ];
 
     targetableModifiers.forEach(m => {

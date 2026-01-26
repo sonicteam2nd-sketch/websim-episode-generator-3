@@ -1,0 +1,12 @@
+export const modifiersPart15 = [
+  {
+    id: "modifier-superxaggerate",
+    name: "Superxaggerate",
+    description: "At least one situation involves two characters where one incredibly exaggerates what is happening to an absurd degree.",
+  },
+  {
+    id: "modifier-mildly-infuriating",
+    name: "r/mildlyinfuriating",
+    description: "Every situation results from a minor mistake. All characters (except the one who caused it) become mildly infuriated at the perpetrator.",
+  }
+];
