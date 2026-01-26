@@ -49,4 +49,9 @@ export const modifiersPart14 = [
     name: "Don't Turn Left At The Crossroads.",
     description: "A mysterious voice warns characters at the start. Disobeying and turning left leads to distorted, haunted, or hostile areas.",
   },
+  {
+    id: "modifier-have-you-not-heard",
+    name: "Have You Not Heard",
+    description: "One character is obsessed with the song Surfin' Bird. Whenever the song is mentioned or played, they must stop everything to sing and dance along with extreme enthusiasm.",
+  },
 ];

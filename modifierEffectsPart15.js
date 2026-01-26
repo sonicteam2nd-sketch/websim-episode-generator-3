@@ -73,3 +73,16 @@ export function applyWheresWalldoModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyHaveYouNotHeardModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Have You Not Heard")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    const manualTarget = modifierTargets['have-you-not-heard'];
+    const birdLover = (manualTarget && sentient.includes(manualTarget)) 
+        ? manualTarget 
+        : (sentient.length > 0 ? sentient[Math.floor(Math.random() * sentient.length)] : "A character");
+
+    return ` A recurring musical gag is active: ${birdLover} is absolutely obsessed with the song "Surfin' Bird" by The Trashmen. At several random points throughout the script, the song must start playing (e.g., from a radio, a character's phone, or even out of thin air). Whenever the song begins, ${birdLover} MUST immediately stop whatever they are doing—regardless of the seriousness of the situation—to sing the lyrics ("A-well-a bird, bird, bird, b-bird's the word...") and perform the specific, manic dance associated with it. The other characters should react with escalating annoyance, confusion, or attempts to stop the music.`;
+  }
+  return "";
+}

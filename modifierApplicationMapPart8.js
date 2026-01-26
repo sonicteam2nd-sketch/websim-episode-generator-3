@@ -25,4 +25,5 @@ export const modifierApplicationMapPart8 = {
   "stop.": (sm, cc, ic, csd, mt) => applyHelloHelloStopModifier(sm, cc, ic, mt),
   "Wheres WALLdo": (sm, cc, ic, csd) => applyWheresWalldoModifier(sm),
   "Don't Turn Left At The Crossroads.": (sm, cc, ic, csd) => applyDontTurnLeftModifier(sm),
+  "Have You Not Heard": (sm, cc, ic, csd, mt) => applyHaveYouNotHeardModifier(sm, cc, ic, mt),
 };
