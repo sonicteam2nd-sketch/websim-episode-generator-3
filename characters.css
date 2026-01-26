@@ -122,6 +122,28 @@ body.dark-mode .unselect-all-section:hover {
   display: none;
 }
 
+.character-list {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-top: 10px;
+}
+
+/* Custom scrollbar for character lists */
+.character-list::-webkit-scrollbar {
+    width: 6px;
+    background-color: transparent;
+}
+
+.character-list::-webkit-scrollbar-thumb {
+    background-color: #4CAF50;
+    border-radius: 3px;
+}
+
+body.dark-mode .character-list::-webkit-scrollbar-thumb {
+    background-color: #81C784;
+}
+
 .character-section .search-bar {
     width: 100%;
     padding: 12px;
