@@ -23,6 +23,7 @@ export function validateConflictsPart2(selectedModifiers) {
   const hasLastManStanding = selectedModifiers.includes("Last Man Standing");
   const hasWastedYears = selectedModifiers.includes("After All Of The Wasted Years");
   const hasLovesick = selectedModifiers.includes("Lovesick");
+  const hasWorldwideIrritation = selectedModifiers.includes("Worldwide Irritation");
 
   // Environmental Conflicts
   if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode)) {
@@ -63,6 +64,10 @@ export function validateConflictsPart2(selectedModifiers) {
   }
   if (hasLastManStanding && hasJovial) {
     return 'The "Last Man Standing" and "Jovial" modifiers cannot be used together. Please deselect one of them.';
+  }
+
+  if (hasWorldwideIrritation && hasJovial) {
+    return 'The "Worldwide Irritation" and "Jovial" modifiers cannot be used together as they represent opposite emotional states.';
   }
   if (hasLastManStanding && (selectedModifiers.includes("One By One") || selectedModifiers.includes("Hitlist"))) {
     return 'The "Last Man Standing" modifier conflicts with other "kill everyone" modifiers ("One by one", "Hitlist"). Please choose only one.';

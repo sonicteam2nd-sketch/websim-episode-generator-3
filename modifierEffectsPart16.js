@@ -25,3 +25,10 @@ export function applyMildlyInfuriatingModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyWorldwideIrritationModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Worldwide Irritation")) {
+    return " Global Temper Shortage: Every single character, regardless of their normal temperament, is now extremely easy to irritate. They should snap at minor inconveniences, argue over trivial matters, and maintain a sharp, cranky, or impatient tone in all their dialogue. This pervasive irritability should lead to frequent, low-stakes conflicts throughout the script.";
+  }
+  return "";
+}

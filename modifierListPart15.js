@@ -8,5 +8,10 @@ export const modifiersPart15 = [
     id: "modifier-mildly-infuriating",
     name: "r/mildlyinfuriating",
     description: "Every situation results from a minor mistake. All characters (except the one who caused it) become mildly infuriated at the perpetrator.",
+  },
+  {
+    id: "modifier-worldwide-irritation",
+    name: "Worldwide Irritation",
+    description: "Every character becomes extremely easy to annoy and is in a state of constant, high irritability.",
   }
 ];
