@@ -6,8 +6,8 @@ import { allCharactersData, unlockVaultCharacter } from './characterHandler.js';
 export function setupSecretUnlock(mainTitle) {
     let pPressCount = 0;
     mainTitle.addEventListener('click', (event) => {
-        // Only trigger if clicking the first letter "S"
-        if (event.target.textContent.startsWith('S')) {
+        // Only trigger if clicking the first letter "S" (the specific span)
+        if (event.target.id === 'secret-trigger') {
             pPressCount++;
             if (pPressCount >= 3) {
                 let unlockedCount = 0;
