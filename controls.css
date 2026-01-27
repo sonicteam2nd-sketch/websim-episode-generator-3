@@ -353,7 +353,7 @@ body.dark-mode .interactive-choices {
 }
 
 #vault-codes-paper {
-    position: fixed;
+    position: absolute;
     bottom: 10px;
     right: 10px;
     font-size: 32px;
