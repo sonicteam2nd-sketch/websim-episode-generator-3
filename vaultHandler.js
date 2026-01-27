@@ -15,6 +15,31 @@ export function setupVault() {
   const toggleVaultCodesButton = document.getElementById('toggle-vault-codes');
   const vaultCodesSection = document.getElementById('vault-codes-section');
   const vaultCodesListDiv = document.getElementById('vault-codes-list');
+  const codesPaper = document.getElementById('vault-codes-paper');
+
+  const PAPER_KEY = 'vault_codes_paper_found';
+
+  // Handle Paper Logic
+  const checkPaperState = () => {
+    const isFound = localStorage.getItem(PAPER_KEY) === 'true';
+    if (isFound) {
+      if (codesPaper) codesPaper.style.display = 'none';
+      if (vaultCodesSection) vaultCodesSection.style.display = 'block';
+    } else {
+      if (codesPaper) codesPaper.style.display = 'block';
+      if (vaultCodesSection) vaultCodesSection.style.display = 'none';
+    }
+  };
+
+  if (codesPaper) {
+    codesPaper.addEventListener('click', () => {
+      localStorage.setItem(PAPER_KEY, 'true');
+      alert("This paper appears to help with that old vault...");
+      checkPaperState();
+    });
+  }
+
+  checkPaperState();
 
   // Map codes to character ID arrays for easier management
   const vaultCodes = {

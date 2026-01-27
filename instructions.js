@@ -57,7 +57,7 @@ export function setupInstructions() {
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>
       <ul>
         <li><strong>Verification Pass:</strong> Non-interactive scripts undergo a second AI review to fix typos and ensure required characters weren't forgotten. You can view the original "Raw" output by clicking the brown button after generation.</li>
-        <li><strong>Vault Secrets:</strong> Many characters are hidden. Look for clues in the Vault (🔑) or try clicking parts of the website title if you're feeling lucky...</li>
+        <li><strong>Vault Secrets:</strong> Many characters are hidden. Look for clues in the Vault (🔑) or keep an eye out for hidden items in the environment...</li>
         <li><strong>Save Script:</strong> Downloads a clean text file of your creation. In Story Mode, this reconstructs the entire thread into one continuous document.</li>
       </ul>
       

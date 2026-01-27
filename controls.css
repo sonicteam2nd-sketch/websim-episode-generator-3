@@ -351,3 +351,25 @@ body.dark-mode .interactive-choices {
     font-size: 16px;
     width: 100%;
 }
+
+#vault-codes-paper {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+#vault-codes-paper:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+body.upside-down-mode #vault-codes-paper {
+    bottom: auto;
+    top: 10px;
+    transform: rotate(180deg);
+}
