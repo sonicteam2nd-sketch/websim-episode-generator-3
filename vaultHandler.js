@@ -34,7 +34,7 @@ export function setupVault() {
   if (codesPaper) {
     codesPaper.addEventListener('click', () => {
       localStorage.setItem(PAPER_KEY, 'true');
-      alert("This paper appears to help with that old vault...");
+      alert("A forgotten memo from the archives... 'For those who seek the hidden ones, the keys are written here.' This should help with the Vault!");
       checkPaperState();
     });
   }
