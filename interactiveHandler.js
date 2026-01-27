@@ -106,9 +106,18 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
         // Add AI response to history
         pushToConversationHistory({ role: "assistant", content: data });
 
+        const extractJson = (str) => {
+            const start = str.indexOf('{');
+            const end = str.lastIndexOf('}');
+            if (start !== -1 && end !== -1 && end >= start) {
+                return str.substring(start, end + 1);
+            }
+            return str.trim();
+        };
+
         let jsonResponse;
         try {
-            jsonResponse = JSON.parse(data.trim());
+            jsonResponse = JSON.parse(extractJson(data));
         } catch (e) {
             throw new Error("Failed to parse interactive JSON response for state update.");
         }

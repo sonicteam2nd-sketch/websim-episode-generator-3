@@ -10,9 +10,18 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
     let choices;
     let isFinished;
 
+    const extractJson = (str) => {
+        const start = str.indexOf('{');
+        const end = str.lastIndexOf('}');
+        if (start !== -1 && end !== -1 && end >= start) {
+            return str.substring(start, end + 1);
+        }
+        return str.trim();
+    };
+
     let deadCharacters = [];
     try {
-        const jsonResponse = JSON.parse(data.trim());
+        const jsonResponse = JSON.parse(extractJson(data));
         storyPart = jsonResponse.story_part;
         choices = jsonResponse.choices;
         isFinished = jsonResponse.is_finished;

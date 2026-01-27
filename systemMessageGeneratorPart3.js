@@ -160,7 +160,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
 
 Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
 
-      Your response MUST be ONLY a JSON object that strictly adheres to this JSON schema, and include no other text or explanation:
+      Your response MUST be ONLY a raw JSON object that strictly adheres to this JSON schema, and include no other text, markdown blocks, or explanation. Ensure the response begins with '{' and ends with '}':
       {
         "story_part": "String containing the narrative segment, formatted like a script with scene headings (e.g., INT. LOCATION - DAY) and character dialogue (CHARACTER NAME: Dialogue). This part should be roughly ${segmentLength} words long.",
         "choices": [

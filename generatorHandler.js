@@ -82,8 +82,10 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       }
 
       const rangeDelta = 500;
-      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
-      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
+      // Cap single-pass generation to 4000 words to prevent token limit truncation errors
+      const effectiveTarget = isStoryModeEnabled() ? targetWordCount : Math.min(targetWordCount, 4000);
+      const lowerBound = Math.max(minWordCount, effectiveTarget - rangeDelta);
+      const upperBound = Math.min(maxWordCount, effectiveTarget + rangeDelta);
       const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
 
       const selectedModifiers = getSelectedModifiers();

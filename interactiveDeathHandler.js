@@ -30,10 +30,11 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
             const listSuffix = match1[3];
             
             // Split, trim, filter, remove dead character
-            const currentList = originalListContent.trim().split(/,\s*/).filter(name => name && name.trim() !== deadCharName);
+            const namesArray = originalListContent.trim().split(/,\s*/);
+            const currentList = namesArray.filter(name => name && name.trim() !== deadCharName);
 
             // Check if the character was actually in the list before replacement
-            if (originalListContent.includes(deadCharName)) {
+            if (namesArray.includes(deadCharName)) {
                 const newList = currentList.join(', ');
                 
                 // Construct the new list string, ensuring it fits back cleanly

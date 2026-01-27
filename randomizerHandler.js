@@ -30,7 +30,8 @@ export function setupSuperRandomizer(button, promptInput, manualLengthInput, len
     function randomizeCharacters() {
         const playableCharacters = getPlayableCharacters();
         const minChars = 2;
-        const maxChars = Math.min(130, playableCharacters.length);
+        // Cap random characters to 30 to prevent massive token overhead and AI confusion
+        const maxChars = Math.min(30, playableCharacters.length);
         const targetCount = getRandomInt(minChars, maxChars);
 
         document.querySelectorAll('input[name="character"]').forEach(checkbox => {
