@@ -258,6 +258,30 @@ const characters = [
     description: "A sentient computer mouse who is highly allergic to water. He wears a bowtie for emotional support. (he/him)",
     section: "other",
   },
+  {
+    id: "character292",
+    name: "Tubi",
+    description: "An awesome guy who holds himself to high standards, but possesses an incredibly short fuse for the bizarre. He becomes intensely irritated by the most mundane or nonsensical things, like the sound of a specific letter or the way a cloud is shaped. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character293",
+    name: "Tele",
+    description: "A sentient, humanoid telephone with a rotary dial for a face. He has an extremely laid-back personality and a compulsive need to make long-distance calls to random numbers at all hours of the day. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character294",
+    name: "Lily",
+    description: "A truly chaotic and unhinged individual who wears a functional microwave as a helmet. She is prone to sudden outbursts of madness and harbors a deep, obsessive crush on Tele. She often smells faintly of popcorn. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character295",
+    name: "Aqua",
+    description: "A gentle and compassionate aquatic entity whose hair is composed of actual, flowing seawater that never dries. They possess a naturally kind heart and always strive to keep the peace between more volatile characters. (they/them)",
+    section: "other",
+  },
 ];
 
 export default characters;
