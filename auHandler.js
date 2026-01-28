@@ -1,5 +1,8 @@
+import { allCharacters, unlockedVaultCharacterIds } from './characterHandler.js';
+
 let aus = JSON.parse(localStorage.getItem('customAUs') || '[]');
 let activeAUId = localStorage.getItem('activeAUId') || null;
+let tempCharRules = [];
 
 export function setupAUs() {
     const auButton = document.getElementById('au-button');
@@ -8,6 +11,10 @@ export function setupAUs() {
     const auListDiv = document.getElementById('au-list');
     const auNameInput = document.getElementById('au-name-input');
     const auDescInput = document.getElementById('au-desc-input');
+    const auCharSelect = document.getElementById('au-char-select');
+    const auCharRuleText = document.getElementById('au-char-rule-text');
+    const addTempRuleBtn = document.getElementById('add-temp-char-rule');
+    const tempRulesDiv = document.getElementById('temp-char-rules-list');
     const addAUButton = document.getElementById('add-au');
 
     function saveAUs() {
@@ -16,6 +23,31 @@ export function setupAUs() {
 
     function saveActiveAU() {
         localStorage.setItem('activeAUId', activeAUId);
+    }
+
+    function populateCharSelect() {
+        auCharSelect.innerHTML = '<option value="">-- Character --</option>';
+        const filteredChars = allCharacters.filter(char => !char.isVault || unlockedVaultCharacterIds.has(char.id));
+        filteredChars.sort((a, b) => a.name.localeCompare(b.name)).forEach(char => {
+            const opt = document.createElement('option');
+            opt.value = char.name;
+            opt.textContent = char.name;
+            auCharSelect.appendChild(opt);
+        });
+    }
+
+    function renderTempRules() {
+        tempRulesDiv.innerHTML = '';
+        tempCharRules.forEach((rule, idx) => {
+            const tag = document.createElement('div');
+            tag.style.cssText = 'display: inline-flex; align-items: center; background: #4CAF50; color: white; padding: 4px 8px; border-radius: 4px; margin: 4px; font-size: 0.85em;';
+            tag.innerHTML = `<span><strong>${rule.name}</strong>: ${rule.change}</span><button style="background:none; border:none; color:white; margin-left:8px; cursor:pointer; padding:0; font-weight:bold;">&times;</button>`;
+            tag.querySelector('button').addEventListener('click', () => {
+                tempCharRules.splice(idx, 1);
+                renderTempRules();
+            });
+            tempRulesDiv.appendChild(tag);
+        });
     }
 
     function renderAUs() {
@@ -30,6 +62,13 @@ export function setupAUs() {
             const item = document.createElement('div');
             item.className = `au-item ${isActive ? 'active' : ''}`;
             
+            let charRulesHtml = '';
+            if (au.charRules && au.charRules.length > 0) {
+                charRulesHtml = `<div class="au-char-rules-summary" style="margin-top: 8px; font-size: 0.85em; opacity: 0.8; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 4px;">
+                    ${au.charRules.map(r => `• <strong>${r.name}</strong>: ${r.change}`).join('<br>')}
+                </div>`;
+            }
+
             item.innerHTML = `
                 <div class="au-radio-container">
                     <input type="radio" name="active-au" class="select-au" data-id="${au.id}" ${isActive ? 'checked' : ''}>
@@ -37,6 +76,7 @@ export function setupAUs() {
                 <div class="au-content">
                     <div class="au-title">${au.name}</div>
                     <div class="au-description">${au.description}</div>
+                    ${charRulesHtml}
                 </div>
                 <button class="remove-au" data-id="${au.id}">&times;</button>
             `;
@@ -70,7 +110,18 @@ export function setupAUs() {
         });
     }
 
+    addTempRuleBtn.addEventListener('click', () => {
+        const char = auCharSelect.value;
+        const change = auCharRuleText.value.trim();
+        if (char && change) {
+            tempCharRules.push({ name: char, change: change });
+            auCharRuleText.value = '';
+            renderTempRules();
+        }
+    });
+
     auButton.addEventListener('click', () => {
+        populateCharSelect();
         renderAUs();
         auOverlay.style.display = 'flex';
     });
@@ -95,7 +146,8 @@ export function setupAUs() {
         const newAU = {
             id: 'au-' + Date.now(),
             name: name,
-            description: desc
+            description: desc,
+            charRules: [...tempCharRules]
         };
 
         aus.push(newAU);
@@ -103,6 +155,8 @@ export function setupAUs() {
         renderAUs();
         auNameInput.value = '';
         auDescInput.value = '';
+        tempCharRules = [];
+        renderTempRules();
     });
 }
 
@@ -111,5 +165,14 @@ export function getActiveAUInstructions() {
     const activeAU = aus.find(au => au.id === activeAUId);
     if (!activeAU) return "";
 
-    return `\n\n**ALTERNATIVE UNIVERSE ACTIVE: "${activeAU.name}"**\nThis story takes place in a custom Alternative Universe. The following world-building rules and premise MUST be strictly adhered to: ${activeAU.description}\n`;
+    let instructions = `\n\n**ALTERNATIVE UNIVERSE ACTIVE: "${activeAU.name}"**\nThis story takes place in a custom Alternative Universe. The following world-building rules and premise MUST be strictly adhered to: ${activeAU.description}\n`;
+    
+    if (activeAU.charRules && activeAU.charRules.length > 0) {
+        instructions += `\n**CHARACTER-SPECIFIC CHANGES IN THIS AU:**\n`;
+        activeAU.charRules.forEach(rule => {
+            instructions += `- ${rule.name}: ${rule.change}\n`;
+        });
+    }
+
+    return instructions;
 }

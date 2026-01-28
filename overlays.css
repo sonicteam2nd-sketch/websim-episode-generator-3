@@ -428,6 +428,17 @@ body.dark-mode .hc-char-name {
     width: 600px;
 }
 
+.au-field-label {
+    font-size: 0.85em;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: -8px;
+}
+
+body.dark-mode .au-field-label {
+    color: #81C784;
+}
+
 .au-input-group {
     display: flex;
     flex-direction: column;
