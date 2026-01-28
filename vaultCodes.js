@@ -11,29 +11,29 @@ export const vaultCodes = {
       if (body.classList.contains('dark-mode')) {
         body.classList.add('dark-mode'); 
       }
-      return 'Applied "Red Time"!';
+      return 'A crimson veil falls over the world. Red Time has begun!';
   }},
   'changeitback': { type: 'effect', description: 'Resets the background to its original state.', action: (body) => {
       body.classList.remove('red-mode', 'upside-down-mode', 'rainbow-mode', 'classic-mode');
-      return 'Changed background back!';
+      return 'The anomalies stabilize... The environment has returned to normal.';
   }},
   'dinnerbone': { type: 'effect', description: 'Flips the entire website upside down.', action: (body) => {
       body.classList.add('upside-down-mode');
-      return 'Flipped the site upside down!';
+      return "Dinnerbone's curse strikes! The entire world has been inverted.";
   }},
   'idontwantthemanymore': { type: 'effect', description: 'Locks all currently unlocked Vault characters.', action: (body) => {
       lockAllVaultCharacters();
-      return "I don't want to play with you anymore... The Vault has been sealed and characters relocked.";
+      return "I don't want to play with you anymore... The Vault has been sealed and the guests sent home.";
   }},
   'classic': { type: 'effect', description: 'Applies a classic-style orange gradient background.', action: (body) => {
       body.classList.add('classic-mode');
-      return 'Applied "Classic Mode"!';
+      return 'A vintage glow fills the air. The Classic Era returns!';
   }},
   'ilovedisco': { type: 'effect', description: 'Activates an animated rainbow background (Epilepsy Warning).', action: (body) => {
       const confirmDisco = confirm('WARNING: Activating "ilovedisco" mode may cause potential epilepsy. Are you sure you want to proceed?');
       if (confirmDisco) {
         body.classList.add('rainbow-mode');
-        return 'Time to get funky!';
+        return 'The dance floor awakens! Get ready to get funky with Disco Mode.';
       } else {
         return 'Rainbow mode not activated.';
       }
