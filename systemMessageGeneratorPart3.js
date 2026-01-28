@@ -121,6 +121,8 @@ export function generateSystemMessage(
 
 **FORBIDDEN CONTENT:** Do NOT mention the names of the modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical") as literal text, headers, or meta-commentary within the script's dialogue, narration, or scene headings. These are stylistic and plot-based instructions for your internal logic, not labels to be printed in the output.
 
+**ABSOLUTELY PROHIBITED:** You are strictly forbidden from inventing or adding hostile creatures, monsters, or external attacking entities that are not explicitly part of the user's prompt or required by a specific active modifier (e.g., "Dead Silence"). Keep the focus entirely on the provided characters and the prompt's context.
+
 Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. Maintain consistent internal logic; if a fact is established early in the script, it should remain true throughout unless a specific event changes it.
 
 For non-interactive mode, adhere strictly to the format:
@@ -194,7 +196,7 @@ You MUST integrate the following concept: <CONCEPT>${specificInclusion.trim()}</
   
   const finalSystemMessage = `${baseInstruction}
   
-  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
+  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters, monsters, or hostile entities in the script, unless the user's prompt explicitly requests additional generic characters (e.g., 'a crowd of civilians', 'some background scientists'). If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters, creatures, or entities beyond the selected ones. All selected characters WILL appear in the script and will not be left out. Even if a character is mentioned in the description of a selected character, DO NOT include them in the script unless they are also one of the required characters listed above or explicitly requested as a generic background element in the prompt.
   
   All character dialogue MUST be strictly structured as: CHARACTER NAME: Dialogue.
   
