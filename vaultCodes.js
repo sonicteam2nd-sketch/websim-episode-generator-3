@@ -23,7 +23,7 @@ export const vaultCodes = {
   }},
   'idontwantthemanymore': { type: 'effect', description: 'Locks all currently unlocked Vault characters.', action: (body) => {
       lockAllVaultCharacters();
-      return 'All vault characters have been locked.';
+      return "I don't want to play with you anymore... The Vault has been sealed and characters relocked.";
   }},
   'classic': { type: 'effect', description: 'Applies a classic-style orange gradient background.', action: (body) => {
       body.classList.add('classic-mode');
