@@ -64,8 +64,13 @@ export function setupAUs() {
             
             let charRulesHtml = '';
             if (au.charRules && au.charRules.length > 0) {
-                charRulesHtml = `<div class="au-char-rules-summary" style="margin-top: 8px; font-size: 0.85em; opacity: 0.8; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 4px;">
-                    ${au.charRules.map(r => `• <strong>${r.name}</strong>: ${r.change}`).join('<br>')}
+                charRulesHtml = `<div class="au-char-rules-summary">
+                    ${au.charRules.map(r => `
+                        <div class="au-char-rule-row">
+                            <span class="au-char-label">${r.name}</span>
+                            <span class="au-char-effect">${r.change}</span>
+                        </div>
+                    `).join('')}
                 </div>`;
             }
 
