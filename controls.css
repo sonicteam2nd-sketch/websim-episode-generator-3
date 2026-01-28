@@ -47,7 +47,8 @@ body.dark-mode button:disabled {
 #vault-button,
 #modifiers-button,
 #other-projects-button,
-#headcanon-button {
+#headcanon-button,
+#au-button {
   position: absolute;
   top: 30px;
   width: 45px;
