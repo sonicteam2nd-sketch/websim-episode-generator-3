@@ -69,6 +69,6 @@ export const vaultCodes = {
   'r/conservative': { type: 'character', ids: ["character275"], name: "500 Reddit Users", description: "Unlocks the 500 Reddit Users collective.", unlockMessage: "Oh no. 500 Reddit Users have logged in." },
   'ahhfreshmeat': { type: 'character', ids: ["character276"], name: "Pursuer", description: "Unlocks the Pursuer.", unlockMessage: "Fresh meat found. The Pursuer is on the prowl." },
   'ermactually': { type: 'character', ids: ["character277"], name: "A Quarter Of Twitters Userbase", description: "Unlocks a quarter of Twitter's userbase.", unlockMessage: "The argument has begun! Twitter's finest have arrived." },
-  'toocoolforu': { type: 'character', ids: ["character278", "character279"], name: "the Hacker & the Kid", description: "Unlocks c00lkidd and 007n7.", unlockMessage: "The duo is here! c00lkidd and 007n7 unlocked." },
+  'toocoolforu': { type: 'character', ids: ["character278", "character279"], name: "the Hacker & the Kid", description: "Unlocks c00lkidd and 007n7.", unlockMessage: "Ready or not, here I come! c00lkidd and 007n7 are here." },
   'greatestofall': { type: 'character', ids: ["character281"], name: "Simon Smoke", description: "Unlocks the egocentric dragon Simon Smoke.", unlockMessage: "Behold! The magnificent Simon Smoke has arrived." },
 };
