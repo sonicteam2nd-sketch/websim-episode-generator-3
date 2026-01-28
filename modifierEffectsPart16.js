@@ -48,7 +48,7 @@ export function applyFateOfDennysModifier(selectedModifiers, checkedCharacters, 
           ? manualChar2 
           : (remaining.length > 0 ? remaining[Math.floor(Math.random() * remaining.length)] : sentient[0]);
 
-      return ` EXACT NARRATIVE REQUIREMENT: The 10th scene of this script MUST take place inside a Denny's restaurant. In this scene, a character named Richard (who is a large, sentient, glowing green egg) is present. The following specific interaction MUST occur verbatim:
+      return ` EXACT NARRATIVE REQUIREMENT: The 10th scene of this script MUST take place inside a Denny's restaurant. In this scene, a character named Richard (who is a normal sized, sentient green egg held by ${char2}) is present. The following specific interaction MUST occur verbatim:
 ${char1}: ${char2.toUpperCase()}, THAT GREEN EGG IS VOLATILE! THE FATE OF DENNYS RESTS IN YOUR HANDS!
 ${char2}: I don't care what they say, Richard. We've been through so much together and you'll always be my best friend.
 RICHARD: Do you have ham
