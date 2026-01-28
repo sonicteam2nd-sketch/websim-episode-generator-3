@@ -30,8 +30,19 @@ export {
 // removed function getStoryModeConfigs() {}
 
 export function setupModifiers() {
-  const modifiersButton = document.getElementById('modifiers-button');
   const modifiersOverlay = document.getElementById('modifiers-overlay');
+  
+  modifiersOverlay.innerHTML = `
+    <div id="modifiers-box">
+      <button id="close-modifiers">&times;</button>
+      <h2>Modifiers</h2>
+      <p>Toggle different effects to change the script:</p>
+      <input type="text" id="modifier-search-bar" placeholder="Search modifiers...">
+      <div id="modifiers-list"></div>
+    </div>
+  `;
+
+  const modifiersButton = document.getElementById('modifiers-button');
   const closeModifiersButton = document.getElementById('close-modifiers');
   const modifiersListDiv = document.getElementById('modifiers-list');
   const modifierSearchBar = document.getElementById('modifier-search-bar');

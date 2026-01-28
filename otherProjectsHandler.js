@@ -1,6 +1,16 @@
 export function setupOtherProjects() {
-  const otherProjectsButton = document.getElementById('other-projects-button');
   const otherProjectsOverlay = document.getElementById('other-projects-overlay');
+  
+  otherProjectsOverlay.innerHTML = `
+    <div id="other-projects-box">
+      <button id="close-other-projects">&times;</button>
+      <h2>Other Projects</h2>
+      <p>Check out some of my other fun projects:</p>
+      <ul id="other-projects-list"></ul>
+    </div>
+  `;
+
+  const otherProjectsButton = document.getElementById('other-projects-button');
   const closeOtherProjectsButton = document.getElementById('close-other-projects');
   const otherProjectsList = document.getElementById('other-projects-list');
 

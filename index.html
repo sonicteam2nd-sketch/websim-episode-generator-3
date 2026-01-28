@@ -233,95 +233,15 @@
     </div>
   </div>
 
-  <div id="vault-overlay">
-      <div id="vault-box">
-          <button id="close-vault">&times;</button>
-          <h2>The Vault</h2>
-          <p>Enter a secret code:</p>
-          <input type="text" id="vault-code-input" placeholder="Enter code here...">
-          <button id="vault-submit">Submit Code</button>
-          <div id="vault-message"></div>
-          <div id="vault-codes-section" class="collapsed">
-              <h3 id="toggle-vault-codes">Known Codes ▼</h3>
-              <div id="vault-codes-list">
-                  <!-- Codes will be dynamically loaded here by vaultHandler.js -->
-              </div>
-          </div>
-      </div>
-  </div>
+  <div id="vault-overlay"></div>
 
-  <div id="modifiers-overlay">
-    <div id="modifiers-box">
-      <button id="close-modifiers">&times;</button>
-      <h2>Modifiers</h2>
-      <p>Toggle different effects to change the script:</p>
-      <input type="text" id="modifier-search-bar" placeholder="Search modifiers...">
-      <div id="modifiers-list">
-        <!-- Modifiers will be dynamically loaded here by modifierHandler.js -->
-      </div>
-    </div>
-  </div>
+  <div id="modifiers-overlay"></div>
 
-  <div id="other-projects-overlay">
-    <div id="other-projects-box">
-      <button id="close-other-projects">&times;</button>
-      <h2>Other Projects</h2>
-      <p>Check out some of my other fun projects:</p>
-      <ul id="other-projects-list">
-        <!-- Project links will be dynamically loaded here -->
-      </ul>
-    </div>
-  </div>
+  <div id="other-projects-overlay"></div>
 
-  <div id="headcanon-overlay">
-    <div id="headcanon-box">
-      <button id="close-headcanon">&times;</button>
-      <h2>Headcanons</h2>
-      <div class="headcanon-toggle-container">
-          <input type="checkbox" id="enable-headcanons-toggle" checked>
-          <label for="enable-headcanons-toggle">Enable Headcanons</label>
-      </div>
-      <p>Add custom lore or personality traits for specific characters:</p>
-      <div class="headcanon-input-group">
-        <select id="headcanon-char-select">
-          <option value="">-- Select Character --</option>
-        </select>
-        <textarea id="headcanon-text-input" placeholder="Enter headcanon (e.g., 'Secretly loves opera', 'Afraid of butterflies')"></textarea>
-        <button id="add-headcanon">Add Headcanon</button>
-      </div>
-      <div id="headcanon-list">
-        <!-- Headcanons will be dynamically loaded here -->
-      </div>
-    </div>
-  </div>
+  <div id="headcanon-overlay"></div>
 
-  <div id="au-overlay">
-    <div id="au-box">
-      <button id="close-au">&times;</button>
-      <h2>Custom AUs</h2>
-      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. Only one AU can be active at a time.</p>
-      
-      <div class="au-input-group">
-        <label class="au-field-label">General Premise</label>
-        <input type="text" id="au-name-input" placeholder="AU Name (e.g., 'Medieval Sprunki')">
-        <textarea id="au-desc-input" placeholder="Universe Premise & Rules (e.g., 'The world is steampunk. All characters are explorers...')"></textarea>
-        
-        <label class="au-field-label">Character-Specific Changes (Optional)</label>
-        <div id="au-char-rule-input-row" class="au-input-row">
-          <select id="au-char-select"></select>
-          <input type="text" id="au-char-rule-text" placeholder="Change (e.g., 'Is a knight', 'Made of metal')">
-          <button id="add-temp-char-rule">+</button>
-        </div>
-        <div id="temp-char-rules-list"></div>
-
-        <button id="add-au" style="margin-top: 10px;">Create Alternative Universe</button>
-      </div>
-
-      <div id="au-list">
-        <!-- AUs will be dynamically loaded here -->
-      </div>
-    </div>
-  </div>
+  <div id="au-overlay"></div>
 
   <div id="loading-overlay">
     <div class="loader"></div>

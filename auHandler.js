@@ -6,8 +6,35 @@ let tempCharRules = [];
 let editingAUId = null;
 
 export function setupAUs() {
-    const auButton = document.getElementById('au-button');
     const auOverlay = document.getElementById('au-overlay');
+    
+    auOverlay.innerHTML = `
+        <div id="au-box">
+          <button id="close-au">&times;</button>
+          <h2>Custom AUs</h2>
+          <p>Define an Alternative Universe to overhaul the entire script's setting and premise. Only one AU can be active at a time.</p>
+          
+          <div class="au-input-group">
+            <label class="au-field-label">General Premise</label>
+            <input type="text" id="au-name-input" placeholder="AU Name (e.g., 'Medieval Sprunki')">
+            <textarea id="au-desc-input" placeholder="Universe Premise & Rules (e.g., 'The world is steampunk. All characters are explorers...')"></textarea>
+            
+            <label class="au-field-label">Character-Specific Changes (Optional)</label>
+            <div id="au-char-rule-input-row" class="au-input-row">
+              <select id="au-char-select"></select>
+              <input type="text" id="au-char-rule-text" placeholder="Change (e.g., 'Is a knight', 'Made of metal')">
+              <button id="add-temp-char-rule">+</button>
+            </div>
+            <div id="temp-char-rules-list"></div>
+
+            <button id="add-au" style="margin-top: 10px;">Create Alternative Universe</button>
+          </div>
+
+          <div id="au-list"></div>
+        </div>
+    `;
+
+    const auButton = document.getElementById('au-button');
     const closeAUButton = document.getElementById('close-au');
     const auListDiv = document.getElementById('au-list');
     const auNameInput = document.getElementById('au-name-input');

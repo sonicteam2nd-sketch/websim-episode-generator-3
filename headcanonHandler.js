@@ -5,8 +5,29 @@ let headcanonsEnabled = localStorage.getItem('headcanonsEnabled') !== 'false'; /
 let editingIndex = null;
 
 export function setupHeadcanons() {
-    const headcanonButton = document.getElementById('headcanon-button');
     const headcanonOverlay = document.getElementById('headcanon-overlay');
+    
+    headcanonOverlay.innerHTML = `
+        <div id="headcanon-box">
+          <button id="close-headcanon">&times;</button>
+          <h2>Headcanons</h2>
+          <div class="headcanon-toggle-container">
+              <input type="checkbox" id="enable-headcanons-toggle" checked>
+              <label for="enable-headcanons-toggle">Enable Headcanons</label>
+          </div>
+          <p>Add custom lore or personality traits for specific characters:</p>
+          <div class="headcanon-input-group">
+            <select id="headcanon-char-select">
+              <option value="">-- Select Character --</option>
+            </select>
+            <textarea id="headcanon-text-input" placeholder="Enter headcanon (e.g., 'Secretly loves opera', 'Afraid of butterflies')"></textarea>
+            <button id="add-headcanon">Add Headcanon</button>
+          </div>
+          <div id="headcanon-list"></div>
+        </div>
+    `;
+
+    const headcanonButton = document.getElementById('headcanon-button');
     const closeHeadcanonButton = document.getElementById('close-headcanon');
     const headcanonListDiv = document.getElementById('headcanon-list');
     const headcanonCharSelect = document.getElementById('headcanon-char-select');

@@ -1,6 +1,8 @@
 export function setupInstructions() {
   const helpButton = document.getElementById('help-button');
   const instructionsOverlay = document.getElementById('instructions-overlay');
+  
+  instructionsOverlay.innerHTML = '<div id="instructions-box"></div>';
   const instructionsBox = document.getElementById('instructions-box');
 
   const renderInstructions = () => {
