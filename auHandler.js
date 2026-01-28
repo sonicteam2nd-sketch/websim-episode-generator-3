@@ -28,7 +28,8 @@ export function setupAUs() {
     function populateCharSelect() {
         auCharSelect.innerHTML = '<option value="">-- Character --</option>';
         const filteredChars = allCharacters.filter(char => !char.isVault || unlockedVaultCharacterIds.has(char.id));
-        filteredChars.sort((a, b) => a.name.localeCompare(b.name)).forEach(char => {
+        // Use the actual character order from the master list instead of alphabetical
+        filteredChars.forEach(char => {
             const opt = document.createElement('option');
             opt.value = char.name;
             opt.textContent = char.name;
@@ -38,12 +39,21 @@ export function setupAUs() {
 
     function renderTempRules() {
         tempRulesDiv.innerHTML = '';
-        tempCharRules.forEach((rule, idx) => {
+        // Sort temp rules by character master list order
+        const sortedTempRules = [...tempCharRules].sort((a, b) => {
+            const idxA = allCharacters.findIndex(c => c.name === a.name);
+            const idxB = allCharacters.findIndex(c => c.name === b.name);
+            return idxA - idxB;
+        });
+
+        sortedTempRules.forEach((rule) => {
             const tag = document.createElement('div');
             tag.style.cssText = 'display: inline-flex; align-items: center; background: #4CAF50; color: white; padding: 4px 8px; border-radius: 4px; margin: 4px; font-size: 0.85em;';
             tag.innerHTML = `<span><strong>${rule.name}</strong>: ${rule.change}</span><button style="background:none; border:none; color:white; margin-left:8px; cursor:pointer; padding:0; font-weight:bold;">&times;</button>`;
             tag.querySelector('button').addEventListener('click', () => {
-                tempCharRules.splice(idx, 1);
+                // Remove the specific rule by matching the object reference
+                const idxInOriginal = tempCharRules.indexOf(rule);
+                if (idxInOriginal > -1) tempCharRules.splice(idxInOriginal, 1);
                 renderTempRules();
             });
             tempRulesDiv.appendChild(tag);
@@ -64,8 +74,15 @@ export function setupAUs() {
             
             let charRulesHtml = '';
             if (au.charRules && au.charRules.length > 0) {
+                // Sort rules based on the character's original order in the master list
+                const sortedRules = [...au.charRules].sort((a, b) => {
+                    const idxA = allCharacters.findIndex(c => c.name === a.name);
+                    const idxB = allCharacters.findIndex(c => c.name === b.name);
+                    return idxA - idxB;
+                });
+
                 charRulesHtml = `<div class="au-char-rules-summary">
-                    ${au.charRules.map(r => `
+                    ${sortedRules.map(r => `
                         <div class="au-char-rule-row">
                             <span class="au-char-label">${r.name}</span>
                             <span class="au-char-effect">${r.change}</span>
