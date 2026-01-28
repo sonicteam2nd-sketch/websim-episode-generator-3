@@ -50,7 +50,7 @@ export function applyFateOfDennysModifier(selectedModifiers, checkedCharacters, 
 
       return ` EXACT NARRATIVE REQUIREMENT: The 10th scene of this script MUST take place inside a Denny's restaurant. In this scene, a character named Richard (who is a normal sized, sentient green egg held by ${char2}) is present. The following specific interaction MUST occur verbatim:
 ${char1}: ${char2.toUpperCase()}, THAT GREEN EGG IS VOLATILE! THE FATE OF DENNYS RESTS IN YOUR HANDS!
-${char2}: I don't care what they say, Richard. We've been through so much together and you'll always be my best friend.
+${char2}: (starts to tear up) I don't care what they say, Richard. We've been through so much together and you'll always be my best friend.
 RICHARD: Do you have ham
 ${char2}: No...
 Immediately following this line, the Denny's MUST explode and combust in a massive, fiery disaster that destroys the building and potentially kills characters present. This scene must be treated with high dramatic weight despite its absurdity.`;
