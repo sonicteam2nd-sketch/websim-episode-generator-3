@@ -282,6 +282,36 @@ const characters = [
     description: "A gentle and compassionate aquatic entity whose hair is composed of actual, flowing seawater that never dries. They possess a naturally kind heart and always strive to keep the peace between more volatile characters. (they/them)",
     section: "other",
   },
+  {
+    id: "character296",
+    name: "Pastel",
+    description: "A serpent-esque character who defines the word 'careless.' He rarely finds anything worth his energy or attention, though beneath his indifferent exterior, he possesses a quiet loyalty to his friends that he's too cool to openly admit. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character297",
+    name: "Starey",
+    description: "A painfully shy individual whose attempts at social interaction usually devolve into long, unintentional, and unsettling bouts of silent staring. He is remarkably dim-witted and notoriously struggles to count past the number thirty, though his intentions are entirely harmless. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character298",
+    name: "Ston",
+    description: "A sentient, weathered rock. While his physical form is admittedly unremarkable, he is a repository of deep intellectual insight and frequently shares profound wisdom with anyone patient enough to listen to a boulder. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character299",
+    name: "Fun Guy",
+    description: "A vibrant and energetic soul who lives for the simple joys of playing outdoors and running through the grass. He is exceptionally kind-hearted and makes it his personal mission to uplift anyone feeling gloomy or hurt. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character300",
+    name: "Melvin",
+    description: "An individual plagued by severe chronic anxiety who frequently spirals into a panic over the most trivial inconveniences. Despite being startled by even a gentle tap on the shoulder, his fierce loyalty drives him to bravely (and nervously) protect his friends from any perceived threat. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
