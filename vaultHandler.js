@@ -34,7 +34,42 @@ export function setupVault() {
   if (codesPaper) {
     codesPaper.addEventListener('click', () => {
       localStorage.setItem(PAPER_KEY, 'true');
-      alert("A forgotten memo from the archives... 'For those who seek the hidden ones, the keys are written here.' This should help with the Vault!");
+      
+      // Create a unique, narrative-driven message overlay
+      const overlay = document.createElement('div');
+      overlay.id = 'paper-discovery-overlay';
+      overlay.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8); display: flex; justify-content: center;
+        align-items: center; z-index: 9999; animation: fadeIn 0.4s ease;
+      `;
+      
+      const box = document.createElement('div');
+      box.style.cssText = `
+        background: ${document.body.classList.contains('dark-mode') ? '#2b2b3a' : '#fff'};
+        color: ${document.body.classList.contains('dark-mode') ? '#eee' : '#333'};
+        padding: 30px; border-radius: 15px; max-width: 400px; text-align: center;
+        border: 4px solid #4CAF50; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      `;
+      
+      box.innerHTML = `
+        <div style="font-size: 50px; margin-bottom: 15px;">📜</div>
+        <h3 style="color: #4CAF50; margin-bottom: 10px;">Archive Memo Found</h3>
+        <p style="font-style: italic; line-height: 1.6;">
+          "The ink is faded, and the edges are singed, but the writing is clear. You've uncovered the 'Keys of the Unseen'—a list of phrases intended to break the seals of the Vault."
+        </p>
+        <p style="margin-top: 15px; font-weight: bold; color: #4CAF50;">Check the 'Known Codes' in your Vault menu!</p>
+        <button id="close-paper-discovery" style="margin-top: 20px; width: 100%;">Understood</button>
+      `;
+      
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      
+      document.getElementById('close-paper-discovery').addEventListener('click', () => {
+        overlay.style.opacity = '0';
+        setTimeout(() => overlay.remove(), 300);
+      });
+
       checkPaperState();
     });
   }
