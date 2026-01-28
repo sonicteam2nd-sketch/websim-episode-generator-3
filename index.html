@@ -107,6 +107,7 @@
   <h1 id="main-title"><span id="secret-trigger">S</span>prunki Episode Generator</h1>
   <div id="modifiers-button">🛠️</div>
   <div id="headcanon-button">💭</div>
+  <div id="au-button">🎭</div>
   <div id="vault-button">🔑</div> 
   <div id="dark-mode-toggle">🌙</div>
   <div id="help-button">?</div>
@@ -290,6 +291,22 @@
       </div>
       <div id="headcanon-list">
         <!-- Headcanons will be dynamically loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <div id="au-overlay">
+    <div id="au-box">
+      <button id="close-au">&times;</button>
+      <h2>Custom AUs</h2>
+      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. Only one AU can be active at a time.</p>
+      <div class="au-input-group">
+        <input type="text" id="au-name-input" placeholder="AU Name (e.g., 'Medieval Sprunki', 'Deep Space Colony')">
+        <textarea id="au-desc-input" placeholder="Universe Premise & Rules (e.g., 'The world is steampunk. All characters are explorers on a flying ship. There are no trees.')"></textarea>
+        <button id="add-au">Create Alternative Universe</button>
+      </div>
+      <div id="au-list">
+        <!-- AUs will be dynamically loaded here -->
       </div>
     </div>
   </div>

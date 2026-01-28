@@ -95,13 +95,19 @@ body.dark-mode button:disabled {
   font-size: 20px;
 }
 
+#au-button {
+  right: 350px;
+  font-size: 20px;
+}
+
 
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,
 body.dark-mode #vault-button,
 body.dark-mode #modifiers-button,
 body.dark-mode #other-projects-button,
-body.dark-mode #headcanon-button {
+body.dark-mode #headcanon-button,
+body.dark-mode #au-button {
   background-color: #81C784;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
 }
@@ -111,7 +117,8 @@ body.dark-mode #headcanon-button {
 #vault-button:hover,
 #modifiers-button:hover,
 #other-projects-button:hover,
-#headcanon-button:hover {
+#headcanon-button:hover,
+#au-button:hover {
   background-color: #43A047;
   transform: translateY(-1px);
 }
@@ -121,7 +128,8 @@ body.dark-mode #dark-mode-toggle:hover,
 body.dark-mode #vault-button:hover,
 body.dark-mode #modifiers-button:hover,
 body.dark-mode #other-projects-button:hover,
-body.dark-mode #headcanon-button:hover {
+body.dark-mode #headcanon-button:hover,
+body.dark-mode #au-button:hover {
   background-color: #66BB6A;
 }
 

@@ -10,6 +10,7 @@ import { setupModifiers } from './modifierHandler.js';
 import { setupGenerator, setupSaveScript } from './generatorHandler.js';
 import { setupOtherProjects } from './otherProjectsHandler.js';
 import { setupHeadcanons } from './headcanonHandler.js';
+import { setupAUs } from './auHandler.js';
 import { setupStoryModeToggle } from './storyModeHandler.js';
 import { setupLengthControls } from './lengthControlHandler.js';
 import { setupSelectionButtons } from './selectionHandler.js';
@@ -47,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupModifiers();
     setupOtherProjects();
     setupHeadcanons();
+    setupAUs();
     setupStoryModeToggle();
 
     setupLengthControls(lengthSlider, manualLengthInput, wordCountDisplay, minWordCount, maxWordCount);

@@ -4,7 +4,8 @@
 #vault-overlay,
 #modifiers-overlay,
 #other-projects-overlay,
-#headcanon-overlay {
+#headcanon-overlay,
+#au-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -22,7 +23,8 @@
 #vault-box,
 #modifiers-box,
 #other-projects-box,
-#headcanon-box {
+#headcanon-box,
+#au-box {
   background-color: #f9f9f9;
   padding: 45px 30px 30px 30px; /* Increased top padding for better clearance */
   border-radius: 15px;
@@ -45,7 +47,8 @@ body.dark-mode #instructions-box,
 body.dark-mode #vault-box,
 body.dark-mode #modifiers-box,
 body.dark-mode #other-projects-box,
-body.dark-mode #headcanon-box {
+body.dark-mode #headcanon-box,
+body.dark-mode #au-box {
   background-color: #1a1a1a;
   color: #e0e0e0;
   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.6);
@@ -55,7 +58,8 @@ body.dark-mode #headcanon-box {
 #vault-box h2,
 #modifiers-box h2,
 #other-projects-box h2,
-#headcanon-box h2 {
+#headcanon-box h2,
+#au-box h2 {
   margin-top: 0;
   color: #4CAF50;
   border-bottom: 2px solid #4CAF50;
@@ -94,7 +98,8 @@ body.dark-mode #instructions-box h2,
 body.dark-mode #vault-box h2,
 body.dark-mode #modifiers-box h2,
 body.dark-mode #other-projects-box h2,
-body.dark-mode #headcanon-box h2 {
+body.dark-mode #headcanon-box h2,
+body.dark-mode #au-box h2 {
   color: #81C784;
   border-color: #81C784;
 }
@@ -130,7 +135,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
 #close-vault,
 #close-modifiers,
 #close-other-projects,
-#close-headcanon {
+#close-headcanon,
+#close-au {
   position: absolute;
   top: 10px; /* Moved higher into the expanded padding area */
   right: 15px;
@@ -145,7 +151,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
  body.dark-mode #close-vault,
  body.dark-mode #close-modifiers,
  body.dark-mode #close-other-projects,
- body.dark-mode #close-headcanon {
+ body.dark-mode #close-headcanon,
+ body.dark-mode #close-au {
    color: #aaa;
 }
 
@@ -414,4 +421,136 @@ body.dark-mode .hc-char-name {
     min-width: auto !important;
     border-radius: 4px !important;
     box-shadow: none !important;
+}
+
+/* Custom AU Styles */
+#au-box {
+    width: 600px;
+}
+
+.au-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+body.dark-mode .au-input-group {
+    border-color: #444;
+}
+
+#au-name-input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background: #fff;
+    color: #333;
+}
+
+body.dark-mode #au-name-input {
+    background: #2b2b3a;
+    color: #eee;
+    border-color: #555;
+}
+
+#au-desc-input {
+    height: 100px;
+    margin-bottom: 0;
+    width: 100%;
+}
+
+#au-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.au-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    background: #fff;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.au-item:hover {
+    border-color: #4CAF50;
+    background-color: #f0fdf4;
+}
+
+.au-item.active {
+    border-color: #4CAF50;
+    background-color: #e8f5e9;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+}
+
+body.dark-mode .au-item {
+    background: #1e1e26;
+    border-color: #333;
+}
+
+body.dark-mode .au-item:hover {
+    background: #252530;
+    border-color: #81C784;
+}
+
+body.dark-mode .au-item.active {
+    background: #1b2e1b;
+    border-color: #81C784;
+}
+
+.au-radio-container {
+    padding-top: 4px;
+}
+
+.au-radio-container input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #4CAF50;
+    cursor: pointer;
+}
+
+.au-content {
+    flex-grow: 1;
+}
+
+.au-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 4px;
+    color: #4CAF50;
+}
+
+body.dark-mode .au-title {
+    color: #81C784;
+}
+
+.au-description {
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.4;
+}
+
+body.dark-mode .au-description {
+    color: #aaa;
+}
+
+.remove-au {
+    background: #d32f2f !important;
+    padding: 2px 8px !important;
+    font-size: 16px !important;
+    min-width: auto !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    color: white;
 }

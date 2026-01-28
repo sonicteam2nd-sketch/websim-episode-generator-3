@@ -87,7 +87,8 @@ body.red-mode #dark-mode-toggle,
 body.red-mode #vault-button,
 body.red-mode #modifiers-button,
 body.red-mode #other-projects-button,
-body.red-mode #headcanon-button {
+body.red-mode #headcanon-button,
+body.red-mode #au-button {
     background-color: #333333;
     color: #FFEB3B;
 }
@@ -97,7 +98,8 @@ body.red-mode.dark-mode #dark-mode-toggle,
 body.red-mode.dark-mode #vault-button,
 body.red-mode.dark-mode #modifiers-button,
 body.red-mode.dark-mode #other-projects-button,
-body.red-mode.dark-mode #headcanon-button {
+body.red-mode.dark-mode #headcanon-button,
+body.red-mode.dark-mode #au-button {
     background-color: #1A1A1A;
     color: #FFEE58;
 }
@@ -107,7 +109,8 @@ body.red-mode #dark-mode-toggle:hover,
 body.red-mode #vault-button:hover,
 body.red-mode #modifiers-button:hover,
 body.red-mode #other-projects-button:hover,
-body.red-mode #headcanon-button:hover {
+body.red-mode #headcanon-button:hover,
+body.red-mode #au-button:hover {
     background-color: #1A1A1A;
 }
 
@@ -116,7 +119,8 @@ body.red-mode.dark-mode #dark-mode-toggle:hover,
 body.red-mode.dark-mode #vault-button:hover,
 body.red-mode.dark-mode #modifiers-button:hover,
 body.red-mode.dark-mode #other-projects-button:hover,
-body.red-mode.dark-mode #headcanon-button:hover {
+body.red-mode.dark-mode #headcanon-button:hover,
+body.red-mode.dark-mode #au-button:hover {
     background-color: #000000;
 }
 
