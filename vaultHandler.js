@@ -175,13 +175,28 @@ export function setupVault() {
             newlyUnlockedCount++;
           }
         });
-        if (newlyUnlockedCount === codeInfo.ids.length) {
-          message = `Unlocked all ${codeInfo.ids.length} ${codeInfo.name} characters!`;
-        } else if (newlyUnlockedCount > 0) {
-          const totalCharacters = codeInfo.ids.length;
-          message = `Unlocked ${newlyUnlockedCount} new ${codeInfo.name} characters. ${totalCharacters - newlyUnlockedCount} were already unlocked.`;
+
+        if (newlyUnlockedCount > 0) {
+          if (codeInfo.unlockMessage && newlyUnlockedCount === codeInfo.ids.length) {
+            message = codeInfo.unlockMessage;
+          } else {
+            const genericSuccess = [
+              `Access granted. ${codeInfo.name} has joined the roster.`,
+              `The archives have opened! ${newlyUnlockedCount} new ${codeInfo.name} entry discovered.`,
+              `Something new has been unearthed... It's ${codeInfo.name}!`,
+              `Unlocked ${newlyUnlockedCount} ${codeInfo.name} characters. Get funky!`,
+              `Signal received. ${codeInfo.name} is now available.`
+            ];
+            message = genericSuccess[Math.floor(Math.random() * genericSuccess.length)];
+          }
         } else {
-          message = `All ${codeInfo.ids.length} ${codeInfo.name} characters were already unlocked.`;
+          const alreadyUnlocked = [
+            `You've already uncovered the secrets of ${codeInfo.name}.`,
+            `${codeInfo.name} is already here. No need to double dip!`,
+            `The vault stays shut. ${codeInfo.name} was already free.`,
+            `Archives show ${codeInfo.name} is already in the database.`
+          ];
+          message = alreadyUnlocked[Math.floor(Math.random() * alreadyUnlocked.length)];
         }
       }
     }
