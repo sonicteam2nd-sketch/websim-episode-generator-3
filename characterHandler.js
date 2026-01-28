@@ -35,7 +35,8 @@ export const inanimateCharacters = new Set([
      "Subject 101", // Suffering husk, unlikely to interact
      "Jam Bot", // Machine/Robot
      "Waiter Bot", // Machine/Robot
-     "Ston" // A literal rock
+     "Ston", // A literal rock
+     "Pillar" // A sentient stone pillar
 ]);
 
 // List of characters whose descriptions indicate they speak in ALL CAPS
