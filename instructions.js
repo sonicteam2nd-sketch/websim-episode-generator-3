@@ -30,7 +30,7 @@ export function setupInstructions() {
       <p>You must select at least <strong>two</strong> characters to begin.</p>
       <ul>
         <li><strong>Characters:</strong> Characters from the original Sprunki.</li>
-        <li><strong>Miscellaneous Characters:</strong> Characters that are either extras to the original Sprunki, or are from numerous fan content about it, with some being more obscure than others.</li>
+        <li><strong>Miscellaneous Characters:</strong> Characters that are either extras to the original Sprunki, or are from numerous fan content about it, with some being more obscure than others. There are also some others that don't meet the previously mentioned criterias, but are in the section anyway.</li>
         <li><strong>RBF’s Characters:</strong> Characters made by RabieBubFan, the creator of this episode generator!</li>
         <li><strong>Vault Characters:</strong> Characters unlocked by finding some hidden codes. There should be a list somewhere around here…</li>
         <li><strong>Custom Characters:</strong> Characters that YOU can create!</li>
