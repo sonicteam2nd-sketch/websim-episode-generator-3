@@ -1,0 +1,136 @@
+const characters = [
+  {
+    id: "character271",
+    name: "Oren.MSI",
+    description: "A mysterious figure who appears almost exactly like Oren, except they wear a hood that obscures their eyes. They are very mysterious, possibly having malicious intentions, and don't talk much. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character272",
+    name: "Viegre",
+    description: "A kind and gentle character who is one of the younger members of the group, not quite as young as Sky, but still full of youthful energy and a sweet disposition. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character280",
+    name: "Nathan",
+    description: "A volatile content creator known online as 'NeesterHere'. Nathan is a profoundly unhinged individual with absolutely no filter, often uttering deeply inappropriate or problematic remarks that are the opposite of family-friendly. His behavior is entirely unpredictable, frequently derailing conversations with jarring, nonsensical questions that reveal a tenuous connection to reality. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character282",
+    name: "Incredible Guy",
+    description: "A man whose existence revolves around his hobby of beatboxing. He rarely uses spoken language, communicating almost entirely through rhythmic vocal percussion. He is surprisingly respectful, however; should someone tell him to be quiet, he will immediately cease his performance without complaint. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character283",
+    name: "Matty \"Stampeedy\"",
+    description: "A man whose poor financial history led him to take on shady jobs, culminating in a betrayal of the Mustard Crime Syndicate. After a decade of psychological conditioning in the 'Stampede Room'—where he was forced to watch low-budget CGI stampedes and cartoon loops—he emerged with permanent paranoid delusions, constantly seeing a rush of phantom characters and animals sprinting across his vision. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character284",
+    name: "Axo",
+    description: "A character who can breathe underwater and likes video games (like, a lot). He is overall a very nice guy. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character285",
+    name: "Mike",
+    description: "A character not from this world (origin: 821verse). He holds his own little friend group and has anger issues, though he manages them well. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character286",
+    name: "Dale",
+    description: "A very joyful character. Most people confuse his sleeves for part of his scarf. One of his eyes can see significantly better than the other. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character287",
+    name: "Sonehog",
+    description: "SONEHOG. He unfortunately fell off a bed at birth and now has permanent brain damage. He is good friends with Jeffery. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character288",
+    name: "Oceania",
+    description: "A character who emerged from the sea one day and joined the group. She doesn't like fire at all and is friends with Axo. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character289",
+    name: "N/A",
+    description: "A friend of Mike who has a part-time job helping out Clukr and Garnold. He can perfectly recreate complex sound effects with only his voice. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character290",
+    name: "Victor",
+    description: "A character who can pull anything out of his hat. He secretly likes Wenda but prefers to keep it a secret, and is hiding something very dark. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character291",
+    name: "Jeffery",
+    description: "A sentient computer mouse who is highly allergic to water. He wears a bowtie for emotional support. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character292",
+    name: "Tubi",
+    description: "An awesome guy who holds himself to high standards, but possesses an incredibly short fuse for the bizarre. He becomes intensely irritated by the most mundane or nonsensical things, like the sound of a specific letter or the way a cloud is shaped. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character293",
+    name: "Tele",
+    description: "A sentient, humanoid telephone with a rotary dial for a face. He has an extremely laid-back personality and a compulsive need to make long-distance calls to random numbers at all hours of the day. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character294",
+    name: "Lily",
+    description: "A truly chaotic and unhinged individual who wears a functional microwave as a helmet. She is prone to sudden outbursts of madness and harbors a deep, obsessive crush on Tele. She often smells faintly of popcorn. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character295",
+    name: "Aqua",
+    description: "A gentle and compassionate aquatic entity whose hair is composed of actual, flowing seawater that never dries. They possess a naturally kind heart and always strive to keep the peace between more volatile characters. (they/them)",
+    section: "other",
+  },
+  {
+    id: "character296",
+    name: "Pastel",
+    description: "A serpent-esque character who defines the word 'careless.' He rarely finds anything worth his energy or attention, though beneath his indifferent exterior, he possesses a quiet loyalty to his friends that he's too cool to openly admit. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character297",
+    name: "Starey",
+    description: "A painfully shy individual whose attempts at social interaction usually devolve into long, unintentional, and unsettling bouts of silent staring. He is remarkably dim-witted and notoriously struggles to count past the number thirty, though his intentions are entirely harmless. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character298",
+    name: "Ston",
+    description: "A sentient, weathered rock. While his physical form is admittedly unremarkable, he is a repository of deep intellectual insight and frequently shares profound wisdom with anyone patient enough to listen to a boulder. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character299",
+    name: "Fun Guy",
+    description: "A vibrant and energetic soul who lives for the simple joys of playing outdoors and running through the grass. He is exceptionally kind-hearted and makes it his personal mission to uplift anyone feeling gloomy or hurt. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character300",
+    name: "Melvin",
+    description: "An individual plagued by severe chronic anxiety who frequently spirals into a panic over the most trivial inconveniences. Despite being startled by even a gentle tap on the shoulder, his fierce loyalty drives him to bravely (and nervously) protect his friends from any perceived threat. (he/him)",
+    section: "other",
+  },
+];
+
+export default characters;
