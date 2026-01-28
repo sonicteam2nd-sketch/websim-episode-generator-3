@@ -29,9 +29,11 @@ export function setupInstructions() {
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">2. Character Selection</h3>
       <p>You must select at least <strong>two</strong> characters to begin.</p>
       <ul>
-        <li><strong>Sections:</strong> Explore "Main", "Miscellaneous", and "RBF's Characters".</li>
-        <li><strong>Custom Characters:</strong> Create your own characters with unique descriptions at the bottom.</li>
-        <li><strong>Vault Characters:</strong> Unlock hidden characters using secret codes in the Vault (🔑).</li>
+        <li><strong>Characters:</strong> Characters from the original Sprunki.</li>
+        <li><strong>Miscellaneous Characters:</strong> Characters that are either extras to the original Sprunki, or are from numerous fan content about it, with some being more obscure than others.</li>
+        <li><strong>RBF’s Characters:</strong> Characters made by RabieBubFan, the creator of this episode generator!</li>
+        <li><strong>Vault Characters:</strong> Characters unlocked by finding some hidden codes. There should be a list somewhere around here…</li>
+        <li><strong>Custom Characters:</strong> Characters that YOU can create!</li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Interactive Story Mode</h3>
@@ -42,7 +44,7 @@ export function setupInstructions() {
         <li><strong>Game Over:</strong> If you use "Specific Playable Character" and your chosen character dies, the run ends immediately!</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers & Lore (🛠️ & 💭)</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers, Lore & AUs (🛠️, 💭 & 🎭)</h3>
       <p>These menus control the "Logic" and "Atmosphere" of the generation.</p>
       <ul>
         <li><strong>The Modifier Engine (🛠️):</strong> 
@@ -54,6 +56,7 @@ export function setupInstructions() {
           </ul>
         </li>
         <li><strong>Headcanons (💭):</strong> These are "Hard Rules" stored in your browser. They are extremely effective for enforcing sexuality, specific fears, or secret backstories that the AI will 100% respect.</li>
+        <li><strong>Custom AUs (🎭):</strong> Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. Only one AU can be active at a time.</li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>
