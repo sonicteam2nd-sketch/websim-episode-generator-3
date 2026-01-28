@@ -208,5 +208,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     }
   }
 
+  if (selectedModifiers.includes("Fate Of Dennys")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 2) {
+      return 'The "Fate Of Dennys" modifier requires at least two sentient characters to be selected.';
+    }
+  }
+
   return null;
 }

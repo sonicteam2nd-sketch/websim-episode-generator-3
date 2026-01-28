@@ -32,3 +32,29 @@ export function applyWorldwideIrritationModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyFateOfDennysModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Fate Of Dennys")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 2) {
+      const manualChar1 = modifierTargets['fate-dennys-char1'];
+      const char1 = (manualChar1 && sentient.includes(manualChar1)) 
+          ? manualChar1 
+          : sentient[Math.floor(Math.random() * sentient.length)];
+      
+      const remaining = sentient.filter(n => n !== char1);
+      const manualChar2 = modifierTargets['fate-dennys-char2'];
+      const char2 = (manualChar2 && remaining.includes(manualChar2)) 
+          ? manualChar2 
+          : (remaining.length > 0 ? remaining[Math.floor(Math.random() * remaining.length)] : sentient[0]);
+
+      return ` EXACT NARRATIVE REQUIREMENT: The 10th scene of this script MUST take place inside a Denny's restaurant. In this scene, a character named Richard (who is a large, sentient, glowing green egg) is present. The following specific interaction MUST occur verbatim:
+${char1}: ${char2.toUpperCase()}, THAT GREEN EGG IS VOLATILE! THE FATE OF DENNYS RESTS IN YOUR HANDS!
+${char2}: I don't care what they say, Richard. We've been through so much together and you'll always be my best friend.
+RICHARD: Do you have ham
+${char2}: No...
+Immediately following this line, the Denny's MUST explode and combust in a massive, fiery disaster that destroys the building and potentially kills characters present. This scene must be treated with high dramatic weight despite its absurdity.`;
+    }
+  }
+  return "";
+}

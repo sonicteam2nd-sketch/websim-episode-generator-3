@@ -13,5 +13,10 @@ export const modifiersPart15 = [
     id: "modifier-worldwide-irritation",
     name: "Worldwide Irritation",
     description: "Every character becomes extremely easy to annoy and is in a state of constant, high irritability.",
+  },
+  {
+    id: "modifier-fate-of-dennys",
+    name: "Fate Of Dennys",
+    description: "At exactly the 10th scene, a volatile situation at a Denny's leads to a catastrophic explosion involving a green egg named Richard.",
   }
 ];

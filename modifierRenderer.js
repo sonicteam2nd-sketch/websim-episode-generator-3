@@ -201,7 +201,9 @@ export function renderModifierTargetConfigs(container) {
         { id: 'hello-hello-stop', name: 'stop.', label: 'Who is the interrupter?' },
         { id: 'have-you-not-heard', name: 'Have You Not Heard', label: 'Who loves the Bird?' },
         { id: 'superxaggerate-char1', name: 'Superxaggerate', label: 'Who is the exaggerator?' },
-        { id: 'superxaggerate-char2', name: 'Superxaggerate', label: 'Who is the witness?' }
+        { id: 'superxaggerate-char2', name: 'Superxaggerate', label: 'Who is the witness?' },
+        { id: 'fate-dennys-char1', name: 'Fate Of Dennys', label: 'Character 1 (The Warner)' },
+        { id: 'fate-dennys-char2', name: 'Fate Of Dennys', label: 'Character 2 (The Friend)' }
     ];
 
     targetableModifiers.forEach(m => {

@@ -124,3 +124,10 @@ export function applyWorldwideIrritationModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyFateOfDennysModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Fate Of Dennys") && hasX2) {
+    return " The Fate of Denny's is cosmic in scale. The explosion doesn't just destroy the restaurant; it tears a hole in space-time, scattering the characters across different dimensions and resulting in a total nuclear-level annihilation of the surrounding town. Richard the egg's volatile nature is described as 'anti-matter' and the thermal radiation of the blast is blindingly white.";
+  }
+  return "";
+}
+
