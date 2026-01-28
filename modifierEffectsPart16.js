@@ -53,7 +53,7 @@ ${char1}: ${char2.toUpperCase()}, THAT GREEN EGG IS VOLATILE! THE FATE OF DENNYS
 ${char2}: (Starts to tear up) I don't care what they say, Richard. We've been through so much together and you'll always be my best friend.
 RICHARD: Do you have ham
 ${char2}: No...
-Immediately following this line, the Denny's MUST explode and combust in a massive, fiery disaster that destroys the building and potentially kills characters present. This scene must be treated with high dramatic weight despite its absurdity.`;
+Immediately following this line, the Denny's MUST explode and combust in a massive, fiery disaster that destroys the building and potentially kills characters present. This scene must be treated with high dramatic weight despite its absurdity. Ensure that this entire interaction is integrated seamlessly into the story, with proper buildup that makes it feel like it truly belongs in the narrative context.`;
     }
   }
   return "";
