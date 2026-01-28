@@ -45,7 +45,7 @@ body.dark-mode #output-title {
   line-height: 1.5; 
   word-break: break-word; 
   text-indent: 0; 
-  max-height: 80vh; /* Set a maximum height for scrollability */
+  max-height: 90vh; /* Set a maximum height for scrollability */
   overflow-y: auto; /* Enable vertical scrolling */
 }
 
