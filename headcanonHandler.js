@@ -2,6 +2,7 @@ import { allCharacters, getPlayableCharacters, unlockedVaultCharacterIds } from 
 
 let headcanons = JSON.parse(localStorage.getItem('charHeadcanons') || '[]');
 let headcanonsEnabled = localStorage.getItem('headcanonsEnabled') !== 'false'; // Default to true
+let editingIndex = null;
 
 export function setupHeadcanons() {
     const headcanonButton = document.getElementById('headcanon-button');
@@ -46,7 +47,10 @@ export function setupHeadcanons() {
                 <div class="headcanon-content">
                     <span class="hc-char-name">${hc.characterName}</span>: ${hc.text}
                 </div>
-                <button class="remove-hc" data-index="${index}">&times;</button>
+                <div class="headcanon-actions">
+                    <button class="edit-hc" data-index="${index}" title="Edit">✏️</button>
+                    <button class="remove-hc" data-index="${index}" title="Remove">&times;</button>
+                </div>
             `;
             headcanonListDiv.appendChild(item);
         });
@@ -61,10 +65,28 @@ export function setupHeadcanons() {
             });
         });
 
+        // Add edit listeners
+        headcanonListDiv.querySelectorAll('.edit-hc').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const index = parseInt(btn.dataset.index, 10);
+                const hc = headcanons[index];
+                
+                headcanonCharSelect.value = hc.characterName;
+                headcanonTextInput.value = hc.text;
+                editingIndex = index;
+                addHeadcanonButton.textContent = 'Update Headcanon';
+                addHeadcanonButton.style.backgroundColor = '#FFC107';
+                headcanonTextInput.focus();
+            });
+        });
+
         // Add delete listeners
         headcanonListDiv.querySelectorAll('.remove-hc').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 const index = parseInt(btn.dataset.index, 10);
+                if (editingIndex === index) resetEditMode();
                 headcanons.splice(index, 1);
                 saveHeadcanons();
                 renderHeadcanons();
@@ -110,6 +132,14 @@ export function setupHeadcanons() {
         if (e.target === headcanonOverlay) headcanonOverlay.style.display = 'none';
     });
 
+    function resetEditMode() {
+        editingIndex = null;
+        addHeadcanonButton.textContent = 'Add Headcanon';
+        addHeadcanonButton.style.backgroundColor = '';
+        headcanonTextInput.value = '';
+        headcanonCharSelect.value = '';
+    }
+
     addHeadcanonButton.addEventListener('click', () => {
         const charName = headcanonCharSelect.value;
         const text = headcanonTextInput.value.trim();
@@ -119,10 +149,17 @@ export function setupHeadcanons() {
             return;
         }
 
-        headcanons.push({ characterName: charName, text: text, enabled: true });
+        if (editingIndex !== null) {
+            headcanons[editingIndex].characterName = charName;
+            headcanons[editingIndex].text = text;
+            resetEditMode();
+        } else {
+            headcanons.push({ characterName: charName, text: text, enabled: true });
+            headcanonTextInput.value = '';
+        }
+        
         saveHeadcanons();
         renderHeadcanons();
-        headcanonTextInput.value = '';
     });
 }
 

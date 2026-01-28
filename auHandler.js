@@ -3,6 +3,7 @@ import { allCharacters, unlockedVaultCharacterIds } from './characterHandler.js'
 let aus = JSON.parse(localStorage.getItem('customAUs') || '[]');
 let activeAUId = localStorage.getItem('activeAUId') || null;
 let tempCharRules = [];
+let editingAUId = null;
 
 export function setupAUs() {
     const auButton = document.getElementById('au-button');
@@ -100,7 +101,10 @@ export function setupAUs() {
                     <div class="au-description">${au.description}</div>
                     ${charRulesHtml}
                 </div>
-                <button class="remove-au" data-id="${au.id}">&times;</button>
+                <div class="au-actions">
+                    <button class="edit-au" data-id="${au.id}" title="Edit">✏️</button>
+                    <button class="remove-au" data-id="${au.id}" title="Remove">&times;</button>
+                </div>
             `;
             
             // Toggle selection logic
@@ -119,9 +123,25 @@ export function setupAUs() {
                 renderAUs();
             });
 
+            item.querySelector('.edit-au').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const targetAU = aus.find(a => a.id === au.id);
+                if (targetAU) {
+                    editingAUId = targetAU.id;
+                    auNameInput.value = targetAU.name;
+                    auDescInput.value = targetAU.description;
+                    tempCharRules = [...targetAU.charRules];
+                    addAUButton.textContent = 'Update Alternative Universe';
+                    addAUButton.style.backgroundColor = '#FFC107';
+                    renderTempRules();
+                    auNameInput.focus();
+                }
+            });
+
             item.querySelector('.remove-au').addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (activeAUId === au.id) activeAUId = null;
+                if (editingAUId === au.id) resetAUEditMode();
                 aus = aus.filter(a => a.id !== au.id);
                 saveAUs();
                 saveActiveAU();
@@ -156,6 +176,16 @@ export function setupAUs() {
         if (e.target === auOverlay) auOverlay.style.display = 'none';
     });
 
+    function resetAUEditMode() {
+        editingAUId = null;
+        addAUButton.textContent = 'Create Alternative Universe';
+        addAUButton.style.backgroundColor = '';
+        auNameInput.value = '';
+        auDescInput.value = '';
+        tempCharRules = [];
+        renderTempRules();
+    }
+
     addAUButton.addEventListener('click', () => {
         const name = auNameInput.value.trim();
         const desc = auDescInput.value.trim();
@@ -165,20 +195,30 @@ export function setupAUs() {
             return;
         }
 
-        const newAU = {
-            id: 'au-' + Date.now(),
-            name: name,
-            description: desc,
-            charRules: [...tempCharRules]
-        };
+        if (editingAUId) {
+            const index = aus.findIndex(a => a.id === editingAUId);
+            if (index !== -1) {
+                aus[index].name = name;
+                aus[index].description = desc;
+                aus[index].charRules = [...tempCharRules];
+            }
+            resetAUEditMode();
+        } else {
+            const newAU = {
+                id: 'au-' + Date.now(),
+                name: name,
+                description: desc,
+                charRules: [...tempCharRules]
+            };
+            aus.push(newAU);
+            auNameInput.value = '';
+            auDescInput.value = '';
+            tempCharRules = [];
+            renderTempRules();
+        }
 
-        aus.push(newAU);
         saveAUs();
         renderAUs();
-        auNameInput.value = '';
-        auDescInput.value = '';
-        tempCharRules = [];
-        renderTempRules();
     });
 }
 

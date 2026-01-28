@@ -415,13 +415,30 @@ body.dark-mode .hc-char-name {
     font-size: 0.9em;
 }
 
-.remove-hc {
+.headcanon-actions, .au-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.edit-hc, .edit-au {
+    background: #4CAF50 !important;
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+    min-width: auto !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    color: white;
+}
+
+.remove-hc, .remove-au {
     background: #d32f2f !important;
     padding: 2px 8px !important;
     font-size: 14px !important;
     min-width: auto !important;
     border-radius: 4px !important;
     box-shadow: none !important;
+    color: white;
 }
 
 /* Custom AU Styles */
