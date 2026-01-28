@@ -31,6 +31,12 @@ export function setupAUs() {
           </div>
 
           <div id="au-list"></div>
+          
+          <div class="import-export-controls" style="margin-top: 20px; display: flex; gap: 10px; border-top: 1px solid #ddd; padding-top: 15px;">
+            <button id="export-aus" style="flex: 1; font-size: 14px; padding: 10px;">Export AUs (.json)</button>
+            <button id="import-aus-trigger" style="flex: 1; font-size: 14px; padding: 10px;">Import AUs (.json)</button>
+            <input type="file" id="import-aus-file" accept=".json" style="display: none;">
+          </div>
         </div>
     `;
 
@@ -44,6 +50,9 @@ export function setupAUs() {
     const addTempRuleBtn = document.getElementById('add-temp-char-rule');
     const tempRulesDiv = document.getElementById('temp-char-rules-list');
     const addAUButton = document.getElementById('add-au');
+    const exportAUsBtn = document.getElementById('export-aus');
+    const importAUsBtn = document.getElementById('import-aus-trigger');
+    const importAUsFile = document.getElementById('import-aus-file');
 
     function saveAUs() {
         localStorage.setItem('customAUs', JSON.stringify(aus));
@@ -246,6 +255,51 @@ export function setupAUs() {
 
         saveAUs();
         renderAUs();
+    });
+
+    // Export Logic
+    exportAUsBtn.addEventListener('click', () => {
+        if (aus.length === 0) {
+            alert("No AUs to export.");
+            return;
+        }
+        const dataStr = JSON.stringify(aus, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sprunki_custom_aus_${Date.now()}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+    });
+
+    // Import Logic
+    importAUsBtn.addEventListener('click', () => importAUsFile.click());
+    importAUsFile.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            try {
+                const imported = JSON.parse(event.target.result);
+                if (!Array.isArray(imported)) throw new Error("Invalid format");
+                
+                if (confirm(`Import ${imported.length} AUs? This will add them to your existing list.`)) {
+                    // Basic validation: ensure imported items have necessary fields
+                    const validAUs = imported.filter(item => item.name && item.description && item.id);
+                    aus = [...aus, ...validAUs];
+                    saveAUs();
+                    renderAUs();
+                    alert(`Successfully imported ${validAUs.length} AUs!`);
+                }
+            } catch (err) {
+                alert("Error importing AUs: Make sure the file is a valid JSON list of AUs.");
+                console.error(err);
+            }
+            importAUsFile.value = ''; // Reset input
+        };
+        reader.readAsText(file);
     });
 }
 

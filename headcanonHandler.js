@@ -24,6 +24,12 @@ export function setupHeadcanons() {
             <button id="add-headcanon">Add Headcanon</button>
           </div>
           <div id="headcanon-list"></div>
+
+          <div class="import-export-controls" style="margin-top: 20px; display: flex; gap: 10px; border-top: 1px solid #ddd; padding-top: 15px;">
+            <button id="export-hcs" style="flex: 1; font-size: 14px; padding: 10px;">Export Lore (.json)</button>
+            <button id="import-hcs-trigger" style="flex: 1; font-size: 14px; padding: 10px;">Import Lore (.json)</button>
+            <input type="file" id="import-hcs-file" accept=".json" style="display: none;">
+          </div>
         </div>
     `;
 
@@ -34,6 +40,9 @@ export function setupHeadcanons() {
     const headcanonTextInput = document.getElementById('headcanon-text-input');
     const addHeadcanonButton = document.getElementById('add-headcanon');
     const enableToggle = document.getElementById('enable-headcanons-toggle');
+    const exportHcsBtn = document.getElementById('export-hcs');
+    const importHcsBtn = document.getElementById('import-hcs-trigger');
+    const importHcsFile = document.getElementById('import-hcs-file');
 
     function saveHeadcanons() {
         localStorage.setItem('charHeadcanons', JSON.stringify(headcanons));
@@ -181,6 +190,51 @@ export function setupHeadcanons() {
         
         saveHeadcanons();
         renderHeadcanons();
+    });
+
+    // Export Logic
+    exportHcsBtn.addEventListener('click', () => {
+        if (headcanons.length === 0) {
+            alert("No headcanons to export.");
+            return;
+        }
+        const dataStr = JSON.stringify(headcanons, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sprunki_headcanons_${Date.now()}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+    });
+
+    // Import Logic
+    importHcsBtn.addEventListener('click', () => importHcsFile.click());
+    importHcsFile.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            try {
+                const imported = JSON.parse(event.target.result);
+                if (!Array.isArray(imported)) throw new Error("Invalid format");
+                
+                if (confirm(`Import ${imported.length} headcanons? This will add them to your existing list.`)) {
+                    // Basic validation
+                    const validHcs = imported.filter(item => item.characterName && item.text);
+                    headcanons = [...headcanons, ...validHcs];
+                    saveHeadcanons();
+                    renderHeadcanons();
+                    alert(`Successfully imported ${validHcs.length} headcanons!`);
+                }
+            } catch (err) {
+                alert("Error importing headcanons: Make sure the file is a valid JSON list.");
+                console.error(err);
+            }
+            importHcsFile.value = ''; // Reset input
+        };
+        reader.readAsText(file);
     });
 }
 
