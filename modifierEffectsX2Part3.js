@@ -103,3 +103,24 @@ export function applyShredderModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applySuperxaggerateModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Superxaggerate") && hasX2) {
+    return " The exaggeration is reality-warping: when a character overreacts, the world around them literally changes to match their hyperbole (e.g., if they say it's 'as hot as the sun,' the room actually begins to melt). Their hyperbolic statements are treated as absolute, undeniable facts by the narration, leading to impossible and chaotic environmental shifts based on their dramatic whims.";
+  }
+  return "";
+}
+
+export function applyMildlyInfuriatingModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("r/mildlyinfuriating") && hasX2) {
+    return " The petty annoyance is now a psychic weapon. Every minor mistake causes the 'infuriated' characters to not just sigh, but to enter a state of blind, obsessive rage where they will sabotage everything in the scene to get revenge for the minor slight. The narrative focus becomes a series of escalating, petty revenges that completely destroy any hope of completing the original task.";
+  }
+  return "";
+}
+
+export function applyWorldwideIrritationModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Worldwide Irritation") && hasX2) {
+    return " The temper shortage has reached critical levels. Every single line of dialogue MUST be shouted or snapped with venomous hate. Characters are incapable of even basic cooperation; every single interaction must immediately devolve into a screaming match or a physical brawl over the smallest possible disagreement. The tone is one of constant, deafening, and absolute hostility.";
+  }
+  return "";
+}
+

@@ -1,7 +1,11 @@
 import { applySuperxaggerateModifier, applyMildlyInfuriatingModifier, applyWorldwideIrritationModifier } from './modifierEffectsPart16.js';
+import { applySuperxaggerateModifierX2, applyMildlyInfuriatingModifierX2, applyWorldwideIrritationModifierX2 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart9 = {
   "Superxaggerate": (sm, cc, ic, csd, mt) => applySuperxaggerateModifier(sm, cc, ic, mt),
+  "SuperxaggerateX2": (sm, cc, ic, csd, x2) => applySuperxaggerateModifierX2(sm, x2),
   "r/mildlyinfuriating": (sm, cc, ic, csd) => applyMildlyInfuriatingModifier(sm),
+  "r/mildlyinfuriatingX2": (sm, cc, ic, csd, x2) => applyMildlyInfuriatingModifierX2(sm, x2),
   "Worldwide Irritation": (sm, cc, ic, csd) => applyWorldwideIrritationModifier(sm),
+  "Worldwide IrritationX2": (sm, cc, ic, csd, x2) => applyWorldwideIrritationModifierX2(sm, x2),
 };
