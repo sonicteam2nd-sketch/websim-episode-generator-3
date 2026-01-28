@@ -314,7 +314,8 @@ body.dark-mode .modifier-description {
 
 /* Headcanon Specific Styles */
 #headcanon-box {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
 }
 
 .headcanon-toggle-container {
@@ -425,7 +426,40 @@ body.dark-mode .hc-char-name {
 
 /* Custom AU Styles */
 #au-box {
-    width: 600px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.au-input-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+#au-char-select {
+    flex: 1;
+    min-width: 80px;
+}
+
+#au-char-rule-text {
+    flex: 2;
+    min-width: 120px;
+}
+
+#add-temp-char-rule {
+    padding: 0 15px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .au-input-row {
+        flex-direction: column;
+    }
+    
+    #add-temp-char-rule {
+        padding: 10px;
+    }
 }
 
 .au-field-label {
