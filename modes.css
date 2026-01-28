@@ -18,11 +18,12 @@ body.dark-mode.red-mode {
 
 /* Rainbow Mode Styles */
 body.rainbow-mode {
-  background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
-  background-size: 1800% 1800%;
-  animation: rainbowBackground 12s ease infinite;
+  background: linear-gradient(124deg, #ff2400, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3);
+  background-size: 600% 600%;
+  animation: rainbowBackground 20s linear infinite;
   color: #fff;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  will-change: background-position;
 }
 
 @keyframes rainbowBackground {
