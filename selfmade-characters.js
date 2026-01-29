@@ -37,14 +37,14 @@ const characters = [
   },
   {
     id: "character307",
-    name: "Oliver",
+    name: "Ollie",
     description: "Oren's cousin. She is socially awkward and prone to stuttering significantly when nervous or excited, but finds comfort and joy in Percy's presence. (she/her)",
     section: "selfmade",
   },
   {
     id: "character308",
     name: "Percy",
-    description: "A chill, laid-back jackalope-like character and Pinki's brother. He has a calm demeanor and truly cherishes his relationship with Oliver. (he/him)",
+    description: "A chill, laid-back jackalope-like character and Pinki's brother. He has a calm demeanor and truly cherishes his relationship with Ollie. (he/him)",
     section: "selfmade",
   },
   {
