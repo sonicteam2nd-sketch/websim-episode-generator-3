@@ -89,6 +89,12 @@ const characters = [
     description: "An intellectually gifted and imaginative individual with a deep passion for microbiology, specifically the study of bacterial cultures. Despite his analytical mind, he is remarkably caring. He is one of the few who can navigate Daryl's abrasive temperament, and the two share a close friendship. (he/him)",
     section: "other",
   },
+  {
+    id: "character346",
+    name: "Greenbean",
+    description: "A green kitten with striking blue pupils who is almost always seen wearing a chicken tender outfit. He is incredibly nice and playful, though his excitement often leads to clumsy accidents. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
