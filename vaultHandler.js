@@ -178,7 +178,7 @@ export function setupVault() {
 
     if (codeInfo) {
       if (code === 'crypticwriting' && !allOthersUnlocked) {
-        vaultMessageDiv.textContent = 'Invalid code.';
+        vaultMessageDiv.textContent = "Don't skip ahead.";
         return;
       }
 
