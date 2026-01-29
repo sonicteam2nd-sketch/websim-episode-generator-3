@@ -60,7 +60,11 @@ export function validateConflictsPart1(selectedModifiers) {
   }
 
   // Gore Intensity Conflicts
-  const majorGoreModifiers = ["Gorefest", "BLOODSHED", "SHREDDER", "Casual Gore", "Brutal AI", "Ruthless AI", "Flesheater", "Nausea"];
+  const majorGoreModifiers = [
+    "Gorefest", "BLOODSHED", "SHREDDER", "Casual Gore", "Brutal AI", "Ruthless AI", 
+    "Flesheater", "Nausea", "Intestine Bombs", "Oops", "Silly Simon!", 
+    "Crazed Gunman", "What You Deserve", "K.A.T", "Last Man Standing"
+  ];
 
   if (selectedModifiers.includes("Sugarcoated") && selectedModifiers.some(mod => majorGoreModifiers.includes(mod))) {
     return 'The "Sugarcoated" modifier conflicts with all violence and horror modifiers. You cannot be both sickeningly sweet and sickeningly violent at the same time.';
