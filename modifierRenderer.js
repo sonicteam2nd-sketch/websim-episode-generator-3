@@ -203,7 +203,8 @@ export function renderModifierTargetConfigs(container) {
         { id: 'superxaggerate-char1', name: 'Superxaggerate', label: 'Who is the exaggerator?' },
         { id: 'superxaggerate-char2', name: 'Superxaggerate', label: 'Who is the witness?' },
         { id: 'fate-dennys-char1', name: 'Fate Of Dennys', label: 'Character 1 (The Warner)' },
-        { id: 'fate-dennys-char2', name: 'Fate Of Dennys', label: 'Character 2 (The Friend)' }
+        { id: 'fate-dennys-char2', name: 'Fate Of Dennys', label: 'Character 2 (The Friend)' },
+        { id: 'egyptian-hieroglyphs-char', name: 'Egyptian Hieroglyphs', label: 'Who speaks in symbols?' }
     ];
 
     targetableModifiers.forEach(m => {

@@ -81,3 +81,17 @@ export function applyControlledProfanityModifier(selectedModifiers, checkedChara
   }
   return "";
 }
+
+export function applyEgyptianHieroglyphsModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Egyptian Hieroglyphs")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length > 0) {
+      const manualTarget = modifierTargets['egyptian-hieroglyphs-char'];
+      const victim = (manualTarget && sentient.includes(manualTarget)) 
+          ? manualTarget 
+          : sentient[Math.floor(Math.random() * sentient.length)];
+      return ` Ancient Curse: ${victim} is completely incapable of speaking any modern language. Every single line of dialogue for ${victim} MUST be written exclusively using authentic Egyptian Hieroglyphs (e.g., 𓎼𓋴𓉔𓋴𓎼𓂧𓉔𓏏𓂋𓄿). Do not provide translations in the script; the other characters should react with confusion or attempt to decipher the symbols based on ${victim}'s gestures and tone.`;
+    }
+  }
+  return "";
+}

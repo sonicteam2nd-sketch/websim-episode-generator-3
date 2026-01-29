@@ -154,3 +154,10 @@ export function applyControlledProfanityModifierX2(selectedModifiers, hasX2, che
   return "";
 }
 
+export function applyEgyptianHieroglyphsModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Egyptian Hieroglyphs") && hasX2) {
+    return " The Egyptian curse is pandemic! EVERY single character in the script has lost the ability to speak any known language. All dialogue from every character MUST be written exclusively in Egyptian Hieroglyphs. The narrative should describe the absolute breakdown of communication as the characters frantically gesture and point while 'speaking' in silent, ancient symbols.";
+  }
+  return "";
+}
+

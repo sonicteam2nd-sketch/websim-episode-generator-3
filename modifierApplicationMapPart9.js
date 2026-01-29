@@ -12,4 +12,6 @@ export const modifierApplicationMapPart9 = {
   "Fate Of DennysX2": (sm, cc, ic, csd, x2) => applyFateOfDennysModifierX2(sm, x2),
   "Controlled Profanity": (sm, cc, ic, csd) => applyControlledProfanityModifier(sm, cc),
   "Controlled ProfanityX2": (sm, cc, ic, csd, x2) => applyControlledProfanityModifierX2(sm, x2, cc),
+  "Egyptian Hieroglyphs": (sm, cc, ic, csd, mt) => applyEgyptianHieroglyphsModifier(sm, cc, ic, mt),
+  "Egyptian HieroglyphsX2": (sm, cc, ic, csd, x2) => applyEgyptianHieroglyphsModifierX2(sm, x2),
 };

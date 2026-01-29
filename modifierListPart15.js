@@ -28,5 +28,10 @@ export const modifiersPart15 = [
     id: "modifier-controlled-profanity",
     name: "Controlled Profanity",
     description: "A watered down version of Helluva. Characters swear, except for Sky and Azuri, who will also be avoided being sworn near.",
+  },
+  {
+    id: "modifier-egyptian-hieroglyphs",
+    name: "Egyptian Hieroglyphs",
+    description: "One character is cursed to speak exclusively in actual Egyptian Hieroglyphs (𓎼𓋴𓉔𓋴𓎼𓂧𓉔𓏏𓂋𓄿).",
   }
 ];
