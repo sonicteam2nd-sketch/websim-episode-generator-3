@@ -29,6 +29,7 @@ export const inanimateCharacters = new Set([
     "Geo", // Object without face/speech
     "A Flower", // Plant/Object
     "Andy", // Flower
+    "PlayScreen", // Kiosk/Device
     "Lobotomy Man", // Figure that just appears
     "GGGreg", // Realistic figure that just stares
     "Grassbrick", // Made of bricks, can't move

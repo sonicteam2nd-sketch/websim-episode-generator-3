@@ -59,6 +59,36 @@ const characters = [
     description: "A very self-conscious individual who wears a paper bag over his head to hide his red eyes, which he fears others will find ugly. Beneath the bag, he is a remarkably chill person. (he/him)",
     section: "other",
   },
+  {
+    id: "character341",
+    name: "PlayScreen",
+    description: "A massive, state-of-the-art interactive kiosk that serves as the ultimate entertainment hub. He offers an endless library of games and media, but his advanced architecture lacks a robust antivirus. One stray bit of malicious code could destabilize his entire operating system, so users must browse his menus with extreme caution. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character342",
+    name: "Bratty",
+    description: "A fruit bat whose affectionate nature far outweighs her small stature. She is a tireless beacon of positivity, dedicating her time to ensuring her friends feel cherished and supported. While her vision is notably poor, her capacity for compassion is boundless, and she wouldn't dream of intentionally causing harm. (she/her)",
+    section: "other",
+  },
+  {
+    id: "character343",
+    name: "Softie",
+    description: "A diminutive, rabbit-like fellow who is the personification of comfort. He thrives on physical affection, constantly seeking out or offering warm hugs. He is remarkably sensitive; a raised voice is enough to move him to tears instantly. He possesses very little stamina and is frequently found napping, being far too gentle to ever act with aggression. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character344",
+    name: "Lenard",
+    description: "A man of few words who carries an air of stoic introversion. He often keeps to himself, though he makes a conscious effort to maintain a level of polite decorum when approached. He is half-blind, his missing eye concealed behind a sleek black eyepatch. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character345",
+    name: "Bekkon",
+    description: "An intellectually gifted and imaginative individual with a deep passion for microbiology, specifically the study of bacterial cultures. Despite his analytical mind, he is remarkably caring. He is one of the few who can navigate Daryl's abrasive temperament, and the two share a close friendship. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
