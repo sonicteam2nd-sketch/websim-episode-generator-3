@@ -20,6 +20,7 @@ let allCharacterNames = new Set();
 // List of characters considered 'inanimate' or non-interactive for certain modifiers
 export const inanimateCharacters = new Set([
     "Mr. Sun",
+    "THE EPIC SUN",
     "Mr. Tree",
     "Fun Bot", // Machine
     "Mr. Fun Computer", // Computer/Machine
@@ -27,6 +28,7 @@ export const inanimateCharacters = new Set([
     "Lihyty", // Machine
     "Geo", // Object without face/speech
     "A Flower", // Plant/Object
+    "Andy", // Flower
     "Lobotomy Man", // Figure that just appears
     "GGGreg", // Realistic figure that just stares
     "Grassbrick", // Made of bricks, can't move
@@ -43,6 +45,7 @@ export const inanimateCharacters = new Set([
 export const allCapsCharacters = new Set([
     "OWAKCX",
     "Draker",
+    "THE EPIC SUN",
 ]);
 
 // Manage unlocked vault characters using localStorage
