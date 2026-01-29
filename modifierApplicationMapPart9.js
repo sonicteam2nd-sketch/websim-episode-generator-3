@@ -10,6 +10,6 @@ export const modifierApplicationMapPart9 = {
   "Worldwide IrritationX2": (sm, cc, ic, csd, x2) => applyWorldwideIrritationModifierX2(sm, x2),
   "Fate Of Dennys": (sm, cc, ic, csd, mt) => applyFateOfDennysModifier(sm, cc, ic, mt),
   "Fate Of DennysX2": (sm, cc, ic, csd, x2) => applyFateOfDennysModifierX2(sm, x2),
-  "Controlled Profanity": (sm, cc, ic, csd) => applyControlledProfanityModifier(sm),
-  "Controlled ProfanityX2": (sm, cc, ic, csd, x2) => applyControlledProfanityModifierX2(sm, x2),
+  "Controlled Profanity": (sm, cc, ic, csd) => applyControlledProfanityModifier(sm, cc),
+  "Controlled ProfanityX2": (sm, cc, ic, csd, x2) => applyControlledProfanityModifierX2(sm, x2, cc),
 };

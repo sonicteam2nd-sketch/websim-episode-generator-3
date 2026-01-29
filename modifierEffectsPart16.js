@@ -66,9 +66,18 @@ export function applySugarcoatedModifier(selectedModifiers) {
   return "";
 }
 
-export function applyControlledProfanityModifier(selectedModifiers) {
+export function applyControlledProfanityModifier(selectedModifiers, checkedCharacters) {
   if (selectedModifiers.includes("Controlled Profanity")) {
-    return " The script utilizes 'Controlled Profanity': characters should use moderate profanity and crude language naturally throughout their dialogue. However, Sky and Azuri are strictly prohibited from swearing under any circumstances. Furthermore, all other characters must consciously and strictly avoid using any profanity whenever Sky or Azuri are present in the same scene or conversation, returning to their swearing habits only when the two are no longer in the vicinity.";
+    const hasSky = checkedCharacters.includes("Sky");
+    const hasAzuri = checkedCharacters.includes("Azuri");
+    let protectiveRule = "";
+    
+    if (hasSky || hasAzuri) {
+      const names = [hasSky ? "Sky" : null, hasAzuri ? "Azuri" : null].filter(Boolean).join(" and ");
+      protectiveRule = ` However, ${names} ${hasSky && hasAzuri ? "are" : "is"} strictly prohibited from swearing under any circumstances. Furthermore, all other characters must consciously and strictly avoid using any profanity whenever ${names} ${hasSky && hasAzuri ? "are" : "is"} present in the same scene or conversation, returning to their swearing habits only when the ${hasSky && hasAzuri ? "two are" : "character is"} no longer in the vicinity.`;
+    }
+
+    return ` The script utilizes 'Controlled Profanity': characters should use moderate profanity and crude language naturally throughout their dialogue.${protectiveRule}`;
   }
   return "";
 }
