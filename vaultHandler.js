@@ -105,10 +105,13 @@ export function setupVault() {
       const p = document.createElement('p');
       let displayText = `<strong>${code}</strong>`;
       
-      if (codeInfo.description) {
-        displayText += ` - <em>${codeInfo.description}</em>`;
-      } else if (codeInfo.type === 'character' && codeInfo.name) {
-        displayText += ` - <em>Unlocks ${codeInfo.name}</em>`;
+      // Suppression for crypticwriting to keep it descriptionless
+      if (code !== 'crypticwriting') {
+        if (codeInfo.description) {
+          displayText += ` - <em>${codeInfo.description}</em>`;
+        } else if (codeInfo.type === 'character' && codeInfo.name) {
+          displayText += ` - <em>Unlocks ${codeInfo.name}</em>`;
+        }
       }
       
       p.innerHTML = displayText;
@@ -145,6 +148,7 @@ export function setupVault() {
   });
 
   vaultButton.addEventListener('click', () => {
+    renderKnownCodes(); // Refresh list to check for newly usable secret codes
     vaultOverlay.style.display = 'flex';
     vaultMessageDiv.textContent = ''; 
   });
@@ -222,6 +226,7 @@ export function setupVault() {
 
     if (message !== 'Invalid code.' && message !== 'Rainbow mode not activated.') {
       vaultCodeInput.value = '';
+      renderKnownCodes(); // Refresh list immediately after a successful unlock
     }
   });
 }
