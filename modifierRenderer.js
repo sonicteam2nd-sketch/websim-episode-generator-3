@@ -72,7 +72,7 @@ export function renderStoryModeConfigs(container, configs) {
         </div>
         <div id="number-of-choices-config" style="margin-top: 15px; margin-bottom: 15px;">
             <p style="font-size: 0.9em; margin-bottom: 5px;">Number Of Choices: <span id="choice-count-display">${configs.numberOfChoices}</span></p>
-            <input type="range" id="config-choice-count-slider" min="2" max="6" value="${configs.numberOfChoices}" style="width: 100%;">
+            <input type="range" id="config-choice-count-slider" min="2" max="8" value="${configs.numberOfChoices}" style="width: 100%;">
         </div>
         <div id="custom-choice-config" class="modifier-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="config-custom-choice-toggle">

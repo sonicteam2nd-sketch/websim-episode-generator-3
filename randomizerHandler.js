@@ -88,7 +88,7 @@ export function setupSuperRandomizer(button, promptInput, manualLengthInput, len
                 configs.playableCharacterEnabled = false;
                 configs.playableCharacterName = null;
             }
-            configs.numberOfChoices = getRandomInt(2, 6);
+            configs.numberOfChoices = getRandomInt(2, 8);
             configs.customChoiceEnabled = Math.random() < 0.5;
         } else {
             configs.playableCharacterEnabled = false;
