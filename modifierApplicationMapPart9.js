@@ -1,5 +1,5 @@
-import { applySuperxaggerateModifier, applyMildlyInfuriatingModifier, applyWorldwideIrritationModifier, applyFateOfDennysModifier } from './modifierEffectsPart16.js';
-import { applySuperxaggerateModifierX2, applyMildlyInfuriatingModifierX2, applyWorldwideIrritationModifierX2, applyFateOfDennysModifierX2 } from './modifierEffectsX2Part3.js';
+import { applySuperxaggerateModifier, applyMildlyInfuriatingModifier, applyWorldwideIrritationModifier, applyFateOfDennysModifier, applyControlledProfanityModifier } from './modifierEffectsPart16.js';
+import { applySuperxaggerateModifierX2, applyMildlyInfuriatingModifierX2, applyWorldwideIrritationModifierX2, applyFateOfDennysModifierX2, applyControlledProfanityModifierX2 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart9 = {
   "Superxaggerate": (sm, cc, ic, csd, mt) => applySuperxaggerateModifier(sm, cc, ic, mt),
@@ -10,4 +10,6 @@ export const modifierApplicationMapPart9 = {
   "Worldwide IrritationX2": (sm, cc, ic, csd, x2) => applyWorldwideIrritationModifierX2(sm, x2),
   "Fate Of Dennys": (sm, cc, ic, csd, mt) => applyFateOfDennysModifier(sm, cc, ic, mt),
   "Fate Of DennysX2": (sm, cc, ic, csd, x2) => applyFateOfDennysModifierX2(sm, x2),
+  "Controlled Profanity": (sm, cc, ic, csd) => applyControlledProfanityModifier(sm),
+  "Controlled ProfanityX2": (sm, cc, ic, csd, x2) => applyControlledProfanityModifierX2(sm, x2),
 };

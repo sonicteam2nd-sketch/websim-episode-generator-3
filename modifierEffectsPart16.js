@@ -65,3 +65,10 @@ export function applySugarcoatedModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyControlledProfanityModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Controlled Profanity")) {
+    return " The script utilizes 'Controlled Profanity': characters should use moderate profanity and crude language naturally throughout their dialogue. However, Sky and Azuri are strictly prohibited from swearing under any circumstances. Furthermore, all other characters must consciously and strictly avoid using any profanity whenever Sky or Azuri are present in the same scene or conversation, returning to their swearing habits only when the two are no longer in the vicinity.";
+  }
+  return "";
+}

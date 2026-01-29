@@ -6,6 +6,7 @@ import { isStoryModeEnabled } from './storyModeHandler.js';
 export function validateConflictsPart1(selectedModifiers) {
   const isInteractive = isStoryModeEnabled();
   const hasHelluva = selectedModifiers.includes("Helluva");
+  const hasControlledProfanity = selectedModifiers.includes("Controlled Profanity");
   const hasSchoolPlay = selectedModifiers.includes("School Play");
   const hasGoopy = selectedModifiers.includes("Goopy");
   const hasMutation = selectedModifiers.includes("Mutation");
@@ -48,6 +49,12 @@ export function validateConflictsPart1(selectedModifiers) {
   if (hasHelluva && hasSchoolPlay) {
     return 'The "Helluva" and "School Play" modifiers cannot be used together. Please deselect one of them.';
   }
+  if (hasControlledProfanity && hasSchoolPlay) {
+    return 'The "Controlled Profanity" and "School Play" modifiers cannot be used together.';
+  }
+  if (hasHelluva && hasControlledProfanity) {
+    return 'The "Helluva" and "Controlled Profanity" modifiers conflict in swearing intensity. Please choose only one.';
+  }
   if (hasGoopy && hasMutation) {
     return 'The "Goopy" and "Mutation" modifiers cannot be used together. Please deselect one of them.';
   }
@@ -68,6 +75,10 @@ export function validateConflictsPart1(selectedModifiers) {
 
   if (selectedModifiers.includes("Sugarcoated") && selectedModifiers.some(mod => majorGoreModifiers.includes(mod))) {
     return 'The "Sugarcoated" modifier conflicts with all violence and horror modifiers. You cannot be both sickeningly sweet and sickeningly violent at the same time.';
+  }
+
+  if (selectedModifiers.includes("Sugarcoated") && (hasHelluva || hasControlledProfanity)) {
+    return 'The "Sugarcoated" modifier conflicts with profanity modifiers. You cannot be both sickeningly sweet and foul-mouthed at the same time.';
   }
 
   const hasMajorGore = selectedModifiers.some(mod => majorGoreModifiers.includes(mod));

@@ -138,3 +138,10 @@ export function applySugarcoatedModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyControlledProfanityModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Controlled Profanity") && hasX2) {
+    return " The 'Controlled Profanity' is intensified: when Sky and Azuri are NOT present, characters swear with extreme, non-stop, and highly creative vulgarity. However, the protective rule is absolute: the moment Sky or Azuri appear, characters must immediately and jarringly switch to an absurdly wholesome, 'Golly-gee' style of speaking to hide their previous crude behavior, creating a comical contrast in their personality.";
+  }
+  return "";
+}
+

@@ -23,5 +23,10 @@ export const modifiersPart15 = [
     id: "modifier-sugarcoated",
     name: "Sugarcoated",
     description: "The exact opposite of SHREDDER. The script becomes comically, forcefully, and nauseatingly sweet, safe, and positive. Any hint of conflict or danger is instantly smothered in candy-themed wholesomeness.",
+  },
+  {
+    id: "modifier-controlled-profanity",
+    name: "Controlled Profanity",
+    description: "A watered down version of Helluva. Characters swear, except for Sky and Azuri, who will also be avoided being sworn near.",
   }
 ];
