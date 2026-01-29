@@ -68,7 +68,7 @@ const characters = [
   {
     id: "character342",
     name: "Bratty",
-    description: "A fruit bat whose affectionate nature far outweighs her small stature. She is a tireless beacon of positivity, dedicating her time to ensuring her friends feel cherished and supported. While her vision is notably poor, her capacity for compassion is boundless, and she wouldn't dream of intentionally causing harm. (she/her)",
+    description: "A fruit bat who is a tireless beacon of positivity, dedicating her time to ensuring her friends feel cherished and supported. While her vision is notably poor, her capacity for compassion is boundless, and she wouldn't dream of intentionally causing harm. (she/her)",
     section: "other",
   },
   {
