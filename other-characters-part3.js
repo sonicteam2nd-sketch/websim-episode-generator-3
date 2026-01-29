@@ -104,7 +104,7 @@ const characters = [
   {
     id: "character296",
     name: "Pastel",
-    description: "A serpent-esque character who defines the word 'careless.' He rarely finds anything worth his energy or attention, though beneath his indifferent exterior, he possesses a quiet loyalty to his friends that he's too cool to openly admit. (he/him)",
+    description: "A snake-like character who defines the word 'careless.' He rarely finds anything worth his energy or attention, though beneath his indifferent exterior, he possesses a quiet loyalty to his friends that he's too cool to openly admit. (he/him)",
     section: "other",
   },
   {
