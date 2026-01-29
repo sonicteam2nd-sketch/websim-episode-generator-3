@@ -125,4 +125,10 @@ export const otherVaultCharacters = [
     description: "A self-absorbed dragon who carries himself with an inflated sense of importance. While he frequently treats those around him with disdain and arrogance, he is secretly desperate for validation and social status, constantly trying to find ways to boost his popularity despite his abrasive personality. (he/him)",
     section: "vault",
   },
+  {
+    id: "character347",
+    name: "Mysterious Book",
+    description: "A seemingly ordinary book with an unsuspecting, titleless cover. However, it harbors a reality-warping curse: any character who observes or comprehends its contents will gradually deteriorate. At first, nothing happens. Two hours later, they begin to lose their memories. By four hours, all memories and speech are gone. At six hours, aggression surfaces, worsening by the eighth hour. Finally, at ten hours, the victim transforms into a relentless, flesh-eating shell of their former self. (it/its)",
+    section: "vault",
+  },
 ];

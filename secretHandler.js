@@ -12,7 +12,8 @@ export function setupSecretUnlock(mainTitle) {
             if (pPressCount >= 3) {
                 let unlockedCount = 0;
                 allCharactersData.forEach(char => {
-                    if (char.isVault) {
+                    // "Mysterious Book" (character347) is unaffected by the title secret
+                    if (char.isVault && char.id !== 'character347') {
                         if (unlockVaultCharacter(char.id)) {
                             unlockedCount++;
                         }

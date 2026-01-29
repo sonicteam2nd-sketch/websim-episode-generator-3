@@ -1,4 +1,4 @@
-import { unlockVaultCharacter, lockAllVaultCharacters } from './characterHandler.js';
+import { unlockVaultCharacter, lockAllVaultCharacters, allCharactersData, unlockedVaultCharacterIds } from './characterHandler.js';
 import { vaultCodes } from './vaultCodes.js';
 
 export function setupVault() {
@@ -92,7 +92,15 @@ export function setupVault() {
   // Render known codes
   function renderKnownCodes() {
     vaultCodesListDiv.innerHTML = ''; 
+
+    // Logic for Mysterious Book requirement
+    const vaultChars = allCharactersData.filter(c => c.isVault && c.id !== 'character347');
+    const allOthersUnlocked = vaultChars.length > 0 && vaultChars.every(c => unlockedVaultCharacterIds.has(c.id));
+
     Object.keys(vaultCodes).forEach(code => {
+      // Hide crypticwriting unless all others are unlocked
+      if (code === 'crypticwriting' && !allOthersUnlocked) return;
+
       const codeInfo = vaultCodes[code];
       const p = document.createElement('p');
       let displayText = `<strong>${code}</strong>`;
@@ -162,9 +170,18 @@ export function setupVault() {
 
     const codeInfo = vaultCodes[code];
 
+    // Logic for Mysterious Book requirement
+    const vaultChars = allCharactersData.filter(c => c.isVault && c.id !== 'character347');
+    const allOthersUnlocked = vaultChars.length > 0 && vaultChars.every(c => unlockedVaultCharacterIds.has(c.id));
+
     let message = 'Invalid code.';
 
     if (codeInfo) {
+      if (code === 'crypticwriting' && !allOthersUnlocked) {
+        vaultMessageDiv.textContent = 'Invalid code.';
+        return;
+      }
+
       if (codeInfo.type === 'effect') {
         message = codeInfo.action(body);
       } else if (codeInfo.type === 'character') {
