@@ -58,3 +58,10 @@ Immediately following this line, the Denny's MUST explode and combust in a massi
   }
   return "";
 }
+
+export function applySugarcoatedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Sugarcoated")) {
+    return " The script is under a 'Sugarcoat' protocol. ABSOLUTELY NO violence, negativity, or even mild discomfort is allowed. Any potential conflict must be instantly resolved by characters hugging, sharing candy, or singing about friendship. Descriptions must be excessively colorful, sweet-smelling, and sickeningly wholesome. If a character was about to be hurt, they instead trip into a pile of soft marshmallows or are given a giant lollipop as a distraction. The tone is aggressively safe and bubbly.";
+  }
+  return "";
+}

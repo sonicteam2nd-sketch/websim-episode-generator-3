@@ -131,3 +131,10 @@ export function applyFateOfDennysModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applySugarcoatedModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Sugarcoated") && hasX2) {
+    return " The wholesomeness is weaponized and reality-warping. Characters are physically unable to stop smiling or saying sweet things; their dialogue is dripping with saccharine compliments and giggles. The environment itself turns into literal confectionery (e.g., sugar-glass windows, chocolate soil, syrup rain). Any mention of anything remotely 'not nice' causes an immediate localized explosion of glitter and rainbows that forcibly resets the scene to a state of perfect, terrifyingly ecstatic bliss. Conflict is not just resolved; it is erased by an overwhelming wave of pink energy.";
+  }
+  return "";
+}
+

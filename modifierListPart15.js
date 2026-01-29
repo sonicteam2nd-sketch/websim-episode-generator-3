@@ -18,5 +18,10 @@ export const modifiersPart15 = [
     id: "modifier-fate-of-dennys",
     name: "Fate Of Dennys",
     description: "At exactly the 10th scene, a volatile situation at a Denny's leads to a catastrophic explosion involving a green egg named Richard.",
+  },
+  {
+    id: "modifier-sugarcoated",
+    name: "Sugarcoated",
+    description: "The exact opposite of SHREDDER. The script becomes comically, forcefully, and nauseatingly sweet, safe, and positive. Any hint of conflict or danger is instantly smothered in candy-themed wholesomeness.",
   }
 ];
