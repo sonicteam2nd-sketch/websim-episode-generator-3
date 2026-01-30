@@ -161,3 +161,10 @@ export function applyEgyptianHieroglyphsModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applySilentSprunksModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Silent Sprunks") && hasX2) {
+    return " The Silent Hill influence is amplified to a terminal degree. The transition is violent and reality-shattering: reality literally peels away like burning paper to reveal the rusted nightmare world. The manifestations are no longer just nearby—they are fused with the environment. The radio static is so loud it causes physical pain to the characters, and the 'Otherworld' is in a constant state of shifting, impossible geometry. The psychological horror is relentless, forcing characters to relive their worst memories in loop-like, agonizing detail until the script ends.";
+  }
+  return "";
+}
+

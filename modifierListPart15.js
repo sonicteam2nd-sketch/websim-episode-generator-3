@@ -33,5 +33,10 @@ export const modifiersPart15 = [
     id: "modifier-egyptian-hieroglyphs",
     name: "Egyptian Hieroglyphs",
     description: "One character is cursed to speak exclusively in actual Egyptian Hieroglyphs (𓎼𓋴𓉔𓋴𓎼𓂧𓉔𓏏𓂋𓄿).",
+  },
+  {
+    id: "modifier-silent-sprunks",
+    name: "Silent Sprunks",
+    description: "At the 50% point, the setting shifts into a fog-filled, rusted nightmare world inspired by Silent Hill, where characters face manifestations of their own trauma.",
   }
 ];

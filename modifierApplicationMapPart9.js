@@ -14,4 +14,6 @@ export const modifierApplicationMapPart9 = {
   "Controlled ProfanityX2": (sm, cc, ic, csd, x2) => applyControlledProfanityModifierX2(sm, x2, cc),
   "Egyptian Hieroglyphs": (sm, cc, ic, csd, mt) => applyEgyptianHieroglyphsModifier(sm, cc, ic, mt),
   "Egyptian HieroglyphsX2": (sm, cc, ic, csd, x2) => applyEgyptianHieroglyphsModifierX2(sm, x2),
+  "Silent Sprunks": (sm, cc, ic, csd) => applySilentSprunksModifier(sm),
+  "Silent SprunksX2": (sm, cc, ic, csd, x2) => applySilentSprunksModifierX2(sm, x2),
 };

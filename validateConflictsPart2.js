@@ -24,14 +24,19 @@ export function validateConflictsPart2(selectedModifiers) {
   const hasWastedYears = selectedModifiers.includes("After All Of The Wasted Years");
   const hasLovesick = selectedModifiers.includes("Lovesick");
   const hasWorldwideIrritation = selectedModifiers.includes("Worldwide Irritation");
+  const hasSilentSprunks = selectedModifiers.includes("Silent Sprunks");
 
   // Environmental Conflicts
-  if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode)) {
-      return 'The "Radioactive Shrimp From Walmart" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Survival Mode"). Please deselect one of them.';
+  if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode || hasSilentSprunks)) {
+      return 'The "Radioactive Shrimp From Walmart" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Survival Mode", "Silent Sprunks"). Please deselect one of them.';
   }
 
-  if (hasSurvivalMode && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava || hasWetConcreteRain)) {
-      return 'The "Survival Mode" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Old Times", "Pandemic", "Me When The Home Is Infact Stuck", "The Floor is Lava", "Wet Concrete Rain"). Please deselect one of them.';
+  if (hasSurvivalMode && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava || hasWetConcreteRain || hasSilentSprunks)) {
+      return 'The "Survival Mode" modifier conflicts with other major setting/environmental modifiers ("Goopy", "You Just Got Coconut Mall\'d!", "19th Century", "WE GOT GHOSTS IN THIS HOUSE", "Old Times", "Pandemic", "Me When The Home Is Infact Stuck", "The Floor is Lava", "Wet Concrete Rain", "Silent Sprunks"). Please deselect one of them.';
+  }
+
+  if (hasSilentSprunks && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasOldTimes || hasPandemic || hasHomeStuck || hasTheFloorIsLava || hasWetConcreteRain)) {
+    return 'The "Silent Sprunks" modifier conflicts with other environment-locking modifiers. Please choose only one setting overhaul.';
   }
 
   if (hasWetConcreteRain && (selectedModifiers.includes("White Coat") || selectedModifiers.includes("Weather Conduct"))) {

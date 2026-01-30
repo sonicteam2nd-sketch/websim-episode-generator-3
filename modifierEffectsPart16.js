@@ -95,3 +95,10 @@ export function applyEgyptianHieroglyphsModifier(selectedModifiers, checkedChara
   }
   return "";
 }
+
+export function applySilentSprunksModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Silent Sprunks")) {
+    return " Precisely at the 50% mark of the script, the environment MUST undergo a horrifying transformation: the world is suddenly engulfed in a thick, impenetrable white fog. Shortly after, a loud, distant siren blares, and the 'Otherworld' transition occurs—walls bleed, environments become rusted metal and chain-link fences, and the atmosphere becomes oppressive and decay-filled. From this point on, characters must carry pocket radios that emit loud, jarring static whenever a hostile manifestation (a monster representing a character's internal guilt or trauma) is nearby. The script should focus on psychological horror and the characters confronting their darkest secrets in this nightmare realm.";
+  }
+  return "";
+}
