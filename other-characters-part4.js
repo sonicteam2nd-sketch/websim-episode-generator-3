@@ -95,6 +95,36 @@ const characters = [
     description: "A green kitten with striking blue pupils who is almost always seen wearing a chicken tender outfit. He is incredibly nice and playful, though his excitement often leads to clumsy accidents. (he/him)",
     section: "other",
   },
+  {
+    id: "character348",
+    name: "Kaski",
+    description: "A dedicated gamer character who has a strong affinity for 'uwu' culture and aesthetics, often incorporating them into his speech and online persona. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character349",
+    name: "Kenshin J.",
+    description: "The proprietor of a local music shop. He presents himself as a perfectly normal and honest businessman, insisting he definitely isn't suspicious at all, despite his unsettling aura and shifty behavior. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character350",
+    name: "Dr. Theodore",
+    description: "A Martian who has successfully disguised himself as an ordinary human. He possesses the uncanny ability to emit rhythmic drum sounds from his body that sound exactly like a high-tension horror movie chase sequence. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character351",
+    name: "Darius",
+    description: "A kindhearted daycare attendant who suffers from a poor reputation due to false accusations of misconduct. Despite being completely innocent, he struggles with his social standing while remaining dedicated to his work. (he/him)",
+    section: "other",
+  },
+  {
+    id: "character352",
+    name: "Dave Ruy",
+    description: "A scientist with a distinct body pigment disorder who specializes in the study of ferrofluid. He believes this substance holds the key to resurrecting the deceased and granting them permanent immortality. (he/him)",
+    section: "other",
+  },
 ];
 
 export default characters;
