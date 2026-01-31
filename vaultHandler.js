@@ -122,7 +122,7 @@ export function setupVault() {
     if (!isHiddenHopeUnlocked) {
         const hintP = document.createElement('p');
         hintP.textContent = "Hint: Fifty clicks on the 🌙 toggle."; 
-        hintP.style.marginTop = '50px'; 
+        hintP.style.marginTop = '1000px'; 
         hintP.style.fontSize = '0.8em';
         hintP.style.fontStyle = 'normal';
         hintP.style.opacity = '0.5';
