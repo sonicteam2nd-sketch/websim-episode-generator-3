@@ -98,7 +98,7 @@ const characters = [
   {
     id: "character348",
     name: "Kaski",
-    description: "A dedicated gamer character who has a strong affinity for 'uwu' culture and aesthetics, often incorporating them into his speech and online persona. (he/him)",
+    description: "A dedicated gamer character who has a strong affinity for 'uwu' culture and aesthetics, often incorporating them into her speech and online persona. (she/her)",
     section: "other",
   },
   {
