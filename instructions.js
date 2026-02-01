@@ -44,23 +44,25 @@ export function setupInstructions() {
         <li><strong>Game Over:</strong> If you use "Specific Playable Character" and your chosen character dies, the run ends immediately!</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers, Lore, AUs & Luck (🛠️, 💭, 🎭 & 🎲)</h3>
-      <p>These menus control the "Logic" and "Atmosphere" of the generation. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. The Modifier Engine (🛠️)</h3>
+      <p>These toggles shift the script's logic, tone, and environment. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
       <ul>
-        <li><strong>The Modifier Engine (🛠️):</strong> 
-          <ul>
-            <li><strong>Synergies:</strong> Certain combinations trigger unique hidden logic (e.g., combining <em>Pyromania</em> with <em>White Coat</em> turns fire into freezing flames).</li>
-            <li><strong>x2 Intensifier:</strong> This only affects <em>General</em> modifiers. It makes <em>Gorefest</em> more graphic, <em>Musical</em> more frequent, and <em>Swearing</em> more intense.</li>
-            <li><strong>Overrides:</strong> Use the "Modifier Overrides" section in 🛠️ to manually assign roles, like choosing who becomes the werewolf in <em>Were-Trouble</em>.</li>
-            <li><strong>True Chaos:</strong> A secret toggle that lets you bypass conflict checks. Use at your own risk of crashing the AI's logic!</li>
-          </ul>
-        </li>
-        <li><strong>Headcanons (💭):</strong> These are "Hard Rules" stored in your browser. They are extremely effective for enforcing sexuality, specific fears, or secret backstories that the AI will 100% respect.</li>
-        <li><strong>Custom AUs (🎭):</strong> Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters.</li>
-        <li><strong>Luck Menu (🎲):</strong> Take a gamble on your characters! You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong>. Use <strong>Betting</strong> to increase the odds (50% chance) of rolling a specific category! These effects are mandatory for the next generation and cannot be removed manually. Your rolls will replenish once a script is generated and the effects wear off. Note: The generator will warn you if luck-affected characters are missing from your selection!</li>
+        <li><strong>Synergies:</strong> Certain combinations trigger unique hidden logic (e.g., combining <em>Pyromania</em> with <em>White Coat</em> turns fire into freezing flames).</li>
+        <li><strong>x2 Intensifier:</strong> This only affects <em>General</em> modifiers. It makes <em>Gorefest</em> more graphic, <em>Musical</em> more frequent, and <em>Swearing</em> more intense.</li>
+        <li><strong>Overrides:</strong> Use the "Modifier Overrides" section in 🛠️ to manually assign roles, like choosing who becomes the werewolf in <em>Were-Trouble</em>.</li>
+        <li><strong>True Chaos:</strong> A secret toggle that lets you bypass conflict checks. Use at your own risk of crashing the AI's logic!</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Headcanons (💭)</h3>
+      <p>These are "Hard Rules" stored in your browser. They are extremely effective for enforcing specific character traits, fears, or secret backstories that the AI will strictly respect. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">6. Custom AUs (🎭)</h3>
+      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
+      <p>Take a gamble on your characters! You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong>. Use <strong>Betting</strong> to increase the odds (50% chance) of rolling a specific category! These effects are mandatory for the next generation and cannot be removed manually. Your rolls will replenish once a script is generated and the effects wear off. Note: The generator will warn you if luck-affected characters are missing from your selection! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">8. Finalizing Your Creation</h3>
       <ul>
         <li><strong>Verification Pass:</strong> Non-interactive scripts undergo a second AI review to fix typos and ensure required characters weren't forgotten. You can view the original "Raw" output by clicking the brown button after generation.</li>
         <li><strong>Vault Secrets:</strong> Many characters are hidden. Look for clues in the Vault (🔑) or keep an eye out for hidden items in the environment...</li>
