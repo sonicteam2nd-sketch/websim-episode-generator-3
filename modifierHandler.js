@@ -5,7 +5,8 @@ import {
     loadModifierTargets, 
     saveModifierTargets, 
     getSelectedModifiers, 
-    getStoryModeConfigs 
+    getStoryModeConfigs,
+    isSoloStoryActive
 } from './modifierConfig.js';
 
 // Re-export for external module compatibility
@@ -15,7 +16,8 @@ export {
     loadModifierTargets, 
     saveModifierTargets, 
     getSelectedModifiers, 
-    getStoryModeConfigs 
+    getStoryModeConfigs,
+    isSoloStoryActive
 };
 
 // removed function loadStoryModeConfig() {}
