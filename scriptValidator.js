@@ -31,11 +31,14 @@ export async function verifyAndRefineScript(script, characters, modifiers, promp
 7. **Modifier Name Stripping:** ABSOLUTELY REMOVE any literal mentions of modifier names (like "Gorefest:", "BLOODSHED:", or "[How Unfortunate Active]") if the first pass accidentally included them as headers or labels. The script should be seamless and immersive.
 8. **Correct Character Names (UNACCEPTABLE TYPOS):** You MUST verify that every single character name from the enabled list (${characters.join(', ')}) is spelled exactly correct throughout the entire script. Even a singular typo in a character's name is UNACCEPTABLE. Be extremely meticulous about this.
 11. **Tone and Safety Check:** Ensure the AI did NOT force characters into dangerous situations if the user's prompt was peaceful (unless a danger-based modifier is active). If the AI added unsolicited danger, remove those elements.
-12. **PROMPT ALIGNMENT (CRITICAL):** The original user prompt was: "${prompt}". Verify that the script actually follows this plot. If the first pass went off the rails or ignored the prompt, rewrite the affected scenes to bring the story back to the user's original premise.${specificInclusionCheck}${luckCheck}
+12. **PROMPT ALIGNMENT (CRITICAL):** The original user prompt was: "${prompt}". 
+   - Verify that the script follows this premise. 
+   - **CRITICAL REWRITE RULE:** If the generated script completely ignores the foundation of the user's prompt (e.g., the user asked for a "scary woods" story and the AI generated a "cooking show" without any woods/scare elements), you MUST NOT attempt to fix it. Instead, respond ONLY with the exact string: "[REWRITE_REQUIRED]".
+   - If the script is generally aligned but has minor errors or needs polish, fix it and complete the story.${specificInclusionCheck}${luckCheck}
 
 If the script is already excellent and perfectly follows the prompt, return it exactly as it is. 
-If it is incomplete or has formatting errors, fix it and complete the story. 
-Respond ONLY with the final, polished raw script text. No commentary.`
+If it has formatting errors or minor plot holes, fix them. 
+Respond ONLY with the final, polished raw script text or the rewrite flag. No commentary.`
         },
         {
           role: "user",

@@ -216,8 +216,31 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
           const luckInstructionsForValidator = getLuckInstructions(checkedCharacters);
-          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, prompt, specificInclusion, luckInstructionsForValidator);
+          let finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, prompt, specificInclusion, luckInstructionsForValidator);
           
+          // Handle Full Rewrite Logic
+          if (finalScript.trim() === "[REWRITE_REQUIRED]") {
+            outputDiv.textContent = 'Prompt mismatch detected! Fully rewriting script with stricter alignment...';
+            
+            // Intensify the system message for the second attempt
+            const strictSystemMessage = "STRICT PROMPT ADHERENCE ENFORCED: " + systemMessage;
+            
+            const secondPassResponse = await websim.chat.completions.create({
+              messages: [{ role: "system", content: strictSystemMessage }, { role: "user", content: prompt }],
+              model: selectedModel
+            });
+            
+            const secondPassData = secondPassResponse.content;
+            outputDiv.textContent = 'Verifying rewritten script quality...';
+            finalScript = await verifyAndRefineScript(secondPassData, checkedCharacters, selectedModifiers, prompt, specificInclusion, luckInstructionsForValidator);
+            
+            // If it fails a second time, we just accept the second pass as-is to avoid infinite loops, 
+            // but usually the strict reminder fixes it.
+            if (finalScript.trim() === "[REWRITE_REQUIRED]") {
+               finalScript = secondPassData;
+            }
+          }
+
           let showingOriginal = false;
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
           saveScriptButton.disabled = false;
@@ -233,6 +256,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
             newButton.addEventListener('click', () => {
               showingOriginal = !showingOriginal;
               if (showingOriginal) {
+                // Show the raw output of the SUCCESSFUL generation pass
                 outputDiv.innerHTML = `<pre>${data}</pre>`;
                 newButton.textContent = 'Show Verified Script';
                 newButton.style.backgroundColor = '#4CAF50';
