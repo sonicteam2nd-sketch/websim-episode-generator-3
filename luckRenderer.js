@@ -61,22 +61,49 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
         });
     };
 
+    let isRolling = false;
     rollBtn.addEventListener('click', () => {
+        if (isRolling) return;
+
+        const selectedChar = charSelect.value;
         const betValue = container.querySelector('#luck-bet-select').value;
-        onRoll(charSelect.value, betValue, (type, effectData, newRollCount) => {
-            rollBtn.style.transform = 'rotate(360deg)';
-            setTimeout(() => rollBtn.style.transform = 'rotate(0deg)', 200);
+        
+        // Visual state: "Thinking..."
+        isRolling = true;
+        rollBtn.style.animation = 'spin 0.6s linear infinite';
+        rollBtn.style.opacity = '0.6';
+        rollBtn.style.cursor = 'default';
+        resultDiv.innerHTML = '<span style="color: #4CAF50; font-weight: bold; font-style: italic;">🎲 Rolling the dice...</span>';
 
-            const counter = container.querySelector('#luck-rolls-counter');
-            if (counter) counter.textContent = `Rolls Remaining: ${newRollCount}/5`;
+        const rollStarted = onRoll(selectedChar, betValue, (type, effectData, newRollCount) => {
+            // Callback triggered by handler logic
+            setTimeout(() => {
+                isRolling = false;
+                rollBtn.style.animation = 'none';
+                rollBtn.style.transform = 'rotate(0deg)';
+                rollBtn.style.opacity = '1';
+                rollBtn.style.cursor = 'pointer';
 
-            const color = type === 'BUFF' ? '#4CAF50' : (type === 'TAINT' ? '#d32f2f' : '#2196F3');
-            resultDiv.innerHTML = `
-                <span style="font-weight: bold; color: ${color}">${type}: ${effectData.name}</span>
-                <span style="font-size: 0.85em; color: #555;">${effectData.description}</span>
-            `;
-            updateActiveLuckUI();
+                const counter = container.querySelector('#luck-rolls-counter');
+                if (counter) counter.textContent = `Rolls Remaining: ${newRollCount}/5`;
+
+                const color = type === 'BUFF' ? '#4CAF50' : (type === 'TAINT' ? '#d32f2f' : '#2196F3');
+                resultDiv.innerHTML = `
+                    <span style="font-weight: bold; color: ${color}">${type}: ${effectData.name}</span>
+                    <span style="font-size: 0.85em; color: ${document.body.classList.contains('dark-mode') ? '#aaa' : '#555'};">${effectData.description}</span>
+                `;
+                updateActiveLuckUI();
+            }, 1200); // 1.2 second intermission
         });
+
+        // Reset UI if the handler rejected the roll (no rolls left, no char selected, etc)
+        if (!rollStarted) {
+            isRolling = false;
+            rollBtn.style.animation = 'none';
+            rollBtn.style.opacity = '1';
+            rollBtn.style.cursor = 'pointer';
+            resultDiv.innerHTML = '<span style="color: #888; font-style: italic;">Select a character and roll...</span>';
+        }
     });
 
     onPopulate(charSelect);

@@ -11,17 +11,17 @@ export function setupLuckMenu() {
     const onRoll = (selectedChar, betType, callback) => {
         if (!selectedChar) {
             alert("Please select a character first!");
-            return;
+            return false;
         }
 
         if (remainingRolls <= 0) {
             alert("No rolls remaining! Generate a script to replenish your luck.");
-            return;
+            return false;
         }
 
         if (activeLuck[selectedChar]) {
             alert(`${selectedChar} already has an active effect! You must wait until the next generation for it to wear off.`);
-            return;
+            return false;
         }
 
         const categories = ['TAINT', 'BUFF', 'NEUTRALITY'];
@@ -54,6 +54,7 @@ export function setupLuckMenu() {
         localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
         localStorage.setItem('activeLuckEffects', JSON.stringify(activeLuck));
         callback(type, effectData, remainingRolls);
+        return true;
     };
 
     const onPopulate = (charSelect) => {
