@@ -16,7 +16,7 @@ import { isGenerateTitleEnabled } from './titleToggleHandler.js';
 import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 import { verifyAndRefineScript } from './scriptValidator.js';
 // Import interactive logic from the new file
-import { consumeLuckEffects } from './luckHandler.js';
+import { consumeLuckEffects, getLuckInstructions } from './luckHandler.js';
 import { 
     initializeInteractiveSession, 
     renderInteractiveStory, 
@@ -100,7 +100,20 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       const validationError = validateModifiers(selectedModifiers, checkedCharacters);
       if (validationError) {
         outputDiv.textContent = validationError;
+        setGenerationInProgress(false);
         return;
+      }
+
+      // Check for characters with luck effects that aren't selected
+      const currentLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
+      const luckCharNames = Object.keys(currentLuck);
+      const missingLuckChars = luckCharNames.filter(name => !checkedCharacters.includes(name));
+      if (missingLuckChars.length > 0) {
+          const proceed = confirm(`Warning: The following characters have active Luck effects but are not selected: ${missingLuckChars.join(', ')}. They will not appear and their effects will be wasted. Proceed anyway?`);
+          if (!proceed) {
+              setGenerationInProgress(false);
+              return;
+          }
       }
 
       // 2. Handle Werewolf Logic
@@ -202,7 +215,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
-          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, specificInclusion);
+          const luckInstructionsForValidator = getLuckInstructions(checkedCharacters);
+          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, specificInclusion, luckInstructionsForValidator);
           
           let showingOriginal = false;
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
