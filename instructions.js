@@ -60,7 +60,14 @@ export function setupInstructions() {
       <p>Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
-      <p>Take a gamble on your characters! You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong>. Use <strong>Betting</strong> to increase the odds (50% chance) of rolling a specific category! These effects are mandatory for the next generation and cannot be removed manually. Your rolls will replenish once a script is generated and the effects wear off. Note: The generator will warn you if luck-affected characters are missing from your selection! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <p>Take a gamble on your characters! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <ul>
+        <li><strong>The Rolls:</strong> You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong> to characters.</li>
+        <li><strong>Betting:</strong> Use the "Bet" dropdown to increase the odds (50% chance) of rolling a specific effect category.</li>
+        <li><strong>Persistence:</strong> These effects are mandatory for the next generation and cannot be removed manually.</li>
+        <li><strong>Replenishment:</strong> Your rolls replenish automatically only after a script is generated.</li>
+        <li><strong>Selection Warning:</strong> The system will warn you if characters with active luck effects are not currently selected in your main list.</li>
+      </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">8. Finalizing Your Creation</h3>
       <ul>
