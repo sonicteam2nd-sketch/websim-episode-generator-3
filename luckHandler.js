@@ -16,7 +16,17 @@ const LUCK_EFFECTS = {
         { name: "Paper Skin", description: "Their skin becomes as fragile as paper; even a stiff breeze or a coarse fabric feels like a sharp blade." },
         { name: "Ghostly Fade", description: "They become semi-transparent and quiet, often being completely ignored or forgotten mid-conversation." },
         { name: "Stinky Aura", description: "They emit a foul odor that is physically repulsive to others, preventing close-range interactions." },
-        { name: "Tongue-Tied", description: "They constantly stutter, mispronounce names, and mix up words, making communication frustrating." }
+        { name: "Tongue-Tied", description: "They constantly stutter, mispronounce names, and mix up words, making communication frustrating." },
+        { name: "Gravity Snail", description: "They move as if they are underwater or in 0.1x speed, making every action agonizingly slow." },
+        { name: "Narrative Whiplash", description: "The narration becomes hostile toward them, frequently insulting their appearance or intelligence mid-scene." },
+        { name: "Spark Leak", description: "They randomly emit small electrical zaps that annoy or mildly injure any characters they touch." },
+        { name: "Fragile Ego", description: "The slightest disagreement or criticism causes them to burst into hysterical tears for the rest of the scene." },
+        { name: "Reverse Magnetism", description: "Any metal objects they try to use (keys, tools, weapons) fly out of their hands and away from them." },
+        { name: "Verbal Lag", description: "There is a 5-second delay between them opening their mouth and their words actually being heard." },
+        { name: "Echo Feet", description: "Every step they take sounds like a massive thunderclap, making stealth impossible and annoying everyone nearby." },
+        { name: "Invisibility Glitch", description: "They randomly flicker in and out of existence, often disappearing just as they are about to say something important." },
+        { name: "Butterfingers", description: "They are physically incapable of holding any object for more than 10 seconds without dropping it." },
+        { name: "Eternal Itch", description: "They suffer from a persistent, invisible itch that prevents them from focusing on any task for long." }
     ],
     BUFF: [
         { name: "Plot Armor", description: "They are impossibly lucky; dangerous situations somehow always resolve in their favor by pure coincidence." },
@@ -33,7 +43,17 @@ const LUCK_EFFECTS = {
         { name: "Quick Reflexes", description: "Their reaction time is instantaneous, allowing them to catch falling objects or deflect projectiles." },
         { name: "Healing Aura", description: "Their presence slowly heals minor injuries and calms the nerves of characters standing near them." },
         { name: "Master Crafter", description: "They can fix machines or build tools in seconds using whatever scrap is nearby." },
-        { name: "Lucky Penny", description: "They possess a magical coin; whenever a situation is 50/50, it always goes in their favor." }
+        { name: "Lucky Penny", description: "They possess a magical coin; whenever a situation is 50/50, it always goes in their favor." },
+        { name: "Soundwave Mastery", description: "They can manipulate sound with their voice, mimicking any noise or throwing their voice across distances." },
+        { name: "Fourth Wall Sight", description: "They are aware they are in a script and will occasionally make meta-comments about the plot or 'the writer'." },
+        { name: "Pocket Dimension", description: "Their pockets contain an infinite storage space, allowing them to pull out any mundane but useful item at will." },
+        { name: "Flight", description: "They gain the ability to levitate or fly gracefully, moving through the air with ease." },
+        { name: "Elemental Resonance", description: "They are completely immune to environmental hazards like fire, freezing cold, or electricity." },
+        { name: "Speedster", description: "They can move at blinding speeds, appearing as a blur to others while performing tasks." },
+        { name: "Animal Friend", description: "Any animals encountered in the prompt are immediately friendly and will obey their simple commands." },
+        { name: "Telepathy", description: "They can hear the internal thoughts of other characters, though it might be overwhelming." },
+        { name: "Invincibility", description: "They cannot be physically harmed by weapons, falls, or accidents for the duration of the episode." },
+        { name: "Divine Inspiration", description: "They have a direct line to a higher power (or the AI), giving them perfect intuition on what to do next." }
     ],
     NEUTRALITY: [
         { name: "Narrator's Focus", description: "The narration describes their every mundane action in excessive, dramatic detail, though it doesn't change their luck." },
@@ -50,7 +70,17 @@ const LUCK_EFFECTS = {
         { name: "Opera Singer", description: "Every single line of their dialogue must be sung in a dramatic, operatic style." },
         { name: "Shiny", description: "Their skin/fur becomes highly reflective, acting like a mirror to anyone who looks at them." },
         { name: "Slow Motion", description: "They move and speak as if they are in a slow-motion video, though the world moves at normal speed." },
-        { name: "Random Hat", description: "A different, increasingly absurd hat appears on their head every time they enter a new scene." }
+        { name: "Random Hat", description: "A different, increasingly absurd hat appears on their head every time they enter a new scene." },
+        { name: "Comic Sans", description: "All their dialogue is described in the script as being spoken in the Comic Sans font, making them hard to take seriously." },
+        { name: "Bouncy", description: "Every time they try to walk, they instead bounce like a high-energy rubber ball." },
+        { name: "Background Music", description: "Faint, dramatic orchestral music follows them everywhere, changing tempo based on their mood." },
+        { name: "Reverse Colors", description: "Their physical appearance is completely color-inverted, appearing like a photo negative." },
+        { name: "Rhyme Scheme", description: "A magical restriction forces them to speak exclusively in rhyming couplets." },
+        { name: "Subtitles", description: "Glowing words of whatever they say appear in the air in front of them as they speak." },
+        { name: "Tiny Mode", description: "They are suddenly shrunk to 1/4th of their normal size, but retain their normal voice and strength." },
+        { name: "Giant Mode", description: "They grow to 4x their normal size, often bumping their head on ceilings and overstepping." },
+        { name: "Low-Poly", description: "They appear like a chunky, pixelated 3D model from an early console game." },
+        { name: "Glitchy", description: "Their body occasionally jitters or 'teleports' a few inches in a random direction while standing still." }
     ]
 };
 
