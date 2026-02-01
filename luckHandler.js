@@ -103,13 +103,7 @@ export function setupLuckMenu() {
                     <strong style="color: ${color}">${charName}</strong>: ${data.effect}
                     <div style="font-size: 0.8em; color: #666;">${data.description}</div>
                 </div>
-                <button class="remove-luck" data-char="${charName}" style="background: none; border: none; color: #d32f2f; cursor: pointer; font-weight: bold; font-size: 18px; padding: 0 5px;">&times;</button>
             `;
-            item.querySelector('.remove-luck').addEventListener('click', () => {
-                delete activeLuck[charName];
-                saveLuck();
-                updateActiveLuckUI();
-            });
             luckListDiv.appendChild(item);
         });
     }
@@ -137,7 +131,7 @@ export function setupLuckMenu() {
         }
 
         if (activeLuck[selectedChar]) {
-            alert(`${selectedChar} already has an active effect! You must wait until the next generation or remove it manually.`);
+            alert(`${selectedChar} already has an active effect! You must wait until the next generation for it to wear off.`);
             return;
         }
 
