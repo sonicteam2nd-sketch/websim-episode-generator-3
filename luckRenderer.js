@@ -11,7 +11,15 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
             <div id="luck-rolls-counter" style="text-align: right; font-size: 0.9em; font-weight: bold; color: #4CAF50; margin-bottom: 10px;">Rolls Remaining: ${initialRolls}/5</div>
 
             <div class="luck-input-group" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px;">
-                <select id="luck-char-select" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;"></select>
+                <div style="display: flex; gap: 10px;">
+                    <select id="luck-char-select" style="flex: 3; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;"></select>
+                    <select id="luck-bet-select" style="flex: 2; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px;">
+                        <option value="NONE">No Bet</option>
+                        <option value="BUFF">Bet: Buffs</option>
+                        <option value="TAINT">Bet: Taints</option>
+                        <option value="NEUTRALITY">Bet: Neutral</option>
+                    </select>
+                </div>
                 <div id="dice-roll-container" style="display: flex; justify-content: center; align-items: center; gap: 20px;">
                     <div id="roll-dice-btn" style="font-size: 60px; cursor: pointer; transition: transform 0.2s; user-select: none;">🎲</div>
                     <div id="roll-result" style="flex-grow: 1; min-height: 60px; display: flex; flex-direction: column; justify-content: center;">
@@ -54,7 +62,8 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
     };
 
     rollBtn.addEventListener('click', () => {
-        onRoll(charSelect.value, (type, effectData, newRollCount) => {
+        const betValue = container.querySelector('#luck-bet-select').value;
+        onRoll(charSelect.value, betValue, (type, effectData, newRollCount) => {
             rollBtn.style.transform = 'rotate(360deg)';
             setTimeout(() => rollBtn.style.transform = 'rotate(0deg)', 200);
 
@@ -75,12 +84,16 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
 
     // Dark Mode Styling
     const luckBox = container.querySelector('#luck-box');
+    const betSelect = container.querySelector('#luck-bet-select');
     if (document.body.classList.contains('dark-mode')) {
         luckBox.style.backgroundColor = '#1a1a1a';
         luckBox.style.color = '#e0e0e0';
         charSelect.style.backgroundColor = '#2b2b3a';
         charSelect.style.color = '#eee';
         charSelect.style.borderColor = '#555';
+        betSelect.style.backgroundColor = '#2b2b3a';
+        betSelect.style.color = '#eee';
+        betSelect.style.borderColor = '#555';
     }
 
     closeBtn.addEventListener('click', () => container.style.display = 'none');

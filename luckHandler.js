@@ -8,7 +8,7 @@ let remainingRolls = parseInt(localStorage.getItem('luckRollsRemaining') ?? '5',
 export function setupLuckMenu() {
     const luckOverlay = document.getElementById('luck-overlay');
     
-    const onRoll = (selectedChar, callback) => {
+    const onRoll = (selectedChar, betType, callback) => {
         if (!selectedChar) {
             alert("Please select a character first!");
             return;
@@ -25,7 +25,22 @@ export function setupLuckMenu() {
         }
 
         const categories = ['TAINT', 'BUFF', 'NEUTRALITY'];
-        const type = categories[Math.floor(Math.random() * categories.length)];
+        let type;
+
+        if (betType && betType !== 'NONE') {
+            // Weighted roll: 50% chance for the bet category, 25% for each of the other two.
+            const roll = Math.random();
+            if (roll < 0.5) {
+                type = betType;
+            } else {
+                const remaining = categories.filter(c => c !== betType);
+                type = roll < 0.75 ? remaining[0] : remaining[1];
+            }
+        } else {
+            // Standard fair 1/3 distribution
+            type = categories[Math.floor(Math.random() * categories.length)];
+        }
+
         const effectPool = LUCK_EFFECTS[type];
         const effectData = effectPool[Math.floor(Math.random() * effectPool.length)];
 
