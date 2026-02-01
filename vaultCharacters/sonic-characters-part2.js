@@ -8,25 +8,25 @@ export const sonicCharactersPart2 = [
   {
     id: "character222",
     name: "Lumima",
-    description: "A kind and innocent being. (she/her)",
+    description: "A kind and innocent being, the sister of Void. (she/her)",
     section: "vault",
   },
   {
     id: "character223",
     name: "Queen Aleena",
-    description: "Regal, wise, and a master of disguise, trying to reunite with her family. (she/her)",
+    description: "Sonic's mother from Sonic Underground. Regal, wise, and a master of disguise, trying to reunite with her children. (she/her)",
     section: "vault",
   },
   {
     id: "character224",
     name: "Manic the Hedgehog",
-    description: "A street-smart drummer and skilled thief. (he/him)",
+    description: "Sonic's brother from Sonic Underground. A street-smart drummer and skilled thief. (he/him)",
     section: "vault",
   },
   {
     id: "character225",
     name: "Sonia the Hedgehog",
-    description: "A refined keyboardist, strong, and a bit vain. (she/her)",
+    description: "Sonic's sister from Sonic Underground. A refined keyboardist, strong, and a bit vain. (she/her)",
     section: "vault",
   },
   {
@@ -38,7 +38,7 @@ export const sonicCharactersPart2 = [
   {
     id: "character227",
     name: "Dingo",
-    description: "A dim-witted and shapeshifting character. (he/him)",
+    description: "Sleet's dim-witted and shapeshifting partner from Sonic Underground. (he/him)",
     section: "vault",
   },
   {
@@ -98,7 +98,7 @@ export const sonicCharactersPart2 = [
   {
     id: "character237",
     name: "Eclipse the Darkling",
-    description: "A powerful alien, loyal to his kind but capable of growth. (he/him)",
+    description: "A powerful Black Arms alien from the Archie Comics, created as a 'brother' to Shadow. Loyal to his kind but capable of growth. (he/him)",
     section: "vault",
   },
   {
@@ -116,7 +116,7 @@ export const sonicCharactersPart2 = [
   {
     id: "character240",
     name: "Grounder",
-    description: "A clunky, bumbling robot henchman. (he/him)",
+    description: "A clunky, bumbling robot henchman of Robotnik from AoStH, often paired with Scratch. (he/him)",
     section: "vault",
   },
   {
@@ -134,19 +134,19 @@ export const sonicCharactersPart2 = [
   {
     id: "character243",
     name: "Chris Thorndyke",
-    description: "A human boy who is kind but sometimes naive. (he/him)",
+    description: "A human boy from Sonic X who befriends Sonic and his friends. Kind but sometimes naive and overly reliant on Sonic. (he/him)",
     section: "vault",
   },
   {
     id: "character244",
     name: "Helen (Sonic X)",
-    description: "A kind and compassionate human girl who uses a wheelchair. (she/her)",
+    description: "A kind and compassionate human girl from Sonic X, who uses a wheelchair and is friends with Chris and Sonic. (she/her)",
     section: "vault",
   },
   {
     id: "character245",
     name: "Topaz (Sonic X)",
-    description: "A tough and serious government agent. (she/her)",
+    description: "A tough and serious G.U.N. agent from Sonic X, initially distrustful of Rouge but later forms a close friendship. (she/her)",
     section: "vault",
   },
   {
@@ -170,7 +170,7 @@ export const sonicCharactersPart2 = [
   {
     id: "character249",
     name: "Chuck Thorndyke",
-    description: "A brilliant inventor. Kind and supportive. (he/him)",
+    description: "Chris's brilliant inventor grandfather from Sonic X. Kind and supportive. (he/him)",
     section: "vault",
   },
   {
@@ -230,7 +230,7 @@ export const sonicCharactersPart2 = [
   {
     id: "character259",
     name: "Sage (IDW Comics)",
-    description: "A sentient AI who develops a complex morality, often dry and logical. (she/her)",
+    description: "The sentient AI created by Dr. Eggman, initially loyal to him but develops a complex morality, often dry and logical. (she/her)",
     section: "vault",
   },
   {

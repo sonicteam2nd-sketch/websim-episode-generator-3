@@ -75,19 +75,19 @@ const characters = [
   {
     id: "character59",
     name: "Lil Woboly",
-    description: "He's a rapper, and a rabbit character who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. He strangely breathes through his ears. (he/him)",
+    description: "He's a rapper, and a rabbit character who owns multiple mansions but sleeps in his car, as the mansions are just for show. He is constantly chased by a crowd and wears glasses to hide his face. Clukr owes him a jetpack, and he strangely breathes through his ears. (he/him)",
     section: "other",
   },
   {
     id: "character60",
     name: "Parker",
-    description: "A paper character who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. (he/him)",
+    description: "A paper character who is mostly go lucky, cheerful, silly, and (a little) dumb. He LOVES to talk, yapping on and on about his fixations or whatever the current topic is. He does also try to make small talk if things do get too quiet. He has a hobby of collecting plushies and making small little doodles and loves to show them off. He is also dating Aurelia. (he/him)",
     section: "other",
   },
   {
     id: "character61",
     name: "Aurelia",
-    description: "a shy, solitary character who prefers to be by her lonesome as she doesn't really get along with others due to her quietness and lack of voice. Being a newcomer, she's naïve (and a bit dumb) and will believe just about everything she's told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. (she/her)",
+    description: "a shy, solitary character who prefers to be by her lonesome as she doesn't really get along with others due to her quietness and lack of voice. Being a newcomer, she's naïve (and a bit dumb) and will believe just about everything she's told. Alongside this, she has a strong sense of curiosity and enjoys learning new information hands-on. She is also dating Parker. (she/her)",
     section: "other",
   },
   {
@@ -117,13 +117,13 @@ const characters = [
   {
     id: "character89",
     name: "Subject 101",
-    description: "Formerly known as Shmößy, this unfortunate soul was part of a scientific experiment that involved injecting it with alot of parasites, which ended up turning it into nothing but a walking, constantly suffering husk. (it/its)",
+    description: "Formerly known as Shmößy, this unfortunate soul was part of one of Seavont's experiments that involved injecting it with alot of parasites, which ended up turning it into nothing but a walking, constantly suffering husk. (it/its)",
     section: "other",
   },
   {
     id: "character90",
     name: "Misty",
-    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. (he/him)",
+    description: "A digitigrade bug-like character who is pretty calm and seems to be quite fond of nature. Hes usually seen asleep sitting next to trees. He is very good friends with Mr. Tree. (he/him)",
     section: "other",
   },
   {
@@ -141,7 +141,7 @@ const characters = [
   {
     id: "character93",
     name: "Sistyn",
-    description: "A character who is a huge anime fan and speaks in Japanese. (she/her)",
+    description: "A character who is a huge anime fan and speaks in Japanese. She is also related to Wenda in some way. (she/her)",
     section: "other",
   },
   {

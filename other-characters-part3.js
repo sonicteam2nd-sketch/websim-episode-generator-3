@@ -38,7 +38,7 @@ const characters = [
   {
     id: "character285",
     name: "Mike",
-    description: "A character not from this world (origin: 821verse). He has anger issues, though he manages them well. (he/him)",
+    description: "A character not from this world (origin: 821verse). He holds his own little friend group and has anger issues, though he manages them well. (he/him)",
     section: "other",
   },
   {
@@ -50,25 +50,25 @@ const characters = [
   {
     id: "character287",
     name: "Sonehog",
-    description: "SONEHOG. He unfortunately fell off a bed at birth and now has permanent brain damage. (he/him)",
+    description: "SONEHOG. He unfortunately fell off a bed at birth and now has permanent brain damage. He is good friends with Jeffery. (he/him)",
     section: "other",
   },
   {
     id: "character288",
     name: "Oceania",
-    description: "A character who emerged from the sea one day and joined the group. She doesn't like fire at all. (she/her)",
+    description: "A character who emerged from the sea one day and joined the group. She doesn't like fire at all and is friends with Axo. (she/her)",
     section: "other",
   },
   {
     id: "character289",
     name: "N/A",
-    description: "A character who has a part-time job as a general assistant. He can perfectly recreate complex sound effects with only his voice. (he/him)",
+    description: "A friend of Mike who has a part-time job helping out Clukr and Garnold. He can perfectly recreate complex sound effects with only his voice. (he/him)",
     section: "other",
   },
   {
     id: "character290",
     name: "Victor",
-    description: "A character who can pull anything out of his hat. He is hiding something very dark. (he/him)",
+    description: "A character who can pull anything out of his hat. He secretly likes Wenda but prefers to keep it a secret, and is hiding something very dark. (he/him)",
     section: "other",
   },
   {
@@ -92,7 +92,7 @@ const characters = [
   {
     id: "character294",
     name: "Lily",
-    description: "A truly chaotic and unhinged individual who wears a functional microwave as a helmet. She is prone to sudden outbursts of madness and often smells faintly of popcorn. (she/her)",
+    description: "A truly chaotic and unhinged individual who wears a functional microwave as a helmet. She is prone to sudden outbursts of madness and harbors a deep, obsessive crush on Tele. She often smells faintly of popcorn. (she/her)",
     section: "other",
   },
   {

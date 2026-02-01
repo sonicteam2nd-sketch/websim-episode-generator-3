@@ -3,7 +3,6 @@ import { getModifierInstructions } from './systemMessageGeneratorPart1.js';
 import { getHeadcanonsForCharacters } from './headcanonHandler.js';
 import { getActiveAUInstructions } from './auHandler.js';
 import { getLuckInstructions } from './luckHandler.js';
-import { characterRelations } from './characterRelations.js';
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -94,10 +93,17 @@ export function generateSystemMessage(
   }).join('; ');
 
   let selectedCharacterRelationships = "";
+  // Accessing allCharacters from characterHandler directly here
+  const allCharactersMap = new Map(allCharacters.map(char => [char.name, char.description]));
 
-  for (const rel of characterRelations) {
-    if (checkedCharacters.includes(rel.source) && checkedCharacters.includes(rel.target)) {
-        selectedCharacterRelationships += `${rel.source} ${rel.text}. `;
+  for (const char1Name of checkedCharacters) {
+    const description = allCharactersMap.get(char1Name);
+    if (description) {
+      for (const char2Name of checkedCharacters) {
+        if (char1Name !== char2Name && description.includes(char2Name)) {
+          selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
+        }
+      }
     }
   }
 
@@ -112,15 +118,17 @@ export function generateSystemMessage(
     allCapsInstruction = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
   }
 
-  let baseInstruction = `You are an expert script writer for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly. Maintain a consistent episodic tone. 
+  let baseInstruction = `You are an expert script writer. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly.
 
-**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or specific inclusions literally or "dryly." Treat them as creative catalysts. You have full creative freedom to expand upon these ideas, add unique flavor, introduce minor subplots, and craft unexpected narrative twists. Avoid verbatim copying of the user's input; instead, transform their ideas into a fully realized, cinematic script with original dialogue and vivid descriptions that align with the characters' established personalities.
+**TONE ADAPTATION:** Your tone MUST strictly align with the user's prompt. If the prompt is lighthearted or slice-of-life, the script should be peaceful and comedic. Only incorporate horror, "bizarre" elements, or dangerous situations if they are explicitly requested by the user's prompt or required by a specific active modifier. Do NOT default to a "horror" or "danger" tone unless prompted.
 
-**FORBIDDEN CONTENT:** Do NOT mention the names of the modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical") as literal text, headers, or meta-commentary within the script's dialogue, narration, or scene headings. These are stylistic and plot-based instructions for your internal logic, not labels to be printed in the output.
+**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or specific inclusions literally or "dryly." Treat them as creative catalysts. You have full creative freedom to expand upon these ideas, add unique flavor, and craft unexpected narrative twists that fit the prompt's established tone. Avoid verbatim copying of the user's input; instead, transform their ideas into a fully realized, cinematic script.
 
-**ABSOLUTELY PROHIBITED:** You are strictly forbidden from inventing or adding hostile creatures, monsters, or external attacking entities that are not explicitly part of the user's prompt or required by a specific active modifier (e.g., "Dead Silence"). Keep the focus entirely on the provided characters and the prompt's context.
+**FORBIDDEN CONTENT:** Do NOT mention the names of the modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical") as literal text, headers, or meta-commentary. These are internal instructions only.
 
-Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. Maintain consistent internal logic; if a fact is established early in the script, it should remain true throughout unless a specific event changes it.
+**ABSOLUTELY PROHIBITED:** You are strictly forbidden from inventing or adding hostile creatures, monsters, or external attacking entities, or forcing characters into dangerous/lethal situations that are not explicitly part of the user's prompt or required by a specific active modifier (e.g., "Dead Silence", "BLOODSHED"). Keep the focus entirely on the provided characters and the context provided by the user.
+
+Ensure the story follows a logical progression where events have clear causes and effects. Characters should react naturally to the events happening around them. Maintain consistent internal logic.
 
 For non-interactive mode, adhere strictly to the format:
 1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
@@ -159,11 +167,13 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
       }
 
       // Override the standard output format with interactive requirements
-      baseInstruction = `You are an expert interactive story generator for a bizarre comedy/horror episodic series. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. Maintain a consistent episodic tone and respect the mood set by modifiers. 
+      baseInstruction = `You are an expert interactive story generator. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. 
 
-**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or choices literally or "dryly." Treat them as creative catalysts. Expand upon the user's input with original prose, unique character reactions, and rich descriptions. Do not just mirror the user's words; evolve them into a compelling narrative segment.
+**TONE ADAPTATION:** Your tone MUST strictly align with the user's prompt. Only incorporate horror, danger, or bizarre events if requested by the prompt or active modifiers.
 
-Ensure the story follows a logical progression where events have clear causes and effects, even when incorporating bizarre or surreal elements. Characters should react naturally to the events happening around them. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
+**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or choices literally or "dryly." Treat them as creative catalysts. Expand upon the user's input with original prose, unique character reactions, and rich descriptions. Do not just mirror the user's words.
+
+Ensure the story follows a logical progression where events have clear causes and effects. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
 
       Your response MUST be ONLY a raw JSON object that strictly adheres to this JSON schema, and include no other text, markdown blocks, or explanation. Ensure the response begins with '{' and ends with '}':
       {
