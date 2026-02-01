@@ -6,6 +6,21 @@ export const HIDDEN_HOPE_MODIFIER_ID = 'modifier-hidden-hope';
 const STORY_MODE_CONFIG_KEY = 'storyModeConfigs';
 const MODIFIER_TARGETS_KEY = 'modifierTargets';
 const TRUE_CHAOS_KEY = 'trueChaosActive';
+const SOLO_STORY_KEY = 'soloStoryActive';
+
+/**
+ * Checks if Solo Story mode is active.
+ */
+export function isSoloStoryActive() {
+    return localStorage.getItem(SOLO_STORY_KEY) === 'true';
+}
+
+/**
+ * Sets the active state of Solo Story mode.
+ */
+export function setSoloStoryActive(active) {
+    localStorage.setItem(SOLO_STORY_KEY, active);
+}
 
 /**
  * Checks if True Chaos mode is active.

@@ -6,6 +6,7 @@ import {
 import {
   getSelectedModifiers,
   getStoryModeConfigs,
+  isSoloStoryActive,
 } from './modifierHandler.js';
 import { validateModifiers } from './modifierValidation.js';
 import { isStoryModeEnabled } from './storyModeHandler.js';
@@ -66,8 +67,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       const selectedCharactersData = getSelectedCharactersWithDescriptions();
       const checkedCharacters = selectedCharactersData.map(char => char.name);
 
-      if (checkedCharacters.length < 2) {
-        outputDiv.textContent = 'Please select at least two or more characters.';
+      const minRequired = isSoloStoryActive() ? 1 : 2;
+      if (checkedCharacters.length < minRequired) {
+        outputDiv.textContent = minRequired === 1 
+            ? 'Please select at least one character.' 
+            : 'Please select at least two or more characters.';
         return;
       }
 

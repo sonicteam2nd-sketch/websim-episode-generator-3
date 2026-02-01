@@ -7,6 +7,8 @@ import {
     saveModifierTargets,
     isTrueChaosActive,
     setTrueChaosActive,
+    isSoloStoryActive,
+    setSoloStoryActive,
     HIDDEN_HOPE_UNLOCK_KEY,
     HIDDEN_HOPE_MODIFIER_ID
 } from './modifierConfig.js';
@@ -42,6 +44,11 @@ export function renderMetaConfigs(container) {
             <label for="config-generate-title-toggle">Generate Script Title</label>
             <span class="modifier-description">If enabled, the AI will create a thematic title for your episode at the start of the script.</span>
         </div>
+        <div id="solo-story-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-solo-story-toggle">
+            <label for="config-solo-story-toggle">Solo Story</label>
+            <span class="modifier-description">Allows you to generate a script with only 1 character active.</span>
+        </div>
     `;
     container.appendChild(metaSection);
     makeCollapsible(metaSection);
@@ -50,6 +57,12 @@ export function renderMetaConfigs(container) {
     titleToggle.checked = isGenerateTitleEnabled();
     titleToggle.addEventListener('change', () => {
         setGenerateTitleEnabled(titleToggle.checked);
+    });
+
+    const soloStoryToggle = metaSection.querySelector('#config-solo-story-toggle');
+    soloStoryToggle.checked = isSoloStoryActive();
+    soloStoryToggle.addEventListener('change', () => {
+        setSoloStoryActive(soloStoryToggle.checked);
     });
 
     const trueChaosToggle = metaSection.querySelector('#config-true-chaos-toggle');
