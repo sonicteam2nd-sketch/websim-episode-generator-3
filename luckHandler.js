@@ -114,7 +114,7 @@ export function setupLuckMenu() {
 
     function populateLuckDropdown() {
         charSelect.innerHTML = '<option value="">-- Select Character --</option>';
-        const playable = getPlayableCharacters().sort((a, b) => a.name.localeCompare(b.name));
+        const playable = getPlayableCharacters();
         playable.forEach(char => {
             const opt = document.createElement('option');
             opt.value = char.name;

@@ -130,9 +130,8 @@ export function setupHeadcanons() {
         
         // Use all available characters, filtering out locked vault characters to prevent spoilers
         const filteredChars = allCharacters.filter(char => !char.isVault || unlockedVaultCharacterIds.has(char.id));
-        const sortedChars = filteredChars.sort((a, b) => a.name.localeCompare(b.name));
         
-        sortedChars.forEach(char => {
+        filteredChars.forEach(char => {
             const option = document.createElement('option');
             option.value = char.name;
             option.textContent = char.name;
