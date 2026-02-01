@@ -16,6 +16,7 @@ import { isGenerateTitleEnabled } from './titleToggleHandler.js';
 import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 import { verifyAndRefineScript } from './scriptValidator.js';
 // Import interactive logic from the new file
+import { consumeLuckEffects } from './luckHandler.js';
 import { 
     initializeInteractiveSession, 
     renderInteractiveStory, 
@@ -197,6 +198,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           outputDiv.innerHTML = '';
           // Toggle button remains disabled in story mode as it doesn't apply
           renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
+          consumeLuckEffects(checkedCharacters);
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
@@ -227,6 +229,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
               }
             });
           }
+          consumeLuckEffects(checkedCharacters);
         }
       } else {
         outputDiv.textContent = 'Error generating script (empty response). Please try again.';

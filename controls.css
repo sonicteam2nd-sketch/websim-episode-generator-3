@@ -97,6 +97,10 @@ body.dark-mode button:disabled {
   font-size: 20px;
 }
 
+#luck-button {
+  right: 350px;
+  font-size: 20px;
+}
 
 body.dark-mode #help-button,
 body.dark-mode #dark-mode-toggle,

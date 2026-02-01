@@ -2,6 +2,7 @@ import { allCharacters } from './characterHandler.js';
 import { getModifierInstructions } from './systemMessageGeneratorPart1.js';
 import { getHeadcanonsForCharacters } from './headcanonHandler.js';
 import { getActiveAUInstructions } from './auHandler.js';
+import { getLuckInstructions } from './luckHandler.js';
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -33,6 +34,7 @@ export function generateSystemMessage(
   const modifierInstructions = getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters);
   const headcanonInstructions = getHeadcanonsForCharacters(checkedCharacters);
   const auInstructions = getActiveAUInstructions();
+  const luckInstructions = getLuckInstructions(checkedCharacters);
 
   const selectedCharacterDescriptions = selectedCharactersData.map(character => {
     // Override personality if Soft Wenda or Lazy Tunner is active
@@ -216,7 +218,7 @@ You MUST integrate the following concept: <CONCEPT>${specificInclusion.trim()}</
   Note on Modifiers: If multiple modifier instructions seem to conflict (e.g., both "Gorefest" and "Jovial" are active), prioritize the modifier that results in the most dramatic or intense narrative outcome, unless one modifier explicitly overrides another (e.g., "Aw- HUH?!?").
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${auInstructions}${playableCharInstruction}${interactiveInstruction}${specificInclusionInstruction}
+  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${auInstructions}${luckInstructions}${playableCharInstruction}${interactiveInstruction}${specificInclusionInstruction}
   
   ${finalInstruction}`;
 
