@@ -5,6 +5,11 @@ import { renderLuckMenuUI } from './luckRenderer.js';
 let activeLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
 let remainingRolls = parseInt(localStorage.getItem('luckRollsRemaining') ?? '5', 10);
 
+export function setLuckRolls(count) {
+    remainingRolls = count;
+    localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
+}
+
 export function setupLuckMenu() {
     const luckOverlay = document.getElementById('luck-overlay');
     

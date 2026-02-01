@@ -1,4 +1,5 @@
 import { lockAllVaultCharacters } from './characterHandler.js';
+import { setLuckRolls } from './luckHandler.js';
 import { sonicCharactersPart1 } from './vaultCharacters/sonic-characters-part1.js';
 import { sonicCharactersPart2 } from './vaultCharacters/sonic-characters-part2.js';
 import { ultrakillCharacters } from './vaultCharacters/ultrakill-characters.js';
@@ -6,6 +7,10 @@ import { tf2Characters } from './vaultCharacters/tf2-characters.js';
 import { otherVaultCharacters } from './vaultCharacters/other-vault-characters.js';
 
 export const vaultCodes = {
+  'icantstopwinning': { type: 'effect', description: 'Sets your Luck rolls to 20.', action: () => {
+      setLuckRolls(20);
+      return 'Luck is on your side! Rolls have been increased to 20.';
+  }},
   'redtime': { type: 'effect', description: 'Changes the background to a red gradient.', action: (body) => {
       body.classList.add('red-mode');
       if (body.classList.contains('dark-mode')) {
