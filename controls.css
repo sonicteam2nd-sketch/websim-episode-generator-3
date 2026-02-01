@@ -12,6 +12,7 @@ button {
   transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   font-weight: 600;
   max-width: 90%;
+  margin-bottom: 10px;
 }
 
 body.dark-mode button {
