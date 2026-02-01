@@ -45,7 +45,7 @@ export function setupInstructions() {
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Modifiers, Lore, AUs & Luck (🛠️, 💭, 🎭 & 🎲)</h3>
-      <p>These menus control the "Logic" and "Atmosphere" of the generation.</p>
+      <p>These menus control the "Logic" and "Atmosphere" of the generation. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
       <ul>
         <li><strong>The Modifier Engine (🛠️):</strong> 
           <ul>
