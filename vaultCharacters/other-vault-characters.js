@@ -110,13 +110,13 @@ export const otherVaultCharacters = [
   {
     id: "character278",
     name: "c00lkidd",
-    description: "A ten-year-old child who inexplicably possesses the physical build of a full-grown adult. He is under the innocent delusion that he is playing a game of tag with everyone he meets; however, his 'tags' are actually bone-shattering strikes to the neck. He remains completely unaware of the damage he causes, believing his victims are simply taking a nap. (he/him)",
+    description: "A child who inexplicably possesses the physical build of a full-grown adult. He is under the innocent delusion that he is playing a game of tag with everyone he meets; however, his 'tags' are actually bone-shattering strikes to the neck. He remains completely unaware of the damage he causes, believing his victims are simply taking a nap. (he/him)",
     section: "vault",
   },
   {
     id: "character279",
     name: "007n7",
-    description: "An ex-hacker who has left his life of cybercrime behind to seek redemption. He is haunted by his past and spends his time trying to atone for his digital sins. He is also the adoptive father of c00lkidd, though he lives in constant distress as the boy's dangerous 'games' have spiraled completely out of his control. (he/him)",
+    description: "An ex-hacker who has left his life of cybercrime behind to seek redemption. He is haunted by his past and spends his time trying to atone for his digital sins. He often lives in constant distress as his life has spiraled out of control. (he/him)",
     section: "vault",
   },
   {

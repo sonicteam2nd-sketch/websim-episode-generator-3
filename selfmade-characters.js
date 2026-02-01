@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character301",
     name: "Wartner",
-    description: "Tunner's father, and Tulip's loving husband. A kindhearted Texan man who specializes in playing the banjo. He also likes telling tales about his younger years. (he/him)",
+    description: "A kindhearted Texan man who specializes in playing the banjo. He also likes telling tales about his younger years. (he/him)",
     section: "selfmade",
   },
   {
@@ -14,7 +14,7 @@ const characters = [
   {
     id: "character303",
     name: "Afidie",
-    description: "Clukr's niece, a remarkably shy individual who often speaks in soft whispers and avoids eye contact. Despite her extreme timidity, she possesses an admirable work ethic and an earnest desire to assist with any task, even if it pushes her out of her comfort zone. (she/her)",
+    description: "A remarkably shy individual who often speaks in soft whispers and avoids eye contact. Despite her extreme timidity, she possesses an admirable work ethic and an earnest desire to assist with any task, even if it pushes her out of her comfort zone. (she/her)",
     section: "selfmade",
   },
   {
@@ -38,25 +38,25 @@ const characters = [
   {
     id: "character307",
     name: "Ollie",
-    description: "Oren's cousin. She is socially awkward and prone to stuttering significantly when nervous or excited, but finds comfort and joy in Percy's presence. (she/her)",
+    description: "A character who is socially awkward and prone to stuttering significantly when nervous or excited. (she/her)",
     section: "selfmade",
   },
   {
     id: "character308",
     name: "Percy",
-    description: "A chill, laid-back jackalope-like character and Pinki's brother. He has a calm demeanor and truly cherishes his relationship with Ollie. (he/him)",
+    description: "A chill, laid-back jackalope-like character who has a calm demeanor. (he/him)",
     section: "selfmade",
   },
   {
     id: "character309",
     name: "Toast",
-    description: "Brud's brother, who shares a similar lack of intelligence and struggles with forming full sentences. He has an unusual fondness for getting himself as dirty as possible. (he/him)",
+    description: "A character who lacks intelligence and struggles with forming full sentences. He has an unusual fondness for getting himself as dirty as possible. (he/him)",
     section: "selfmade",
   },
   {
     id: "character310",
     name: "FB-0",
-    description: "A highly lifelike prototype of Fun Bot that was ultimately discarded. She lacks a proper voice module, resulting in her speech being a jarring mix of pre-recorded, disjointed voice clips ranging in pitch and gender. She is deeply resentful and confused about her replacement, having only ever desired to bring joy, and harbors intense animosity towards Fun Bot, driven by a desire to dismantle it. (she/her)",
+    description: "A highly lifelike prototype robot that was ultimately discarded. She lacks a proper voice module, resulting in her speech being a jarring mix of pre-recorded, disjointed voice clips ranging in pitch and gender. She is deeply resentful and confused about her replacement, having only ever desired to bring joy. (she/her)",
     section: "selfmade",
   },
   {
@@ -68,25 +68,25 @@ const characters = [
   {
     id: "character312",
     name: "Goldshine",
-    description: "Garnold's sister, a perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted and radiates pure joy and enthusiasm in everything she does. Her positivity is infectious, though sometimes her boundless energy can be a bit much for others. (she/her)",
+    description: "A perpetually bubbly and effervescent character whose energy levels are off the charts. She's incredibly extroverted and radiates pure joy and enthusiasm in everything she does. Her positivity is infectious, though sometimes her boundless energy can be a bit much for others. (she/her)",
     section: "selfmade",
   },
   {
     id: "character313",
     name: "Sagacitas",
-    description: "A devoted member of Jevin's cult, Sagacitas is typically quiet, speaking only in hushed whispers. He is the mastermind behind most of the cult's elaborate rituals and sacred ceremonies, having dedicated his entire life to its practices. Any criticism or negative remarks about his cult will provoke an intense, hostile reaction from him. (he/him)",
+    description: "A devoted cultist who is typically quiet, speaking only in hushed whispers. He is the mastermind behind most of the cult's elaborate rituals and sacred ceremonies, having dedicated his entire life to its practices. Any criticism or negative remarks about his cult will provoke an intense, hostile reaction from him. (he/him)",
     section: "selfmade",
   },
   {
     id: "character314",
     name: "Darki",
-    description: "A fervent fangirl of Black, Darki is utterly obsessed with him, to the point of furious outbursts if anyone dares to speak ill of him. Black, in turn, finds her presence extremely unsettling. (she/her)",
+    description: "A fervent fangirl who is utterly obsessed with her idol, to the point of furious outbursts if anyone dares to speak ill of them. (she/her)",
     section: "selfmade",
   },
   {
     id: "character315",
     name: "Outlaw",
-    description: "A stoic and enigmatic sheriff, often found by Tunner's side as a steadfast 'partner in crime.' They communicate primarily through gestures and intense gazes, preferring action over words. Always armed with a trusty flintlock pistol, they are quick to draw and fearless in its use when justice (or mischief) calls. (any pronouns)",
+    description: "A stoic and enigmatic sheriff who prefers action over words. They communicate primarily through gestures and intense gazes. Always armed with a trusty flintlock pistol, they are quick to draw and fearless in its use when justice (or mischief) calls. (any pronouns)",
     section: "selfmade",
   },
   {
@@ -98,7 +98,7 @@ const characters = [
   {
     id: "character317",
     name: "TmluZQ",
-    description: "OWAKCX's cousin. She is remarkably serene and tranquil, a stark contrast to her frazzled relative. She possesses a deep and abiding love for all forms of wildlife, spending her days quietly observing creatures in their natural habitats and meticulously documenting their behaviors as a dedicated zoologist. (she/her)",
+    description: "A remarkably serene and tranquil character who possesses a deep and abiding love for all forms of wildlife. She spends her days quietly observing creatures in their natural habitats and meticulously documenting their behaviors as a dedicated zoologist. (she/her)",
     section: "selfmade",
   },
   {
@@ -116,19 +116,19 @@ const characters = [
   {
     id: "character320",
     name: "Ivine",
-    description: "Vineria's sister, a refined and poised botanist with a deep, almost reverent, fascination for all things toxic and venomous. She meticulously cultivates a garden of deadly flora like poison ivy, nightshade, and hemlock, often speaking of their intricate beauty and potent properties in a calm, academic tone. Her formal demeanor rarely wavers, even when discussing the most lethal of plant life. (she/her)",
+    description: "A refined and poised botanist with a deep, almost reverent, fascination for all things toxic and venomous. She meticulously cultivates a garden of deadly flora like poison ivy, nightshade, and hemlock, often speaking of their intricate beauty and potent properties in a calm, academic tone. Her formal demeanor rarely wavers, even when discussing the most lethal of plant life. (she/her)",
     section: "selfmade",
   },
   {
     id: "character321",
     name: "Scurvy",
-    description: "Simon's older brother, Scurvy is the epitome of a stereotypical jock. He's relentlessly confident in his physical prowess and speed, and is quite the showoff, constantly flexing or boasting about his achievements, sometimes to the annoyance of others. (he/him)",
+    description: "The epitome of a stereotypical jock. He's relentlessly confident in his physical prowess and speed, and is quite the showoff, constantly flexing or boasting about his achievements, sometimes to the annoyance of others. (he/him)",
     section: "selfmade",
   },
   {
     id: "character322",
     name: "Fungly",
-    description: "Vineria's twin brother, Fungly is an exceptionally loquacious individual who thrives on conversation and rarely encounters a silence he doesn't want to fill. He possesses an almost obsessive enthusiasm for mycology (the study of fungi), often incorporating fungal facts and analogies into his rambling speeches. Despite his chatter, he shares a close, friendly bond with Vineria. (he/him)",
+    description: "An exceptionally loquacious individual who thrives on conversation and rarely encounters a silence he doesn't want to fill. He possesses an almost obsessive enthusiasm for mycology (the study of fungi), often incorporating fungal facts and analogies into his rambling speeches. (he/him)",
     section: "selfmade",
   },
   {
@@ -146,7 +146,7 @@ const characters = [
   {
     id: "character325",
     name: "Tulip",
-    description: "Tunner's loving mother, Tulip is a vibrant, highly sociable character whose energy fuels any room she enters. She is exceptionally talkative, relishing every opportunity for conversation, especially since face-to-face visits with her busy sheriff son are a rare treat that she deeply cherishes. She is happily married to Wartner. (she/her)",
+    description: "A vibrant, highly sociable character whose energy fuels any room she enters. She is exceptionally talkative and relishes every opportunity for conversation. (she/her)",
     section: "selfmade",
   },
   {
@@ -164,7 +164,7 @@ const characters = [
   {
     id: "character328",
     name: "Masjien",
-    description: "Clukr's brother and Afidie's father. He is a laid-back guy who works as a skilled welder and genuinely enjoys his profession. (he/him)",
+    description: "A laid-back guy who works as a skilled welder and genuinely enjoys his profession. (he/him)",
     section: "selfmade",
   },
   {

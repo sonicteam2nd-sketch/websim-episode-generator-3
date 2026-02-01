@@ -3,6 +3,7 @@ import { getModifierInstructions } from './systemMessageGeneratorPart1.js';
 import { getHeadcanonsForCharacters } from './headcanonHandler.js';
 import { getActiveAUInstructions } from './auHandler.js';
 import { getLuckInstructions } from './luckHandler.js';
+import { characterRelations } from './characterRelations.js';
 
 /**
  * Generates the system message for the AI based on selected characters, modifiers, and prompt.
@@ -93,17 +94,10 @@ export function generateSystemMessage(
   }).join('; ');
 
   let selectedCharacterRelationships = "";
-  // Accessing allCharacters from characterHandler directly here
-  const allCharactersMap = new Map(allCharacters.map(char => [char.name, char.description]));
 
-  for (const char1Name of checkedCharacters) {
-    const description = allCharactersMap.get(char1Name);
-    if (description) {
-      for (const char2Name of checkedCharacters) {
-        if (char1Name !== char2Name && description.includes(char2Name)) {
-          selectedCharacterRelationships += `${char1Name}'s description mentions ${char2Name}. `;
-        }
-      }
+  for (const rel of characterRelations) {
+    if (checkedCharacters.includes(rel.source) && checkedCharacters.includes(rel.target)) {
+        selectedCharacterRelationships += `${rel.source} ${rel.text}. `;
     }
   }
 

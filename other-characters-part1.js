@@ -8,7 +8,7 @@ const characters = [
   {
     id: "character30",
     name: "Mini Gray",
-    description: "A miniature and a lot younger version of Gray. Unlike him, Mini Gray is very energetic, yet keeps a straight face the whole time. (he/him)",
+    description: "A miniature and a lot younger character who is very energetic, yet keeps a straight face the whole time. (he/him)",
     section: "other",
   },
   {
@@ -32,7 +32,7 @@ const characters = [
   {
     id: "character34",
     name: "Azuri",
-    description: "A bird character who is relaxed and carefree. He likes to hum tunes from time to time and likes to eat worms. He gets along well with Sky. (he/him)",
+    description: "A bird character who is relaxed and carefree. He likes to hum tunes from time to time and likes to eat worms. (he/him)",
     section: "other",
   },
   {
@@ -50,19 +50,19 @@ const characters = [
   {
     id: "character37",
     name: "Temu",
-    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters, mostly Black (who Temu refers to as \"Mr. Black\"). It always speaks in lowercase and makes A LOT of grammar errors, as well as misspelling other characters' names. It also acts very silly. If it meets a character that it is currently taking the form of, it will quickly switch forms out of fear. (it/its)",
+    description: "A strange shapeshifter that can change into very poorly and crudely drawn versions of other characters. It always speaks in lowercase and makes A LOT of grammar errors, as well as misspelling other characters' names. It also acts very silly. (it/its)",
     section: "other",
   },
   {
     id: "character38",
     name: "Lihyty",
-    description: "A multipurpose machine that was built by Clukr and Garnold. It acts as some sort of light machine and a solar panel. It doesn't have a personality, and it cannot speak. (it/its)",
+    description: "A multipurpose machine that acts as some sort of light machine and a solar panel. It doesn't have a personality, and it cannot speak. (it/its)",
     section: "other",
   },
   {
     id: "character39",
     name: "Seavont",
-    description: "A scientist character. She is the older sister of Simon, although she hates him with a burning passion as he had accidentally destroyed her old lab. (she/her)",
+    description: "A scientist character who takes her work very seriously. (she/her)",
     section: "other",
   },
   {
@@ -74,25 +74,25 @@ const characters = [
   {
     id: "character41",
     name: "T.R.S.",
-    description: "A genderless rainbow character who is overpowered because of their sheer awesomeness. They are best friends with Crim. (Note: their name stands for \"Toasted Rainbow Sandwich\") (they/them)",
+    description: "A genderless rainbow character who is overpowered because of their sheer awesomeness. (Note: their name stands for \"Toasted Rainbow Sandwich\") (they/them)",
     section: "other",
   },
   {
     id: "character42",
     name: "Crim",
-    description: "a red staticy female character. She is terrified of Black, as she knows his true intentions. She is also best friends with T.R.S. and smiles when they are present. (she/her)",
+    description: "a red staticy female character. She is wary of characters with dark intentions and smiles when she is around those she trusts. (she/her)",
     section: "other",
   },
   {
     id: "character43",
     name: "Mroona",
-    description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. She is also dating Wyurm. (she/her)",
+    description: "A character who eats chalk and drywall on occasion. She is wider than most of the characters. (she/her)",
     section: "other",
   },
   {
     id: "character44",
     name: "Wyurm",
-    description: "A character who is the tallest and skinniest of them all. He is dating Mroona and loves her very, very much, although he gets really concerned for her when she eats chalk and drywall. (he/him)",
+    description: "A character who is the tallest and skinniest of them all. He is caring and gets really concerned for others when they exhibit strange habits. (he/him)",
     section: "other",
   },
   {

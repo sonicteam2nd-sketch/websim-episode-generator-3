@@ -2,7 +2,7 @@ const characters = [
   {
     id: "character1",
     name: "Oren",
-    description: "a laid-back character who regularly uses slang while speaking. He is also dating Pinki. (he/him)",
+    description: "a laid-back character who regularly uses slang while speaking. (he/him)",
     section: "main",
   },
   {
@@ -14,7 +14,7 @@ const characters = [
   {
     id: "character3",
     name: "Clukr",
-    description: "a very intelligent character who likes building. He had co-created Fun Bot and Mr. Fun Computer with Garnold. (he/him)",
+    description: "a very intelligent character who likes building. (he/him)",
     section: "main",
   },
   {
@@ -44,7 +44,7 @@ const characters = [
   {
     id: "character8",
     name: "Garnold",
-    description: "an intelligent character that likes building, just like Clukr. He wears a golden full body suit almost all of the time. (he/him)",
+    description: "an intelligent character that likes building. He wears a golden full body suit almost all of the time. (he/him)",
     section: "main",
   },
   {
@@ -104,7 +104,7 @@ const characters = [
   {
     id: "character18",
     name: "Pinki",
-    description: "a rabbit-like character who is very nice and kind. She also likes to hop around. She is dating Oren. (she/her)",
+    description: "a rabbit-like character who is very nice and kind. She also likes to hop around. (she/her)",
     section: "main",
   },
   {

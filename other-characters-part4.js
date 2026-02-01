@@ -26,7 +26,7 @@ const characters = [
   {
     id: "character335",
     name: "Pillar",
-    description: "A sentient stone column and the sibling of Ston. Unlike his quiet brother, Pillar is an incessant talker, filling the air with a stream-of-consciousness monologue about every random thought that crosses his mind. (he/him)",
+    description: "A sentient stone column who is an incessant talker, filling the air with a stream-of-consciousness monologue about every random thought that crosses his mind. (he/him)",
     section: "other",
   },
   {
@@ -86,7 +86,7 @@ const characters = [
   {
     id: "character345",
     name: "Bekkon",
-    description: "An intellectually gifted and imaginative individual with a deep passion for microbiology, specifically the study of bacterial cultures. Despite his analytical mind, he is remarkably caring. He is one of the few who can navigate Daryl's abrasive temperament, and the two share a close friendship. (he/him)",
+    description: "An intellectually gifted and imaginative individual with a deep passion for microbiology, specifically the study of bacterial cultures. Despite his analytical mind, he is remarkably caring. (he/him)",
     section: "other",
   },
   {
