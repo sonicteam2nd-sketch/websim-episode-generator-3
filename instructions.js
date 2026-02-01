@@ -65,7 +65,8 @@ export function setupInstructions() {
         <li><strong>The Rolls:</strong> You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong> to characters.</li>
         <li><strong>Betting:</strong> Use the "Bet" dropdown to increase the odds (50% chance) of rolling a specific effect category.</li>
         <li><strong>Persistence:</strong> These effects are mandatory for the next generation and cannot be removed manually.</li>
-        <li><strong>Replenishment:</strong> Your rolls replenish automatically only after a script is generated.</li>
+        <li><strong>One-Time Use:</strong> Active luck effects <strong>wear off completely</strong> once a script is generated, allowing you to roll for fresh fates.</li>
+        <li><strong>Replenishment:</strong> Your roll count replenishes back to 5 automatically only after a script is generated.</li>
         <li><strong>Selection Warning:</strong> The system will warn you if characters with active luck effects are not currently selected in your main list.</li>
       </ul>
 
