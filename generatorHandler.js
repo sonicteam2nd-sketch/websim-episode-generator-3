@@ -9,6 +9,7 @@ import {
 } from './modifierHandler.js';
 import { validateModifiers } from './modifierValidation.js';
 import { isStoryModeEnabled } from './storyModeHandler.js';
+import { isGenerateTitleEnabled } from './titleToggleHandler.js';
 
 // New import for system message generation
 import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
@@ -160,7 +161,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           prompt,
           specificInclusion,
           false,
-          storyModeConfigs
+          storyModeConfigs,
+          isGenerateTitleEnabled()
         );
         messagesToSend = [{
           role: "system",

@@ -27,7 +27,8 @@ export function generateSystemMessage(
   userPrompt,
   specificInclusion,
   isInteractive = false, // NEW PARAMETER
-  storyModeConfigs = {} // NEW PARAMETER for story mode configuration
+  storyModeConfigs = {}, // NEW PARAMETER for story mode configuration
+  generateTitle = false // NEW: Global toggle for title generation
 ) {
   const modifierInstructions = getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters);
   const headcanonInstructions = getHeadcanonsForCharacters(checkedCharacters);
@@ -133,6 +134,10 @@ For non-interactive mode, adhere strictly to the format:
 5. The script MUST be complete, errorless, resolve the core plot unless specified otherwise, and conclude naturally with an "END." marker.
 
 Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
+
+  if (generateTitle) {
+      baseInstruction += `\n\n**TITLE REQUIREMENT:** You MUST generate a creative, catchy, and thematic title for this episode. Place it at the very beginning of the script output, formatted exactly as: "TITLE: [Your Script Title]".`;
+  }
 
   const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled } = storyModeConfigs;
   const segmentLength = 800; // Fixed length for AI reliability and token limits

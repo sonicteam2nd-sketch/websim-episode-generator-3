@@ -1,4 +1,5 @@
 import { isStoryModeEnabled } from './storyModeHandler.js';
+import { isGenerateTitleEnabled } from './titleToggleHandler.js';
 import { getStoryModeConfigs } from './modifierHandler.js';
 import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 import { getConversationHistory, setConversationHistory, setIsInteractiveSessionActive, setGenerationInProgress } from './interactiveState.js';
@@ -72,7 +73,8 @@ export function initializeInteractiveSession(prompt, specificInclusion, checkedC
         prompt,
         specificInclusion,
         true, // isInteractive = true
-        storyModeConfigs
+        storyModeConfigs,
+        isGenerateTitleEnabled()
     );
 
     // Store initial system and prompt in history to ensure continuity
