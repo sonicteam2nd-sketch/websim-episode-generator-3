@@ -12,7 +12,6 @@ import { setupOtherProjects } from './otherProjectsHandler.js';
 import { setupHeadcanons } from './headcanonHandler.js';
 import { setupAUs } from './auHandler.js';
 import { setupStoryModeToggle } from './storyModeHandler.js';
-import { setupTitleToggle } from './titleToggleHandler.js';
 import { setupLengthControls } from './lengthControlHandler.js';
 import { setupSelectionButtons } from './selectionHandler.js';
 import { setupSuperRandomizer } from './randomizerHandler.js';
