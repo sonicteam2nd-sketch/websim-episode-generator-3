@@ -3,7 +3,10 @@ import { isStoryModeEnabled } from './storyModeHandler.js';
 /**
  * Validates Story Mode, Basic Styles, and Death/Personality logic conflicts.
  */
-export function validateConflictsPart1(selectedModifiers) {
+export function validateConflictsPart1(rawSelectedModifiers) {
+  // Normalize modifiers by stripping the randomizer prefix to ensure conflict detection works for How Unfortunate
+  const selectedModifiers = rawSelectedModifiers.map(mod => mod.replace(/^RANDOM_MODIFIER_/, ''));
+  
   const isInteractive = isStoryModeEnabled();
   const hasHelluva = selectedModifiers.includes("Helluva");
   const hasControlledProfanity = selectedModifiers.includes("Controlled Profanity");
@@ -81,9 +84,10 @@ export function validateConflictsPart1(selectedModifiers) {
     return 'The "Sugarcoated" modifier conflicts with profanity modifiers. You cannot be both sickeningly sweet and foul-mouthed at the same time.';
   }
 
-  const hasMajorGore = selectedModifiers.some(mod => majorGoreModifiers.includes(mod));
+  const highIntensityGore = ["Gorefest", "BLOODSHED", "SHREDDER"];
+  const hasOtherHighIntensityGore = selectedModifiers.some(mod => highIntensityGore.includes(mod));
   
-  if (hasCasualGore && hasMajorGore) {
+  if (hasCasualGore && hasOtherHighIntensityGore) {
     return 'The "Casual Gore" modifier cannot be used with other high-intensity gore modifiers ("Gorefest", "BLOODSHED", "SHREDDER"). Please choose only one.';
   }
 

@@ -120,9 +120,9 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
   }
 
   // Requirement for Violence Modifiers
-  const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined"];
+  const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined", "Casual Gore", "SHREDDER"];
   if (selectedModifiers.includes("Last Man Standing") && !selectedModifiers.some(mod => violenceModifiers.includes(mod))) {
-    return 'The "Last Man Standing" modifier requires a violence modifier to be active (e.g., Gorefest, BLOODSHED, Brutal AI).';
+    return 'The "Last Man Standing" modifier requires a violence modifier to be active (e.g., Gorefest, BLOODSHED, Casual Gore).';
   }
 
   // Part 11 Character Requirements
@@ -190,8 +190,8 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     return 'The "The Invisible World" modifier requires "OWAKCX" to be selected.';
   }
 
-  if (selectedModifiers.includes("Hard Insides") && !(selectedModifiers.includes("Gorefest") || selectedModifiers.includes("BLOODSHED") || selectedModifiers.includes("BloodshedGorefestCombined") || selectedModifiers.includes("Casual Gore"))) {
-    return 'The "Hard Insides" modifier requires "Gorefest", "BLOODSHED", or "Casual Gore" to be selected.';
+  if (selectedModifiers.includes("Hard Insides") && !(selectedModifiers.includes("Gorefest") || selectedModifiers.includes("BLOODSHED") || selectedModifiers.includes("Casual Gore") || selectedModifiers.includes("SHREDDER"))) {
+    return 'The "Hard Insides" modifier requires "Gorefest", "BLOODSHED", "SHREDDER", or "Casual Gore" to be selected.';
   }
 
   if (selectedModifiers.includes("Five Nights")) {
