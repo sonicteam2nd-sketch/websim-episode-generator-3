@@ -179,6 +179,12 @@ const characters = [
     description: "A relentless vigilante clad in full military gear and a gas mask that distorts her voice into a rasping, unintelligible growl. She operates on the belief that fear is the only way to enforce order, strictly punishing those she deems 'criminals' with any means necessary. She prefers intimidation via her brandished powersaw over lethal force, though she isn't afraid to leave a painful mark to ensure her message isn't ignored. (she/her)",
     section: "selfmade",
   },
+  {
+    id: "character353",
+    name: "Karmel",
+    description: "A professional executioner who takes great pride in his efficiency. While he is an intimidating presence—wielding a specialized axe that is quite literally twice his size—he is remarkably polite, soft-spoken, and respectful to everyone he meets outside of his grim profession. (he/him)",
+    section: "selfmade",
+  },
 ];
 
 export default characters;
