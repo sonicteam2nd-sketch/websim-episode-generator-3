@@ -49,7 +49,8 @@ body.dark-mode button:disabled {
 #modifiers-button,
 #other-projects-button,
 #headcanon-button,
-#au-button {
+#au-button,
+#luck-button {
   position: absolute;
   top: 30px;
   width: 45px;
@@ -108,7 +109,8 @@ body.dark-mode #vault-button,
 body.dark-mode #modifiers-button,
 body.dark-mode #other-projects-button,
 body.dark-mode #headcanon-button,
-body.dark-mode #au-button {
+body.dark-mode #au-button,
+body.dark-mode #luck-button {
   background-color: #81C784;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
 }
@@ -119,7 +121,8 @@ body.dark-mode #au-button {
 #modifiers-button:hover,
 #other-projects-button:hover,
 #headcanon-button:hover,
-#au-button:hover {
+#au-button:hover,
+#luck-button:hover {
   background-color: #43A047;
   transform: translateY(-1px);
 }
