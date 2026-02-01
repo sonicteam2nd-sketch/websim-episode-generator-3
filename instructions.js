@@ -57,12 +57,7 @@ export function setupInstructions() {
         </li>
         <li><strong>Headcanons (💭):</strong> These are "Hard Rules" stored in your browser. They are extremely effective for enforcing sexuality, specific fears, or secret backstories that the AI will 100% respect.</li>
         <li><strong>Custom AUs (🎭):</strong> Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters.</li>
-        <li><strong>Luck Menu (🎲):</strong> Take a gamble on your characters! You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong>. 
-          <ul>
-            <li><strong>Betting:</strong> Use the dropdown to "Bet" on a specific category. This weights the dice, giving you a 50% chance to roll that specific type of effect.</li>
-            <li><strong>Persistence:</strong> Luck effects are mandatory for the next generation and cannot be removed manually. Your rolls replenish once a script is generated and the effects wear off.</li>
-          </ul>
-        </li>
+        <li><strong>Luck Menu (🎲):</strong> Take a gamble on your characters! You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong>. Use <strong>Betting</strong> to increase the odds (50% chance) of rolling a specific category! These effects are mandatory for the next generation and cannot be removed manually. Your rolls will replenish once a script is generated and the effects wear off. Note: The generator will warn you if luck-affected characters are missing from your selection!</li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Finalizing Your Creation</h3>
