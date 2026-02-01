@@ -51,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setupHeadcanons();
     setupAUs();
     setupStoryModeToggle();
-    setupTitleToggle();
 
     setupLengthControls(lengthSlider, manualLengthInput, wordCountDisplay, minWordCount, maxWordCount);
     setupSelectionButtons(selectAllButton, deselectAllButton);

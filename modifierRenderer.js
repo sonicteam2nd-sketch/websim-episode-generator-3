@@ -10,6 +10,7 @@ import {
     HIDDEN_HOPE_UNLOCK_KEY,
     HIDDEN_HOPE_MODIFIER_ID
 } from './modifierConfig.js';
+import { isGenerateTitleEnabled, setGenerateTitleEnabled } from './titleToggleHandler.js';
 
 /**
  * Helper to make a section collapsible
@@ -31,6 +32,11 @@ export function renderMetaConfigs(container) {
     metaSection.classList.add('modifier-config-section');
     metaSection.innerHTML = `
         <h3>Global Settings</h3>
+        <div id="title-generation-config" class="modifier-item" style="margin-bottom: 15px;">
+            <input type="checkbox" id="config-generate-title-toggle">
+            <label for="config-generate-title-toggle">Generate Script Title</label>
+            <span class="modifier-description">If enabled, the AI will create a thematic title for your episode at the start of the script.</span>
+        </div>
         <div id="true-chaos-config" class="modifier-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="config-true-chaos-toggle">
             <label for="config-true-chaos-toggle" style="color: #e91e63; font-weight: 900;">TRUE CHAOS</label>
@@ -39,6 +45,12 @@ export function renderMetaConfigs(container) {
     `;
     container.appendChild(metaSection);
     makeCollapsible(metaSection);
+
+    const titleToggle = metaSection.querySelector('#config-generate-title-toggle');
+    titleToggle.checked = isGenerateTitleEnabled();
+    titleToggle.addEventListener('change', () => {
+        setGenerateTitleEnabled(titleToggle.checked);
+    });
 
     const trueChaosToggle = metaSection.querySelector('#config-true-chaos-toggle');
     trueChaosToggle.checked = isTrueChaosActive();
