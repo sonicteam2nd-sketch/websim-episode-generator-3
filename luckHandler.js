@@ -6,21 +6,51 @@ const LUCK_EFFECTS = {
         { name: "Social Pariah", description: "Every other character finds them inexplicably repulsive or annoying, avoiding them or being rude." },
         { name: "The Jinx", description: "They accidentally cause disasters for themselves and anyone they try to help." },
         { name: "Cloud of Gloom", description: "They are followed by a literal small rain cloud that dampens their spirit and makes them fail at tasks." },
-        { name: "Mute Curse", description: "They are completely unable to speak for the entire episode, forced to use gestures that others might misunderstand." }
+        { name: "Mute Curse", description: "They are completely unable to speak for the entire episode, forced to use gestures that others might misunderstand." },
+        { name: "Wild Curse", description: "They transform into a random animal for the entire episode, though they retain their normal personality and ability to speak English." },
+        { name: "Pocket Sand", description: "They constantly find sand in their eyes and pockets, causing them to stumble or miss obvious details." },
+        { name: "Heavy Heart", description: "They feel physically heavy, moving at half speed and struggling to perform even basic physical tasks." },
+        { name: "Bad Luck Magnet", description: "Misfortune follows them; inanimate objects are more likely to fall on or break near them." },
+        { name: "Hiccup Plague", description: "They suffer from loud, uncontrollable hiccups that interrupt their every sentence." },
+        { name: "Irony Mark", description: "Whatever they explicitly try to achieve, the exact opposite outcome occurs through a series of accidents." },
+        { name: "Paper Skin", description: "Their skin becomes as fragile as paper; even a stiff breeze or a coarse fabric feels like a sharp blade." },
+        { name: "Ghostly Fade", description: "They become semi-transparent and quiet, often being completely ignored or forgotten mid-conversation." },
+        { name: "Stinky Aura", description: "They emit a foul odor that is physically repulsive to others, preventing close-range interactions." },
+        { name: "Tongue-Tied", description: "They constantly stutter, mispronounce names, and mix up words, making communication frustrating." }
     ],
     BUFF: [
         { name: "Plot Armor", description: "They are impossibly lucky; dangerous situations somehow always resolve in their favor by pure coincidence." },
         { name: "Heroic Might", description: "They possess temporary super-strength and confidence, capable of overcoming any physical obstacle." },
         { name: "Golden Tongue", description: "They are incredibly persuasive; every character they speak to is inclined to agree with or admire them." },
         { name: "Genius Spark", description: "They have a sudden surge of intellect, allowing them to solve the main conflict with ease." },
-        { name: "Fortune's Favorite", description: "They constantly find useful items or shortcuts that perfectly suit their needs." }
+        { name: "Fortune's Favorite", description: "They constantly find useful items or shortcuts that perfectly suit their needs." },
+        { name: "Iron Gut", description: "They are completely immune to poisons, rot, or bad food, capable of eating literally anything without harm." },
+        { name: "Super Jump", description: "They can leap incredible heights and distances, landing perfectly every time without injury." },
+        { name: "Charismatic Glow", description: "A literal faint gold aura surrounds them, making them appear majestic and trustworthy to all." },
+        { name: "Danger Sense", description: "They have a sixth sense for incoming threats, allowing them to dodge attacks they can't even see." },
+        { name: "Unstoppable Force", description: "When they move with intent, they cannot be physically blocked; they simply push through obstacles with ease." },
+        { name: "Photographic Memory", description: "They remember every detail they've seen or heard perfectly, allowing them to recall vital clues." },
+        { name: "Quick Reflexes", description: "Their reaction time is instantaneous, allowing them to catch falling objects or deflect projectiles." },
+        { name: "Healing Aura", description: "Their presence slowly heals minor injuries and calms the nerves of characters standing near them." },
+        { name: "Master Crafter", description: "They can fix machines or build tools in seconds using whatever scrap is nearby." },
+        { name: "Lucky Penny", description: "They possess a magical coin; whenever a situation is 50/50, it always goes in their favor." }
     ],
     NEUTRALITY: [
         { name: "Narrator's Focus", description: "The narration describes their every mundane action in excessive, dramatic detail, though it doesn't change their luck." },
         { name: "Fashion Icon", description: "They are wearing an incredibly elaborate, glowing, and distracting outfit that everyone comments on." },
         { name: "Gravity-Defiant", description: "They are slightly lighter than air, occasionally floating a few inches off the ground or bouncing higher than normal." },
         { name: "Echoing Voice", description: "Their voice boomerangs back at them, causing every line of dialogue to be repeated twice in the script." },
-        { name: "Monologue Virus", description: "They have a compulsive need to explain their inner thoughts in long, slightly poetic monologues." }
+        { name: "Monologue Virus", description: "They have a compulsive need to explain their inner thoughts in long, slightly poetic monologues." },
+        { name: "Jazz Hands", description: "They involuntarily strike dramatic poses and use flamboyant hand gestures at the end of every sentence." },
+        { name: "Particle Trail", description: "They leave a harmless trail of glowing bubbles or tiny stars behind them as they move." },
+        { name: "Black and White", description: "They lose all color, appearing exactly like a character from an old grayscale cartoon." },
+        { name: "Spotlight", description: "A mysterious, heavenly spotlight follows them from above, illuminating them even in total darkness." },
+        { name: "Narrator Commentary", description: "They can hear the narrator's voice and occasionally argue with it or ask it for clarification." },
+        { name: "Third Person", description: "They refer to themselves exclusively in the third person for the duration of the episode." },
+        { name: "Opera Singer", description: "Every single line of their dialogue must be sung in a dramatic, operatic style." },
+        { name: "Shiny", description: "Their skin/fur becomes highly reflective, acting like a mirror to anyone who looks at them." },
+        { name: "Slow Motion", description: "They move and speak as if they are in a slow-motion video, though the world moves at normal speed." },
+        { name: "Random Hat", description: "A different, increasingly absurd hat appears on their head every time they enter a new scene." }
     ]
 };
 
@@ -103,6 +133,11 @@ export function setupLuckMenu() {
         const selectedChar = charSelect.value;
         if (!selectedChar) {
             alert("Please select a character first!");
+            return;
+        }
+
+        if (activeLuck[selectedChar]) {
+            alert(`${selectedChar} already has an active effect! You must wait until the next generation or remove it manually.`);
             return;
         }
 
