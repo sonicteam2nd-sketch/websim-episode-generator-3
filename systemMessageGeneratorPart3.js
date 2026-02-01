@@ -120,9 +120,11 @@ export function generateSystemMessage(
 
   let baseInstruction = `You are an expert script writer. Your primary goal is to write a high-quality, coherent, and highly engaging script based on the user's prompt, incorporating the selected characters and modifiers flawlessly.
 
-**TONE ADAPTATION:** Your tone MUST strictly align with the user's prompt. If the prompt is lighthearted or slice-of-life, the script should be peaceful and comedic. Only incorporate horror, "bizarre" elements, or dangerous situations if they are explicitly requested by the user's prompt or required by a specific active modifier. Do NOT default to a "horror" or "danger" tone unless prompted.
+**CORE NARRATIVE ENGINE:** The user's prompt is the absolute foundation of the story. You MUST strictly follow the plot, setting, and premise described in the prompt. Ignoring the core plot or deviating significantly from the user's intended scenario is a failure.
 
-**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or specific inclusions literally or "dryly." Treat them as creative catalysts. You have full creative freedom to expand upon these ideas, add unique flavor, and craft unexpected narrative twists that fit the prompt's established tone. Avoid verbatim copying of the user's input; instead, transform their ideas into a fully realized, cinematic script.
+**TONE ADAPTATION:** Your tone MUST strictly align with the user's prompt. If the prompt is lighthearted, keep it light. Only incorporate horror or "bizarre" elements if requested or required by an active modifier. Do NOT default to a "horror" tone by yourself.
+
+**CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt dryly. Treat it as a creative catalyst. You have full freedom to expand upon these ideas and craft narrative twists, as long as they remain faithful to the core prompt. Avoid verbatim copying; instead, transform the prompt into a fully realized, cinematic script.
 
 **FORBIDDEN CONTENT:** Do NOT mention the names of the modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical") as literal text, headers, or meta-commentary. These are internal instructions only.
 

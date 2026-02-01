@@ -216,7 +216,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
           const luckInstructionsForValidator = getLuckInstructions(checkedCharacters);
-          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, specificInclusion, luckInstructionsForValidator);
+          const finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, prompt, specificInclusion, luckInstructionsForValidator);
           
           let showingOriginal = false;
           outputDiv.innerHTML = `<pre>${finalScript}</pre>`;
