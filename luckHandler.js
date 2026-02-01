@@ -3,17 +3,19 @@ import { LUCK_EFFECTS } from './luckData.js';
 import { renderLuckMenuUI } from './luckRenderer.js';
 
 let activeLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
-
-// removed constant LUCK_EFFECTS logic (moved to luckData.js)
+let remainingRolls = parseInt(localStorage.getItem('luckRollsRemaining') ?? '5', 10);
 
 export function setupLuckMenu() {
     const luckOverlay = document.getElementById('luck-overlay');
     
-    // removed internal luckOverlay.innerHTML construction (moved to luckRenderer.js)
-
     const onRoll = (selectedChar, callback) => {
         if (!selectedChar) {
             alert("Please select a character first!");
+            return;
+        }
+
+        if (remainingRolls <= 0) {
+            alert("No rolls remaining! Generate a script to replenish your luck.");
             return;
         }
 
@@ -33,8 +35,10 @@ export function setupLuckMenu() {
             description: effectData.description
         };
 
+        remainingRolls--;
+        localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
         localStorage.setItem('activeLuckEffects', JSON.stringify(activeLuck));
-        callback(type, effectData);
+        callback(type, effectData, remainingRolls);
     };
 
     const onPopulate = (charSelect) => {
@@ -50,7 +54,7 @@ export function setupLuckMenu() {
 
     const luckButton = document.getElementById('luck-button');
     luckButton.addEventListener('click', () => {
-        renderLuckMenuUI(luckOverlay, activeLuck, onRoll, onPopulate);
+        renderLuckMenuUI(luckOverlay, activeLuck, onRoll, onPopulate, remainingRolls);
         luckOverlay.style.display = 'flex';
     });
 
@@ -87,6 +91,11 @@ export function consumeLuckEffects(activeCharacterNames) {
             delete currentLuck[name];
         }
     });
+    
+    // Replenish rolls
+    remainingRolls = 5;
+    localStorage.setItem('luckRollsRemaining', '5');
+    
     localStorage.setItem('activeLuckEffects', JSON.stringify(currentLuck));
     activeLuck = currentLuck;
 }
