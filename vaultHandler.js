@@ -121,7 +121,7 @@ export function setupVault() {
     const isHiddenHopeUnlocked = localStorage.getItem('hiddenHopeUnlocked') === 'true';
     if (!isHiddenHopeUnlocked) {
         const hintP = document.createElement('p');
-        hintP.textContent = "Hint: Fifty clicks on the 🌙 toggle."; 
+        hintP.textContent = "Hint: Fifty clicks on the Dark Mode toggle in Global Settings."; 
         hintP.style.marginTop = '1000px'; 
         hintP.style.fontSize = '0.8em';
         hintP.style.fontStyle = 'normal';

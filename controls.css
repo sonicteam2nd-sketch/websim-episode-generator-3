@@ -72,33 +72,28 @@ body.dark-mode button:disabled {
     right: 20px;
 }
 
-#dark-mode-toggle {
+#vault-button {
     right: 75px;
     font-size: 20px;
 }
 
-#vault-button {
+#modifiers-button {
     right: 130px;
     font-size: 20px;
 }
 
-#modifiers-button {
-    right: 185px;
-    font-size: 20px;
-}
-
 #other-projects-button {
-  right: 240px;
+  right: 185px;
   font-size: 20px;
 }
 
 #headcanon-button {
-  right: 295px;
+  right: 240px;
   font-size: 20px;
 }
 
 #au-button {
-  right: 350px;
+  right: 295px;
   font-size: 20px;
 }
 

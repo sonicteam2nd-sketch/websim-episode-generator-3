@@ -1,4 +1,4 @@
-import { isTrueChaosActive, setTrueChaosActive, isSoloStoryActive, setSoloStoryActive } from './modifierConfig.js';
+import { isTrueChaosActive, setTrueChaosActive, isSoloStoryActive, setSoloStoryActive, HIDDEN_HOPE_UNLOCK_KEY } from './modifierConfig.js';
 import { isGenerateTitleEnabled, setGenerateTitleEnabled } from './titleToggleHandler.js';
 import { makeCollapsible } from './modifierRendererUtils.js';
 
@@ -15,6 +15,11 @@ export function renderMetaConfigs(container) {
             <label for="config-true-chaos-toggle" style="color: #e91e63; font-weight: 900;">TRUE CHAOS</label>
             <span class="modifier-description">Bypasses all modifier conflict checks. Allows you to enable everything at once, regardless of logic or safety.</span>
         </div>
+        <div id="dark-mode-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-dark-mode-toggle">
+            <label for="config-dark-mode-toggle">Dark Mode</label>
+            <span class="modifier-description">Switches the interface to a darker color palette.</span>
+        </div>
         <div id="title-generation-config" class="modifier-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="config-generate-title-toggle">
             <label for="config-generate-title-toggle">Generate Script Title</label>
@@ -28,6 +33,36 @@ export function renderMetaConfigs(container) {
     `;
     container.appendChild(metaSection);
     makeCollapsible(metaSection);
+
+    // Dark Mode Logic
+    const darkModeToggle = metaSection.querySelector('#config-dark-mode-toggle');
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+    darkModeToggle.checked = isDarkMode;
+
+    const DARK_MODE_CLICK_COUNT_KEY = 'darkModeClickCount';
+    const REQUIRED_CLICKS = 50;
+
+    darkModeToggle.addEventListener('change', () => {
+        const isUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
+        if (!isUnlocked) {
+            let clickCount = parseInt(sessionStorage.getItem(DARK_MODE_CLICK_COUNT_KEY) || '0', 10);
+            clickCount++;
+            sessionStorage.setItem(DARK_MODE_CLICK_COUNT_KEY, clickCount);
+
+            if (clickCount >= REQUIRED_CLICKS) {
+                localStorage.setItem(HIDDEN_HOPE_UNLOCK_KEY, 'true');
+                alert("check.modifiers");
+                sessionStorage.removeItem(DARK_MODE_CLICK_COUNT_KEY);
+            }
+        }
+
+        if (darkModeToggle.checked) {
+            document.body.classList.add('dark-mode');
+        } else {
+            document.body.classList.remove('dark-mode');
+        }
+        localStorage.setItem('darkMode', darkModeToggle.checked);
+    });
 
     const titleToggle = metaSection.querySelector('#config-generate-title-toggle');
     titleToggle.checked = isGenerateTitleEnabled();
