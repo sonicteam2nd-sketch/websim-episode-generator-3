@@ -32,15 +32,15 @@ export function renderMetaConfigs(container) {
     metaSection.classList.add('modifier-config-section');
     metaSection.innerHTML = `
         <h3>Global Settings</h3>
-        <div id="title-generation-config" class="modifier-item" style="margin-bottom: 15px;">
-            <input type="checkbox" id="config-generate-title-toggle">
-            <label for="config-generate-title-toggle">Generate Script Title</label>
-            <span class="modifier-description">If enabled, the AI will create a thematic title for your episode at the start of the script.</span>
-        </div>
-        <div id="true-chaos-config" class="modifier-item" style="margin-bottom: 10px;">
+        <div id="true-chaos-config" class="modifier-item" style="margin-bottom: 15px;">
             <input type="checkbox" id="config-true-chaos-toggle">
             <label for="config-true-chaos-toggle" style="color: #e91e63; font-weight: 900;">TRUE CHAOS</label>
             <span class="modifier-description">Bypasses all modifier conflict checks. Allows you to enable everything at once, regardless of logic or safety.</span>
+        </div>
+        <div id="title-generation-config" class="modifier-item" style="margin-bottom: 10px;">
+            <input type="checkbox" id="config-generate-title-toggle">
+            <label for="config-generate-title-toggle">Generate Script Title</label>
+            <span class="modifier-description">If enabled, the AI will create a thematic title for your episode at the start of the script.</span>
         </div>
     `;
     container.appendChild(metaSection);
