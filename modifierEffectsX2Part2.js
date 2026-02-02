@@ -21,7 +21,7 @@ export function applyChickenJockeyModifierX2(selectedModifiers, hasX2) {
 
 export function applyFreshServingsOfSlopModifierX2(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("Fresh Servings Of SLOP") && hasX2) {
-    return " The 'kids content farm' style is intensified to the point of being overwhelming and potentially headache-inducing. The script must feature constant, overlapping shouting, non-stop distracting sound effects, visual descriptions involving flashing lights and extreme saturation, and plot holes so severe they destroy any semblance of continuity. Focus on endless, grating repetition and juvenile chaos.";
+    return " The 'kids content farm' style is intensified to the point of being overwhelming and potentially headache-inducing. The script must feature constant, overlapping shouting, non-stop distracting sound effects, visual descriptions involving flashing lights and extreme saturation, and plot holes so severe they destroy any semblance of continuity. Focus on a frantic pace and juvenile chaos. CRITICAL: You are strictly forbidden from repeating characters or words (like infinite 'A's or the same sentence over and over) to pad the length.";
   }
   return "";
 }

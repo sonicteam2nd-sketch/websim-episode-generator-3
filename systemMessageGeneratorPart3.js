@@ -132,6 +132,8 @@ export function generateSystemMessage(
 
 Ensure the story follows a logical progression where events have clear causes and effects. Characters should react naturally to the events happening around them. Maintain consistent internal logic.
 
+**NO PADDING OR INFINITE LOOPS:** You are strictly prohibited from using long strings of repetitive characters or words (e.g., "AAAAAAAAAA...", "HELP HELP HELP...") to pad the script length or simulate screaming. Screams or loud noises must be kept brief and punchy. Do NOT repeat the same line of dialogue or the same action multiple times to reach the word count goal.
+
 For non-interactive mode, adhere strictly to the format:
 1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
 2. Use detailed, all-caps scene headings (e.g., INT. COFFEE SHOP - DAY) and dialogue formatted as: CHARACTER NAME: Dialogue.
