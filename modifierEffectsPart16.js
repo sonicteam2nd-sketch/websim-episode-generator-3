@@ -119,7 +119,7 @@ export function applyDarkHumorModifier(selectedModifiers) {
 
 export function applyAsdfSprunkiModifier(selectedModifiers) {
   if (selectedModifiers.includes("ASDFsprunki")) {
-    return " The 'ASDFsprunki' protocol is active: At random, unpredictable intervals, a character MUST suddenly perform or trigger a classic asdfmovie-style gag that is completely unrelated to the current scene (e.g., a character suddenly says 'I like trains' followed by a train sound effect, or someone puts down a 'Mine Turtle' that says 'Hello!', or the 'It's Muffin Time' song briefly plays). These gags should be brief, jarring, and immediately followed by the story resuming as if nothing happened.";
+    return " The 'ASDFsprunki' protocol is active: At random, unpredictable intervals, a character MUST suddenly perform or trigger a classic asdfmovie-style gag that is completely unrelated to the current scene (e.g., a character suddenly says 'I like trains' followed by a full-sized locomotive immediately plowing through the scene and hitting a character, or someone puts down a 'Mine Turtle' that says 'Hello!', or the 'It's Muffin Time' song briefly plays). These gags should be brief, jarring, and immediately followed by the story resuming as if nothing happened.";
   }
   return "";
 }
