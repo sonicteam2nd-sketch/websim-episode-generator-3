@@ -33,13 +33,13 @@ export function setupLuckMenu() {
         let type;
 
         if (betType && betType !== 'NONE') {
-            // Weighted roll: 50% chance for the bet category, 25% for each of the other two.
+            // Weighted roll: 70% chance for the bet category, 15% for each of the other two.
             const roll = Math.random();
-            if (roll < 0.5) {
+            if (roll < 0.7) {
                 type = betType;
             } else {
                 const remaining = categories.filter(c => c !== betType);
-                type = roll < 0.75 ? remaining[0] : remaining[1];
+                type = roll < 0.85 ? remaining[0] : remaining[1];
             }
         } else {
             // Standard fair 1/3 distribution
