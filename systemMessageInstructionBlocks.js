@@ -16,6 +16,8 @@ export function getBaseScriptInstruction(wordCountRange, generateTitle) {
 
 Ensure the story follows a logical progression where events have clear causes and effects. Characters should react naturally to the events happening around them. Maintain consistent internal logic.
 
+**NARRATIVE CONTEXT & LOGIC:** Most events in the script MUST make sense within the established narrative context. Characters should not perform actions that are completely disconnected from the current scene or their motivations unless a modifier explicitly forces chaotic or "random" behavior (e.g., ASDFsprunki, Unallowed). Prioritize plausible cause-and-effect transitions between scenes.
+
 **NO PADDING OR INFINITE LOOPS:** You are strictly prohibited from using long strings of repetitive characters or words (e.g., "AAAAAAAAAA...", "HELP HELP HELP...") to pad the script length or simulate screaming. Screams or loud noises must be kept brief and punchy. Do NOT repeat the same line of dialogue or the same action multiple times to reach the word count goal.
 
 For non-interactive mode, adhere strictly to the format:
@@ -60,7 +62,7 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
 
 **CRITICAL DIRECTIVE ON CREATIVITY:** Do NOT interpret the user's prompt or choices literally or "dryly." Treat them as creative catalysts. Expand upon the user's input with original prose, unique character reactions, and rich descriptions. Do not just mirror the user's words.
 
-Ensure the story follows a logical progression where events have clear causes and effects. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
+**NARRATIVE CONTEXT & CONTINUITY:** Ensure the story follows a logical progression where events have clear causes and effects. Most actions and plot developments must make sense within the current narrative context. Even in high-chaos scenarios, maintain a thread of continuity so the story feels like a sequence of connected events rather than a series of unrelated skits. The story must be split into parts, where every choice matters. After each part (except the final one), you MUST provide ${numberOfChoices} distinct, impactful choices that continue the narrative. ${customChoiceNote}
 
       Your response MUST be ONLY a raw JSON object that strictly adheres to this JSON schema, and include no other text, markdown blocks, or explanation. Ensure the response begins with '{' and ends with '}':
       {
