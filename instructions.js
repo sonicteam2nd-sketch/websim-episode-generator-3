@@ -33,7 +33,7 @@ export function setupInstructions() {
         <li><strong>Miscellaneous Characters:</strong> Characters that are either extras to the original Sprunki, or are from numerous fan content about it, with some being more obscure than others. There are also some others that don't meet the previously mentioned criterias, but are in the section anyway.</li>
         <li><strong>RBF’s Characters:</strong> Characters made by RabieBubFan, the creator of this episode generator!</li>
         <li><strong>Vault Characters:</strong> Characters unlocked by finding some hidden codes. There should be a list somewhere around here…</li>
-        <li><strong>Custom Characters:</strong> Characters that YOU can create!</li>
+        <li><strong>Custom Characters:</strong> Characters that YOU can create! Use the <strong>Import/Export</strong> buttons in this section to save your creations to a file or load characters from others.</li>
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Interactive Story Mode</h3>
@@ -54,10 +54,10 @@ export function setupInstructions() {
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Headcanons (💭)</h3>
-      <p>These are "Hard Rules" stored in your browser. They are extremely effective for enforcing specific character traits, fears, or secret backstories that the AI will strictly respect. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <p>These are "Hard Rules" stored in your browser. They are extremely effective for enforcing specific character traits, fears, or secret backstories that the AI will strictly respect. Use the <strong>Import/Export Lore</strong> buttons to share or backup your library of character traits. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">6. Custom AUs (🎭)</h3>
-      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. You can also <strong>Import/Export AUs</strong> to swap between different complex settings easily. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
       <p>Take a gamble on your characters! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
