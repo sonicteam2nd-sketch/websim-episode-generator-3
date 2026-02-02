@@ -109,3 +109,10 @@ export function applyUnallowedModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyDarkHumorModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Dark Humor")) {
+    return " The script should be infused with Dark Humor: characters must frequently make morbid, cynical, or black comedy jokes, especially when facing danger, death, or tragedy. They should treat horrific events with a sense of grim irony or inappropriate wit, maintaining a bleakly comedic tone even in the darkest moments.";
+  }
+  return "";
+}

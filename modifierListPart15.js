@@ -43,5 +43,10 @@ export const modifiersPart15 = [
     id: "modifier-unallowed",
     name: "Unallowed",
     description: "Characters will sometimes try to do things unrelated to the plot, but the plot itself will not let them.",
+  },
+  {
+    id: "modifier-dark-humor",
+    name: "Dark Humor",
+    description: "Characters will frequently make morbid, cynical, or black comedy jokes about the terrible situations they encounter.",
   }
 ];

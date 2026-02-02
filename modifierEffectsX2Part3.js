@@ -175,3 +175,10 @@ export function applyUnallowedModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyDarkHumorModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Dark Humor") && hasX2) {
+    return " The 'Dark Humor' is intensified to a nihilistic degree. Characters don't just joke about tragedy; they find it genuinely hilarious. Every death or injury must be accompanied by a clever, heartless quip or a situational punchline. The narrative itself should lean into the absurdity of suffering, making the entire script feel like a cruel, high-stakes comedy of errors where empathy is non-existent.";
+  }
+  return "";
+}
+

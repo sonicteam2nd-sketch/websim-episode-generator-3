@@ -24,6 +24,7 @@ export function validateConflictsPart1(rawSelectedModifiers) {
   const hasOneByOne = selectedModifiers.includes("One By One");
   const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
   const hasYandereTunner = selectedModifiers.includes("Yandere Tunner");
+  const hasDarkHumor = selectedModifiers.includes("Dark Humor");
 
   // Story Mode Conflicts
   if (isInteractive) {
@@ -80,8 +81,8 @@ export function validateConflictsPart1(rawSelectedModifiers) {
     return 'The "Sugarcoated" modifier conflicts with all violence and horror modifiers. You cannot be both sickeningly sweet and sickeningly violent at the same time.';
   }
 
-  if (selectedModifiers.includes("Sugarcoated") && (hasHelluva || hasControlledProfanity)) {
-    return 'The "Sugarcoated" modifier conflicts with profanity modifiers. You cannot be both sickeningly sweet and foul-mouthed at the same time.';
+  if (selectedModifiers.includes("Sugarcoated") && (hasHelluva || hasControlledProfanity || hasDarkHumor)) {
+    return 'The "Sugarcoated" modifier conflicts with profanity and dark humor modifiers. You cannot be both sickeningly sweet and morbidly cynical at the same time.';
   }
 
   const highIntensityGore = ["Gorefest", "BLOODSHED", "SHREDDER"];
