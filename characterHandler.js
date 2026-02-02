@@ -22,8 +22,6 @@ export const inanimateCharacters = new Set([
     "Mr. Sun",
     "THE EPIC SUN",
     "Mr. Tree",
-    "Fun Bot", // Machine
-    "Mr. Fun Computer", // Computer/Machine
     "Voided Creature", // Pixel mass
     "Lihyty", // Machine
     "Geo", // Object without face/speech
