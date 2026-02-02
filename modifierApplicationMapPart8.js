@@ -12,7 +12,8 @@ import {
   applyHaveYouNotHeardModifier
 } from './modifierEffectsPart15.js';
 
-import { applyShredderModifierX2 } from './modifierEffectsX2Part3.js';
+import { applySugarcoatedModifier } from './modifierEffectsPart16.js';
+import { applyShredderModifierX2, applySugarcoatedModifierX2 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart8 = {
   "SMG4 Type Stuff": (sm, cc, ic, csd) => applySMG4Modifier(sm),
