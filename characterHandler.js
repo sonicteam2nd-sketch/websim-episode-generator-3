@@ -164,6 +164,11 @@ function createSectionContainer(config) {
       <textarea id="custom-character-description" placeholder="Character Description..."></textarea>
       <button id="add-custom-character">Add Custom Character</button>
       <button id="remove-selected-custom-characters">Remove Selected Custom Characters</button>
+      <div class="custom-import-export-controls" style="margin-top: 10px; display: flex; gap: 10px;">
+        <button id="export-custom-characters" style="flex: 1; font-size: 14px; padding: 10px;">Export (.json)</button>
+        <button id="import-custom-characters-trigger" style="flex: 1; font-size: 14px; padding: 10px;">Import (.json)</button>
+        <input type="file" id="import-custom-characters-file" accept=".json" style="display: none;">
+      </div>
     `;
     section.appendChild(inputGroup);
   }
@@ -298,6 +303,63 @@ export function removeSelectedCustomCharacters() {
   // Rebuild allCharactersData and related sets
   populateCharacterData(); // Call the function to re-populate
   renderCharacters();
+}
+
+export function exportCustomCharacters() {
+    if (customCharacters.length === 0) {
+        alert("No custom characters to export.");
+        return;
+    }
+    const dataStr = JSON.stringify(customCharacters, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `sprunki_custom_characters_${Date.now()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+export function importCustomCharacters(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const imported = JSON.parse(e.target.result);
+            if (!Array.isArray(imported)) throw new Error("Invalid format");
+            
+            const validNewChars = imported.filter(char => {
+                if (!char.name || !char.description) return false;
+                if (allCharacterNames.has(char.name)) {
+                    console.warn(`Skipping import of "${char.name}" as it already exists.`);
+                    return false;
+                }
+                return true;
+            }).map(char => ({
+                ...char,
+                id: `customCharacter${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                section: "custom",
+                isCustom: true
+            }));
+
+            if (validNewChars.length === 0) {
+                alert("No new or valid custom characters found in the file (names might conflict with existing ones).");
+                return;
+            }
+
+            if (confirm(`Import ${validNewChars.length} characters?`)) {
+                customCharacters = [...customCharacters, ...validNewChars];
+                localStorage.setItem('customCharacters', JSON.stringify(customCharacters));
+                populateCharacterData();
+                renderCharacters();
+                alert(`Successfully imported ${validNewChars.length} characters!`);
+            }
+        } catch (err) {
+            alert("Error importing characters: Make sure the file is a valid JSON list.");
+            console.error(err);
+        }
+    };
+    reader.readAsText(file);
 }
 
 export function getSelectedCharactersWithDescriptions() {

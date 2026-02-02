@@ -1,7 +1,9 @@
 import {
   renderCharacters,
   addCustomCharacter,
-  removeSelectedCustomCharacters
+  removeSelectedCustomCharacters,
+  exportCustomCharacters,
+  importCustomCharacters
 } from './characterHandler.js';
 import { setupDarkMode } from './darkMode.js';
 import { setupInstructions } from './instructions.js';
@@ -88,6 +90,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (removeSelectedCustomCharactersButton) {
         removeSelectedCustomCharactersButton.addEventListener('click', () => {
             removeSelectedCustomCharacters();
+        });
+    }
+
+    const exportCustomButton = document.getElementById('export-custom-characters');
+    const importCustomTrigger = document.getElementById('import-custom-characters-trigger');
+    const importCustomFile = document.getElementById('import-custom-characters-file');
+
+    if (exportCustomButton) {
+        exportCustomButton.addEventListener('click', exportCustomCharacters);
+    }
+    if (importCustomTrigger && importCustomFile) {
+        importCustomTrigger.addEventListener('click', () => importCustomFile.click());
+        importCustomFile.addEventListener('change', (e) => {
+            importCustomCharacters(e.target.files[0]);
+            importCustomFile.value = ''; // Reset input
         });
     }
 
