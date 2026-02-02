@@ -20,4 +20,6 @@ export const modifierApplicationMapPart9 = {
   "UnallowedX2": (sm, cc, ic, csd, x2) => applyUnallowedModifierX2(sm, x2),
   "Dark Humor": (sm, cc, ic, csd) => applyDarkHumorModifier(sm),
   "Dark HumorX2": (sm, cc, ic, csd, x2) => applyDarkHumorModifierX2(sm, x2),
+  "ASDFsprunki": (sm, cc, ic, csd) => applyAsdfSprunkiModifier(sm),
+  "ASDFsprunkiX2": (sm, cc, ic, csd, x2) => applyAsdfSprunkiModifierX2(sm, x2),
 };

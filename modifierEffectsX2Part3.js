@@ -182,3 +182,10 @@ export function applyDarkHumorModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyAsdfSprunkiModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("ASDFsprunki") && hasX2) {
+    return " ASDFsprunki X2: The asdfmovie gags are frequent and physically manifested. If a character says 'I like trains', a full-sized locomotive MUST actually plow through the scene and hit a character. If someone mentions a 'Mine Turtle', it must actually explode. The humor is absurdly violent and destructive, with the gags occurring almost every other scene, completely derailing any serious momentum and causing massive environmental damage.";
+  }
+  return "";
+}
+

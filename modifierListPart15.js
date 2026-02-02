@@ -48,5 +48,10 @@ export const modifiersPart15 = [
     id: "modifier-dark-humor",
     name: "Dark Humor",
     description: "Characters will frequently make morbid, cynical, or black comedy jokes about the terrible situations they encounter.",
+  },
+  {
+    id: "modifier-asdf-sprunki",
+    name: "ASDFsprunki",
+    description: "Throws in random, jarring asdfmovie-style gags (e.g., 'I like trains', 'Mine Turtle') for no reason throughout the script.",
   }
 ];
