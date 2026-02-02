@@ -1,10 +1,10 @@
-import { applySuperxaggerateModifier, applyMildlyInfuriatingModifier, applyWorldwideIrritationModifier, applyFateOfDennysModifier, applyControlledProfanityModifier } from './modifierEffectsPart16.js';
-import { applySuperxaggerateModifierX2, applyMildlyInfuriatingModifierX2, applyWorldwideIrritationModifierX2, applyFateOfDennysModifierX2, applyControlledProfanityModifierX2 } from './modifierEffectsX2Part3.js';
+import { applySuperxaggerateModifier, applyMildlyInfuriatingModifier, applyWorldwideIrritationModifier, applyFateOfDennysModifier, applyControlledProfanityModifier, applyUnallowedModifier } from './modifierEffectsPart16.js';
+import { applySuperxaggerateModifierX2, applyMildlyInfuriatingModifierX2, applyWorldwideIrritationModifierX2, applyFateOfDennysModifierX2, applyControlledProfanityModifierX2, applyUnallowedModifierX2 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart9 = {
   "Superxaggerate": (sm, cc, ic, csd, mt) => applySuperxaggerateModifier(sm, cc, ic, mt),
   "SuperxaggerateX2": (sm, cc, ic, csd, x2) => applySuperxaggerateModifierX2(sm, x2),
-  "r/mildlyinfuriating": (sm, cc, ic, csd) => applyMildlyInfuriatingModifier(sm),
+  "r/mildlyinfuriating": (sm, cc, ic, csd) => applyAreYouKiddingMeModifier(sm), // Corrected mapping
   "r/mildlyinfuriatingX2": (sm, cc, ic, csd, x2) => applyMildlyInfuriatingModifierX2(sm, x2),
   "Worldwide Irritation": (sm, cc, ic, csd) => applyWorldwideIrritationModifier(sm),
   "Worldwide IrritationX2": (sm, cc, ic, csd, x2) => applyWorldwideIrritationModifierX2(sm, x2),
@@ -16,4 +16,6 @@ export const modifierApplicationMapPart9 = {
   "Egyptian HieroglyphsX2": (sm, cc, ic, csd, x2) => applyEgyptianHieroglyphsModifierX2(sm, x2),
   "Silent Sprunks": (sm, cc, ic, csd) => applySilentSprunksModifier(sm),
   "Silent SprunksX2": (sm, cc, ic, csd, x2) => applySilentSprunksModifierX2(sm, x2),
+  "Unallowed": (sm, cc, ic, csd) => applyUnallowedModifier(sm),
+  "UnallowedX2": (sm, cc, ic, csd, x2) => applyUnallowedModifierX2(sm, x2),
 };

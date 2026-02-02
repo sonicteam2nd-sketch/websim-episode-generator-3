@@ -168,3 +168,10 @@ export function applySilentSprunksModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyUnallowedModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Unallowed") && hasX2) {
+    return " The 'Unallowed' interventions are hostile and reality-shattering. When a character tries to deviate from the plot, the 'Plot' manifests as a tangible, terrifying, or supernatural force that physically restrains or punishes them (e.g., reality glitching out, sudden intense pain, or the character being 'reset' to a previous position like a broken game character). The redirection is violent and confusing, and the characters are left visibly shaken and traumatized by the plot's absolute refusal to let them wander.";
+  }
+  return "";
+}
+

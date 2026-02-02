@@ -38,5 +38,10 @@ export const modifiersPart15 = [
     id: "modifier-silent-sprunks",
     name: "Silent Sprunks",
     description: "At the 50% point, the setting shifts into a fog-filled, rusted nightmare world inspired by Silent Hill, where characters face manifestations of their own trauma.",
+  },
+  {
+    id: "modifier-unallowed",
+    name: "Unallowed",
+    description: "Characters will sometimes try to do things unrelated to the plot, but the plot itself will not let them.",
   }
 ];

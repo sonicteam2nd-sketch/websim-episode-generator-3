@@ -102,3 +102,10 @@ export function applySilentSprunksModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyUnallowedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Unallowed")) {
+    return " Meta-Constraint 'Unallowed' is Active: Periodically throughout the script, a character must attempt to perform an action, start a conversation, or pursue a goal that is entirely unrelated to the current plot or prompt (e.g., wanting to go buy milk during a life-or-death battle). However, the narration MUST immediately and explicitly intervene, stating that the action is 'unallowed,' 'forbidden by the narrative,' or 'not in the script.' The plot must then forcibly and jarringly redirect the character back to the original story path, potentially through an impossible coincidence, a sudden shift in focus, or a character simply snapping out of it.";
+  }
+  return "";
+}
