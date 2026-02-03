@@ -23,7 +23,7 @@ Ensure the story follows a logical progression where events have clear causes an
 For non-interactive mode, adhere strictly to the format:
 1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
 2. Use detailed, all-caps scene headings (e.g., INT. COFFEE SHOP - DAY) and dialogue formatted as: CHARACTER NAME: Dialogue.
-3. Aim for approximately ${wordCountRange} words as a guideline, prioritizing narrative completeness and pacing over word count.
+3. **TARGET LENGTH:** You MUST aim for a total word count as close as possible to ${wordCountRange} words. Prioritize reaching this specific target by expanding the narrative with deep world-building, rich environmental descriptions, intricate character interactions, and nuanced internal monologues. Do not rush the plot; pace the story carefully to ensure the final length strictly matches or exceeds the lower bound of this requirement.
 4. Avoid large empty blocks, unnecessary padding, or repetitive text.
 5. The script MUST be complete, errorless, resolve the core plot unless specified otherwise, and conclude naturally with an "END." marker.
 
@@ -66,7 +66,7 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
 
       Your response MUST be ONLY a raw JSON object that strictly adheres to this JSON schema, and include no other text, markdown blocks, or explanation. Ensure the response begins with '{' and ends with '}':
       {
-        "story_part": "String containing the narrative segment, formatted like a script with scene headings (e.g., INT. LOCATION - DAY) and character dialogue (CHARACTER NAME: Dialogue). This part should be roughly ${segmentLength} words long.",
+        "story_part": "String containing the narrative segment, formatted like a script with scene headings (e.g., INT. LOCATION - DAY) and character dialogue (CHARACTER NAME: Dialogue). You MUST ensure this specific segment is at least ${segmentLength} words long by providing extremely detailed descriptions and character actions.",
         "choices": [
           ${choiceArraySchema.join(',\n          ')}
         ],
@@ -74,7 +74,7 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
         "is_finished": false // Set this to true ONLY when the story reaches its definitive conclusion or END.
       }
       
-      When the story concludes, set "is_finished": true and ensure the "story_part" ends with the "END." marker. If "is_finished" is true, the "choices" array should be empty. Every subsequent user message will contain their previous choice; use that choice and the conversation history to generate the next segment and new choices. Ensure the narrative progression respects all previous choices. The total cumulative length of the story should aim for the requested word count range.
+      When the story concludes, set "is_finished": true and ensure the "story_part" ends with the "END." marker. If "is_finished" is true, the "choices" array should be empty. Every subsequent user message will contain their previous choice; use that choice and the conversation history to generate the next segment and new choices. Ensure the narrative progression respects all previous choices. The total cumulative length of the story MUST strictly aim for the total requested word count range of ${wordCountRange} words.
 \n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}`;
 
   return instr;
