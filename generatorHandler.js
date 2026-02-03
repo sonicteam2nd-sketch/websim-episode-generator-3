@@ -90,9 +90,18 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       const rangeDelta = 250;
       // Cap single-pass generation to 4000 words to prevent token limit truncation errors
       // Note: For non-interactive, the AI is told to hit this target exactly.
-      const effectiveTarget = isStoryModeEnabled() ? targetWordCount : Math.min(targetWordCount, 4000);
-      const lowerBound = Math.max(minWordCount, effectiveTarget - rangeDelta);
-      const upperBound = Math.min(maxWordCount, effectiveTarget + rangeDelta);
+      // Fix contradictory word count range logic
+      let lowerBound, upperBound;
+      if (isStoryModeEnabled()) {
+        lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
+        upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
+      } else {
+        // Cap single-pass generation to a safe LLM limit (~3.5k words) to prevent truncation/errors
+        const effectiveTarget = Math.min(targetWordCount, 3500);
+        upperBound = effectiveTarget;
+        // Ensure lowerBound is always logically smaller than upperBound
+        lowerBound = Math.max(1000, effectiveTarget - 1000);
+      }
       const wordCountRange = `${Math.round(lowerBound)} to ${Math.round(upperBound)}`;
 
       const selectedModifiers = getSelectedModifiers();

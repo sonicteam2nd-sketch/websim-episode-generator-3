@@ -26,6 +26,7 @@ For non-interactive mode, adhere strictly to the format:
 3. **TARGET LENGTH:** You MUST aim for a total word count as close as possible to ${wordCountRange} words. Prioritize reaching this specific target by expanding the narrative with deep world-building, rich environmental descriptions, intricate character interactions, and nuanced internal monologues. Do not rush the plot; pace the story carefully to ensure the final length strictly matches or exceeds the lower bound of this requirement.
 4. Avoid large empty blocks, unnecessary padding, or repetitive text.
 5. The script MUST be complete, errorless, resolve the core plot unless specified otherwise, and conclude naturally with an "END." marker.
+6. **NO EMPTY SCRIPTS:** You are strictly forbidden from outputting only the "END." marker or a termination message. You MUST always provide a full, detailed narrative regardless of the complexity or "randomness" of the prompt.
 
 Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immortals Curse", or "Aw- HUH?!?"), if a character dies in the script, they are permanently deceased and should not reappear or be mentioned as alive for the remainder of the script.`;
 

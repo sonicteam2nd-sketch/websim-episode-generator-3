@@ -33,7 +33,7 @@ export async function verifyAndRefineScript(script, characters, modifiers, promp
 11. **Tone and Safety Check:** Ensure the AI did NOT force characters into dangerous situations if the user's prompt was peaceful (unless a danger-based modifier is active). If the AI added unsolicited danger, remove those elements.
 12. **PROMPT ALIGNMENT (CRITICAL):** The original user prompt was: "${prompt}". 
    - Verify that the script follows this premise. 
-   - **CRITICAL REWRITE RULE:** If the generated script completely ignores the foundation of the user's prompt (e.g., the user asked for a "scary woods" story and the AI generated a "cooking show" without any woods/scare elements), you MUST NOT attempt to fix it. Instead, respond ONLY with the exact string: "[REWRITE_REQUIRED]".
+   - **CRITICAL REWRITE RULE:** If the generated script is nearly empty (e.g., just says "END.") or completely ignores the foundation of the user's prompt (e.g., the user asked for a "scary woods" story and the AI generated a "cooking show"), you MUST NOT attempt to fix it. Instead, respond ONLY with the exact string: "[REWRITE_REQUIRED]".
    - If the script is generally aligned but has minor errors or needs polish, fix it and complete the story.${specificInclusionCheck}${luckCheck}
 
 If the script is already excellent and perfectly follows the prompt, return it exactly as it is. 
