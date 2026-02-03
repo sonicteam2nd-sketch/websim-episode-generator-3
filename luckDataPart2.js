@@ -48,5 +48,6 @@ export const LUCK_BUFFS = [
     { name: "Rooted", description: "They cannot be moved, knocked over, or physically displaced against their will by any force." },
     { name: "Dream Walker", description: "They can enter the dreams of sleeping characters to deliver vital messages or observe their thoughts." },
     { name: "Perfect Balance", description: "They can stand on the tip of a needle or walk across a razor-thin wire with absolute ease and grace." },
-    { name: "Beast Friend", description: "Any non-sentient animal or creature in the vicinity is immediately loyal and helpful to them." }
+    { name: "Beast Friend", description: "Any non-sentient animal or creature in the vicinity is immediately loyal and helpful to them." },
+    { name: "One Punch", description: "They possess overwhelming power; any physical conflict they participate in is resolved instantly in their favor with a single, decisive punch." }
 ];

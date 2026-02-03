@@ -48,5 +48,6 @@ export const LUCK_TAINTS = [
     { name: "Reverse Knees", description: "They walk as if their legs are jointed backwards, making movement awkward, slow, and bizarre to watch." },
     { name: "Sticky Tongue", description: "Their tongue frequently gets stuck to the roof of their mouth, causing them to mumble or stop speaking mid-word." },
     { name: "Panic Prism", description: "They see every minor problem through a lens of extreme, world-ending panic, reacting with total terror to trivialities." },
-    { name: "Shadowless", description: "They have no shadow at all, which makes them feel disconnected from the world and deeply unsettled." }
+    { name: "Shadowless", description: "They have no shadow at all, which makes them feel disconnected from the world and deeply unsettled." },
+    { name: "Fools Gold", description: "They frequently encounter seemingly incredible opportunities or treasures that inevitably turn out to be dangerous traps or worthless junk at the most critical moment." }
 ];

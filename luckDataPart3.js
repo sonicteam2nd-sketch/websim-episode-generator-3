@@ -48,5 +48,6 @@ export const LUCK_NEUTRALITIES = [
     { name: "Static Fur", description: "Their fur or hair is permanently standing on end due to intense static electricity, occasionally crackling with harmless sparks." },
     { name: "Clockwork Heart", description: "A faint, rhythmic ticking sound can be heard coming from their chest, speeding up or slowing down with their heart rate." },
     { name: "Paper Thin", description: "They can turn sideways to become as thin as a sheet of paper, making them nearly invisible from the side but very fragile." },
-    { name: "Pixel Dust", description: "They leave a trail of floating, colorful square pixels behind them as they move, which vanish after a few seconds." }
+    { name: "Pixel Dust", description: "They leave a trail of floating, colorful square pixels behind them as they move, which vanish after a few seconds." },
+    { name: "Dinnerbone", description: "They are physically flipped upside down, moving and acting normally despite their inverted perspective; the narrative acknowledges this but forbids questioning it." }
 ];
