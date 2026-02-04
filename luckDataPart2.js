@@ -51,5 +51,7 @@ export const LUCK_BUFFS = [
     { name: "Beast Friend", description: "Any non-sentient animal or creature in the vicinity is immediately loyal and helpful to them." },
     { name: "One Punch", description: "They possess overwhelming power; any physical conflict they participate in is resolved instantly in their favor with a single, decisive punch." },
     { name: "Iron Skeleton", description: "Their bones are replaced with indestructible organic iron. They are physically impossible to crush or break, and can even be used as a blunt shield by allies without taking any damage." },
-    { name: "Second Wind", description: "Once per scene, if they would be exhausted, defeated, or knocked out, they instead experience a massive surge of adrenaline and confidence, returning to peak condition instantly." }
+    { name: "Second Wind", description: "Once per scene, if they would be exhausted, defeated, or knocked out, they instead experience a massive surge of adrenaline and confidence, returning to peak condition instantly." },
+    { name: "Infinite Ammo", description: "If the character utilizes any form of projectile weapon, gadget, or consumable item (like throwing stones or using a spray can), they have an inexhaustible supply and never need to reload or restock." },
+    { name: "Narrator's Pet", description: "The narrative voice (or the world itself) clearly favors this character. They might receive helpful 'coincidental' hints from the environment or be spared from the most embarrassing consequences of their mistakes." }
 ];

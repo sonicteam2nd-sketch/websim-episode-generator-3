@@ -51,5 +51,7 @@ export const LUCK_TAINTS = [
     { name: "Shadowless", description: "They have no shadow at all, which makes them feel disconnected from the world and deeply unsettled." },
     { name: "Fools Gold", description: "They frequently encounter seemingly incredible opportunities or treasures that inevitably turn out to be dangerous traps or worthless junk at the most critical moment." },
     { name: "Glass Eye", description: "Their eyes are made of solid glass. While vision is normal, any tears produced are thick and smudge the glass, requiring the character to frequently clean their eyes with Windex and a cloth to see clearly." },
-    { name: "Cloudy Mind", description: "They have a tiny, literal rain cloud trapped inside their head. Occasionally, gray mist leaks out of their ears, making them extremely forgetful and leaving their collar perpetually damp." }
+    { name: "Cloudy Mind", description: "They have a tiny, literal rain cloud trapped inside their head. Occasionally, gray mist leaks out of their ears, making them extremely forgetful and leaving their collar perpetually damp." },
+    { name: "Manual Breathing", description: "The character is suddenly aware of their own breathing and must consciously focus on it. This makes them easily winded, distracted during conversation, and prone to panic if they forget to 'click' their lungs." },
+    { name: "Laggy", description: "The character moves and speaks with noticeable frame drops. They occasionally stutter in place or 'teleport' several feet forward, leaving them disoriented and making their actions look choppy to others." }
 ];

@@ -21,7 +21,7 @@ Ensure the story follows a logical progression where events have clear causes an
 **NO PADDING OR INFINITE LOOPS:** You are strictly prohibited from using long strings of repetitive characters or words (e.g., "AAAAAAAAAA...", "HELP HELP HELP...") to pad the script length or simulate screaming. Screams or loud noises must be kept brief and punchy. Do NOT repeat the same line of dialogue or the same action multiple times to reach the word count goal.
 
 For non-interactive mode, adhere strictly to the format:
-1. Output MUST be ONLY the script content (raw text), starting immediately with a scene heading.
+1. Output MUST be ONLY the script content (raw text), starting IMMEDIATELY with a scene heading (unless a title is requested). Do NOT provide a summary, preface, or character list before the first scene.
 2. Use detailed, all-caps scene headings (e.g., INT. COFFEE SHOP - DAY) and dialogue formatted as: CHARACTER NAME: Dialogue.
 3. **TARGET LENGTH:** You MUST aim for a total word count as close as possible to ${wordCountRange} words. Prioritize reaching this specific target by expanding the narrative with deep world-building, rich environmental descriptions, intricate character interactions, and nuanced internal monologues. Do not rush the plot; pace the story carefully to ensure the final length strictly matches or exceeds the lower bound of this requirement.
 4. Avoid large empty blocks, unnecessary padding, or repetitive text.

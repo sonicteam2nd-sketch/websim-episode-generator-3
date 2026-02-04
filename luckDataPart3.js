@@ -51,5 +51,7 @@ export const LUCK_NEUTRALITIES = [
     { name: "Pixel Dust", description: "They leave a trail of floating, colorful square pixels behind them as they move, which vanish after a few seconds." },
     { name: "Dinnerbone", description: "They are physically flipped upside down, moving and acting normally despite their inverted perspective; the narrative acknowledges this but forbids questioning it." },
     { name: "Fourth Wall Vision", description: "They are semi-aware of the script's generation and the user's presence, occasionally waving at the 'camera' or making brief meta-comments about the current plot development." },
-    { name: "Lego Step", description: "Every step they take produces a distinct plastic 'click' sound, and they occasionally drop small, harmless plastic bricks that other characters find mildly confusing." }
+    { name: "Lego Step", description: "Every step they take produces a distinct plastic 'click' sound, and they occasionally drop small, harmless plastic bricks that other characters find mildly confusing." },
+    { name: "Text-to-Speech", description: "The character speaks in a perfectly flat, robotic monotone. They occasionally mispronounce common words phonetically (e.g., 'laughter' as 'laug-h-ter') and include punctuation in their speech (e.g., 'Hello period How are you question mark')." },
+    { name: "Chibi Mode", description: "The character is shrunk to a small, cute, 'super-deformed' version of themselves. This is purely a visual change; they retain their normal voice, strength, and inventory, though they look adorable while acting serious." }
 ];
