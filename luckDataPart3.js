@@ -50,6 +50,6 @@ export const LUCK_NEUTRALITIES = [
     { name: "Paper Thin", description: "They can turn sideways to become as thin as a sheet of paper, making them nearly invisible from the side but very fragile." },
     { name: "Pixel Dust", description: "They leave a trail of floating, colorful square pixels behind them as they move, which vanish after a few seconds." },
     { name: "Dinnerbone", description: "They are physically flipped upside down, moving and acting normally despite their inverted perspective; the narrative acknowledges this but forbids questioning it." },
-    { name: "Musical Aura", description: "Thematic background music plays from the air around them matching their heart rate; they are unaware of it, but others hear it clearly." },
-    { name: "Text-to-Speech", description: "Their dialogue is written as if spoken by a robotic synthesizer, including the literal names of punctuation marks (e.g., 'Hello comma world exclamation point')." }
+    { name: "Fourth Wall Vision", description: "They are semi-aware of the script's generation and the user's presence, occasionally waving at the 'camera' or making brief meta-comments about the current plot development." },
+    { name: "Lego Step", description: "Every step they take produces a distinct plastic 'click' sound, and they occasionally drop small, harmless plastic bricks that other characters find mildly confusing." }
 ];
