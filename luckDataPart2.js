@@ -49,5 +49,7 @@ export const LUCK_BUFFS = [
     { name: "Dream Walker", description: "They can enter the dreams of sleeping characters to deliver vital messages or observe their thoughts." },
     { name: "Perfect Balance", description: "They can stand on the tip of a needle or walk across a razor-thin wire with absolute ease and grace." },
     { name: "Beast Friend", description: "Any non-sentient animal or creature in the vicinity is immediately loyal and helpful to them." },
-    { name: "One Punch", description: "They possess overwhelming power; any physical conflict they participate in is resolved instantly in their favor with a single, decisive punch." }
+    { name: "One Punch", description: "They possess overwhelming power; any physical conflict they participate in is resolved instantly in their favor with a single, decisive punch." },
+    { name: "Second Wind", description: "If they are defeated or incapacitated, they immediately revive once per scene with a massive burst of energy and health." },
+    { name: "Infinite Resource", description: "Any physical item they use (tools, snacks, or objects) never runs out of supply, no matter how much they use or share." }
 ];

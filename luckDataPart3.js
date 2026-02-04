@@ -49,5 +49,7 @@ export const LUCK_NEUTRALITIES = [
     { name: "Clockwork Heart", description: "A faint, rhythmic ticking sound can be heard coming from their chest, speeding up or slowing down with their heart rate." },
     { name: "Paper Thin", description: "They can turn sideways to become as thin as a sheet of paper, making them nearly invisible from the side but very fragile." },
     { name: "Pixel Dust", description: "They leave a trail of floating, colorful square pixels behind them as they move, which vanish after a few seconds." },
-    { name: "Dinnerbone", description: "They are physically flipped upside down, moving and acting normally despite their inverted perspective; the narrative acknowledges this but forbids questioning it." }
+    { name: "Dinnerbone", description: "They are physically flipped upside down, moving and acting normally despite their inverted perspective; the narrative acknowledges this but forbids questioning it." },
+    { name: "Musical Aura", description: "Thematic background music plays from the air around them matching their heart rate; they are unaware of it, but others hear it clearly." },
+    { name: "Text-to-Speech", description: "Their dialogue is written as if spoken by a robotic synthesizer, including the literal names of punctuation marks (e.g., 'Hello comma world exclamation point')." }
 ];

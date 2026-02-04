@@ -49,5 +49,7 @@ export const LUCK_TAINTS = [
     { name: "Sticky Tongue", description: "Their tongue frequently gets stuck to the roof of their mouth, causing them to mumble or stop speaking mid-word." },
     { name: "Panic Prism", description: "They see every minor problem through a lens of extreme, world-ending panic, reacting with total terror to trivialities." },
     { name: "Shadowless", description: "They have no shadow at all, which makes them feel disconnected from the world and deeply unsettled." },
-    { name: "Fools Gold", description: "They frequently encounter seemingly incredible opportunities or treasures that inevitably turn out to be dangerous traps or worthless junk at the most critical moment." }
+    { name: "Fools Gold", description: "They frequently encounter seemingly incredible opportunities or treasures that inevitably turn out to be dangerous traps or worthless junk at the most critical moment." },
+    { name: "Rubber Soul", description: "Their body behaves like high-tension rubber; every physical movement causes them to bounce uncontrollably off nearby surfaces and walls." },
+    { name: "Cloudy Memory", description: "They forget the names and identities of everyone they are speaking to mid-conversation, leading to extreme social friction and confusion." }
 ];
