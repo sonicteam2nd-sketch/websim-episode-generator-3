@@ -5,6 +5,9 @@ import { renderLuckMenuUI } from './luckRenderer.js';
 let activeLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
 let remainingRolls = parseInt(localStorage.getItem('luckRollsRemaining') ?? '5', 10);
 
+// Store callbacks for UI refreshing
+let cachedOnRoll, cachedOnPopulate;
+
 export function setLuckRolls(count) {
     remainingRolls = count;
     localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
@@ -73,6 +76,9 @@ export function setupLuckMenu() {
         });
     };
 
+    cachedOnRoll = onRoll;
+    cachedOnPopulate = onPopulate;
+
     const luckButton = document.getElementById('luck-button');
     luckButton.addEventListener('click', () => {
         renderLuckMenuUI(luckOverlay, activeLuck, onRoll, onPopulate, remainingRolls);
@@ -119,4 +125,12 @@ export function consumeLuckEffects(activeCharacterNames) {
     
     localStorage.setItem('activeLuckEffects', JSON.stringify(currentLuck));
     activeLuck = currentLuck;
+
+    // Check if user is currently looking at the Luck Menu
+    const luckOverlay = document.getElementById('luck-overlay');
+    if (luckOverlay && luckOverlay.style.display === 'flex') {
+        import('./luckRenderer.js').then(m => {
+            m.showLuckRefreshScreen(luckOverlay, activeLuck, cachedOnRoll, cachedOnPopulate, remainingRolls);
+        });
+    }
 }

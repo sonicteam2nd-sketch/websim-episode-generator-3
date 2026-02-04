@@ -125,3 +125,29 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
 
     closeBtn.addEventListener('click', () => container.style.display = 'none');
 }
+
+/**
+ * Displays a temporary "Refreshing..." screen in the Luck Menu
+ * when a generation completes and rolls are replenished.
+ */
+export function showLuckRefreshScreen(container, activeLuck, onRoll, onPopulate, newRolls) {
+    const luckBox = container.querySelector('#luck-box');
+    if (!luckBox) return;
+
+    // Preserve height to prevent layout jump
+    const currentHeight = luckBox.offsetHeight;
+    luckBox.style.minHeight = `${currentHeight}px`;
+
+    luckBox.innerHTML = `
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px; text-align: center;">
+            <div style="font-size: 80px; margin-bottom: 20px; animation: spin 1s linear infinite;">🎲</div>
+            <h2 style="color: #4CAF50; border: none;">Rolls Replenished!</h2>
+            <p style="font-style: italic; color: #888;">Luck effects have worn off...<br>Rolling for a new fate.</p>
+        </div>
+    `;
+
+    setTimeout(() => {
+        luckBox.style.minHeight = '';
+        renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, newRolls);
+    }, 1500);
+}
