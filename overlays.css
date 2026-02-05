@@ -6,7 +6,8 @@
 #other-projects-overlay,
 #headcanon-overlay,
 #au-overlay,
-#luck-overlay {
+#luck-overlay,
+#effects-list-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -26,7 +27,8 @@
 #other-projects-box,
 #headcanon-box,
 #au-box,
-#luck-box {
+#luck-box,
+#effects-list-box {
   background-color: #f9f9f9;
   padding: 45px 30px 30px 30px; /* Increased top padding for better clearance */
   border-radius: 15px;
@@ -51,7 +53,8 @@ body.dark-mode #modifiers-box,
 body.dark-mode #other-projects-box,
 body.dark-mode #headcanon-box,
 body.dark-mode #au-box,
-body.dark-mode #luck-box {
+body.dark-mode #luck-box,
+body.dark-mode #effects-list-box {
   background-color: #1a1a1a;
   color: #e0e0e0;
   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.6);
@@ -63,7 +66,8 @@ body.dark-mode #luck-box {
 #other-projects-box h2,
 #headcanon-box h2,
 #au-box h2,
-#luck-box h2 {
+#luck-box h2,
+#effects-list-box h2 {
   margin-top: 0;
   color: #4CAF50;
   border-bottom: 2px solid #4CAF50;
@@ -104,7 +108,8 @@ body.dark-mode #modifiers-box h2,
 body.dark-mode #other-projects-box h2,
 body.dark-mode #headcanon-box h2,
 body.dark-mode #au-box h2,
-body.dark-mode #luck-box h2 {
+body.dark-mode #luck-box h2,
+body.dark-mode #effects-list-box h2 {
   color: #81C784;
   border-color: #81C784;
 }
@@ -142,7 +147,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
 #close-other-projects,
 #close-headcanon,
 #close-au,
-#close-luck {
+#close-luck,
+#close-effects-list {
   position: absolute;
   top: 10px; /* Moved higher into the expanded padding area */
   right: 15px;
@@ -159,7 +165,8 @@ body.dark-mode #modifiers-box .modifier-config-section h3 {
  body.dark-mode #close-other-projects,
  body.dark-mode #close-headcanon,
  body.dark-mode #close-au,
- body.dark-mode #close-luck {
+ body.dark-mode #close-luck,
+ body.dark-mode #close-effects-list {
    color: #aaa;
 }
 

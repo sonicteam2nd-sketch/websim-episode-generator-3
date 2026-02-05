@@ -17,6 +17,7 @@ import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
 import { verifyAndRefineScript } from './scriptValidator.js';
 // Import interactive logic from the new file
 import { consumeLuckEffects, getLuckInstructions } from './luckHandler.js';
+import { snapshotUsedEffects } from './effectsViewHandler.js';
 import { 
     initializeInteractiveSession, 
     renderInteractiveStory, 
@@ -54,6 +55,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       saveScriptButton.disabled = true;
       const toggleOriginalButton = document.getElementById('toggle-original-script');
       if (toggleOriginalButton) toggleOriginalButton.disabled = true;
+      const viewEffectsBtn = document.getElementById('view-effects-btn');
+      if (viewEffectsBtn) viewEffectsBtn.disabled = true;
       
       outputDiv.innerHTML = ''; // Clear existing output
 
@@ -106,6 +109,15 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
       const selectedModifiers = getSelectedModifiers();
       const storyModeConfigs = getStoryModeConfigs();
+
+      // Snapshot effects before they are consumed/changed
+      const currentLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
+      // Only snapshot luck for characters actually present in the generation
+      const relevantLuck = {};
+      checkedCharacters.forEach(name => {
+          if (currentLuck[name]) relevantLuck[name] = currentLuck[name];
+      });
+      snapshotUsedEffects(selectedModifiers, relevantLuck);
 
       const validationError = validateModifiers(selectedModifiers, checkedCharacters);
       if (validationError) {
@@ -221,6 +233,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           outputDiv.innerHTML = '';
           // Toggle button remains disabled in story mode as it doesn't apply
           renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
+          if (viewEffectsBtn) viewEffectsBtn.disabled = false;
           consumeLuckEffects(checkedCharacters);
         } else {
           // Perform verification pass for non-interactive scripts
@@ -258,6 +271,9 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           if (toggleOriginalButton) {
             toggleOriginalButton.disabled = false;
             toggleOriginalButton.textContent = 'Show Pre-Review Script';
+          }
+          if (viewEffectsBtn) {
+            viewEffectsBtn.disabled = false;
             
             // Clean up old listener if exists
             const newButton = toggleOriginalButton.cloneNode(true);

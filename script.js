@@ -19,6 +19,7 @@ import { setupSelectionButtons } from './selectionHandler.js';
 import { setupSuperRandomizer } from './randomizerHandler.js';
 import { setupSecretUnlock } from './secretHandler.js';
 import { setupLuckMenu } from './luckHandler.js';
+import { setupEffectsView } from './effectsViewHandler.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupAUs();
     setupStoryModeToggle();
     setupLuckMenu();
+    setupEffectsView();
 
     setupLengthControls(lengthSlider, manualLengthInput, wordCountDisplay, minWordCount, maxWordCount);
     setupSelectionButtons(selectAllButton, deselectAllButton);
