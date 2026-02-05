@@ -127,7 +127,6 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
       }
 
       // Check for characters with luck effects that aren't selected
-      const currentLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
       const luckCharNames = Object.keys(currentLuck);
       const missingLuckChars = luckCharNames.filter(name => !checkedCharacters.includes(name));
       if (missingLuckChars.length > 0) {
