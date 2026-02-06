@@ -240,6 +240,13 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           const luckInstructionsForValidator = getLuckInstructions(checkedCharacters);
           let finalScript = await verifyAndRefineScript(data, checkedCharacters, selectedModifiers, prompt, specificInclusion, luckInstructionsForValidator);
           
+          // Safety Fallback: If validator returns a suspiciously tiny script (like just "END.") 
+          // while the original was substantial, ignore the validator's output to prevent content loss.
+          if (finalScript.trim().length < 50 && data.trim().length > 200 && finalScript.trim() !== "[REWRITE_REQUIRED]") {
+              console.warn("Validator returned near-empty script. Using raw generation instead.");
+              finalScript = data;
+          }
+
           // Handle Full Rewrite Logic
           if (finalScript.trim() === "[REWRITE_REQUIRED]") {
             outputDiv.textContent = 'Prompt mismatch detected! Fully rewriting script with stricter alignment...';
@@ -270,18 +277,15 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           if (toggleOriginalButton) {
             toggleOriginalButton.disabled = false;
             toggleOriginalButton.textContent = 'Show Pre-Review Script';
-          }
-          if (viewEffectsBtn) {
-            viewEffectsBtn.disabled = false;
-            
-            // Clean up old listener if exists
+            toggleOriginalButton.style.backgroundColor = '#795548';
+
+            // Clean up old listener by cloning
             const newButton = toggleOriginalButton.cloneNode(true);
             toggleOriginalButton.parentNode.replaceChild(newButton, toggleOriginalButton);
             
             newButton.addEventListener('click', () => {
               showingOriginal = !showingOriginal;
               if (showingOriginal) {
-                // Show the raw output of the SUCCESSFUL generation pass
                 outputDiv.innerHTML = `<pre>${data}</pre>`;
                 newButton.textContent = 'Show Verified Script';
                 newButton.style.backgroundColor = '#4CAF50';
@@ -292,6 +296,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
               }
             });
           }
+          if (viewEffectsBtn) viewEffectsBtn.disabled = false;
           consumeLuckEffects(checkedCharacters);
         }
       } else {
