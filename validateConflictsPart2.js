@@ -25,6 +25,7 @@ export function validateConflictsPart2(selectedModifiers) {
   const hasLovesick = selectedModifiers.includes("Lovesick");
   const hasWorldwideIrritation = selectedModifiers.includes("Worldwide Irritation");
   const hasSilentSprunks = selectedModifiers.includes("Silent Sprunks");
+  const hasThatOneScene = selectedModifiers.includes("That One Scene From That One Movie");
 
   // Environmental Conflicts
   if (hasRadioactiveShrimp && (hasGoopy || hasCoconutMall || has19thCentury || hasWeGotGhostsInThisHouse || hasSurvivalMode || hasSilentSprunks)) {
@@ -61,6 +62,10 @@ export function validateConflictsPart2(selectedModifiers) {
 
   if (hasYeahThatsMe && (selectedModifiers.includes("Good Morning") || hasWeekInSprunkville || hasTwoWeeksInSprunkville || has8CrazyNights || selectedModifiers.includes("Hidden Hope"))) {
       return 'The "Yeah, thats me." modifier conflicts with other modifiers that strictly control the script\'s opening or chronological structure (e.g., "Good Morning", week-based timelines). Please deselect one.';
+  }
+
+  if (hasThatOneScene && (hasSilentSprunks || selectedModifiers.includes("Hijacked") || selectedModifiers.includes("Bygone Golden Boy"))) {
+    return 'The "That One Scene From That One Movie" modifier conflicts with other modifiers that occur precisely at the halfway point (e.g., "Silent Sprunks", "Hijacked", "Bygone Golden Boy"). Please choose only one middle-of-script event.';
   }
 
   // Tone/High-level behavior conflicts

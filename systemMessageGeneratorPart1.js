@@ -53,7 +53,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
         "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse", "Casual Gore", "Times Ticking", "Experimental Mode", "Summer Car",
         "After All Of The Wasted Years", "CUPCAKES HD", "Five Nights", "Boiled Fraud",
         "SMG4 Type Stuff", "Kinda Homeless", "Im sorry WHAT?", "Thats Pretty Solid", "It Can't Be That Bad", "stop.",
-        "Have You Not Heard"
+        "Have You Not Heard", "That One Scene From That One Movie"
     ]);
 
     let availablePool = modifiers
