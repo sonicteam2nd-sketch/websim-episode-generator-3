@@ -1,0 +1,28 @@
+export function applyAuraFarmingModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Aura Farming")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length > 0) {
+      const manualTarget = modifierTargets['aura-farming-char'];
+      const farmer = (manualTarget && sentient.includes(manualTarget)) 
+          ? manualTarget 
+          : sentient[Math.floor(Math.random() * sentient.length)];
+      
+      return ` Aura Farming Protocol: ${farmer} is obsessed with their "aura" or public image. At least three times during the script, ${farmer} MUST perform an action specifically designed to look cool, mysterious, or incredibly charismatic (e.g., walking away from an explosion without looking, deliver a one-liner while leaning against a wall, or performing a pointless but stylish flip). The narration should note their intent to appear impressive, and other characters may either be impressed or find it cringe-worthy.`;
+    }
+  }
+  return "";
+}
+
+export function applyINeedItModifier(selectedModifiers) {
+  if (selectedModifiers.includes("I NEED IT")) {
+    return " NARRATIVE EVENT: At a random point in the script, a town-wide announcement or realization occurs: all restaurants, food stalls, and kitchens have shut down for exactly 30 minutes. During this 30-minute window, the script MUST shift into a state of 'Straight Up Peril.' The environment becomes hostile, characters face immediate life-threatening challenges, and the tone becomes extremely tense and dangerous. Once the 30 minutes pass and restaurants reopen, the peril vanishes instantly, and the story returns to its previous tone as if nothing happened.";
+  }
+  return "";
+}
+
+export function applyBrickByBrickModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Brick By Brick")) {
+    return " The laws of physics regarding architecture are altered: if any building, wall, or structure is damaged or destroyed during the script, characters possess the ability to 'Brick By Brick' reassemble it. This reconstruction happens at an impossible speed—taking only seconds—with characters physically snapping pieces back into place with a distinct 'click' sound. The structure is restored to its perfect, original state immediately.";
+  }
+  return "";
+}

@@ -222,5 +222,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     }
   }
 
+  if (selectedModifiers.includes("Aura Farming")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 1) {
+      return 'The "Aura Farming" modifier requires at least one sentient character to be selected.';
+    }
+  }
+
   return null;
 }

@@ -1,0 +1,17 @@
+export const modifiersPart16 = [
+  {
+    id: "modifier-aura-farming",
+    name: "Aura Farming",
+    description: "One character will frequently and intentionally attempt to act cool, charismatic, or impressive to 'farm aura', regardless of whether it actually works.",
+  },
+  {
+    id: "modifier-i-need-it",
+    name: "I NEED IT",
+    description: "Every restaurant in the setting simultaneously shuts down for exactly 30 minutes. During this brief window, absolute peril and chaos ensue.",
+  },
+  {
+    id: "modifier-brick-by-brick",
+    name: "Brick By Brick",
+    description: "If any building or structure is destroyed, characters can instantly and perfectly reassemble it piece by piece in seconds, as if it were a Lego set.",
+  },
+];
