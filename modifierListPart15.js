@@ -53,5 +53,10 @@ export const modifiersPart15 = [
     id: "modifier-asdf-sprunki",
     name: "ASDFsprunki",
     description: "Throws in random, jarring asdfmovie-style gags (e.g., 'I like trains', 'Mine Turtle') for no reason throughout the script.",
+  },
+  {
+    id: "modifier-that-one-scene",
+    name: "That One Scene From That One Movie",
+    description: "In the middle of the script, characters recreate a 1 to 1 version of the iconic 'Long live the king' cliff scene from The Lion King.",
   }
 ];

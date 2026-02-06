@@ -123,3 +123,33 @@ export function applyAsdfSprunkiModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyThatOneSceneModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("That One Scene From That One Movie")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    if (sentient.length >= 2) {
+      const getRole = (targetKey, pool) => {
+        const manual = modifierTargets[targetKey];
+        if (manual && pool.includes(manual)) return manual;
+        return pool[Math.floor(Math.random() * pool.length)];
+      };
+
+      const mufasa = getRole('that-one-scene-mufasa', sentient);
+      let pool = sentient.filter(n => n !== mufasa);
+      const scar = getRole('that-one-scene-scar', pool);
+      
+      let simbaPart = "";
+      const remaining = pool.filter(n => n !== scar);
+      if (remaining.length > 0) {
+        const simba = getRole('that-one-scene-simba', remaining);
+        simbaPart = ` Beneath the cliff, ${simba} witnesses the event and MUST scream "NOOOOOOOOOOO!" as ${mufasa} falls.`;
+      }
+
+      return ` EXACT NARRATIVE REQUIREMENT: At the halfway mark of the script, the story MUST pause for a 1-to-1 recreation of Mufasa's death scene. 1. The environment becomes a steep, treacherous cliff during a chaotic event (e.g., a stampede or storm). 2. ${mufasa} is seen desperately clinging to the edge of the cliff. 3. ${scar} stands above ${mufasa}, looking down with cold indifference. 4. The following dialogue MUST occur verbatim:
+${mufasa}: ${scar}! Brother! Help me!
+${scar}: (Leans in, digging claws into ${mufasa}'s hands, whispering) Long live the king.
+5. ${scar} then violently throws ${mufasa} off the cliff to their certain death.${simbaPart} After this scene, the original plot must resume immediately, though the characters involved (if they survived) should be impacted by what happened.`;
+    }
+  }
+  return "";
+}

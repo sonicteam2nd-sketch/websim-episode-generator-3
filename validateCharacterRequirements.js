@@ -215,5 +215,12 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
     }
   }
 
+  if (selectedModifiers.includes("That One Scene From That One Movie")) {
+    const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
+    if (sentientCount < 2) {
+      return 'The "That One Scene From That One Movie" modifier requires at least two sentient characters to be selected.';
+    }
+  }
+
   return null;
 }

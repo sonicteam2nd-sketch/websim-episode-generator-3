@@ -45,4 +45,5 @@ export const modifierApplicationMapPart9 = {
   "Dark HumorX2": (sm, cc, ic, csd, x2) => applyDarkHumorModifierX2(sm, x2),
   "ASDFsprunki": (sm, cc, ic, csd) => applyAsdfSprunkiModifier(sm),
   "ASDFsprunkiX2": (sm, cc, ic, csd, x2) => applyAsdfSprunkiModifierX2(sm, x2),
+  "That One Scene From That One Movie": (sm, cc, ic, csd, mt) => applyThatOneSceneModifier(sm, cc, ic, mt),
 };
