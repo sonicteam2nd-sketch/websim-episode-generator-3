@@ -62,7 +62,7 @@ export function generateSystemMessage(
 
   const finalSystemMessage = `${baseInstruction}
   
-  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters, monsters, or hostile entities in the script, unless the user's prompt explicitly requests additional generic characters. If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters, creatures, or entities beyond the selected ones. All selected characters WILL appear in the script and will not be left out.
+  The following characters MUST appear in the script. Use their names exactly as spelled here: ${checkedCharacters.join(', ')}. You MUST NOT include any other characters, monsters, or hostile entities in the script, unless the user's prompt explicitly requests additional generic characters. If the user's prompt does not specify additional generic characters, DO NOT invent or include any characters, creatures, or entities beyond the selected ones. While every selected character must appear at some point in the script, you are encouraged to split them into smaller groups across different scenes to avoid overcrowding.
   
   All character dialogue MUST be strictly structured as: CHARACTER NAME: Dialogue.
   
