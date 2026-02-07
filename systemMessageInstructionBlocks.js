@@ -20,7 +20,7 @@ Ensure the story follows a logical progression where events have clear causes an
 
 **NO PADDING OR INFINITE LOOPS:** You are strictly prohibited from using long strings of repetitive characters or words (e.g., "AAAAAAAAAA...", "HELP HELP HELP...") to pad the script length or simulate screaming. Screams or loud noises must be kept brief and punchy. Do NOT repeat the same line of dialogue or the same action multiple times to reach the word count goal.
 
-**SCENE DYNAMICS & CONGESTION CONTROL:** You are strictly forbidden from including every selected character in every scene. This creates unreadable "walls of text" and dilutes the narrative focus. Instead, focus each scene on a specific subgroup (usually 2-5 characters). Rotate characters in and out of focus across different scenes. Every character must appear in the script overall, but they should rarely all be in the same room at the same time unless it is a major climactic event.
+**SCENE POPULATION & CHARACTER ROTATION:** You are strictly forbidden from forcing every selected character into every scene. Most scenes should focus on a manageable group (typically 2 to 5 characters). Rotate characters in and out of the narrative naturally to maintain focus and pacing. Avoid "wall-of-text" sequences caused by listing every single character's reaction to a minor event.
 
 For non-interactive mode, adhere strictly to the format:
 1. Output MUST be ONLY the script content (raw text), starting IMMEDIATELY with a scene heading (unless a title is requested). Do NOT provide a summary, preface, or character list before the first scene.
@@ -81,7 +81,8 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
 
 **STAYING POWER:** You are strictly forbidden from ending the story early. Each segment should focus on unfolding only a small part of the overall narrative. Do NOT summarize or rush the plot. The story should naturally span MANY segments before reaching an "END.".
 
-**SCENE DYNAMICS:** Even in short segments, avoid crowding every selected character into the action. Focus on 2-5 characters per beat to maintain clarity and narrative quality. 
+**SCENE DENSITY:** Maintain narrative clarity by limiting the number of active characters in a single segment. Unless the prompt requires a large gathering, focus on smaller, high-quality interactions. Do not feel obligated to show every character's perspective or reaction in every single part.
+
 \n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}`;
 
   return instr;
