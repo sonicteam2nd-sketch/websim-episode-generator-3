@@ -75,7 +75,9 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
         "is_finished": false // Set this to true ONLY when the story reaches its definitive conclusion or END.
       }
       
-      When the story concludes, set "is_finished": true and ensure the "story_part" ends with the "END." marker. If "is_finished" is true, the "choices" array should be empty. Every subsequent user message will contain their previous choice; use that choice and the conversation history to generate the next segment and new choices. Ensure the narrative progression respects all previous choices. The total cumulative length of the story MUST strictly aim for the total requested word count range of ${wordCountRange} words.
+      When the story reaches its natural conclusion, set "is_finished": true and ensure the "story_part" ends with the "END." marker. If "is_finished" is true, the "choices" array should be empty. Every subsequent user message will contain their previous choice; use that choice and the conversation history to generate the next segment and new choices. Ensure the narrative progression respects all previous choices. 
+
+**STAYING POWER:** You are strictly forbidden from ending the story early. Each segment should focus on unfolding only a small part of the overall narrative. Do NOT summarize or rush the plot. The story should naturally span MANY segments before reaching an "END.".
 \n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}`;
 
   return instr;

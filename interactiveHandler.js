@@ -37,6 +37,18 @@ export {
 
 
 /**
+ * Utility to extract JSON from a string that might contain markdown or preamble.
+ */
+function extractJson(str) {
+    const start = str.indexOf('{');
+    const end = str.lastIndexOf('}');
+    if (start !== -1 && end !== -1 && end >= start) {
+        return str.substring(start, end + 1);
+    }
+    return str.trim();
+}
+
+/**
  * Handles a user selection in the interactive story.
  */
 export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlider, model = "gpt-4o") {
@@ -105,15 +117,6 @@ export async function handleChoice(choiceText, outputDiv, saveButton, lengthSlid
 
         // Add AI response to history
         pushToConversationHistory({ role: "assistant", content: data });
-
-        const extractJson = (str) => {
-            const start = str.indexOf('{');
-            const end = str.lastIndexOf('}');
-            if (start !== -1 && end !== -1 && end >= start) {
-                return str.substring(start, end + 1);
-            }
-            return str.trim();
-        };
 
         let jsonResponse;
         try {

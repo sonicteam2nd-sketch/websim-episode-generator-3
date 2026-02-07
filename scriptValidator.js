@@ -44,6 +44,7 @@ export async function verifyAndRefineScript(script, characters, modifiers, promp
 **FINAL OUTPUT INSTRUCTIONS:**
 - If the script is already perfect, return the input text exactly as it is.
 - If edits are needed, return the ENTIRE polished script.
+- **NEVER** output only "END." or a truncated version. If the input script is long, your response MUST be of similar or greater length.
 - Respond ONLY with the final script text or the "[REWRITE_REQUIRED]" flag. No preamble, no commentary, no meta-text.`
         },
         {

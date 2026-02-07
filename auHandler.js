@@ -78,8 +78,10 @@ export function setupAUs() {
         tempRulesDiv.innerHTML = '';
         // Sort temp rules by character master list order
         const sortedTempRules = [...tempCharRules].sort((a, b) => {
-            const idxA = allCharacters.findIndex(c => c.name === a.name);
-            const idxB = allCharacters.findIndex(c => c.name === b.name);
+            const charA = a.name || a.characterName;
+            const charB = b.name || b.characterName;
+            const idxA = allCharacters.findIndex(c => c.name === charA);
+            const idxB = allCharacters.findIndex(c => c.name === charB);
             return idxA - idxB;
         });
 
@@ -146,7 +148,7 @@ export function setupAUs() {
             // Toggle selection logic
             const radio = item.querySelector('input[type="radio"]');
             item.addEventListener('click', (e) => {
-                if (e.target.classList.contains('remove-au')) return;
+                if (e.target.closest('.au-actions')) return;
                 
                 if (activeAUId === au.id) {
                     activeAUId = null;
@@ -192,6 +194,8 @@ export function setupAUs() {
         const char = auCharSelect.value;
         const change = auCharRuleText.value.trim();
         if (char && change) {
+            // Remove existing rule for this character to prevent duplicates
+            tempCharRules = tempCharRules.filter(r => (r.name || r.characterName) !== char);
             tempCharRules.push({ name: char, change: change });
             auCharRuleText.value = '';
             renderTempRules();
