@@ -59,8 +59,7 @@ export function renderModifierTargetConfigs(container) {
         { id: 'that-one-scene-mufasa', name: 'That One Scene...', label: 'Who is Mufasa (Victim)?' },
         { id: 'that-one-scene-scar', name: 'That One Scene...', label: 'Who is Scar (Betrayer)?' },
         { id: 'that-one-scene-simba', name: 'That One Scene...', label: 'Who is Simba (Witness)?' },
-        { id: 'aura-farming-char', name: 'Aura Farming', label: 'Who is farming aura?' },
-        { id: 'real-surreal-victim', name: 'Real Surreal', label: 'Who is the victim?' }
+        { id: 'aura-farming-char', name: 'Aura Farming', label: 'Who is farming aura?' }
     ];
 
     targetableModifiers.forEach(m => {
