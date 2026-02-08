@@ -149,6 +149,7 @@ export function validateConflictsPart3(selectedModifiers) {
         { check: selectedModifiers.includes("Aura Farming"), name: '"Aura Farming"' },
         { check: selectedModifiers.includes("That One Scene From That One Movie"), name: '"That One Scene From That One Movie"' },
         { check: selectedModifiers.includes("I NEED IT"), name: '"I NEED IT"' },
+        { check: selectedModifiers.includes("Real Surreal"), name: '"Real Surreal"' },
     ];
     for (const conflict of chaosConflicts) {
         if (conflict.check) return `The "Less chaotic" modifier cannot be used with ${conflict.name} as they represent opposing narrative styles. Please deselect one.`;

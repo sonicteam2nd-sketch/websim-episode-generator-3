@@ -26,3 +26,16 @@ export function applyBrickByBrickModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyRealSurrealModifier(selectedModifiers, checkedCharacters, inanimateCharacters, modifierTargets = {}) {
+  if (selectedModifiers.includes("Real Surreal")) {
+    const sentient = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+    const manualTarget = modifierTargets['real-surreal-victim'];
+    const victim = (manualTarget && sentient.includes(manualTarget)) 
+        ? manualTarget 
+        : (sentient.length > 0 ? sentient[Math.floor(Math.random() * sentient.length)] : "a character");
+
+    return ` Surreal Event 'Real Surreal' is Active: Throughout the script, paintings depicting humanoid figures are present in the environment. At least twice, a humanoid figure MUST sneakily exit its painting frame, locate an object that is personally important or 'favorite' to ${victim}, and break or destroy it (e.g., shattering a precious heirloom, snapping a favored tool). The figure then immediately retreats back into its painting and resumes its original static pose before it can be caught. The characters may find the broken objects and be confused, but the perpetrator remains unidentified.`;
+  }
+  return "";
+}

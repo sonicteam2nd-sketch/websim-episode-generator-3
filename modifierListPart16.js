@@ -14,4 +14,9 @@ export const modifiersPart16 = [
     name: "Brick By Brick",
     description: "If any building or structure is destroyed, characters can instantly and perfectly reassemble it piece by piece in seconds, as if it were a Lego set.",
   },
+  {
+    id: "modifier-real-surreal",
+    name: "Real Surreal",
+    description: "Paintings of humanoids occasionally come to life, sneakily break a character's favorite object, and return to their frame as if nothing happened.",
+  },
 ];
