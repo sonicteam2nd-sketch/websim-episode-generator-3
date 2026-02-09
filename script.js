@@ -20,6 +20,7 @@ import { setupSuperRandomizer } from './randomizerHandler.js';
 import { setupSecretUnlock } from './secretHandler.js';
 import { setupLuckMenu } from './luckHandler.js';
 import { setupEffectsView } from './effectsViewHandler.js';
+import { renderLocations } from './locationHandler.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const promptInput = document.getElementById('prompt');
@@ -46,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   try {
     renderCharacters();
+    renderLocations();
     setupDarkMode();
     setupInstructions();
     setupVault();

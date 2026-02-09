@@ -18,6 +18,7 @@ import { verifyAndRefineScript } from './scriptValidator.js';
 // Import interactive logic from the new file
 import { consumeLuckEffects, getLuckInstructions } from './luckHandler.js';
 import { snapshotUsedEffects } from './effectsViewHandler.js';
+import { getSelectedLocations } from './locationHandler.js';
 import { 
     initializeInteractiveSession, 
     renderInteractiveStory, 
@@ -109,6 +110,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
 
       const selectedModifiers = getSelectedModifiers();
       const storyModeConfigs = getStoryModeConfigs();
+      const selectedLocations = getSelectedLocations();
 
       // Snapshot effects before they are consumed/changed
       const currentLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
@@ -168,7 +170,8 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
         wordCountRange,
         werewolfCharacterName,
         inanimateCharacters,
-        allCapsCharacters
+        allCapsCharacters,
+        selectedLocations
       );
 
       if (interactiveSession.error) {
@@ -197,6 +200,7 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           werewolfCharacterName,
           inanimateCharacters,
           allCapsCharacters,
+          selectedLocations,
           prompt,
           specificInclusion,
           false,

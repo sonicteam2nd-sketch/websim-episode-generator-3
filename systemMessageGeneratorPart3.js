@@ -32,6 +32,7 @@ export function generateSystemMessage(
   werewolfCharacterName,
   inanimateCharacters,
   allCapsCharacters,
+  selectedLocations = [],
   userPrompt,
   specificInclusion,
   isInteractive = false,
@@ -42,6 +43,11 @@ export function generateSystemMessage(
   const headcanonInstructions = getHeadcanonsForCharacters(checkedCharacters);
   const auInstructions = getActiveAUInstructions();
   const luckInstructions = getLuckInstructions(checkedCharacters);
+  
+  let locationInstruction = "";
+  if (selectedLocations.length > 0) {
+      locationInstruction = `\n\n**AVAILABLE LOCATIONS:** The story should primarily utilize or reference the following locations selected by the user:\n${selectedLocations.map(l => `- ${l.name}: ${l.description}`).join('\n')}`;
+  }
 
   const selectedCharacterDescriptions = formatCharacterDescriptions(selectedCharactersData, selectedModifiers);
   const selectedCharacterRelationships = formatCharacterRelationships(checkedCharacters, allCharacters);
@@ -77,7 +83,7 @@ export function generateSystemMessage(
   Note on Modifiers: If multiple modifier instructions seem to conflict, prioritize the modifier that results in the most dramatic or intense narrative outcome.
   
   Additional Instructions and Modifiers to incorporate:
-  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${auInstructions}${luckInstructions}${specificInclusionInstruction}
+  ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${auInstructions}${luckInstructions}${locationInstruction}${specificInclusionInstruction}
   
   ${finalInstruction}`;
 
