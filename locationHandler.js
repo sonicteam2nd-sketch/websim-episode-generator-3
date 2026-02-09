@@ -17,6 +17,10 @@ export const locations = [
   { id: "loc16", name: "Community Building", description: "A public space used for local town meetings, indoor events, and community gatherings." },
   { id: "loc17", name: "The Garden", description: "A beautiful, well-maintained area featuring diverse flora, stone paths, and peaceful seating." },
   { id: "loc18", name: "The Mall", description: "A large multi-story shopping center housing various retail stores, kiosks, and food courts." },
+  { id: "loc19", name: "Get & Go", description: "A typical roadside gas station and convenience store, often smelling of gasoline and cheap coffee." },
+  { id: "loc20", name: "Abgerny Arcade", description: "A vibrant, two-story entertainment center packed with neon lights and rows of classic and modern arcade cabinets." },
+  { id: "loc21", name: "Butchers Store", description: "A cold, sterile shop specializing in various cuts of meat, featuring heavy cleavers and large walk-in freezers." },
+  { id: "loc22", name: "Jacks Blaster Bargain", description: "A local firearm store offering a wide variety of blasters and tactical gear for the discerning customer." },
 ];
 
 export function renderLocations() {
