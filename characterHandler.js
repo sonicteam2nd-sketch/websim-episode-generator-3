@@ -110,7 +110,7 @@ function createCharacterRow(character) {
 }
 
 const SECTION_CONFIG = [
-  { id: 'characters', title: 'Characters', section: 'main' },
+  { id: 'characters', title: 'Main Characters', section: 'main' },
   { id: 'characters-from-other-mods', title: 'Miscellaneous Characters', section: 'other' },
   { id: 'characters-selfmade', title: "RBF's Characters", section: 'selfmade' },
   { id: 'characters-vault', title: 'Vault Characters', section: 'vault', isVault: true },
