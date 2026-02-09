@@ -9,6 +9,14 @@ export const locations = [
   { id: "loc8", name: "The Forest", description: "A dense and potentially mysterious woods filled with tall trees." },
   { id: "loc9", name: "The Farm", description: "A rustic area with barns, fields, and agricultural equipment." },
   { id: "loc10", name: "The Subway Station", description: "An underground transit hub with tracks, platforms, and tiles." },
+  { id: "loc11", name: "Trash Town", description: "The 'deep end' of the city, resembling an extremely poor neighborhood that has seen much better days." },
+  { id: "loc12", name: "Sprunkville Inn", description: "A local lodging place for visitors. It features a moderately sized swimming pool." },
+  { id: "loc13", name: "Corn Maze", description: "A complex network of paths cut into a tall cornfield, designed for navigation and puzzles." },
+  { id: "loc14", name: "The Airport", description: "A massive transportation facility with terminals, runways, and constant air traffic." },
+  { id: "loc15", name: "Sprunkville Slots", description: "A noisy and bright casino filled with various slot machines and games of chance." },
+  { id: "loc16", name: "Community Building", description: "A public space used for local town meetings, indoor events, and community gatherings." },
+  { id: "loc17", name: "The Garden", description: "A beautiful, well-maintained area featuring diverse flora, stone paths, and peaceful seating." },
+  { id: "loc18", name: "The Mall", description: "A large multi-story shopping center housing various retail stores, kiosks, and food courts." },
 ];
 
 export function renderLocations() {
