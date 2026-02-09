@@ -26,9 +26,10 @@ export function setupInstructions() {
         </li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">2. Character Selection</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">2. Characters & Locations</h3>
       <p>You must select at least <strong>two</strong> characters to begin.</p>
       <ul>
+        <li><strong>Locations:</strong> Select one or more settings to ground your story. From the bustling <em>Sprunkville City</em> to the eerie <em>Trash Town</em> or the neon-lit <em>Abgerny Arcade</em>, these choices help the AI visualize the environment.</li>
         <li><strong>Characters:</strong> Characters from the original Sprunki.</li>
         <li><strong>Miscellaneous Characters:</strong> Characters that are either extras to the original Sprunki, or are from numerous fan content about it, with some being more obscure than others. There are also some others that don't meet the previously mentioned criterias, but are in the section anyway.</li>
         <li><strong>RBF’s Characters:</strong> Characters made by RabieBubFan, the creator of this episode generator!</li>
