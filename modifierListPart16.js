@@ -19,4 +19,9 @@ export const modifiersPart16 = [
     name: "Real Surreal",
     description: "Paintings of humanoids occasionally come to life, sneakily break a character's favorite object, and return to their frame as if nothing happened.",
   },
+  {
+    id: "modifier-pure-magic",
+    name: "Oops, All Magic!",
+    description: "The absolute opposite of 'No Magic'. Every single interaction, event, and explanation in the script MUST involve overt, powerful sorcery.",
+  },
 ];

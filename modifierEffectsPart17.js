@@ -33,3 +33,10 @@ export function applyRealSurrealModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyPureMagicModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Oops, All Magic!")) {
+    return " The script is under a 'Pure Magic' mandate: You are strictly forbidden from using scientific, logical, or mundane explanations for any event. Every single character interaction, plot resolution, and environmental detail MUST be driven by overt sorcery, enchantments, or mystical phenomena. Characters should use spells as naturally as breathing, and the world itself should be saturated with arcane energy, glowing runes, and impossible magical wonders.";
+  }
+  return "";
+}

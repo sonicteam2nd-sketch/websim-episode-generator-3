@@ -25,6 +25,12 @@ export function validateConflictsPart1(rawSelectedModifiers) {
   const hasSoftWenda = selectedModifiers.includes("Soft Wenda");
   const hasYandereTunner = selectedModifiers.includes("Yandere Tunner");
   const hasDarkHumor = selectedModifiers.includes("Dark Humor");
+  const hasNoMagic = selectedModifiers.includes("No Magic");
+  const hasOopsAllMagic = selectedModifiers.includes("Oops, All Magic!");
+
+  if (hasNoMagic && hasOopsAllMagic) {
+      return 'The "No Magic" and "Oops, All Magic!" modifiers are polar opposites and cannot be used together. Please choose only one level of mysticism.';
+  }
 
   // Story Mode Conflicts
   if (isInteractive) {

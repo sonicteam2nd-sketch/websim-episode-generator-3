@@ -189,3 +189,10 @@ export function applyAsdfSprunkiModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyPureMagicModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("Oops, All Magic!") && hasX2) {
+    return " Magical Overload X2: Arcane energy is so dense it has become volatile. Reality is melting under the weight of constant spellcasting. Characters no longer just use magic—they ARE magic, and their every word manifests as a physical enchantment. Environmental laws are non-existent; the sky might turn into a sea of potions or the ground into sentient scrolls. The narrative should feel like a high-octane, chaotic fever dream of absolute and unchecked sorcery.";
+  }
+  return "";
+}
+
