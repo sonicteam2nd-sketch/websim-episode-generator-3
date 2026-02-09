@@ -34,14 +34,14 @@ export function renderLocations() {
   buttonContainer.className = 'section-buttons-container';
 
   const selectAll = document.createElement('button');
-  selectAll.className = 'select-all-section-loc';
+  selectAll.className = 'select-all-section-loc select-all-section'; // Inherit styling
   selectAll.textContent = 'Select All';
-  selectAll.style.cssText = 'flex: 1; padding: 6px 12px; font-size: 14px; background-color: #4CAF50; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;';
+  selectAll.style.flex = '1';
 
   const unselectAll = document.createElement('button');
-  unselectAll.className = 'unselect-all-section-loc';
+  unselectAll.className = 'unselect-all-section-loc unselect-all-section'; // Inherit styling
   unselectAll.textContent = 'Unselect All';
-  unselectAll.style.cssText = 'flex: 1; padding: 6px 12px; font-size: 14px; background-color: #f44336; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;';
+  unselectAll.style.flex = '1';
 
   buttonContainer.appendChild(selectAll);
   buttonContainer.appendChild(unselectAll);
