@@ -1,6 +1,7 @@
 /* Character Section and Custom Character styles */
 
-#character-sections-container {
+#character-sections-container, 
+#location-sections-container {
     width: 100%;
     display: flex;
     flex-direction: column;
