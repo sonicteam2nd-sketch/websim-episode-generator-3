@@ -80,7 +80,7 @@ export function generateSystemMessage(
   
   Here are notable relationships between selected characters based on their descriptions: ${selectedCharacterRelationships}
   
-  Note on Modifiers: If multiple modifier instructions seem to conflict, prioritize the modifier that results in the most dramatic or intense narrative outcome.
+  Note on Modifiers: If multiple modifier instructions seem to conflict, prioritize the modifier that results in the most dramatic or intense narrative outcome. You are STRICTLY FORBIDDEN from mentioning the names of any modifiers or luck effects in the script text.
   
   Additional Instructions and Modifiers to incorporate:
   ${allCapsInstruction}${modifierInstructions}${headcanonInstructions}${auInstructions}${luckInstructions}${locationInstruction}${specificInclusionInstruction}

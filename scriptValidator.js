@@ -33,7 +33,7 @@ export async function verifyAndRefineScript(script, characters, modifiers, promp
 5. **No Truncation:** Fix any sentences or scenes that were cut off in the first pass.
 6. **Grammar & Flow:** Polish the prose, correct errors, and improve narrative transitions.
 7. **No Summary Endings:** Remove any moralizing summaries or "And so..." wrap-ups. The script should end on action/dialogue followed by "END."
-8. **Modifier Name Stripping:** Remove any literal mentions of modifier names (e.g. "Gorefest:", "[Active]").
+8. **Modifier Name Stripping:** You are STRICTLY FORBIDDEN from including the names of any active modifiers or luck effects (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical", "Plot Armor", etc.) anywhere in the script text, including dialogue, narration, or scene headings. Remove any such mentions immediately.
 9. **Name Meticulousness:** Every name from the list (${characters.join(', ')}) must be spelled exactly as provided. No typos allowed.
 10. **Tone Check:** Ensure tone matches user intent and modifiers.
 

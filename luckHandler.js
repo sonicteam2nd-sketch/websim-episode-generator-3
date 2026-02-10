@@ -101,11 +101,12 @@ export function getLuckInstructions(activeCharacterNames) {
     const relevantLuck = activeCharacterNames.filter(name => currentLuck[name]);
     if (relevantLuck.length === 0) return "";
 
-    instructions += "\n\n**TEMPORARY STATUS EFFECTS (LUCK SYSTEM):**\nThe following characters are affected by magical buffs, taints, or neutralities for this episode. You MUST incorporate these specific conditions into their behavior and the plot events affecting them:\n";
+    instructions += "\n\n**TEMPORARY STATUS EFFECTS (LUCK SYSTEM):**\nThe following characters are affected by magical buffs, taints, or neutralities for this episode. You MUST incorporate these specific conditions into their behavior and the plot events affecting them. **CRITICAL:** You are strictly forbidden from mentioning the names of these effects (e.g., don't have a character say 'I have Plot Armor') in the script. These are internal narrative directives only.\n";
     
     relevantLuck.forEach(name => {
         const data = currentLuck[name];
-        instructions += `- **${name}** is under a **${data.type}** called "${data.effect}": ${data.description}\n`;
+        // We omit the name of the effect (data.effect) to prevent the AI from blurting it out
+        instructions += `- **${name}** is affected by the following status: ${data.description}\n`;
     });
 
     return instructions;

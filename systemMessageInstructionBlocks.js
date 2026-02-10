@@ -83,6 +83,8 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
 
 **SCENE DENSITY:** Maintain narrative clarity by limiting the number of active characters in a single segment. Unless the prompt requires a large gathering, focus on smaller, high-quality interactions. Do not feel obligated to show every character's perspective or reaction in every single part.
 
+**FORBIDDEN CONTENT:** You are STRICTLY FORBIDDEN from mentioning the names of any active modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical", "x2", "Aura Farming", etc.) or Luck effects in the story content, dialogue, choices, or meta-data. These names are internal logic only and must never appear in the output.
+
 \n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}`;
 
   return instr;
