@@ -29,4 +29,9 @@ export const modifiersPart16 = [
     name: "That was NOT me bro",
     description: "Every time a character says 'must've been the wind', the wind itself will audibly reply 'That was NOT me bro.'",
   },
+  {
+    id: "modifier-face-freeze",
+    name: "Face Freeze!",
+    description: "If a character makes a funny face too much, it will eventually freeze and be stuck like that permanently.",
+  },
 ];

@@ -47,3 +47,10 @@ export function applyThatWasNotMeModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyFaceFreezeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("Face Freeze!")) {
+    return " The 'Face Freeze!' rule is in effect: If any character makes a funny or exaggerated facial expression more than twice, their face MUST immediately and permanently freeze into that expression. The narration must describe the moment it happens, and for the rest of the script, that character is physically incapable of changing their face, even if they are talking, crying, or in danger. Other characters should find this unsettling or comical.";
+  }
+  return "";
+}
