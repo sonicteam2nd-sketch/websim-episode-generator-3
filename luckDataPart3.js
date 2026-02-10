@@ -54,5 +54,7 @@ export const LUCK_NEUTRALITIES = [
     { name: "Lego Step", description: "Every step they take produces a distinct plastic 'click' sound, and they occasionally drop small, harmless plastic bricks that other characters find mildly confusing." },
     { name: "Text-to-Speech", description: "The character speaks in a perfectly flat, robotic monotone. They occasionally mispronounce common words phonetically (e.g., 'laughter' as 'laug-h-ter') and include punctuation in their speech (e.g., 'Hello period How are you question mark')." },
     { name: "Chibi Mode", description: "The character is shrunk to a small, cute, 'super-deformed' version of themselves. This is purely a visual change; they retain their normal voice, strength, and inventory, though they look adorable while acting serious." },
-    { name: "Aughhh...", description: "The character is in a permanent state of comical intoxication. Their dialogue is slurred, their balance is non-existent, and they perceive the world through a hazy, overly-cheerful, or confusing lens." }
+    { name: "Aughhh...", description: "The character is in a permanent state of comical intoxication. Their dialogue is slurred, their balance is non-existent, and they perceive the world through a hazy, overly-cheerful, or confusing lens." },
+    { name: "Musical Footsteps", description: "Every step they take emits the sound of a random musical instrument note, turning their simple walking into a disjointed and often loud melody that follows them everywhere." },
+    { name: "Emoji Speech", description: "They are unable to speak in words; instead, they communicate through holographic emojis that float above their head, perfectly representing their current thoughts or intended sentences." }
 ];

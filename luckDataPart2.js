@@ -54,5 +54,7 @@ export const LUCK_BUFFS = [
     { name: "Second Wind", description: "Once per scene, if they would be exhausted, defeated, or knocked out, they instead experience a massive surge of adrenaline and confidence, returning to peak condition instantly." },
     { name: "Infinite Ammo", description: "If the character utilizes any form of projectile weapon, gadget, or consumable item (like throwing stones or using a spray can), they have an inexhaustible supply and never need to reload or restock." },
     { name: "Narrator's Pet", description: "The narrative voice (or the world itself) clearly favors this character. They might receive helpful 'coincidental' hints from the environment or be spared from the most embarrassing consequences of their mistakes." },
-    { name: "Love Magnet", description: "The character radiates an irresistible charm; every character of the opposite gender in the script becomes intensely attracted to them, resulting in constant flattery and protective behavior." }
+    { name: "Love Magnet", description: "The character radiates an irresistible charm; every character of the opposite gender in the script becomes intensely attracted to them, resulting in constant flattery and protective behavior." },
+    { name: "Static Guardian", description: "They are surrounded by a faint, crackling field of electricity that harmlessly incinerates any incoming projectiles or pests before they can make contact." },
+    { name: "Pocket Dimension", description: "Their pockets are actually linked to a private warehouse; they can store massive objects like ladders, vehicles, or large furniture with absolutely zero weight penalty or visible bulk." }
 ];
