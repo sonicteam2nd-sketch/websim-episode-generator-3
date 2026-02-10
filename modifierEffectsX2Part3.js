@@ -196,3 +196,10 @@ export function applyPureMagicModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyThatWasNotMeModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("That was NOT me bro") && hasX2) {
+    return " The Wind's Retort is intensified: Not only does the wind say 'That was NOT me bro' whenever a character blames it, but it also violently knocks the character over with a powerful gust of air immediately after speaking. The wind sounds genuinely offended and loud.";
+  }
+  return "";
+}
+

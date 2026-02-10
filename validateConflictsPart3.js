@@ -148,6 +148,7 @@ export function validateConflictsPart3(selectedModifiers) {
         { check: selectedModifiers.includes("ASDFsprunki"), name: '"ASDFsprunki"' },
         { check: selectedModifiers.includes("Aura Farming"), name: '"Aura Farming"' },
         { check: selectedModifiers.includes("That One Scene From That One Movie"), name: '"That One Scene From That One Movie"' },
+        { check: selectedModifiers.includes("That was NOT me bro"), name: '"That was NOT me bro"' },
         { check: selectedModifiers.includes("I NEED IT"), name: '"I NEED IT"' },
         { check: selectedModifiers.includes("Real Surreal"), name: '"Real Surreal"' },
     ];

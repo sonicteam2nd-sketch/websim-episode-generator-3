@@ -3,10 +3,14 @@ import {
   applyINeedItModifier,
   applyBrickByBrickModifier,
   applyRealSurrealModifier,
-  applyPureMagicModifier
+  applyPureMagicModifier,
+  applyThatWasNotMeModifier
 } from './modifierEffectsPart17.js';
 
-import { applyPureMagicModifierX2 } from './modifierEffectsX2Part3.js';
+import { 
+  applyPureMagicModifierX2,
+  applyThatWasNotMeModifierX2
+} from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart10 = {
   "Aura Farming": (sm, cc, ic, csd, mt) => applyAuraFarmingModifier(sm, cc, ic, mt),
@@ -15,4 +19,6 @@ export const modifierApplicationMapPart10 = {
   "Real Surreal": (sm, cc, ic, csd, mt) => applyRealSurrealModifier(sm, cc, ic, mt),
   "Oops, All Magic!": (sm, cc, ic, csd) => applyPureMagicModifier(sm),
   "Oops, All Magic!X2": (sm, cc, ic, csd, x2) => applyPureMagicModifierX2(sm, x2),
+  "That was NOT me bro": (sm, cc, ic, csd) => applyThatWasNotMeModifier(sm),
+  "That was NOT me broX2": (sm, cc, ic, csd, x2) => applyThatWasNotMeModifierX2(sm, x2),
 };

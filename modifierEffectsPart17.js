@@ -40,3 +40,10 @@ export function applyPureMagicModifier(selectedModifiers) {
   }
   return "";
 }
+
+export function applyThatWasNotMeModifier(selectedModifiers) {
+  if (selectedModifiers.includes("That was NOT me bro")) {
+    return " Meteorological Retort Active: Every single time a character uses the phrase 'must've been the wind' (or variations like 'just the wind' or 'it was the wind'), the wind itself MUST briefly and clearly speak back, saying: 'That was NOT me bro.' Characters should react with confusion or alarm to the wind's sentient rebuttal.";
+  }
+  return "";
+}

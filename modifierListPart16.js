@@ -24,4 +24,9 @@ export const modifiersPart16 = [
     name: "Oops, All Magic!",
     description: "The absolute opposite of 'No Magic'. Every single interaction, event, and explanation in the script MUST involve overt, powerful sorcery.",
   },
+  {
+    id: "modifier-not-me",
+    name: "That was NOT me bro",
+    description: "Every time a character says 'must've been the wind', the wind itself will audibly reply 'That was NOT me bro.'",
+  },
 ];
