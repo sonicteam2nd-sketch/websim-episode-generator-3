@@ -55,10 +55,21 @@ export function setupInstructions() {
       </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Headcanons (💭)</h3>
-      <p>These are "Hard Rules" stored in your browser. They are extremely effective for enforcing specific character traits, fears, or secret backstories that the AI will strictly respect. Use the <strong>Import/Export Lore</strong> buttons to share or backup your library of character traits. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <p>These are "Hard Rules" stored in your browser that allow you to refine character behavior beyond their base descriptions. <strong>Note: These are optional and not required for generation!</strong></p>
+      <ul>
+        <li><strong>Character Enforcement:</strong> Use headcanons to assign strict fears, secret motivations, or unique speech quirks (e.g., "Raddy is terrified of squirrels" or "Oren always talks about crypto"). The AI is instructed to treat these as non-negotiable facts.</li>
+        <li><strong>Selective Lore:</strong> Each headcanon has a checkbox. You can build a massive library of lore and only enable the specific traits you want for your current story session.</li>
+        <li><strong>Data Portability:</strong> Your headcanons stay in your browser. Use the <strong>Export Lore</strong> button to save your collection as a file, or <strong>Import Lore</strong> to load "Lore Packs" created by other users.</li>
+      </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">6. Custom AUs (🎭)</h3>
-      <p>Define an Alternative Universe to overhaul the entire script's setting and premise. You can set a general universe rule and even specific changes for individual characters. You can also <strong>Import/Export AUs</strong> to swap between different complex settings easily. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
+      <p>Define an Alternative Universe to overhaul the entire script's logic, setting, and genre. <strong>Note: These are optional and not required for generation!</strong></p>
+      <ul>
+        <li><strong>The General Premise:</strong> This serves as the global foundation. It tells the AI the "What, Where, and Why" of the world (e.g., "The characters are all explorers on a steam-powered airship in a world of floating islands").</li>
+        <li><strong>Character Shifts:</strong> AUs allow you to redefine character roles to fit the new setting. For example, in a Medieval AU, you could specify "Tunner is a Knight" or "Clukr is the Royal Blacksmith."</li>
+        <li><strong>Single Reality:</strong> Only one AU can be active at a time to maintain narrative consistency. Select your active universe using the radio buttons in the AU menu.</li>
+        <li><strong>Sharing Worlds:</strong> Use <strong>Import/Export AUs</strong> to share your complex world-building setups with friends or save them for future use.</li>
+      </ul>
 
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
       <p>Take a gamble on your characters! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
