@@ -21,6 +21,11 @@ export const locations = [
   { id: "loc20", name: "Abgerny Arcade", description: "A vibrant, two-story entertainment center packed with neon lights and rows of classic and modern arcade cabinets." },
   { id: "loc21", name: "Butchers Store", description: "A cold, sterile shop specializing in various cuts of meat, featuring heavy cleavers and large walk-in freezers." },
   { id: "loc22", name: "Jacks Blaster Bargain", description: "A local firearm store offering a wide variety of blasters and tactical gear for the discerning customer." },
+  { id: "loc23", name: "Hartys Luxury", description: "A high-end, fancy restaurant with white tablecloths, crystal chandeliers, and an air of extreme exclusivity." },
+  { id: "loc24", name: "The Smash-Yard", description: "A chaotic junkyard functioning as a maze of crushed cars and literal tons of trash; it smells strongly of garbage." },
+  { id: "loc25", name: "Dannys Discounts", description: "A generic, average retail store that sells a bit of everything at mediocre prices." },
+  { id: "loc26", name: "The Merchantsplace", description: "A bustling outside area densely packed with colorful market stands, vendors, and eager shoppers." },
+  { id: "loc27", name: "The Treehouse", description: "A sturdy, elevated wooden structure nestled high in the branches of a large tree, serving as a private hangout." },
 ];
 
 export function renderLocations() {
