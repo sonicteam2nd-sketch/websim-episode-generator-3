@@ -63,8 +63,15 @@ export function setupInstructions() {
       <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
       <p>Take a gamble on your characters! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
       <ul>
-        <li><strong>The Rolls:</strong> You have <strong>5 rolls</strong> to assign random <strong>Buffs</strong>, <strong>Taints</strong>, or <strong>Neutralities</strong> to characters.</li>
-        <li><strong>Betting:</strong> Use the "Bet" dropdown to increase the odds (70% chance) of rolling a specific effect category.</li>
+        <li><strong>Effect Ranks:</strong>
+          <ul>
+            <li><strong style="color: #4CAF50;">Buffs:</strong> Beneficial status effects that grant characters supernatural advantages, superior skills, or "Plot Armor" to help them succeed against all odds.</li>
+            <li><strong style="color: #d32f2f;">Taints:</strong> Malicious curses or misfortunes that physically or socially hinder a character, often resulting in recurring injuries, bad luck, or tragic comedy.</li>
+            <li><strong style="color: #2196F3;">Neutralities:</strong> Surreal behavioral or visual quirks that don't inherently help or harm the character, but force them to act or appear in bizarre ways (like speaking in rhyme or referring to themselves in the third person).</li>
+          </ul>
+        </li>
+        <li><strong>The Rolls:</strong> You have <strong>5 rolls</strong> to assign these effects to characters of your choice.</li>
+        <li><strong>Betting:</strong> Use the "Bet" dropdown to increase the odds (70% chance) of rolling a specific rank (Buff, Taint, or Neutrality).</li>
         <li><strong>Persistence:</strong> These effects are mandatory for the next generation and cannot be removed manually.</li>
         <li><strong>One-Time Use:</strong> Active luck effects <strong>wear off completely</strong> once a script is generated, allowing you to roll for fresh fates.</li>
         <li><strong>Replenishment:</strong> Your roll count replenishes back to 5 automatically only after a script is generated.</li>
