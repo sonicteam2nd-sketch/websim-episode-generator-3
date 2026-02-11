@@ -31,7 +31,7 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
         outputDiv.innerHTML += `<p><strong>[GENERATION ERROR: Failed to parse interactive story segment. Please try re-generating.]</strong></p>`;
         outputDiv.innerHTML += `<pre style=\"font-size: 0.7em; opacity: 0.5;\">Raw response: ${data}</pre>`;
         setGenerationInProgress(false);
-        return;
+        return false;
     }
 
     // Append the story part to the output
@@ -49,7 +49,7 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
         outputDiv.innerHTML += `<p><strong>--- END OF INTERACTIVE STORY ---</strong></p>`;
         setGenerationInProgress(false);
         saveButton.disabled = false;
-        return;
+        return true;
     }
 
     // Render choices
@@ -121,4 +121,5 @@ export function renderInteractiveStory(outputDiv, data, saveButton, lengthSlider
 
     outputDiv.appendChild(choicesDiv);
     setGenerationInProgress(false);
+    return true;
 }

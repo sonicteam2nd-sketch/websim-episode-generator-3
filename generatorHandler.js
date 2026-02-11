@@ -235,9 +235,11 @@ export function setupGenerator(promptInput, specificInclusionInput, generateButt
           pushToConversationHistory({ role: "assistant", content: data });
           outputDiv.innerHTML = '';
           // Toggle button remains disabled in story mode as it doesn't apply
-          renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
-          if (viewEffectsBtn) viewEffectsBtn.disabled = false;
-          consumeLuckEffects(checkedCharacters);
+          const renderSuccess = renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs, selectedModel);
+          if (renderSuccess) {
+            if (viewEffectsBtn) viewEffectsBtn.disabled = false;
+            consumeLuckEffects(checkedCharacters);
+          }
         } else {
           // Perform verification pass for non-interactive scripts
           outputDiv.textContent = 'Verifying script quality...';
