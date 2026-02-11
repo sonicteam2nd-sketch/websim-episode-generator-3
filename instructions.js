@@ -83,6 +83,7 @@ export function setupInstructions() {
         </li>
         <li><strong>The Rolls:</strong> You have <strong>5 rolls</strong> to assign these effects to characters of your choice.</li>
         <li><strong>Betting:</strong> Use the "Bet" dropdown to increase the odds (70% chance) of rolling a specific rank (Buff, Taint, or Neutrality).</li>
+        <li><strong>Jackpot Mode:</strong> High stakes! Activating this doubles your total rolls and grants <strong>3 different effects</strong> to a character simultaneously per roll. Once activated, Jackpot Mode cannot be turned off until a script is generated!</li>
         <li><strong>Persistence:</strong> These effects are mandatory for the next generation and cannot be removed manually.</li>
         <li><strong>One-Time Use:</strong> Active luck effects <strong>wear off completely</strong> once a script is generated, allowing you to roll for fresh fates.</li>
         <li><strong>Replenishment:</strong> Your roll count replenishes back to 5 automatically only after a script is generated.</li>
