@@ -10,7 +10,7 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
             
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 10px; background: rgba(255,215,0,0.1); border-radius: 8px; border: 1px solid rgba(255,215,0,0.3);">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <input type="checkbox" id="jackpot-mode-toggle" ${isJackpot ? 'checked disabled' : ''}>
+                    <input type="checkbox" id="jackpot-mode-toggle" ${isJackpot ? 'checked' : ''}>
                     <label for="jackpot-mode-toggle" style="font-weight: bold; color: #b8860b; font-size: 0.9em;">JACKPOT MODE</label>
                 </div>
                 <div id="luck-rolls-counter" style="font-size: 0.9em; font-weight: bold; color: #4CAF50;">Rolls Remaining: ${initialRolls}/${isJackpot ? '10' : '5'}</div>
@@ -84,13 +84,54 @@ export function renderLuckMenuUI(container, activeLuck, onRoll, onPopulate, init
     let isRolling = false;
     
     const jackpotToggle = container.querySelector('#jackpot-mode-toggle');
+    let jackpotCurrentlyActive = isJackpot;
+
     jackpotToggle.addEventListener('change', () => {
-        if (jackpotToggle.checked) {
+        if (jackpotToggle.checked && !jackpotCurrentlyActive) {
             onJackpotToggle(true);
-            jackpotToggle.disabled = true;
-            // Immediate UI update for rolls
+            jackpotCurrentlyActive = true;
+            
+            // Immediate UI update for rolls display
             const counter = container.querySelector('#luck-rolls-counter');
-            if (counter) counter.textContent = `Rolls Remaining: ${initialRolls * 2}/10`;
+            if (counter) {
+                // Extract current rolls number and double it
+                const match = counter.textContent.match(/\d+/);
+                const currentRolls = match ? parseInt(match[0]) : initialRolls;
+                counter.textContent = `Rolls Remaining: ${currentRolls * 2}/10`;
+            }
+        } else if (!jackpotToggle.checked && jackpotCurrentlyActive) {
+            // Prevent disabling and show the "nuh uh" popup
+            jackpotToggle.checked = true;
+            
+            const nuhUhOverlay = document.createElement('div');
+            nuhUhOverlay.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.7); display: flex; justify-content: center;
+                align-items: center; z-index: 10001; animation: fadeIn 0.2s ease;
+            `;
+            
+            const nuhUhBox = document.createElement('div');
+            const isDark = document.body.classList.contains('dark-mode');
+            nuhUhBox.style.cssText = `
+                background: ${isDark ? '#1a1a1a' : '#fff'};
+                color: ${isDark ? '#e0e0e0' : '#333'};
+                padding: 25px; border-radius: 15px; border: 4px solid #b8860b;
+                text-align: center; max-width: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            `;
+            
+            nuhUhBox.innerHTML = `
+                <div style="font-size: 40px; margin-bottom: 10px;">☝️😲</div>
+                <h3 style="color: #b8860b; margin-bottom: 10px;">Nuh-uh!</h3>
+                <p style="font-size: 0.95em; line-height: 1.4;">No backing out now! Once the high stakes are set, Jackpot Mode stays active until you generate your script.</p>
+                <button id="close-nuh-uh" style="background: #b8860b; margin-top: 15px; width: 100%; padding: 10px;">I'm Locked In</button>
+            `;
+            
+            nuhUhOverlay.appendChild(nuhUhBox);
+            document.body.appendChild(nuhUhOverlay);
+            
+            document.getElementById('close-nuh-uh').addEventListener('click', () => {
+                nuhUhOverlay.remove();
+            });
         }
     });
 
