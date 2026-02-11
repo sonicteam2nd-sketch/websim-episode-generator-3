@@ -46,6 +46,7 @@ export const allCapsCharacters = new Set([
     "OWAKCX",
     "Draker",
     "THE EPIC SUN",
+    "JX1DX1",
 ]);
 
 // Manage unlocked vault characters using localStorage

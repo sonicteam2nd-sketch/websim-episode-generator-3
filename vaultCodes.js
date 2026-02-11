@@ -77,4 +77,5 @@ export const vaultCodes = {
   'toocoolforu': { type: 'character', ids: ["character278", "character279"], name: "the Hacker & the Kid", description: "Unlocks c00lkidd and 007n7.", unlockMessage: "Ready or not, here I come! c00lkidd and 007n7 are here." },
   'greatestofall': { type: 'character', ids: ["character281"], name: "Simon Smoke", description: "Unlocks the egocentric dragon Simon Smoke.", unlockMessage: "Behold! The magnificent Simon Smoke has arrived." },
   'crypticwriting': { type: 'character', ids: ["character347"], name: "Mysterious Book", unlockMessage: "Huh?" },
+  'foraslongasifunction': { type: 'character', ids: ["character354"], name: "JX1DX1", unlockMessage: "VERY.INTERESTING." },
 };

@@ -131,4 +131,10 @@ export const otherVaultCharacters = [
     description: "A seemingly ordinary book with an unsuspecting, titleless cover. However, it harbors a reality-warping curse: any character who observes or comprehends its contents will gradually deteriorate. At first, nothing happens. Two hours later, they begin to lose their memories. By four hours, all memories and speech are gone. At six hours, aggression surfaces, worsening by the eighth hour. Finally, at ten hours, the victim transforms into a relentless, flesh-eating shell of their former self. (it/its)",
     section: "vault",
   },
+  {
+    id: "character354",
+    name: "JX1DX1",
+    description: "An entity whose origins are unknown, wielding enough sadistic ambition to propagate its own existence. It feeds off of a specific character's misery in a parasitic and sadistic manner. Usually, it hijacks games on the ROBLOX platform whenever it appears. However, this capability of JX1DX1 is not bound by anything, as it can and will hijack other electronic devices in its presence. JX1DX1's talking officially put through text \"LOOKS.LIKE.THIS\" (all caps, and all spaces are replaced with periods). (Any Pronouns, genderless)",
+    section: "vault",
+  },
 ];
