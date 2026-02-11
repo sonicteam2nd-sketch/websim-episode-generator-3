@@ -4,6 +4,7 @@ import { renderLuckMenuUI } from './luckRenderer.js';
 
 let activeLuck = JSON.parse(localStorage.getItem('activeLuckEffects') || '{}');
 let remainingRolls = parseInt(localStorage.getItem('luckRollsRemaining') ?? '5', 10);
+let isJackpotMode = localStorage.getItem('luckJackpotActive') === 'true';
 
 // Store callbacks for UI refreshing
 let cachedOnRoll, cachedOnPopulate;
@@ -11,6 +12,15 @@ let cachedOnRoll, cachedOnPopulate;
 export function setLuckRolls(count) {
     remainingRolls = count;
     localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
+}
+
+export function isJackpotActive() {
+    return isJackpotMode;
+}
+
+export function setJackpotActive(active) {
+    isJackpotMode = active;
+    localStorage.setItem('luckJackpotActive', active);
 }
 
 export function setupLuckMenu() {
@@ -33,35 +43,55 @@ export function setupLuckMenu() {
         }
 
         const categories = ['TAINT', 'BUFF', 'NEUTRALITY'];
-        let type;
-
-        if (betType && betType !== 'NONE') {
-            // Weighted roll: 70% chance for the bet category, 15% for each of the other two.
-            const roll = Math.random();
-            if (roll < 0.7) {
-                type = betType;
+        
+        const getSingleEffect = (bType) => {
+            let type;
+            if (bType && bType !== 'NONE') {
+                const roll = Math.random();
+                if (roll < 0.7) {
+                    type = bType;
+                } else {
+                    const remaining = categories.filter(c => c !== bType);
+                    type = roll < 0.85 ? remaining[0] : remaining[1];
+                }
             } else {
-                const remaining = categories.filter(c => c !== betType);
-                type = roll < 0.85 ? remaining[0] : remaining[1];
+                type = categories[Math.floor(Math.random() * categories.length)];
             }
-        } else {
-            // Standard fair 1/3 distribution
-            type = categories[Math.floor(Math.random() * categories.length)];
-        }
-
-        const effectPool = LUCK_EFFECTS[type];
-        const effectData = effectPool[Math.floor(Math.random() * effectPool.length)];
-
-        activeLuck[selectedChar] = {
-            type: type,
-            effect: effectData.name,
-            description: effectData.description
+            const pool = LUCK_EFFECTS[type];
+            const data = pool[Math.floor(Math.random() * pool.length)];
+            return { type, name: data.name, description: data.description };
         };
 
-        remainingRolls--;
-        localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
-        localStorage.setItem('activeLuckEffects', JSON.stringify(activeLuck));
-        callback(type, effectData, remainingRolls);
+        if (isJackpotMode) {
+            const results = [];
+            const seenNames = new Set();
+            while (results.length < 3) {
+                const effect = getSingleEffect(betType);
+                if (!seenNames.has(effect.name)) {
+                    seenNames.add(effect.name);
+                    results.push(effect);
+                }
+            }
+            activeLuck[selectedChar] = { isJackpot: true, effects: results };
+            
+            remainingRolls--;
+            localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
+            localStorage.setItem('activeLuckEffects', JSON.stringify(activeLuck));
+            
+            // Callback expects a specific format for the display; for jackpot we send a summary
+            callback('JACKPOT', { name: results.map(r => r.name).join(', '), description: 'Triple effects applied!' }, remainingRolls);
+        } else {
+            const effect = getSingleEffect(betType);
+            activeLuck[selectedChar] = {
+                type: effect.type,
+                effect: effect.name,
+                description: effect.description
+            };
+            remainingRolls--;
+            localStorage.setItem('luckRollsRemaining', remainingRolls.toString());
+            localStorage.setItem('activeLuckEffects', JSON.stringify(activeLuck));
+            callback(effect.type, { name: effect.name, description: effect.description }, remainingRolls);
+        }
         return true;
     };
 
@@ -81,7 +111,13 @@ export function setupLuckMenu() {
 
     const luckButton = document.getElementById('luck-button');
     luckButton.addEventListener('click', () => {
-        renderLuckMenuUI(luckOverlay, activeLuck, onRoll, onPopulate, remainingRolls);
+        const onJackpotToggle = (active) => {
+            if (active && !isJackpotMode) {
+                setJackpotActive(true);
+                setLuckRolls(remainingRolls * 2);
+            }
+        };
+        renderLuckMenuUI(luckOverlay, activeLuck, onRoll, onPopulate, remainingRolls, isJackpotMode, onJackpotToggle);
         luckOverlay.style.display = 'flex';
     });
 
@@ -105,8 +141,14 @@ export function getLuckInstructions(activeCharacterNames) {
     
     relevantLuck.forEach(name => {
         const data = currentLuck[name];
-        // We omit the name of the effect (data.effect) to prevent the AI from blurting it out
-        instructions += `- **${name}** is affected by the following status: ${data.description}\n`;
+        if (data.isJackpot && Array.isArray(data.effects)) {
+            data.effects.forEach(eff => {
+                instructions += `- **${name}** is affected by the following status: ${eff.description}\n`;
+            });
+        } else {
+            // We omit the name of the effect (data.effect) to prevent the AI from blurting it out
+            instructions += `- **${name}** is affected by the following status: ${data.description}\n`;
+        }
     });
 
     return instructions;
@@ -120,6 +162,9 @@ export function consumeLuckEffects(activeCharacterNames) {
         }
     });
     
+    // Reset Jackpot
+    setJackpotActive(false);
+
     // Replenish rolls
     remainingRolls = 5;
     localStorage.setItem('luckRollsRemaining', '5');
