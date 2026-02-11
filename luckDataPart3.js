@@ -56,5 +56,9 @@ export const LUCK_NEUTRALITIES = [
     { name: "Chibi Mode", description: "The character is shrunk to a small, cute, 'super-deformed' version of themselves. This is purely a visual change; they retain their normal voice, strength, and inventory, though they look adorable while acting serious." },
     { name: "Aughhh...", description: "The character is in a permanent state of comical intoxication. Their dialogue is slurred, their balance is non-existent, and they perceive the world through a hazy, overly-cheerful, or confusing lens." },
     { name: "Musical Footsteps", description: "Every step they take emits the sound of a random musical instrument note, turning their simple walking into a disjointed and often loud melody that follows them everywhere." },
-    { name: "Emoji Speech", description: "They are unable to speak in words; instead, they communicate through holographic emojis that float above their head, perfectly representing their current thoughts or intended sentences." }
+    { name: "Emoji Speech", description: "They are unable to speak in words; instead, they communicate through holographic emojis that float above their head, perfectly representing their current thoughts or intended sentences." },
+    { name: "Cardboard Cutout", description: "Occasionally, when no one is directly looking at them, the character transforms into a flat, 2D, non-moving cardboard standee of themselves for several seconds." },
+    { name: "Background Character", description: "The narration occasionally confuses them for a generic background character, referring to them as 'Citizen', 'Person A', or 'The Extra' instead of their name." },
+    { name: "Bloom Overload", description: "The character glows with such intense, artificial brightness that their facial features and clothing details are frequently washed out in a haze of white light." },
+    { name: "Narrator's Sibling", description: "The narrator treats this character with weirdly specific familiarity, frequently mentioning that they are the narrator's 'favorite sibling' despite it providing zero actual benefits." }
 ];

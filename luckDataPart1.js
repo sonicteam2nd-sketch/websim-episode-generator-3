@@ -56,5 +56,9 @@ export const LUCK_TAINTS = [
     { name: "Laggy", description: "The character moves and speaks with noticeable frame drops. They occasionally stutter in place or 'teleport' several feet forward, leaving them disoriented and makes their actions look choppy to others." },
     { name: "Imagine Dra- OH GREAT HEAVENS", description: "A draconic curse: every time the character thinks about or mentions a dragon, a literal, full-sized, and highly destructive dragon immediately manifests out of thin air in their vicinity, causing immediate chaos." },
     { name: "EveryFall", description: "The character is cursed by the earth itself. They somehow ALWAYS find themselves falling into holes, pits, or open manholes, regardless of whether they were there a moment ago or if the character was looking where they were going." },
-    { name: "Cloudy Vision", description: "Their vision is constantly obscured by a floating, translucent 'Error 404' message that they can't dismiss, making them prone to walking into walls or missing obvious environmental cues." }
+    { name: "Cloudy Vision", description: "Their vision is constantly obscured by a floating, translucent 'Error 404' message that they can't dismiss, making them prone to walking into walls or missing obvious environmental cues." },
+    { name: "Anxiety Cloud", description: "A thick, purple mist follows them everywhere, making them (and anyone nearby) feel extremely nervous and paranoid for absolutely no logical reason." },
+    { name: "Heavy Tongue", description: "Their tongue feels as heavy as lead; they are physically unable to speak more than three words at a time without needing to take a long, exhausting break." },
+    { name: "Magnetic Misfortune", description: "Hazardous or dangerous objects (like falling anvils, loose wires, or sharp tools) are subtly but surely attracted to the character's position." },
+    { name: "Voice of a Thousand", description: "The character's voice changes pitch, accent, and volume completely at random every single time they blink, making them sound like a different person every few seconds." }
 ];

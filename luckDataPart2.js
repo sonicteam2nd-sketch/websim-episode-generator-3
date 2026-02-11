@@ -56,5 +56,9 @@ export const LUCK_BUFFS = [
     { name: "Narrator's Pet", description: "The narrative voice (or the world itself) clearly favors this character. They might receive helpful 'coincidental' hints from the environment or be spared from the most embarrassing consequences of their mistakes." },
     { name: "Love Magnet", description: "The character radiates an irresistible charm; every character of the opposite gender in the script becomes intensely attracted to them, resulting in constant flattery and protective behavior." },
     { name: "Static Guardian", description: "They are surrounded by a faint, crackling field of electricity that harmlessly incinerates any incoming projectiles or pests before they can make contact." },
-    { name: "Pocket Dimension", description: "Their pockets are actually linked to a private warehouse; they can store massive objects like ladders, vehicles, or large furniture with absolutely zero weight penalty or visible bulk." }
+    { name: "Pocket Dimension", description: "Their pockets are actually linked to a private warehouse; they can store massive objects like ladders, vehicles, or large furniture with absolutely zero weight penalty or visible bulk." },
+    { name: "Telekinetic Reach", description: "They can move and manipulate objects with their mind, allowing them to solve puzzles or grab items from a distance without moving a muscle." },
+    { name: "Golden Hour", description: "Once per script, for exactly one scene, the character becomes completely invincible and radiates a blinding, majestic light that inspires all allies." },
+    { name: "Infinite Inventory", description: "The character can carry an unlimited number of items regardless of their size or weight; they can even 'equip' multiple outfits or tools at once." },
+    { name: "Danger Nullifier", description: "The character can safely touch or traverse hazardous materials like lava, acid, or high-voltage electricity for short bursts of time without taking any damage." }
 ];
