@@ -68,16 +68,31 @@ export function setupEffectsView() {
             luckListDiv.innerHTML = '<p style="color: #999; font-style: italic; font-size: 0.9em;">No luck effects were active.</p>';
         } else {
             luckEntries.forEach(([charName, data]) => {
-                const item = document.createElement('div');
+            const item = document.createElement('div');
+            if (data.isJackpot && Array.isArray(data.effects)) {
+                item.style.cssText = `padding: 10px; background: rgba(255,215,0,0.05); border-radius: 8px; border-left: 4px solid #b8860b;`;
+                let inner = `<div style="font-weight: bold;"><span style="color: #b8860b">${charName}</span> (JACKPOT)</div>`;
+                data.effects.forEach(eff => {
+                    const color = eff.type === 'BUFF' ? '#4CAF50' : (eff.type === 'TAINT' ? '#d32f2f' : '#2196F3');
+                    inner += `
+                        <div style="margin-top: 8px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 4px;">
+                            <div style="font-size: 0.9em; font-weight: 600; color: ${color};">${eff.name}</div>
+                            <div style="font-size: 0.8em; color: #666;">${eff.description}</div>
+                        </div>
+                    `;
+                });
+                item.innerHTML = inner;
+            } else {
                 const color = data.type === 'BUFF' ? '#4CAF50' : (data.type === 'TAINT' ? '#d32f2f' : '#2196F3');
                 item.style.cssText = `padding: 10px; background: rgba(0,0,0,0.05); border-radius: 8px; border-left: 4px solid ${color};`;
                 item.innerHTML = `
-                    <div style="font-weight: bold;"><span style="color: ${color}">${charName}</span> (${data.type})</div>
-                    <div style="font-size: 0.9em; font-weight: 600;">${data.effect}</div>
-                    <div style="font-size: 0.8em; color: #666;">${data.description}</div>
+                    <div style="font-weight: bold;"><span style="color: ${color}">${charName}</span> (${data.type || 'UNKNOWN'})</div>
+                    <div style="font-size: 0.9em; font-weight: 600;">${data.effect || 'N/A'}</div>
+                    <div style="font-size: 0.8em; color: #666;">${data.description || 'No description available.'}</div>
                 `;
-                luckListDiv.appendChild(item);
-            });
+            }
+            luckListDiv.appendChild(item);
+        });
         }
 
         // Dark Mode Adjustments
