@@ -342,7 +342,7 @@ body.dark-mode .interactive-choices {
     right: 10px;
     font-size: 32px;
     cursor: pointer;
-    z-index: 1000;
+    z-index: 500;
     transition: transform 0.2s ease, opacity 0.3s ease;
     user-select: none;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
