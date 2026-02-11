@@ -134,7 +134,7 @@ export const otherVaultCharacters = [
   {
     id: "character354",
     name: "JX1DX1",
-    description: "An entity whose origins are unknown, wielding enough sadistic ambition to propagate its own existence. It feeds off of a specific character's misery in a parasitic and sadistic manner. Usually, it hijacks games on the ROBLOX platform whenever it appears. However, this capability of JX1DX1 is not bound by anything, as it can and will hijack other electronic devices in its presence. JX1DX1's talking officially put through text \"LOOKS.LIKE.THIS\" (all caps, and all spaces are replaced with periods). (Any Pronouns, genderless)",
+    description: "An enigmatic digital entity whose origin remains a mystery, JX1DX1 is driven by a cruel ambition to ensure its own survival through sadistic means. It functions as a parasitic force, literally sustaining itself by consuming the mental anguish and misery of its victims. While primarily known for infiltrating and hijacking ROBLOX servers, it possesses the unrestrained power to corrupt and control any electronic device nearby. Its speech is uniquely jarring, appearing entirely in uppercase with periods used in place of spaces. (any pronouns)",
     section: "vault",
   },
 ];

@@ -80,7 +80,11 @@ export function formatCharacterRelationships(checkedCharacters, allCharacters) {
 export function getAllCapsInstruction(checkedCharacters, allCapsCharacters) {
   const selectedAllCapsCharacters = checkedCharacters.filter(name => allCapsCharacters.has(name));
   if (selectedAllCapsCharacters.length > 0) {
-    return ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
+    let instr = ` IMPORTANT: The following selected characters MUST speak in ALL CAPS throughout the script: ${selectedAllCapsCharacters.join(', ')}. No other characters should speak in all caps.`;
+    if (checkedCharacters.includes("JX1DX1")) {
+        instr += ` Furthermore, JX1DX1 MUST replace all spaces in its dialogue with periods (e.g., CHARACTER.DIALOGUE.LOOKS.LIKE.THIS).`;
+    }
+    return instr;
   }
   return "";
 }
