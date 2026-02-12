@@ -5,7 +5,8 @@ import {
   applyRealSurrealModifier,
   applyPureMagicModifier,
   applyThatWasNotMeModifier,
-  applyFaceFreezeModifier
+  applyFaceFreezeModifier,
+  applySkinBucketModifier
 } from './modifierEffectsPart17.js';
 
 import { 
