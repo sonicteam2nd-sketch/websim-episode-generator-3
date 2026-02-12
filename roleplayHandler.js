@@ -177,6 +177,7 @@ export function setupRoleplay() {
       ? `${targets[0]} is currently typing...` 
       : `${targetCount} characters are currently typing...`;
     typingStatusDiv.style.opacity = '1';
+    typingStatusDiv.style.visibility = 'visible';
 
     try {
         // Gather character context
@@ -279,6 +280,7 @@ MANDATORY RESPONSE RULES:
             // Hide the indicator immediately after the final character "sends" their message
             if (i === total - 1) {
                 typingStatusDiv.style.opacity = '0';
+                typingStatusDiv.style.visibility = 'hidden';
             }
         }
 
@@ -286,6 +288,15 @@ MANDATORY RESPONSE RULES:
         console.error("RP error:", error);
         appendMessage('assistant', 'System', 'Communication error. Characters are speechless.');
     } finally {
+        // Ensure UI is reset and text is cleared after transition
+        const statusToClear = typingStatusDiv;
+        setTimeout(() => {
+            if (!isAiTyping) {
+                statusToClear.textContent = '';
+                statusToClear.style.visibility = 'hidden';
+            }
+        }, 300);
+        
         typingStatusDiv.style.opacity = '0';
         isAiTyping = false;
         sendButton.disabled = false;
