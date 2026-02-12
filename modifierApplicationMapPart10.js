@@ -23,4 +23,5 @@ export const modifierApplicationMapPart10 = {
   "That was NOT me bro": (sm, cc, ic, csd) => applyThatWasNotMeModifier(sm),
   "That was NOT me broX2": (sm, cc, ic, csd, x2) => applyThatWasNotMeModifierX2(sm, x2),
   "Face Freeze!": (sm, cc, ic, csd) => applyFaceFreezeModifier(sm),
+  "Skin Bucket": (sm, cc, ic, csd, mt) => applySkinBucketModifier(sm, cc, ic, mt),
 };

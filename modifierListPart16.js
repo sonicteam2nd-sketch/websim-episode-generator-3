@@ -34,4 +34,9 @@ export const modifiersPart16 = [
     name: "Face Freeze!",
     description: "If a character makes a funny face too much, it will eventually freeze and be stuck like that permanently.",
   },
+  {
+    id: "modifier-skin-bucket",
+    name: "Skin Bucket",
+    description: "ONLY works if Brud is selected. Brud loses his bucket mid-script, kills another character, and uses their skinned head as a replacement bucket. (Requires a violence modifier)",
+  },
 ];

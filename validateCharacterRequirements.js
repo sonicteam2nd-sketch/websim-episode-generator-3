@@ -112,6 +112,20 @@ export function validateCharacterRequirements(selectedModifiers, checkedCharacte
       }
   }
 
+  if (selectedModifiers.includes("Skin Bucket")) {
+    if (!hasBrudSelected) {
+      return 'The "Skin Bucket" modifier requires "Brud" to be selected.';
+    }
+    const potentialVictims = checkedCharacters.filter(name => name !== "Brud" && !inanimateCharacters.has(name));
+    if (potentialVictims.length === 0) {
+      return 'The "Skin Bucket" modifier requires at least one other sentient character for Brud to... interact with.';
+    }
+    const violenceModifiers = ["Gorefest", "BLOODSHED", "Brutal AI", "Ruthless AI", "What We Behold", "BloodshedGorefestCombined", "Casual Gore", "SHREDDER"];
+    if (!selectedModifiers.some(mod => violenceModifiers.includes(mod))) {
+      return 'The "Skin Bucket" modifier requires a violence modifier to be active (e.g., Gorefest, BLOODSHED, Casual Gore).';
+    }
+  }
+
   if (selectedModifiers.includes("CUPCAKES HD")) {
     const sentientCount = checkedCharacters.filter(name => !inanimateCharacters.has(name)).length;
     if (sentientCount < 2) {
