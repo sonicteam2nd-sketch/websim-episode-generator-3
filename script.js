@@ -10,7 +10,7 @@ import { setupInstructions } from './instructions.js';
 import { setupVault } from './vaultHandler.js';
 import { setupModifiers } from './modifierHandler.js';
 import { setupGenerator, setupSaveScript } from './generatorHandler.js';
-import { setupOtherProjects } from './otherProjectsHandler.js';
+import { setupRoleplay } from './roleplayHandler.js';
 import { setupHeadcanons } from './headcanonHandler.js';
 import { setupAUs } from './auHandler.js';
 import { setupStoryModeToggle } from './storyModeHandler.js';
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupInstructions();
     setupVault();
     setupModifiers();
-    setupOtherProjects();
+    setupRoleplay();
     setupHeadcanons();
     setupAUs();
     setupStoryModeToggle();
