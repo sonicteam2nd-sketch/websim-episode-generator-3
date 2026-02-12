@@ -42,7 +42,7 @@ Unless explicitly stated by a modifier (e.g., Mortuus Vivus, "Rust Away", "Immor
  * Provides the instruction set for interactive story mode (JSON response format).
  */
 export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
-  const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled } = storyModeConfigs;
+  const { playableCharacterEnabled, playableCharacterName, numberOfChoices, customChoiceEnabled, fullControlEnabled } = storyModeConfigs;
   
   let choiceArraySchema = [];
   for(let i = 1; i <= numberOfChoices; i++) {
@@ -58,6 +58,11 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
            
 **GAME OVER CONDITION:** If the playable character (**${playableCharacterName}**) dies or is killed during a segment, you MUST immediately end the story by setting "is_finished" to true and providing no further choices.`
     : '';
+
+  let fullControlInstruction = '';
+  if (fullControlEnabled && playableCharacterEnabled && playableCharacterName) {
+      fullControlInstruction = `\n\n**FULL CONTROL PROTOCOL ACTIVE:** You are STRICTLY FORBIDDEN from writing any dialogue, internal monologue, or actions for **${playableCharacterName}**. You must treat ${playableCharacterName} as a silent observer who only acts when the user explicitly provides a "Custom Choice" for them. In the "story_part", describe the world and other characters reacting to ${playableCharacterName}'s presence or previous custom actions, but NEVER speak or act on their behalf. The user is the ONLY soul inhabiting that character.`;
+  }
 
   const instr = `You are an expert interactive story generator. Your primary goal is to write a high-quality, coherent, engaging, and stateful narrative based on user choices and the prompt. 
 
@@ -85,7 +90,7 @@ export function getInteractiveInstruction(storyModeConfigs, segmentLength) {
 
 **FORBIDDEN CONTENT:** You are STRICTLY FORBIDDEN from mentioning the names of any active modifiers (e.g., "Gorefest", "How Unfortunate", "BLOODSHED", "Musical", "x2", "Aura Farming", etc.) or Luck effects in the story content, dialogue, choices, or meta-data. These names are internal logic only and must never appear in the output.
 
-\n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}`;
+\n\n**MODE NOTE: Interactive Story Mode is active. Focus on creating suspenseful segment breaks and meaningful choices that utilize the available characters and modifiers.**${playableCharInstruction}${fullControlInstruction}`;
 
   return instr;
 }

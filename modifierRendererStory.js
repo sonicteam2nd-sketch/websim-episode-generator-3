@@ -30,6 +30,11 @@ export function renderStoryModeConfigs(container, configs) {
             <label for="config-custom-choice-toggle">Enable Custom Choice</label>
             <span class="modifier-description">Adds an extra option allowing you to type your own action or dialogue.</span>
         </div>
+        <div id="full-control-config" class="modifier-item" style="margin-bottom: 10px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px;">
+            <input type="checkbox" id="config-full-control-toggle">
+            <label for="config-full-control-toggle" style="color: #2196F3; font-weight: bold;">Full Control</label>
+            <span class="modifier-description">You have absolute control over your character. The AI is forbidden from writing dialogue or actions for them; they only act when you use a Custom Choice. (Requires Playable Character & Custom Choice)</span>
+        </div>
     `;
     container.appendChild(configSection);
     makeCollapsible(configSection);
@@ -47,6 +52,7 @@ export function renderStoryModeConfigs(container, configs) {
     const choiceCountSlider = configSection.querySelector('#config-choice-count-slider');
     const choiceCountDisplay = configSection.querySelector('#choice-count-display');
     const customChoiceToggle = configSection.querySelector('#config-custom-choice-toggle');
+    const fullControlToggle = configSection.querySelector('#config-full-control-toggle');
 
     const playableCharacters = getPlayableCharacters();
     playableCharacters.forEach(char => {
@@ -59,6 +65,21 @@ export function renderStoryModeConfigs(container, configs) {
     playableCharToggle.checked = configs.playableCharacterEnabled;
     playableCharSelect.value = configs.playableCharacterName || '';
     customChoiceToggle.checked = configs.customChoiceEnabled;
+    fullControlToggle.checked = configs.fullControlEnabled;
+
+    const updateFullControlState = () => {
+        if (!configs.playableCharacterEnabled || !configs.customChoiceEnabled) {
+            fullControlToggle.disabled = true;
+            fullControlToggle.checked = false;
+            configs.fullControlEnabled = false;
+            fullControlToggle.parentElement.style.opacity = '0.5';
+        } else {
+            fullControlToggle.disabled = false;
+            fullControlToggle.parentElement.style.opacity = '1';
+        }
+    };
+
+    updateFullControlState();
 
     if (configs.playableCharacterEnabled) {
         playableCharContainer.style.display = 'block';
@@ -73,6 +94,7 @@ export function renderStoryModeConfigs(container, configs) {
             configs.playableCharacterName = playableCharSelect.value || playableCharacters[0].name;
             playableCharSelect.value = configs.playableCharacterName;
         }
+        updateFullControlState();
         updateConfig();
     });
 
@@ -87,6 +109,7 @@ export function renderStoryModeConfigs(container, configs) {
             playableCharToggle.checked = false;
             playableCharContainer.style.display = 'none';
         }
+        updateFullControlState();
         updateConfig();
     });
 
@@ -98,6 +121,12 @@ export function renderStoryModeConfigs(container, configs) {
 
     customChoiceToggle.addEventListener('change', () => {
         configs.customChoiceEnabled = customChoiceToggle.checked;
+        updateFullControlState();
+        updateConfig();
+    });
+
+    fullControlToggle.addEventListener('change', () => {
+        configs.fullControlEnabled = fullControlToggle.checked;
         updateConfig();
     });
 }

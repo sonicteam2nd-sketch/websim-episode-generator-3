@@ -44,7 +44,8 @@ export function loadStoryModeConfig() {
         playableCharacterEnabled: false,
         playableCharacterName: null,
         numberOfChoices: 2,
-        customChoiceEnabled: false
+        customChoiceEnabled: false,
+        fullControlEnabled: false
     };
     const stored = localStorage.getItem(STORY_MODE_CONFIG_KEY);
     return stored ? { ...defaultConfigs, ...JSON.parse(stored) } : defaultConfigs;
