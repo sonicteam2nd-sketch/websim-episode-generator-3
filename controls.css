@@ -56,7 +56,7 @@ body.dark-mode button:disabled {
 #dark-mode-toggle,
 #vault-button,
 #modifiers-button,
-#other-projects-button,
+#roleplay-button,
 #headcanon-button,
 #au-button,
 #luck-button {
@@ -91,7 +91,7 @@ body.dark-mode #luck-button {
 #dark-mode-toggle:hover,
 #vault-button:hover,
 #modifiers-button:hover,
-#other-projects-button:hover,
+#roleplay-button:hover,
 #headcanon-button:hover,
 #au-button:hover,
 #luck-button:hover {
