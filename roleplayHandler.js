@@ -47,7 +47,7 @@ export function setupRoleplay() {
         <div class="rp-message system" style="font-style: italic; color: #888; text-align: center; font-size: 0.85em;">Select characters and start typing to begin the roleplay...</div>
       </div>
 
-      <div id="rp-typing-status" style="height: 24px; font-size: 0.85em; font-weight: 800; color: #1b5e20; padding: 2px 10px; margin-bottom: 10px; opacity: 0; transition: opacity 0.3s; background: rgba(27, 94, 32, 0.1); border-radius: 4px; width: fit-content; margin-left: 15px; border-left: 3px solid #1b5e20; display: flex; align-items: center;"></div>
+      <div id="rp-typing-status" style="height: 24px; font-size: 0.85em; font-weight: 800; color: #1b5e20; padding: 2px 10px; margin-bottom: 10px; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; background: rgba(27, 94, 32, 0.1); border-radius: 4px; width: fit-content; margin-left: 15px; border-left: 3px solid #1b5e20; display: flex; align-items: center;"></div>
 
       <div id="rp-input-container" style="display: flex; gap: 10px; align-items: flex-end;">
         <textarea id="rp-input" placeholder="Type your message..." style="flex-grow: 1; height: 60px; margin-bottom: 0; resize: none; font-size: 0.95em;"></textarea>
@@ -173,11 +173,18 @@ export function setupRoleplay() {
     
     // Show typing indicator
     const targetCount = targets.length;
+    const isDark = document.body.classList.contains('dark-mode');
+    
+    // Improve visibility in dark mode
+    typingStatusDiv.style.color = isDark ? '#81C784' : '#1b5e20';
+    typingStatusDiv.style.borderColor = isDark ? '#81C784' : '#1b5e20';
+    typingStatusDiv.style.background = isDark ? 'rgba(129, 199, 132, 0.1)' : 'rgba(27, 94, 32, 0.1)';
+
     typingStatusDiv.textContent = targetCount === 1 
-      ? `${targets[0]} is currently typing...` 
-      : `${targetCount} characters are currently typing...`;
-    typingStatusDiv.style.opacity = '1';
+      ? `💬 ${targets[0]} is currently typing...` 
+      : `💬 ${targetCount} characters are currently typing...`;
     typingStatusDiv.style.visibility = 'visible';
+    typingStatusDiv.style.opacity = '1';
 
     try {
         // Gather character context
@@ -284,17 +291,17 @@ MANDATORY RESPONSE RULES:
         console.error("RP error:", error);
         appendMessage('assistant', 'System', 'Communication error. Characters are speechless.');
     } finally {
-        // Ensure UI is reset and text is cleared after transition
-        const statusToClear = typingStatusDiv;
+        isAiTyping = false;
+        typingStatusDiv.style.opacity = '0';
+        
+        // Wait for the opacity transition to complete before hiding and clearing text
         setTimeout(() => {
             if (!isAiTyping) {
-                statusToClear.textContent = '';
-                statusToClear.style.visibility = 'hidden';
+                typingStatusDiv.style.visibility = 'hidden';
+                typingStatusDiv.textContent = '';
             }
-        }, 300);
+        }, 350);
         
-        typingStatusDiv.style.opacity = '0';
-        isAiTyping = false;
         sendButton.disabled = false;
         sendButton.textContent = '🚀';
     }
