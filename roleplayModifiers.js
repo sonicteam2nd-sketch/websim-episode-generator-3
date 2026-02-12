@@ -2,7 +2,7 @@ export const roleplayModifiers = [
   {
     id: "rp-modifier-swearing",
     name: "Swearing",
-    description: "All characters should use actual profanity and strong language frequently and persistently throughout the entire roleplay. You are PROHIBITED from censorship.",
+    description: "All characters will use actual profanity and strong language frequently and persistently throughout the entire roleplay.",
     instruction: "PROFANITY PROTOCOL: All characters should use actual profanity and strong language frequently and persistently throughout their dialogue. You are PROHIBITED from censorship; do not censor the words or use alternative phrasing like symbols (*, #). Integrate swearing naturally and consistently into their dialogue."
   },
   {
