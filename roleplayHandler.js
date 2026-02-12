@@ -25,6 +25,10 @@ export function setupRoleplay() {
             <select id="rp-self-select" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em;">
               <option value="User">Guest (You)</option>
             </select>
+            <div style="display: flex; align-items: center; gap: 6px; margin-top: 5px;">
+               <input type="checkbox" id="rp-spectator-toggle" style="width: 16px; height: 16px;">
+               <label for="rp-spectator-toggle" style="font-size: 0.8em; font-weight: bold; cursor: pointer; color: #1b5e20;">Spectator Mode</label>
+            </div>
           </div>
         </div>
 
@@ -63,6 +67,7 @@ export function setupRoleplay() {
   const sendButton = document.getElementById('rp-send');
   const targetSelect = document.getElementById('rp-target-select');
   const selfSelect = document.getElementById('rp-self-select');
+  const spectatorToggle = document.getElementById('rp-spectator-toggle');
   const resetButton = document.getElementById('reset-rp');
   const toggleModsBtn = document.getElementById('toggle-rp-modifiers');
   const modsListDiv = document.getElementById('rp-modifiers-list');
@@ -74,6 +79,26 @@ export function setupRoleplay() {
     modsListDiv.style.display = isHidden ? 'block' : 'none';
     toggleModsBtn.textContent = isHidden ? 'Hide RP Modifiers' : 'Show RP Modifiers';
   });
+
+  // Spectator mode logic
+  spectatorToggle.addEventListener('change', () => {
+    selfSelect.disabled = spectatorToggle.checked;
+    if (spectatorToggle.checked) {
+      selfSelect.style.opacity = '0.5';
+      inputField.placeholder = "Enter a topic for the characters to discuss...";
+    } else {
+      selfSelect.style.opacity = '1';
+      inputField.placeholder = "Type your message...";
+    }
+    localStorage.setItem('rp-spectator-active', spectatorToggle.checked);
+  });
+
+  if (localStorage.getItem('rp-spectator-active') === 'true') {
+    spectatorToggle.checked = true;
+    selfSelect.disabled = true;
+    selfSelect.style.opacity = '0.5';
+    inputField.placeholder = "Enter a topic for the characters to discuss...";
+  }
 
   // Load saved RP modifiers
   roleplayModifiers.forEach(mod => {
@@ -137,7 +162,13 @@ export function setupRoleplay() {
       msgDiv.style.alignSelf = 'flex-end';
       msgDiv.style.backgroundColor = isDark ? '#2e7d32' : '#e8f5e9';
       msgDiv.style.border = isDark ? '1px solid #1b5e20' : '1px solid #c8e6c9';
-      msgDiv.innerHTML = `<strong>${name}:</strong> ${text}`;
+      
+      if (name === 'Spectator') {
+          msgDiv.style.fontStyle = 'italic';
+          msgDiv.innerHTML = `<strong>Topic:</strong> ${text}`;
+      } else {
+          msgDiv.innerHTML = `<strong>${name}:</strong> ${text}`;
+      }
     } else if (role === 'assistant') {
       msgDiv.style.alignSelf = 'flex-start';
       msgDiv.style.backgroundColor = isDark ? '#333' : '#fff';
@@ -155,7 +186,8 @@ export function setupRoleplay() {
     const text = inputField.value.trim();
     if (!text) return;
 
-    const speaker = selfSelect.value;
+    const isSpectator = spectatorToggle.checked;
+    const speaker = isSpectator ? 'Spectator' : selfSelect.value;
     const targets = Array.from(targetSelect.selectedOptions).map(o => o.value);
     
     if (targets.length === 0) {
@@ -165,7 +197,12 @@ export function setupRoleplay() {
 
     inputField.value = '';
     appendMessage('user', speaker, text);
-    roleplayHistory.push({ role: "user", content: `${speaker}: ${text}` });
+    
+    if (isSpectator) {
+        roleplayHistory.push({ role: "user", content: `TOPIC FOR DISCUSSION: "${text}". Characters [${targets.join(', ')}], please discuss this among yourselves. Do not address the user.` });
+    } else {
+        roleplayHistory.push({ role: "user", content: `${speaker}: ${text}` });
+    }
 
     isAiTyping = true;
     sendButton.disabled = true;
@@ -200,23 +237,28 @@ export function setupRoleplay() {
           .map(mod => mod.instruction)
           .join('\n');
 
+        let spectatorContext = "";
+        if (isSpectator) {
+            spectatorContext = `\n**SPECTATOR MODE ACTIVE:** The user is currently just watching. The characters below should engage in a natural conversation with EACH OTHER about the topic provided. They should not acknowledge the user's presence or look at the 'camera'. Focus on character-to-character interaction.`;
+        }
+
         const systemMessage = `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
-The user is speaking as: ${speaker}.
+${isSpectator ? 'The user is currently a Spectator.' : `The user is speaking as: ${speaker}.`}
 Maintain strict adherence to character personalities.
 Descriptions:
-${descriptions}
+${descriptions}${spectatorContext}
 
 Dialogue Format:
 CHARACTER NAME: Dialogue content.
 
 ${activeRpInstructions ? `ACTIVE ROLEPLAY MODIFIERS:\n${activeRpInstructions}\n` : ''}
 
-Respond as the characters the user is talking to. 
+Respond as the characters. 
 
 MANDATORY RESPONSE RULES:
 1. EVERY SINGLE CHARACTER listed in this list [${targets.join(', ')}] MUST have at least one line of dialogue or a significant reaction in this turn. Do not leave any of them out.
 2. Use the "CHARACTER NAME: Dialogue" format exactly.
-3. Ensure the dialogue is focused on the user's input and current situation.
+3. Ensure the dialogue is focused on the ${isSpectator ? 'topic provided' : "user's input"} and current situation.
 4. If a character is inanimate (like a rock or a machine), describe their "dialogue" as a relevant sound effect or a physical movement in their character block.`;
 
         const response = await websim.chat.completions.create({
