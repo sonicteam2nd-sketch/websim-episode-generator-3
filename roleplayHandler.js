@@ -203,7 +203,13 @@ CHARACTER NAME: Dialogue content.
 
 ${activeRpInstructions ? `ACTIVE ROLEPLAY MODIFIERS:\n${activeRpInstructions}\n` : ''}
 
-Respond as the characters the user is talking to. MANDATORY: Ensure that EVERY character listed as a target responds or contributes to the interaction in this turn. Do not ignore any selected characters. Keep responses concise and focused on the conversation.`;
+Respond as the characters the user is talking to. 
+
+MANDATORY RESPONSE RULES:
+1. EVERY SINGLE CHARACTER listed in this list [${targets.join(', ')}] MUST have at least one line of dialogue or a significant reaction in this turn. Do not leave any of them out.
+2. Use the "CHARACTER NAME: Dialogue" format exactly.
+3. Ensure the dialogue is focused on the user's input and current situation.
+4. If a character is inanimate (like a rock or a machine), describe their "dialogue" as a relevant sound effect or a physical movement in their character block.`;
 
         const response = await websim.chat.completions.create({
             messages: [
@@ -221,33 +227,35 @@ Respond as the characters the user is talking to. MANDATORY: Ensure that EVERY c
         const messagesToDisplay = [];
         let currentMsg = null;
 
-        rawLines.forEach(line => {
-            // Check for format like "**NAME**:" or "NAME:" or "NAME :"
-            // Regex captures: potential bolding, the name itself, potential bolding closure, and the text after colon
-            const nameMatch = line.match(/^(\*\*|)?([A-Za-z0-9\s.\-"'#&]+)(\*\*|)?\s*:\s*(.*)/);
+        for (const line of rawLines) {
+            // Match "Name: text" or "**Name**: text" using a regex that handles special symbols in names
+            const nameMatch = line.match(/^(\*\*|)?(.*?)\1\s*:\s*(.*)/);
             
             if (nameMatch) {
                 const potentialName = nameMatch[2].trim();
-                // Verify this name is actually one of our targets or the speaker
-                const isKnownChar = relevantChars.some(n => n.toLowerCase() === potentialName.toLowerCase());
+                const contentAfterColon = nameMatch[3].trim();
                 
-                if (isKnownChar || potentialName.length < 30) {
+                // Verify this name is actually one of our targets or the speaker (case-insensitive check)
+                const matchedCharName = relevantChars.find(n => n.toLowerCase() === potentialName.toLowerCase());
+                
+                if (matchedCharName) {
                     if (currentMsg) messagesToDisplay.push(currentMsg);
                     currentMsg = {
-                        name: potentialName,
-                        text: nameMatch[4].trim()
+                        name: matchedCharName,
+                        text: contentAfterColon
                     };
-                    return;
+                    continue;
                 }
             }
             
             if (currentMsg) {
-                currentMsg.text += '\n' + line;
-            } else {
-                // Fallback for lines before the first recognized colon format
+                // Append additional lines to current character's dialogue
+                currentMsg.text += ' ' + line;
+            } else if (targets.length > 0) {
+                // Fallback for unexpected preamble before first recognized character
                 currentMsg = { name: targets[0], text: line };
             }
-        });
+        }
         if (currentMsg) messagesToDisplay.push(currentMsg);
 
         // Display sequence with decrementing typing indicator
