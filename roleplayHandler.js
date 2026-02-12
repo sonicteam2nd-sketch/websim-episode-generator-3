@@ -47,7 +47,7 @@ export function setupRoleplay() {
         <div class="rp-message system" style="font-style: italic; color: #888; text-align: center; font-size: 0.85em;">Select characters and start typing to begin the roleplay...</div>
       </div>
 
-      <div id="rp-typing-status" style="height: 20px; font-size: 0.8em; font-style: italic; color: #4CAF50; padding-left: 15px; margin-bottom: 10px; opacity: 0; transition: opacity 0.2s;"></div>
+      <div id="rp-typing-status" style="height: 24px; font-size: 0.85em; font-weight: 800; color: #1b5e20; padding: 2px 10px; margin-bottom: 10px; opacity: 0; transition: opacity 0.3s; background: rgba(27, 94, 32, 0.1); border-radius: 4px; width: fit-content; margin-left: 15px; border-left: 3px solid #1b5e20; display: flex; align-items: center;"></div>
 
       <div id="rp-input-container" style="display: flex; gap: 10px; align-items: flex-end;">
         <textarea id="rp-input" placeholder="Type your message..." style="flex-grow: 1; height: 60px; margin-bottom: 0; resize: none; font-size: 0.95em;"></textarea>
@@ -266,22 +266,18 @@ MANDATORY RESPONSE RULES:
             const msg = messagesToDisplay[i];
             const remaining = total - i;
 
-            if (remaining > 1) {
-                typingStatusDiv.textContent = `${remaining} characters are currently typing...`;
-            } else {
-                typingStatusDiv.textContent = `${msg.name} is typing...`;
-            }
             typingStatusDiv.style.opacity = '1';
+            typingStatusDiv.style.visibility = 'visible';
+
+            if (remaining > 1) {
+                typingStatusDiv.textContent = `💬 ${remaining} characters are typing...`;
+            } else {
+                typingStatusDiv.textContent = `💬 ${msg.name} is typing...`;
+            }
 
             // Sequential appearance delay to simulate reading/typing time
             await new Promise(resolve => setTimeout(resolve, 1200));
             appendMessage('assistant', msg.name, msg.text);
-
-            // Hide the indicator immediately after the final character "sends" their message
-            if (i === total - 1) {
-                typingStatusDiv.style.opacity = '0';
-                typingStatusDiv.style.visibility = 'hidden';
-            }
         }
 
     } catch (error) {
