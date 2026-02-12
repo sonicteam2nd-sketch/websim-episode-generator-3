@@ -203,7 +203,7 @@ CHARACTER NAME: Dialogue content.
 
 ${activeRpInstructions ? `ACTIVE ROLEPLAY MODIFIERS:\n${activeRpInstructions}\n` : ''}
 
-Respond as the characters the user is talking to. You can have multiple characters respond if it makes sense. Keep responses concise and focused on the conversation.`;
+Respond as the characters the user is talking to. MANDATORY: Ensure that EVERY character listed as a target responds or contributes to the interaction in this turn. Do not ignore any selected characters. Keep responses concise and focused on the conversation.`;
 
         const response = await websim.chat.completions.create({
             messages: [
@@ -222,16 +222,20 @@ Respond as the characters the user is talking to. You can have multiple characte
         let currentMsg = null;
 
         rawLines.forEach(line => {
-            const colonIndex = line.indexOf(':');
-            // Basic check if line starts with NAME: (allowing for spaces/dots in names like Oren.MSI)
-            if (colonIndex > 0 && colonIndex < 30) { 
-                const potentialName = line.substring(0, colonIndex).trim();
-                // If it looks like a character name (all caps check or alphanumeric)
-                if (/^[A-Za-z0-9\s."'-]+$/.test(potentialName)) {
+            // Check for format like "**NAME**:" or "NAME:" or "NAME :"
+            // Regex captures: potential bolding, the name itself, potential bolding closure, and the text after colon
+            const nameMatch = line.match(/^(\*\*|)?([A-Za-z0-9\s.\-"'#&]+)(\*\*|)?\s*:\s*(.*)/);
+            
+            if (nameMatch) {
+                const potentialName = nameMatch[2].trim();
+                // Verify this name is actually one of our targets or the speaker
+                const isKnownChar = relevantChars.some(n => n.toLowerCase() === potentialName.toLowerCase());
+                
+                if (isKnownChar || potentialName.length < 30) {
                     if (currentMsg) messagesToDisplay.push(currentMsg);
                     currentMsg = {
                         name: potentialName,
-                        text: line.substring(colonIndex + 1).trim()
+                        text: nameMatch[4].trim()
                     };
                     return;
                 }
@@ -240,7 +244,7 @@ Respond as the characters the user is talking to. You can have multiple characte
             if (currentMsg) {
                 currentMsg.text += '\n' + line;
             } else {
-                // Fallback for lines before the first colon or if format is missed
+                // Fallback for lines before the first recognized colon format
                 currentMsg = { name: targets[0], text: line };
             }
         });
