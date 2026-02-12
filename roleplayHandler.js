@@ -1,0 +1,231 @@
+import { allCharacters, unlockedVaultCharacterIds, getSelectedCharactersWithDescriptions } from './characterHandler.js';
+
+let roleplayHistory = [];
+let isAiTyping = false;
+
+export function setupRoleplay() {
+  const roleplayOverlay = document.getElementById('roleplay-overlay');
+  
+  roleplayOverlay.innerHTML = `
+    <div id="roleplay-box" style="width: 100%; max-width: 600px; height: 90vh; display: flex; flex-direction: column;">
+      <button id="close-roleplay">&times;</button>
+      <h2>Roleplay</h2>
+      <p style="font-size: 0.9em; color: #777; margin-bottom: 15px;">Chat with the characters! You can also select a character to speak as.</p>
+      
+      <div id="roleplay-settings" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 150px;">
+            <label style="font-size: 0.8em; font-weight: bold; display: block; margin-bottom: 4px;">Speaking To:</label>
+            <select id="rp-target-select" multiple style="width: 100%; height: 60px; padding: 5px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em;">
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 150px;">
+            <label style="font-size: 0.8em; font-weight: bold; display: block; margin-bottom: 4px;">Speaking As:</label>
+            <select id="rp-self-select" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.9em;">
+              <option value="User">Guest (You)</option>
+            </select>
+          </div>
+        </div>
+        <button id="reset-rp" style="padding: 5px 10px; font-size: 12px; background: #666; width: fit-content; align-self: flex-end;">Reset Conversation</button>
+      </div>
+
+      <div id="rp-chat-log" style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px;">
+        <div class="rp-message system" style="font-style: italic; color: #888; text-align: center; font-size: 0.85em;">Select characters and start typing to begin the roleplay...</div>
+      </div>
+
+      <div id="rp-input-container" style="display: flex; gap: 10px; align-items: flex-end;">
+        <textarea id="rp-input" placeholder="Type your message..." style="flex-grow: 1; height: 60px; margin-bottom: 0; resize: none; font-size: 0.95em;"></textarea>
+        <button id="rp-send" style="height: 60px; width: 60px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 24px;">🚀</button>
+      </div>
+    </div>
+  `;
+
+  const roleplayButton = document.getElementById('roleplay-button');
+  const closeButton = document.getElementById('close-roleplay');
+  const chatLog = document.getElementById('rp-chat-log');
+  const inputField = document.getElementById('rp-input');
+  const sendButton = document.getElementById('rp-send');
+  const targetSelect = document.getElementById('rp-target-select');
+  const selfSelect = document.getElementById('rp-self-select');
+  const resetButton = document.getElementById('reset-rp');
+
+  function populateDropdowns() {
+    const selected = getSelectedCharactersWithDescriptions().map(c => c.name);
+    const available = allCharacters.filter(c => !c.isVault || unlockedVaultCharacterIds.has(c.id)).map(c => c.name);
+    
+    // Sort available characters so selected ones come first
+    const sorted = [...new Set([...selected, ...available])];
+
+    const prevTargets = Array.from(targetSelect.selectedOptions).map(o => o.value);
+    const prevSelf = selfSelect.value;
+
+    targetSelect.innerHTML = '';
+    selfSelect.innerHTML = '<option value="User">Guest (You)</option>';
+
+    sorted.forEach(name => {
+      const optT = document.createElement('option');
+      optT.value = name;
+      optT.textContent = name;
+      if (prevTargets.includes(name)) optT.selected = true;
+      targetSelect.appendChild(optT);
+
+      const optS = document.createElement('option');
+      optS.value = name;
+      optS.textContent = name;
+      if (prevSelf === name) optS.selected = true;
+      selfSelect.appendChild(optS);
+    });
+
+    if (targetSelect.selectedOptions.length === 0 && selected.length > 0) {
+        // Default to first selected character if nothing chosen
+        targetSelect.options[sorted.indexOf(selected[0])].selected = true;
+    }
+  }
+
+  function appendMessage(role, name, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `rp-message ${role}`;
+    msgDiv.style.cssText = `
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        line-height: 1.4;
+        font-size: 0.95em;
+        position: relative;
+    `;
+
+    const isDark = document.body.classList.contains('dark-mode');
+
+    if (role === 'user') {
+      msgDiv.style.alignSelf = 'flex-end';
+      msgDiv.style.backgroundColor = isDark ? '#2e7d32' : '#e8f5e9';
+      msgDiv.style.border = isDark ? '1px solid #1b5e20' : '1px solid #c8e6c9';
+      msgDiv.innerHTML = `<strong>${name}:</strong> ${text}`;
+    } else if (role === 'assistant') {
+      msgDiv.style.alignSelf = 'flex-start';
+      msgDiv.style.backgroundColor = isDark ? '#333' : '#fff';
+      msgDiv.style.border = isDark ? '1px solid #444' : '1px solid #eee';
+      msgDiv.style.boxShadow = '0 2px 5px rgba(0,0,0,0.05)';
+      msgDiv.innerHTML = `<strong>${name}:</strong> ${text}`;
+    }
+
+    chatLog.appendChild(msgDiv);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  async function handleSend() {
+    if (isAiTyping) return;
+    const text = inputField.value.trim();
+    if (!text) return;
+
+    const speaker = selfSelect.value;
+    const targets = Array.from(targetSelect.selectedOptions).map(o => o.value);
+    
+    if (targets.length === 0) {
+        alert("Please select at least one character to talk to.");
+        return;
+    }
+
+    inputField.value = '';
+    appendMessage('user', speaker, text);
+    roleplayHistory.push({ role: "user", content: `${speaker}: ${text}` });
+
+    isAiTyping = true;
+    sendButton.disabled = true;
+    sendButton.textContent = '...';
+
+    try {
+        // Gather character context
+        const relevantChars = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(Boolean);
+        const descriptions = relevantChars.map(name => {
+            const char = allCharacters.find(c => c.name === name);
+            return `${name}: ${char ? char.description : 'Unknown'}`;
+        }).join('\n');
+
+        const systemMessage = `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
+The user is speaking as: ${speaker}.
+Maintain strict adherence to character personalities.
+Descriptions:
+${descriptions}
+
+Dialogue Format:
+CHARACTER NAME: Dialogue content.
+
+Respond as the characters the user is talking to. You can have multiple characters respond if it makes sense. Keep responses concise and focused on the conversation.`;
+
+        const response = await websim.chat.completions.create({
+            messages: [
+                { role: "system", content: systemMessage },
+                ...roleplayHistory.slice(-10)
+            ],
+            model: "gpt-4o"
+        });
+
+        const reply = response.content;
+        roleplayHistory.push({ role: "assistant", content: reply });
+
+        // Parse reply for multiple character names if present
+        // Very basic split for display
+        const lines = reply.split('\n').filter(l => l.trim().includes(':'));
+        if (lines.length > 0) {
+            lines.forEach(line => {
+                const parts = line.split(':');
+                const name = parts[0].trim();
+                const content = parts.slice(1).join(':').trim();
+                appendMessage('assistant', name, content);
+            });
+        } else {
+            appendMessage('assistant', targets[0], reply);
+        }
+
+    } catch (error) {
+        console.error("RP error:", error);
+        appendMessage('assistant', 'System', 'Communication error. Characters are speechless.');
+    } finally {
+        isAiTyping = false;
+        sendButton.disabled = false;
+        sendButton.textContent = '🚀';
+    }
+  }
+
+  roleplayButton.addEventListener('click', () => {
+    populateDropdowns();
+    roleplayOverlay.style.display = 'flex';
+    
+    // Apply dark mode styles to selects
+    const isDark = document.body.classList.contains('dark-mode');
+    [targetSelect, selfSelect, chatLog].forEach(el => {
+        if (isDark) {
+            el.style.backgroundColor = '#1a1a1a';
+            el.style.color = '#eee';
+            el.style.borderColor = '#444';
+        } else {
+            el.style.backgroundColor = '#fff';
+            el.style.color = '#333';
+            el.style.borderColor = '#ccc';
+        }
+    });
+    if (isDark) chatLog.style.backgroundColor = '#111';
+  });
+
+  closeButton.addEventListener('click', () => {
+    roleplayOverlay.style.display = 'none';
+  });
+
+  roleplayOverlay.addEventListener('click', (e) => {
+    if (e.target === roleplayOverlay) roleplayOverlay.style.display = 'none';
+  });
+
+  sendButton.addEventListener('click', handleSend);
+  inputField.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+    }
+  });
+
+  resetButton.addEventListener('click', () => {
+    roleplayHistory = [];
+    chatLog.innerHTML = '<div class="rp-message system" style="font-style: italic; color: #888; text-align: center; font-size: 0.85em;">Conversation reset.</div>';
+  });
+}
