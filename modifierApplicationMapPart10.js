@@ -6,12 +6,14 @@ import {
   applyPureMagicModifier,
   applyThatWasNotMeModifier,
   applyFaceFreezeModifier,
-  applySkinBucketModifier
+  applySkinBucketModifier,
+  applyUwUifiedModifier
 } from './modifierEffectsPart17.js';
 
 import { 
   applyPureMagicModifierX2,
-  applyThatWasNotMeModifierX2
+  applyThatWasNotMeModifierX2,
+  applyUwUifiedModifierX2
 } from './modifierEffectsX2Part3.js';
 
 export const modifierApplicationMapPart10 = {
