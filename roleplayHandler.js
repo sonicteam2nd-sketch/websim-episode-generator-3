@@ -252,23 +252,26 @@ Respond as the characters the user is talking to. MANDATORY: Ensure that EVERY c
 
         // Display sequence with decrementing typing indicator
         const total = messagesToDisplay.length;
-        let count = 0;
+        
+        for (let i = 0; i < total; i++) {
+            const msg = messagesToDisplay[i];
+            const remaining = total - i;
 
-        for (const msg of messagesToDisplay) {
-            count++;
-            const remaining = total - count;
-            
-            if (remaining > 0) {
-                typingStatusDiv.textContent = remaining === 1 
-                  ? `1 character is still typing...` 
-                  : `${remaining} characters are still typing...`;
+            if (remaining > 1) {
+                typingStatusDiv.textContent = `${remaining} characters are currently typing...`;
             } else {
-                typingStatusDiv.style.opacity = '0';
+                typingStatusDiv.textContent = `${msg.name} is typing...`;
             }
+            typingStatusDiv.style.opacity = '1';
 
             // Sequential appearance delay to simulate reading/typing time
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await new Promise(resolve => setTimeout(resolve, 1200));
             appendMessage('assistant', msg.name, msg.text);
+
+            // Hide the indicator immediately after the final character "sends" their message
+            if (i === total - 1) {
+                typingStatusDiv.style.opacity = '0';
+            }
         }
 
     } catch (error) {
