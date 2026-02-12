@@ -1,4 +1,5 @@
 import { allCharacters, unlockedVaultCharacterIds, getSelectedCharactersWithDescriptions } from './characterHandler.js';
+import { roleplayModifiers } from './roleplayModifiers.js';
 
 let roleplayHistory = [];
 let isAiTyping = false;
@@ -10,9 +11,9 @@ export function setupRoleplay() {
     <div id="roleplay-box" style="width: 100%; max-width: 600px; height: 90vh; display: flex; flex-direction: column;">
       <button id="close-roleplay">&times;</button>
       <h2>Roleplay</h2>
-      <p style="font-size: 0.9em; color: #777; margin-bottom: 15px;">Chat with the characters! You can also select a character to speak as.</p>
+      <p style="font-size: 0.9em; color: #777; margin-bottom: 10px;">Chat with the characters! You can also select a character to speak as.</p>
       
-      <div id="roleplay-settings" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+      <div id="roleplay-settings" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #ddd;">
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 150px;">
             <label style="font-size: 0.8em; font-weight: bold; display: block; margin-bottom: 4px;">Speaking To:</label>
@@ -26,7 +27,20 @@ export function setupRoleplay() {
             </select>
           </div>
         </div>
-        <button id="reset-rp" style="padding: 5px 10px; font-size: 12px; background: #666; width: fit-content; align-self: flex-end;">Reset Conversation</button>
+
+        <div id="rp-modifiers-section" style="margin-top: 5px;">
+           <button id="toggle-rp-modifiers" style="width: 100%; padding: 6px; font-size: 13px; background: #4CAF50; margin-bottom: 5px;">Toggle RP Modifiers</button>
+           <div id="rp-modifiers-list" style="display: none; padding: 10px; background: rgba(0,0,0,0.05); border-radius: 8px; max-height: 120px; overflow-y: auto; border: 1px solid #ddd; margin-bottom: 10px;">
+              ${roleplayModifiers.map(mod => `
+                <div class="rp-mod-item" style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                  <input type="checkbox" id="${mod.id}" class="rp-mod-checkbox" style="width: 16px; height: 16px;">
+                  <label for="${mod.id}" style="font-size: 0.85em; cursor: pointer;"><strong>${mod.name}</strong> - <span style="font-size: 0.9em; opacity: 0.8;">${mod.description}</span></label>
+                </div>
+              `).join('')}
+           </div>
+        </div>
+
+        <button id="reset-rp" style="padding: 5px 10px; font-size: 12px; background: #666; width: fit-content; align-self: flex-end; margin-top: -5px;">Reset Conversation</button>
       </div>
 
       <div id="rp-chat-log" style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px;">
@@ -48,6 +62,26 @@ export function setupRoleplay() {
   const targetSelect = document.getElementById('rp-target-select');
   const selfSelect = document.getElementById('rp-self-select');
   const resetButton = document.getElementById('reset-rp');
+  const toggleModsBtn = document.getElementById('toggle-rp-modifiers');
+  const modsListDiv = document.getElementById('rp-modifiers-list');
+
+  // Handle RP Modifiers Toggle
+  toggleModsBtn.addEventListener('click', () => {
+    const isHidden = modsListDiv.style.display === 'none';
+    modsListDiv.style.display = isHidden ? 'block' : 'none';
+    toggleModsBtn.textContent = isHidden ? 'Hide RP Modifiers' : 'Show RP Modifiers';
+  });
+
+  // Load saved RP modifiers
+  roleplayModifiers.forEach(mod => {
+    const cb = document.getElementById(mod.id);
+    if (cb) {
+      cb.checked = localStorage.getItem(`active-${mod.id}`) === 'true';
+      cb.addEventListener('change', () => {
+        localStorage.setItem(`active-${mod.id}`, cb.checked);
+      });
+    }
+  });
 
   function populateDropdowns() {
     const selected = getSelectedCharactersWithDescriptions().map(c => c.name);
@@ -142,6 +176,12 @@ export function setupRoleplay() {
             return `${name}: ${char ? char.description : 'Unknown'}`;
         }).join('\n');
 
+        // Get active Roleplay modifiers
+        const activeRpInstructions = roleplayModifiers
+          .filter(mod => document.getElementById(mod.id)?.checked)
+          .map(mod => mod.instruction)
+          .join('\n');
+
         const systemMessage = `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
 The user is speaking as: ${speaker}.
 Maintain strict adherence to character personalities.
@@ -150,6 +190,8 @@ ${descriptions}
 
 Dialogue Format:
 CHARACTER NAME: Dialogue content.
+
+${activeRpInstructions ? `ACTIVE ROLEPLAY MODIFIERS:\n${activeRpInstructions}\n` : ''}
 
 Respond as the characters the user is talking to. You can have multiple characters respond if it makes sense. Keep responses concise and focused on the conversation.`;
 
