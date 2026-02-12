@@ -216,25 +216,55 @@ Respond as the characters the user is talking to. You can have multiple characte
         const reply = response.content;
         roleplayHistory.push({ role: "assistant", content: reply });
 
-        // Hide typing indicator before showing bubbles
-        typingStatusDiv.style.opacity = '0';
+        // Robust parsing for multiple character responses and multi-line dialogue
+        const rawLines = reply.split('\n').map(l => l.trim()).filter(l => l !== '');
+        const messagesToDisplay = [];
+        let currentMsg = null;
 
-        // Parse reply for multiple character names if present
-        // Very basic split for display
-        const lines = reply.split('\n').filter(l => l.trim().includes(':'));
-        if (lines.length > 0) {
-            for (const line of lines) {
-                const parts = line.split(':');
-                const name = parts[0].trim();
-                const content = parts.slice(1).join(':').trim();
-                
-                // Sequential appearance delay
-                await new Promise(resolve => setTimeout(resolve, 800));
-                appendMessage('assistant', name, content);
+        rawLines.forEach(line => {
+            const colonIndex = line.indexOf(':');
+            // Basic check if line starts with NAME: (allowing for spaces/dots in names like Oren.MSI)
+            if (colonIndex > 0 && colonIndex < 30) { 
+                const potentialName = line.substring(0, colonIndex).trim();
+                // If it looks like a character name (all caps check or alphanumeric)
+                if (/^[A-Za-z0-9\s."'-]+$/.test(potentialName)) {
+                    if (currentMsg) messagesToDisplay.push(currentMsg);
+                    currentMsg = {
+                        name: potentialName,
+                        text: line.substring(colonIndex + 1).trim()
+                    };
+                    return;
+                }
             }
-        } else {
-            await new Promise(resolve => setTimeout(resolve, 800));
-            appendMessage('assistant', targets[0], reply);
+            
+            if (currentMsg) {
+                currentMsg.text += '\n' + line;
+            } else {
+                // Fallback for lines before the first colon or if format is missed
+                currentMsg = { name: targets[0], text: line };
+            }
+        });
+        if (currentMsg) messagesToDisplay.push(currentMsg);
+
+        // Display sequence with decrementing typing indicator
+        const total = messagesToDisplay.length;
+        let count = 0;
+
+        for (const msg of messagesToDisplay) {
+            count++;
+            const remaining = total - count;
+            
+            if (remaining > 0) {
+                typingStatusDiv.textContent = remaining === 1 
+                  ? `1 character is still typing...` 
+                  : `${remaining} characters are still typing...`;
+            } else {
+                typingStatusDiv.style.opacity = '0';
+            }
+
+            // Sequential appearance delay to simulate reading/typing time
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            appendMessage('assistant', msg.name, msg.text);
         }
 
     } catch (error) {
