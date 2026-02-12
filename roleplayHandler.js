@@ -43,9 +43,11 @@ export function setupRoleplay() {
         <button id="reset-rp" style="padding: 5px 10px; font-size: 12px; background: #666; width: fit-content; align-self: flex-end; margin-top: -5px;">Reset Conversation</button>
       </div>
 
-      <div id="rp-chat-log" style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px;">
+      <div id="rp-chat-log" style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 5px;">
         <div class="rp-message system" style="font-style: italic; color: #888; text-align: center; font-size: 0.85em;">Select characters and start typing to begin the roleplay...</div>
       </div>
+
+      <div id="rp-typing-status" style="height: 20px; font-size: 0.8em; font-style: italic; color: #4CAF50; padding-left: 15px; margin-bottom: 10px; opacity: 0; transition: opacity 0.2s;"></div>
 
       <div id="rp-input-container" style="display: flex; gap: 10px; align-items: flex-end;">
         <textarea id="rp-input" placeholder="Type your message..." style="flex-grow: 1; height: 60px; margin-bottom: 0; resize: none; font-size: 0.95em;"></textarea>
@@ -64,6 +66,7 @@ export function setupRoleplay() {
   const resetButton = document.getElementById('reset-rp');
   const toggleModsBtn = document.getElementById('toggle-rp-modifiers');
   const modsListDiv = document.getElementById('rp-modifiers-list');
+  const typingStatusDiv = document.getElementById('rp-typing-status');
 
   // Handle RP Modifiers Toggle
   toggleModsBtn.addEventListener('click', () => {
@@ -167,6 +170,13 @@ export function setupRoleplay() {
     isAiTyping = true;
     sendButton.disabled = true;
     sendButton.textContent = '...';
+    
+    // Show typing indicator
+    const targetCount = targets.length;
+    typingStatusDiv.textContent = targetCount === 1 
+      ? `${targets[0]} is currently typing...` 
+      : `${targetCount} characters are currently typing...`;
+    typingStatusDiv.style.opacity = '1';
 
     try {
         // Gather character context
@@ -206,17 +216,24 @@ Respond as the characters the user is talking to. You can have multiple characte
         const reply = response.content;
         roleplayHistory.push({ role: "assistant", content: reply });
 
+        // Hide typing indicator before showing bubbles
+        typingStatusDiv.style.opacity = '0';
+
         // Parse reply for multiple character names if present
         // Very basic split for display
         const lines = reply.split('\n').filter(l => l.trim().includes(':'));
         if (lines.length > 0) {
-            lines.forEach(line => {
+            for (const line of lines) {
                 const parts = line.split(':');
                 const name = parts[0].trim();
                 const content = parts.slice(1).join(':').trim();
+                
+                // Sequential appearance delay
+                await new Promise(resolve => setTimeout(resolve, 800));
                 appendMessage('assistant', name, content);
-            });
+            }
         } else {
+            await new Promise(resolve => setTimeout(resolve, 800));
             appendMessage('assistant', targets[0], reply);
         }
 
@@ -224,6 +241,7 @@ Respond as the characters the user is talking to. You can have multiple characte
         console.error("RP error:", error);
         appendMessage('assistant', 'System', 'Communication error. Characters are speechless.');
     } finally {
+        typingStatusDiv.style.opacity = '0';
         isAiTyping = false;
         sendButton.disabled = false;
         sendButton.textContent = '🚀';
