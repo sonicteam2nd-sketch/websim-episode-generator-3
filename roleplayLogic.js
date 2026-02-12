@@ -49,7 +49,7 @@ export function generateRpSystemMessage(targets, speaker, isSpectator) {
 
     let spectatorContext = "";
     if (isSpectator) {
-        spectatorContext = `\n**SPECTATOR MODE ACTIVE:** The user is currently just watching. The characters below should engage in a natural conversation with EACH OTHER about the topic provided. They should not acknowledge the user's presence or look at the 'camera'. Focus on character-to-character interaction.`;
+        spectatorContext = `\n**SPECTATOR MODE ACTIVE:** The user is currently just watching. The characters below should engage in a LENGTHY, natural conversation with EACH OTHER about the topic provided. This should be a full scene with multiple exchanges, back-and-forth arguments, or shared stories. They should not acknowledge the user's presence. Focus entirely on character-to-character interaction.`;
     }
 
     return `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
@@ -66,8 +66,9 @@ ${activeRpInstructions ? `ACTIVE ROLEPLAY MODIFIERS:\n${activeRpInstructions}\n`
 Respond as the characters. 
 
 MANDATORY RESPONSE RULES:
-1. EVERY SINGLE CHARACTER listed in this list [${targets.join(', ')}] MUST have at least one line of dialogue or a significant reaction in this turn. Do not leave any of them out.
+1. EVERY SINGLE CHARACTER listed in this list [${targets.join(', ')}] MUST participate.
 2. Use the "CHARACTER NAME: Dialogue" format exactly.
 3. Ensure the dialogue is focused on the ${isSpectator ? 'topic provided' : "user's input"} and current situation.
-4. If a character is inanimate (like a rock or a machine), describe their "dialogue" as a relevant sound effect or a physical movement in their character block.`;
+4. If a character is inanimate (like a rock or a machine), describe their "dialogue" as a relevant sound effect or a physical movement in their character block.
+5. **CONVERSATION DEPTH:** If in Spectator Mode, aim for a substantial volume of dialogue (at least 15-20 lines total across the group). Characters should react to each other's specific points, interrupted one another, and allow the conversation to flow dynamically. Encourage multiple speaking turns per character to create a truly lasting conversation.`;
 }
