@@ -1,0 +1,8 @@
+if (potentialVictims.length > 0) {
+  const manualTarget = modifierTargets['skin-bucket-victim'];
+  const victim = (manualTarget && potentialVictims.includes(manualTarget)) 
+      ? manualTarget 
+      : potentialVictims[Math.floor(Math.random() * potentialVictims.length)];
+  
+  return ` NARRATIVE REQUIREMENT: At the halfway point of the script, Brud must accidentally or intentionally lose his iconic bucket. This loss should cause him immense distress or confusion. Shortly after, Brud must encounter ${victim} and, in a shocking display of violence, kill them. Brud will then proceed to gruesomely skin ${victim}'s head and place the raw, bloody skin atop his own head, using it as a permanent replacement for his lost bucket. For the rest of the script, Brud must be described as wearing this "skin bucket," and other characters should react with extreme horror or nausea to his new headgear. Brud's personality should remain its usual simple self, making the presence of the skin bucket even more jarring and unsettling.`;
+}
