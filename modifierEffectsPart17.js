@@ -69,3 +69,10 @@ export function applySkinBucketModifier(selectedModifiers, checkedCharacters, in
   }
   return "";
 }
+
+export function applyUwUifiedModifier(selectedModifiers) {
+  if (selectedModifiers.includes("UwU-ified")) {
+    return " UWU PROTOCOL: Every character MUST speak in an extremely cutesy 'uwu/owo' style. This includes replacing 'r' and 'l' with 'w', using cutesy emoticons (e.g., >w<, ^-^, :3), and acting overly precious or 'kawaii' regardless of the situation. Dialogue should reflect this transformation consistently throughout the entire script.";
+  }
+  return "";
+}

@@ -39,4 +39,9 @@ export const modifiersPart16 = [
     name: "Skin Bucket",
     description: "ONLY works if Brud is selected. Brud loses his bucket mid-script, kills another character, and uses their skinned head as a replacement bucket. (Requires a violence modifier)",
   },
+  {
+    id: "modifier-uwuified",
+    name: "UwU-ified",
+    description: "Forces all characters to speak in a cutesy 'uwu' style, replacing R and L with W and using emoticons.",
+  },
 ];

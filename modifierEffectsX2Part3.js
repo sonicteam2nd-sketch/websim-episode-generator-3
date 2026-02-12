@@ -196,6 +196,13 @@ export function applyPureMagicModifierX2(selectedModifiers, hasX2) {
   return "";
 }
 
+export function applyUwUifiedModifierX2(selectedModifiers, hasX2) {
+  if (selectedModifiers.includes("UwU-ified") && hasX2) {
+    return " UWU OVERLOAD X2: The cuteness is reality-warping and inescapable. Dialogue is 100% 'uwu-speak', filled with stuttering (e.g., 'w-w-w-uv you!'), and every single character interaction is punctuated by pink hearts, sparkles, and tiny kittens manifesting in the air. The script's tone is forcefully transformed into a sickeningly sweet anime parody where serious conflict is impossible because everyone is too 'kawaii' to fight.";
+  }
+  return "";
+}
+
 export function applyThatWasNotMeModifierX2(selectedModifiers, hasX2) {
   if (selectedModifiers.includes("That was NOT me bro") && hasX2) {
     return " The Wind's Retort is intensified: Not only does the wind say 'That was NOT me bro' whenever a character blames it, but it also violently knocks the character over with a powerful gust of air immediately after speaking. The wind sounds genuinely offended and loud.";
