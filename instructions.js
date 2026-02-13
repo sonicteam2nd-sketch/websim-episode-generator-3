@@ -45,7 +45,16 @@ export function setupInstructions() {
         <li><strong>Game Over:</strong> If you use "Specific Playable Character" and your chosen character dies, the run ends immediately!</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. The Modifier Engine (🛠️)</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">4. Roleplay (💬)</h3>
+      <p>The Roleplay menu allows for live, back-and-forth interactions with characters. <strong>Note: This is a standalone feature and does not affect script generation.</strong></p>
+      <ul>
+        <li><strong>Chatting:</strong> Unlike the generator, Roleplay provides real-time responses. Select one or more characters in the "Speaking To" list to engage them in conversation.</li>
+        <li><strong>Identity:</strong> You can chat as a "Guest" or choose a specific character to roleplay as from the "Speaking As" dropdown.</li>
+        <li><strong>Spectator Mode:</strong> Toggle this to watch the selected characters have a natural, lengthy conversation with each other about a topic of your choice without user intervention.</li>
+        <li><strong>RP Modifiers:</strong> Use the "Toggle RP Modifiers" button to apply unique behavioral constraints like <em>Drunk</em>, <em>Rhyme Time</em>, or <em>UwU-ified</em> specifically to the chat session.</li>
+      </ul>
+
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. The Modifier Engine (🛠️)</h3>
       <p>These toggles shift the script's logic, tone, and environment. <strong>Note: These are optional goodies and are not required for generation!</strong></p>
       <ul>
         <li><strong>Synergies:</strong> Certain combinations trigger unique hidden logic (e.g., combining <em>Pyromania</em> with <em>White Coat</em> turns fire into freezing flames).</li>
@@ -54,7 +63,7 @@ export function setupInstructions() {
         <li><strong>True Chaos:</strong> A secret toggle that lets you bypass conflict checks. Use at your own risk of crashing the AI's logic!</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">5. Headcanons (💭)</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">6. Headcanons (💭)</h3>
       <p>These are "Hard Rules" stored in your browser that allow you to refine character behavior beyond their base descriptions. <strong>Note: These are optional and not required for generation!</strong></p>
       <ul>
         <li><strong>Character Enforcement:</strong> Use headcanons to assign strict fears, secret motivations, or unique speech quirks (e.g., "Raddy is terrified of squirrels" or "Oren always talks about crypto"). The AI is instructed to treat these as non-negotiable facts.</li>
@@ -62,7 +71,7 @@ export function setupInstructions() {
         <li><strong>Data Portability:</strong> Your headcanons stay in your browser. Use the <strong>Export Lore</strong> button to save your collection as a file, or <strong>Import Lore</strong> to load "Lore Packs" created by other users.</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">6. Custom AUs (🎭)</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Custom AUs (🎭)</h3>
       <p>Define an Alternative Universe to overhaul the entire script's logic, setting, and genre. <strong>Note: These are optional and not required for generation!</strong></p>
       <ul>
         <li><strong>The General Premise:</strong> This serves as the global foundation. It tells the AI the "What, Where, and Why" of the world (e.g., "The characters are all explorers on a steam-powered airship in a world of floating islands").</li>
@@ -71,7 +80,7 @@ export function setupInstructions() {
         <li><strong>Sharing Worlds:</strong> Use <strong>Import/Export AUs</strong> to share your complex world-building setups with friends or save them for future use.</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">7. Luck Menu (🎲)</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">8. Luck Menu (🎲)</h3>
       <p>Take a gamble on your characters! <strong>Note: These are optional goodies and are not required for generation!</strong></p>
       <ul>
         <li><strong>Effect Ranks:</strong>
@@ -90,7 +99,7 @@ export function setupInstructions() {
         <li><strong>Selection Warning:</strong> The system will warn you if characters with active luck effects are not currently selected in your main list.</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">8. Finalizing Your Creation</h3>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">9. Finalizing Your Creation</h3>
       <ul>
         <li><strong>Verification Pass:</strong> Non-interactive scripts undergo a second AI review to fix typos and ensure required characters weren't forgotten. You can view the original "Raw" output by clicking the brown button after generation.</li>
         <li><strong>Vault Secrets:</strong> Many characters are hidden. Look for clues in the Vault (🔑) or keep an eye out for hidden items in the environment...</li>
