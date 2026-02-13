@@ -53,10 +53,7 @@ export function generateSystemMessage(
   const selectedCharacterRelationships = formatCharacterRelationships(checkedCharacters, allCharacters);
   const allCapsInstruction = getAllCapsInstruction(checkedCharacters, allCapsCharacters);
 
-  let segmentLength = 800; // Fixed length for AI reliability and token limits
-  if (isInteractive && storyModeConfigs.fullControlEnabled) {
-    segmentLength = 350; // Shorter segments for Full Control mode to facilitate granular reactions
-  }
+  const segmentLength = 800; // Fixed length for AI reliability and token limits
   
   let baseInstruction = isInteractive 
     ? getInteractiveInstruction(storyModeConfigs, segmentLength)
