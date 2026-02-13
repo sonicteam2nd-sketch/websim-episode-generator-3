@@ -126,8 +126,9 @@ export function setupRoleplay() {
         const reply = response.content;
         pushToRoleplayHistory({ role: "assistant", content: reply });
 
-        const relevantCharsForParsing = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(n => n && n !== 'Spectator' && n !== 'User');
-        const messagesToDisplay = parseRpResponse(reply, relevantCharsForParsing, targets);
+        const aiTargets = targets.filter(t => t !== speaker);
+        const relevantCharsForParsing = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(n => n && n !== 'Spectator' && n !== 'User' && n !== speaker);
+        const messagesToDisplay = parseRpResponse(reply, relevantCharsForParsing, aiTargets);
 
         const total = messagesToDisplay.length;
         for (let i = 0; i < total; i++) {

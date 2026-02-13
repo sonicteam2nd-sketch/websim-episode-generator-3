@@ -38,7 +38,9 @@ export function parseRpResponse(reply, relevantChars, targets) {
 }
 
 export function generateRpSystemMessage(targets, speaker, isSpectator) {
+    const aiControlledTargets = targets.filter(t => t !== speaker);
     const relevantChars = [...new Set([...targets, (speaker === 'User' || speaker === 'Spectator') ? null : speaker])].filter(Boolean);
+    
     const descriptions = relevantChars.map(name => {
         const char = allCharacters.find(c => c.name === name);
         return `${name}: ${char ? char.description : 'Unknown'}`;
@@ -62,7 +64,7 @@ The user is currently a Spectator and is NOT part of the scene.
 
     const relationships = formatCharacterRelationships(relevantChars, allCharacters);
 
-    return `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
+    return `You are an expert at roleplaying. You are playing the roles of these characters: ${aiControlledTargets.join(', ')}.
 ${isSpectator ? 'USER STATUS: Spectator (Invisible to characters).' : `USER STATUS: Speaking as ${speaker}.`}
 Maintain strict adherence to character personalities.
 
@@ -82,7 +84,7 @@ ${activeRpInstructions ? `**ACTIVE ROLEPLAY MODIFIERS:**\n${activeRpInstructions
 Respond as the characters now.
 
 **MANDATORY RESPONSE RULES:**
-1. EVERY SINGLE CHARACTER in this list [${targets.join(', ')}] MUST participate in the response.
+1. EVERY SINGLE CHARACTER in this list [${aiControlledTargets.join(', ')}] MUST participate in the response.
 2. Use the "CHARACTER NAME: Dialogue" format exactly. No bolding names.
 3. If a character is inanimate (like a rock or a machine), describe their "dialogue" as a relevant sound effect or a physical movement (e.g., STON: *remains perfectly still and silent*).
 4. **DEPTH REQUIREMENT:** Avoid short, one-sentence replies. Provide substantial dialogue that moves the interaction forward meaningfully.`;
