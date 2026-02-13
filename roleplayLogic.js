@@ -1,5 +1,6 @@
 import { allCharacters } from './characterHandler.js';
 import { roleplayModifiers } from './roleplayModifiers.js';
+import { formatCharacterRelationships } from './systemMessageCharacterPrompt.js';
 
 export function parseRpResponse(reply, relevantChars, targets) {
     const rawLines = reply.split('\n').map(l => l.trim()).filter(l => l !== '');
@@ -52,11 +53,19 @@ export function generateRpSystemMessage(targets, speaker, isSpectator) {
         spectatorContext = `\n**SPECTATOR MODE ACTIVE:** The user is currently just watching. The characters below should engage in a LENGTHY, natural conversation with EACH OTHER about the topic provided. This should be a full scene with multiple exchanges, back-and-forth arguments, or shared stories. They should not acknowledge the user's presence. Focus entirely on character-to-character interaction.`;
     }
 
+    const relationships = formatCharacterRelationships(relevantChars, allCharacters);
+
     return `You are an expert at roleplaying. You are playing the roles of these characters: ${targets.join(', ')}.
 ${isSpectator ? 'The user is currently a Spectator.' : `The user is speaking as: ${speaker}.`}
 Maintain strict adherence to character personalities.
+
 Descriptions:
-${descriptions}${spectatorContext}
+${descriptions}
+
+**ACTIVE RELATIONSHIPS:**
+${relationships || 'None between currently present characters.'}
+
+**RELATIONSHIP FILTER:** Only acknowledge or act upon character relationships (dating, family, rivalries, etc.) if BOTH involved characters are present in this roleplay session [${relevantChars.join(', ')}]. If a description mentions a relationship with a character NOT in this list, treat that bond as non-existent or irrelevant for this interaction.${spectatorContext}
 
 Dialogue Format:
 CHARACTER NAME: Dialogue content.
