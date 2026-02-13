@@ -126,21 +126,18 @@ export function setupRoleplay() {
         const reply = response.content;
         pushToRoleplayHistory({ role: "assistant", content: reply });
 
-        const relevantChars = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(Boolean);
-        const messagesToDisplay = parseRpResponse(reply, relevantChars, targets);
+        const relevantCharsForParsing = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(n => n && n !== 'Spectator' && n !== 'User');
+        const messagesToDisplay = parseRpResponse(reply, relevantCharsForParsing, targets);
 
         const total = messagesToDisplay.length;
         for (let i = 0; i < total; i++) {
             const msg = messagesToDisplay[i];
-            const remaining = total - i;
+            const remainingCount = total - i;
 
-            typingStatusDiv.style.opacity = '1';
-            typingStatusDiv.style.visibility = 'visible';
-
-            if (remaining > 1) {
-                typingStatusDiv.textContent = `💬 ${remaining} characters are typing...`;
+            if (remainingCount > 1) {
+                setRpTypingIndicator(typingStatusDiv, `${remainingCount} characters are typing...`, true);
             } else {
-                typingStatusDiv.textContent = `💬 ${msg.name} is typing...`;
+                setRpTypingIndicator(typingStatusDiv, `${msg.name} is typing...`, true);
             }
 
             await new Promise(resolve => setTimeout(resolve, 1200));
@@ -152,14 +149,7 @@ export function setupRoleplay() {
         appendRpMessage(chatLog, 'assistant', 'System', 'Communication error. Characters are speechless.');
     } finally {
         setAiTyping(false);
-        setRpTypingIndicator(typingStatusDiv, targets, false);
-        
-        setTimeout(() => {
-            if (!isAiCurrentlyTyping()) {
-                typingStatusDiv.style.visibility = 'hidden';
-                typingStatusDiv.textContent = '';
-            }
-        }, 350);
+        setRpTypingIndicator(typingStatusDiv, null, false);
         
         sendButton.disabled = false;
         sendButton.textContent = '🚀';

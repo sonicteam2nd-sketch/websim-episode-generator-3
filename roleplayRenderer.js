@@ -123,20 +123,31 @@ export function appendRpMessage(chatLog, role, name, text) {
     chatLog.scrollTop = chatLog.scrollHeight;
 }
 
-export function setRpTypingIndicator(typingStatusDiv, targets, isVisible) {
+export function setRpTypingIndicator(typingStatusDiv, content, isVisible) {
     const isDark = document.body.classList.contains('dark-mode');
     typingStatusDiv.style.color = isDark ? '#81C784' : '#1b5e20';
     typingStatusDiv.style.borderColor = isDark ? '#81C784' : '#1b5e20';
-    typingStatusDiv.style.background = isDark ? 'rgba(129, 199, 132, 0.1)' : 'rgba(27, 94, 32, 0.1)';
+    typingStatusDiv.style.background = isDark ? 'rgba(129, 199, 132, 0.25)' : 'rgba(27, 94, 32, 0.15)';
+    typingStatusDiv.style.borderWidth = '2px';
 
     if (isVisible) {
-        const targetCount = targets.length;
-        typingStatusDiv.textContent = targetCount === 1 
-          ? `💬 ${targets[0]} is currently typing...` 
-          : `💬 ${targetCount} characters are currently typing...`;
+        if (Array.isArray(content)) {
+            const targetCount = content.length;
+            typingStatusDiv.textContent = targetCount === 1 
+              ? `💬 ${content[0]} is currently typing...` 
+              : `💬 ${targetCount} characters are currently typing...`;
+        } else {
+            typingStatusDiv.textContent = `💬 ${content}`;
+        }
         typingStatusDiv.style.visibility = 'visible';
         typingStatusDiv.style.opacity = '1';
     } else {
         typingStatusDiv.style.opacity = '0';
+        // Delay visibility hidden until fade ends
+        setTimeout(() => {
+            if (typingStatusDiv.style.opacity === '0') {
+                typingStatusDiv.style.visibility = 'hidden';
+            }
+        }, 300);
     }
 }

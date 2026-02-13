@@ -36,7 +36,7 @@ export function parseRpResponse(reply, relevantChars, targets) {
 }
 
 export function generateRpSystemMessage(targets, speaker, isSpectator) {
-    const relevantChars = [...new Set([...targets, speaker === 'User' ? null : speaker])].filter(Boolean);
+    const relevantChars = [...new Set([...targets, (speaker === 'User' || speaker === 'Spectator') ? null : speaker])].filter(Boolean);
     const descriptions = relevantChars.map(name => {
         const char = allCharacters.find(c => c.name === name);
         return `${name}: ${char ? char.description : 'Unknown'}`;
