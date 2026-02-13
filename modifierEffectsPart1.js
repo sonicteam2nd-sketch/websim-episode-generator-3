@@ -65,7 +65,7 @@ export function applyOopsModifier(selectedModifiers, checkedCharacters, inanimat
           : charactersToKill[Math.floor(Math.random() * charactersToKill.length)];
       return ` In the middle of the script, Brud will accidentally cause the death of another character, specifically ${targetCharacter}. Describe this accidental death in detail.`;
     } else {
-      return ` The 'Oops' modifier is selected, but no other suitable character besides Brud can be killed. This effect will be ignored.`;
+      return ` No other suitable character besides Brud is available to be killed. This effect will be ignored.`;
     }
   }
   return "";
@@ -150,7 +150,7 @@ export function applyGrayWorldModifier(selectedModifiers, selectedCharactersData
   if (selectedModifiers.includes("Gray World")) {
     const grayCharacter = selectedCharactersData.find(char => char.name === "Gray");
     if (grayCharacter) {
-      return ` Due to the 'Gray World' modifier, all selected characters adopt the personality of Gray: they are very unhappy, rarely smile, and are not depressed. Their existing relationships should be maintained but expressed through this subdued, unhappy demeanor.`;
+      return ` All selected characters adopt the personality of Gray: they are very unhappy, rarely smile, and are not depressed. Their existing relationships should be maintained but expressed through this subdued, unhappy demeanor.`;
     }
   }
   return "";

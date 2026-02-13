@@ -111,7 +111,7 @@ export function getModifierInstructions(selectedModifiers, checkedCharacters, se
     if (finalWerewolf) {
       modifierInstructions += ` One of the selected characters, specifically ${finalWerewolf}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
     } else {
-      modifierInstructions += ` The 'Were-Trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
+      modifierInstructions += ` No suitable werewolf character was chosen for 'Were-Trouble'. This effect will be ignored.`;
     }
   }
 

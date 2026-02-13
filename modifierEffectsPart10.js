@@ -45,7 +45,7 @@ export function applyNoooooooModifier(selectedModifiers, checkedCharacters) {
 
         return ` The beloved character Mr. Tree will be tragically and inevitably cut down by ${randomCharacter} for a random reason: ${randomReason} This event must be depicted as irreversible and can happen at any time in the script, though it should be impactful.`;
     } else {
-        return " The 'NOOOOOOOO' modifier is selected, but Mr. Tree is the only character selected. This effect will be ignored.";
+        return " Mr. Tree is the only character selected, so he cannot be cut down. This effect will be ignored.";
     }
   }
   return "";
@@ -76,7 +76,7 @@ export function applyKatModifier(selectedModifiers, checkedCharacters, inanimate
             const combatants = sentientCharacters.join(', ');
             return ` Nearing the end of the script, all sentient characters (${combatants}) must be suddenly and simultaneously knocked unconscious and immediately transported to a mysterious, gladiatorial arena environment. In this arena, they are forced to fight each other to the death using unique knives. Each combatant's knife should be described as having a different, bizarre, and powerful ability (e.g., a knife that shoots lightning, a knife that induces intense fear, a knife that heals the wielder when it cuts others). The fight must be bloody, violent, and result in all but one character dying. Only the last survivor will be returned to the original setting (or the script ends with their survival in the arena).`;
         } else {
-            return ` The "K.A.T" modifier requires at least two sentient characters to be selected. This effect will be ignored.`;
+            return ` At least two sentient characters are required for an arena battle. This effect will be ignored.`;
         }
     }
     return "";

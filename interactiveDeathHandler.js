@@ -13,7 +13,7 @@ export function updateSystemMessageForDeaths(deceasedNames, outputDiv) {
     let charactersRemoved = 0;
 
     // Check if the death permanence is overridden by the Aw- HUH?!? modifier
-    if (systemMessage.includes("The 'Aw- HUH?!?' effect is active. If any character dies or is killed, they must revive")) {
+    if (systemMessage.includes("If any character dies or is killed, they must revive or return to the plot later as if nothing detrimental happened to them")) {
         // Death is not permanent, do nothing to the system message.
         return;
     }

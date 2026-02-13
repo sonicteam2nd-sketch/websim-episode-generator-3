@@ -61,7 +61,7 @@ Immediately following this line, the Denny's MUST explode and combust in a massi
 
 export function applySugarcoatedModifier(selectedModifiers) {
   if (selectedModifiers.includes("Sugarcoated")) {
-    return " The script is under a 'Sugarcoat' protocol. ABSOLUTELY NO violence, negativity, or even mild discomfort is allowed. Any potential conflict must be instantly resolved by characters hugging, sharing candy, or singing about friendship. Descriptions must be excessively colorful, sweet-smelling, and sickeningly wholesome. If a character was about to be hurt, they instead trip into a pile of soft marshmallows or are given a giant lollipop as a distraction. The tone is aggressively safe and bubbly.";
+    return " ABSOLUTELY NO violence, negativity, or even mild discomfort is allowed. Any potential conflict must be instantly resolved by characters hugging, sharing candy, or singing about friendship. Descriptions must be excessively colorful, sweet-smelling, and sickeningly wholesome. If a character was about to be hurt, they instead trip into a pile of soft marshmallows or are given a giant lollipop as a distraction. The tone is aggressively safe and bubbly.";
   }
   return "";
 }
@@ -77,7 +77,7 @@ export function applyControlledProfanityModifier(selectedModifiers, checkedChara
       protectiveRule = ` However, ${names} ${hasSky && hasAzuri ? "are" : "is"} strictly prohibited from swearing under any circumstances. Furthermore, all other characters must consciously and strictly avoid using any profanity whenever ${names} ${hasSky && hasAzuri ? "are" : "is"} present in the same scene or conversation, returning to their swearing habits only when the ${hasSky && hasAzuri ? "two are" : "character is"} no longer in the vicinity.`;
     }
 
-    return ` The script utilizes 'Controlled Profanity': characters should use moderate profanity and crude language naturally throughout their dialogue.${protectiveRule}`;
+    return ` Characters should use moderate profanity and crude language naturally throughout their dialogue.${protectiveRule}`;
   }
   return "";
 }
@@ -90,7 +90,7 @@ export function applyEgyptianHieroglyphsModifier(selectedModifiers, checkedChara
       const victim = (manualTarget && sentient.includes(manualTarget)) 
           ? manualTarget 
           : sentient[Math.floor(Math.random() * sentient.length)];
-      return ` Ancient Curse: ${victim} is completely incapable of speaking any modern language. Every single line of dialogue for ${victim} MUST be written exclusively using authentic Egyptian Hieroglyphs (e.g., 𓎼𓋴𓉔𓋴𓎼𓂧𓉔𓏏𓂋𓄿). Do not provide translations in the script; the other characters should react with confusion or attempt to decipher the symbols based on ${victim}'s gestures and tone.`;
+      return ` ${victim} is completely incapable of speaking any modern language due to an ancient curse. Every single line of dialogue for ${victim} MUST be written exclusively using authentic Egyptian Hieroglyphs (e.g., 𓎼𓋴𓉔𓋴𓎼𓂧𓉔𓏏𓂋𓄿). Do not provide translations in the script; the other characters should react with confusion or attempt to decipher the symbols based on ${victim}'s gestures and tone.`;
     }
   }
   return "";
@@ -105,7 +105,7 @@ export function applySilentSprunksModifier(selectedModifiers) {
 
 export function applyUnallowedModifier(selectedModifiers) {
   if (selectedModifiers.includes("Unallowed")) {
-    return " Meta-Constraint 'Unallowed' is Active: Periodically throughout the script, a character must attempt to perform an action, start a conversation, or pursue a goal that is entirely unrelated to the current plot or prompt (e.g., wanting to go buy milk during a life-or-death battle). However, the narration MUST immediately and explicitly intervene, stating that the action is 'unallowed,' 'forbidden by the narrative,' or 'not in the script.' The plot must then forcibly and jarringly redirect the character back to the original story path, potentially through an impossible coincidence, a sudden shift in focus, or a character simply snapping out of it. CRITICAL: The narrative MUST continue after the intervention; do NOT end the script or session because of an unallowed action. You are strictly prohibited from terminating the story early just because characters are acting 'off-script'.";
+    return " Periodically throughout the script, a character must attempt to perform an action, start a conversation, or pursue a goal that is entirely unrelated to the current plot or prompt (e.g., wanting to go buy milk during a life-or-death battle). However, the narration MUST immediately and explicitly intervene, stating that the action is 'unallowed,' 'forbidden by the narrative,' or 'not in the script.' The plot must then forcibly and jarringly redirect the character back to the original story path, potentially through an impossible coincidence, a sudden shift in focus, or a character simply snapping out of it. CRITICAL: The narrative MUST continue after the intervention; do NOT end the script or session because of an unallowed action. You are strictly prohibited from terminating the story early just because characters are acting 'off-script'.";
   }
   return "";
 }
@@ -119,7 +119,7 @@ export function applyDarkHumorModifier(selectedModifiers) {
 
 export function applyAsdfSprunkiModifier(selectedModifiers) {
   if (selectedModifiers.includes("ASDFsprunki")) {
-    return " The 'ASDFsprunki' protocol is active: At random, unpredictable intervals, a character MUST suddenly perform or trigger a classic asdfmovie-style gag that is completely unrelated to the current scene (e.g., a character suddenly says 'I like trains' followed by a full-sized locomotive immediately plowing through the scene and hitting a character, or someone puts down a 'Mine Turtle' that says 'Hello!', or the 'It's Muffin Time' song briefly plays). These gags should be brief, jarring, and immediately followed by the story resuming as if nothing happened.";
+    return " At random, unpredictable intervals, a character MUST suddenly perform or trigger a classic asdfmovie-style gag that is completely unrelated to the current scene (e.g., a character suddenly says 'I like trains' followed by a full-sized locomotive immediately plowing through the scene and hitting a character, or someone puts down a 'Mine Turtle' that says 'Hello!', or the 'It's Muffin Time' song briefly plays). These gags should be brief, jarring, and immediately followed by the story resuming as if nothing happened.";
   }
   return "";
 }

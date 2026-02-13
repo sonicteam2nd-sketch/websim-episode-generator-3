@@ -53,7 +53,7 @@ export function applyHitlistModifier(selectedModifiers, checkedCharacters, inani
       const victims = charactersToDie.join(', ');
       return ` An offscreen sniper is present. This sniper will systematically and without fail eliminate all selected sentient characters except for one. The survivor will be ${survivor}. The other characters (${victims}) will be killed throughout the script in brutal and graphic ways by this unseen sniper, leading to a grim and suspenseful narrative where only ${survivor} remains at the end. The sniper's actions are precise and unavoidable, leaving no hope for the victims.`;
     } else {
-      return ` The "Hitlist" modifier requires at least two sentient characters to be selected. This effect will be ignored.`;
+      return ` At least two sentient characters are required for a hitlist. This effect will be ignored.`;
     }
   }
   return "";

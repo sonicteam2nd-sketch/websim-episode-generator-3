@@ -20,7 +20,7 @@ export function applyAwShucksModifier(selectedModifiers, checkedCharacters, inan
       const killer = (manualTarget && sentientCharacters.includes(manualTarget))
           ? manualTarget
           : sentientCharacters[Math.floor(Math.random() * sentientCharacters.length)];
-      return ` A specific plot point must occur: ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately drag them inside, lock the door, knock them out, and tie them up. The attempt to butcher them with a handheld powersaw within the room must only start AFTER the victim awakens, ensuring they are conscious for the act, all while ${killer} tries to keep the secret safe from any other uninvolved characters. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
+      return ` ${killer} strictly warns the other characters to stay out of a certain room. It is later revealed that this room contains a collection of mangled and butchered bodies. If any character other than ${killer} opens this door, ${killer} will immediately drag them inside, lock the door, knock them out, and tie them up. The attempt to butcher them with a handheld powersaw within the room must only start AFTER the victim awakens, ensuring they are conscious for the act, all while ${killer} tries to keep the secret safe from any other uninvolved characters. This act is purely out of a desperate need to maintain the secret—nothing personal.`;
     }
   }
   return "";
@@ -91,7 +91,7 @@ export function applyLastManStandingModifier(selectedModifiers, checkedCharacter
           
       return ` A deadly scenario is in play: ${killer} will eventually snap and systematically eliminate all other characters except for ${survivor}. Once only they remain, ${killer} will relentlessly hunt ${survivor} throughout the rest of the script. The narrative should focus on this tense, high-stakes game of cat and mouse. ${survivor} must desperately try to escape or find a way to stop ${killer}. ${outcomeInstruction}`;
     } else {
-      return ` The "Last Man Standing" modifier requires at least two sentient characters. This effect will be ignored.`;
+      return ` At least two sentient characters are required for "Last Man Standing". This effect will be ignored.`;
     }
   }
   return "";
