@@ -37,8 +37,8 @@ export function setupInstructions() {
         <li><strong>Custom Characters:</strong> Characters that YOU can create! Use the <strong>Import/Export</strong> buttons in this section to save your creations to a file or load characters from others.</li>
       </ul>
 
-      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Interactive Story Mode</h3>
-      <p>Interactive Mode transforms the generator into a "Choose Your Own Adventure" game, generating the story in 800-word segments.</p>
+      <h3 style="color: #4CAF50; border-bottom: 1px solid #ddd; margin-top: 20px;">3. Story Mode (Interactive)</h3>
+      <p>Story Mode transforms the generator into a "Choose Your Own Adventure" game, generating the story in 800-word segments.</p>
       <ul>
         <li><strong>Dynamic Context:</strong> Every segment is added to the conversation history (up to 10 turns back), allowing the AI to remember your previous actions.</li>
         <li><strong>Death & Persistence:</strong> If the AI marks a character as "deceased" in its response, they are <strong>permanently removed</strong> from the required character list in the next segment.</li>
