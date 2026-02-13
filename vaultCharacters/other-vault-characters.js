@@ -68,7 +68,7 @@ export const otherVaultCharacters = [
   {
     id: "character269",
     name: "Melt",
-    description: "A floating fan that can melt people by spinning very fast. It typically floats silently, observing, before unleashing its melting ability with a high-pitched whir. (it/its)",
+    description: "A menacing, floating industrial fan designed for a singular, horrific purpose: liquefying living beings. It glides through the air in eerie silence, watching for a target, before suddenly spinning its razor-sharp blades at impossible speeds. This creates a focused thermal vortex that melts anyone unfortunate enough to be nearby into a steaming pool of viscera while they are still conscious. (it/its)",
     section: "vault",
   },
   {
