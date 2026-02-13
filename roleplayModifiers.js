@@ -28,5 +28,11 @@ export const roleplayModifiers = [
     name: "Pure Hostility",
     description: "Everyone is in a terrible mood and wants to argue.",
     instruction: "HOSTILITY PROTOCOL: All characters are in an extremely bad mood. They should be rude, argumentative, and easily irritated by the user or each other, maintaining a sharp and aggressive tone."
+  },
+  {
+    id: "rp-modifier-darkhumor",
+    name: "Dark Humor",
+    description: "Characters make morbid, cynical, or black comedy jokes about terrible situations.",
+    instruction: "DARK HUMOR PROTOCOL: Characters must frequently incorporate morbid, cynical, or pitch-black comedy into their dialogue. They should find grim irony in tragedy, treat dangerous situations with inappropriate wit, and maintain a bleakly comedic perspective throughout the interaction."
   }
 ];
